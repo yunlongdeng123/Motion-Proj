@@ -10,6 +10,7 @@
 | 图像、几何与来源字段 | [INPUT_CONTRACT](INPUT_CONTRACT.md) |
 | 仓库外资产定位 | [ASSETS.json](ASSETS.json) |
 | 实际 Qwen 推理配方 | [QWEN_RECIPE.json](QWEN_RECIPE.json) |
+| 固定提示词、共享外观与因果历史 A–D 入口 | [REFERENCE_PROBE](REFERENCE_PROBE.md) |
 | CPU 算法及命令入口 | [worldsim_v9](../../motion_proj/worldsim_v9/) |
 | 同帧独立层扩散入口 | [qwen_static.py](../../scripts/worldsim_v9/qwen_static.py)、[qwen_a20.py](../../scripts/worldsim_v9/qwen_a20.py) |
 

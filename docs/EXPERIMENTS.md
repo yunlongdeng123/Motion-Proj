@@ -1,5 +1,9 @@
 # 实验索引
 
+## 生成阶段的参考条件对照（2026-12-03）
+
+- `WS-V9-S1-REFERENCE-CONDITIONS-20261203`：[方法来源、A–D 固定对照、四阶段记录与入口](v9/REFERENCE_PROBE.md)。真实 A 组与 CPU 接线已准备；B–D 共 105 次编辑待执行，当前新增 GPU 推理 / 训练 0；failure_ledger_refs=[V82-F01,V82-F06]，failure_ledger_delta=none。
+
 ## 分层扩散编辑与局部时序回接（2026-12-03）
 
 - `WS-V9-S1-LOCAL-TEMPORAL-20261203`：[组件与方法](v9/METHOD.md)、[冻结 57 帧 / 46 对结果](v9/RESULTS.md)、[复现与发布验证](v9/REPRODUCE.md)。新扩散 / 训练 0；`repair` 保守选中，`luma` 可选；failure_ledger_refs=[V82-F01,V82-F06]，failure_ledger_delta=updated:V82-F06。
