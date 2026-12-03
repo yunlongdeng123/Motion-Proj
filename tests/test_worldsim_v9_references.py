@@ -11,9 +11,19 @@ from motion_proj.worldsim_v9.reference_probe import (
     PROMPTS, STATE, VERSIONS, conditions, history_geometry, load_conditions,
     prediction, record_composite, select_history, write,
 )
+from motion_proj.worldsim_v9.reference_evaluation import ycbcr
 
 
 class ReferenceProbeTests(unittest.TestCase):
+    def test_color_metric_separates_neutral_exposure_from_chroma_change(self):
+        road = np.array([[[50., 60., 70.], [80., 80., 80.]]], dtype="f4")
+        neutral = ycbcr(road + 3) - ycbcr(road)
+        np.testing.assert_allclose(neutral[..., 0], 3, atol=1e-5)
+        np.testing.assert_allclose(neutral[..., 1:], 0, atol=1e-5)
+        tint = road.copy()
+        tint[..., 2] += 12
+        self.assertGreater(float(np.abs(ycbcr(tint)[..., 1:]-ycbcr(road)[..., 1:]).mean()), 1)
+
     def job(self, group="D", raw=113, layer="a20"):
         return {"group": group, "raw": raw, "layer": layer, "window": "removal",
                 "state": STATE[layer], "versions": VERSIONS.copy(), "prompt": PROMPTS[layer],

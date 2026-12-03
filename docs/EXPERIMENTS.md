@@ -2,7 +2,7 @@
 
 ## 生成阶段的参考条件对照（2026-12-03）
 
-- `WS-V9-S1-REFERENCE-CONDITIONS-20261203`：[方法来源、A–D 固定对照、四阶段记录与入口](v9/REFERENCE_PROBE.md)。真实 A 组与 CPU 接线已准备；B–D 共 105 次编辑待执行，当前新增 GPU 推理 / 训练 0；failure_ledger_refs=[V82-F01,V82-F06]，failure_ledger_delta=none。
+- `WS-V9-S1-REFERENCE-CONDITIONS-20261203` / `S1_reference_conditions_20261204`：[固定协议与入口](v9/REFERENCE_PROBE.md)、[完成结果与资源](v9/REFERENCE_RESULTS.md)、[原始预测和 CPU 资产](v9/REFERENCE_ASSETS.json)。B/C/D 正式 105 次编辑，smoke 与两个工程控制另记 10 次；新增训练 0。failure_ledger_refs=[V82-F01,V82-F06]，failure_ledger_delta=updated:V82-F06。
 
 ## 分层扩散编辑与局部时序回接（2026-12-03）
 

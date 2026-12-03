@@ -28,7 +28,7 @@ def denoise_residency(pipe, cuda, torch):
     return {"callback_on_step_end": after}
 
 
-def run(root, group, limit, model=None, model_receipt=None, cap_gib=19, dry_run=False):
+def run(root, group, limit, model=None, model_receipt=None, cap_gib=27, dry_run=False):
     root = Path(root).resolve()
     manifest = read(root / "manifest.json")
     jobs = [job for job in manifest["jobs"] if job["group"] == group and job["bypass"] is None]
@@ -98,12 +98,12 @@ def run(root, group, limit, model=None, model_receipt=None, cap_gib=19, dry_run=
         try:
             observed.clear()
             torch.cuda.reset_peak_memory_stats()
-            placement = denoise_residency(pipe, cuda, torch)
+            placement_kwargs = denoise_residency(pipe, cuda, torch)
             with torch.inference_mode():
                 result = pipe(prompt=call["prompt"], image=images, width=images[0].width, height=images[0].height,
                               num_inference_steps=call["num_inference_steps"],
                               generator=torch.Generator(cuda).manual_seed(call["seed"]),
-                              **call["sampling"], **placement).images[0]
+                              **call["sampling"], **placement_kwargs).images[0]
             if result.size != images[0].size or (job["layer"] == "a20" and result.mode != "RGBA"):
                 raise ValueError(f"输出尺寸或 RGBA 模式不匹配：{result.size}, {result.mode}")
             steps = len(pipe.scheduler.timesteps)
@@ -141,7 +141,7 @@ def main(argv=None):
     parser.add_argument("--limit", type=int, default=2, help="本次新调用上限；真实 smoke 后再扩大")
     parser.add_argument("--model", type=Path)
     parser.add_argument("--model-receipt", type=Path)
-    parser.add_argument("--cap-gib", type=float, default=19)
+    parser.add_argument("--cap-gib", type=float, default=27, help="本次 32GB GPU 真实预检使用 27GiB 进程上限")
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args(argv)
     if args.limit < 1:

@@ -55,7 +55,87 @@ python scripts/worldsim_v9/qwen_a20.py \
 
 静态输入为同帧独立静态层；A20 输入为同帧原生独立 RGBA。原生全透明 A20（raw000）在上游保持为空，raw119 已认可素材直接沿用。A20 脚本检查实际预处理张量四通道，避免丢失 alpha。调度、透明底整理、注册选中和完整来源仍按已有仓库外现场执行；CPU replay 直接读取其冻结选中结果。
 
-## 发布检查
+## 参考条件：从原始预测到离线回放
+
+[参考实验资产](REFERENCE_ASSETS.json)中的 `run/` 保存真实 A–D 原始预测、实际最终文本、有序条件和采样记录。将逐视图 CPU 资产包解压到 `native_assets/`，其下应含 `source_jobs/S1_dual_qwen_199_20261202` 和 `source_jobs/shadow_takeover_20261201`。它包含原处理器版本、原生 float 可见贡献、释放射线底板、冻结环境立方体和评价相机缓存；不包含完整高斯检查点或扩散权重。
+
+```bash
+python -m motion_proj.worldsim_v9.reference_replay \
+  --run /data/S1_reference_conditions_20261204/run \
+  --source-jobs /data/S1_reference_conditions_20261204/native_assets/source_jobs \
+  --output /data/reference_cpu_replay \
+  --matte-control
+```
+
+这条命令只调用 NumPy / SciPy / Pillow：重放 A–D 原处理版本与原生合成，另存透明提取和注册阶段，计算固定域色度 / 亮度 / 轮廓指标，并生成 `report/index.html`。`--matte-control` 额外保存事后的邻近前景块提取对照；省略时只做正式原流程。输出必须为新目录。缺少预测时先报缺资产，不生成替代帧；局部核验可用 `--groups A B` 或 `--groups C`。
+
+A 的原始预测重放与 `run/groups/A/04_composite` 的历史已选展示是两个角色；后者的实拍道路后处理和额外对象时序处理保留原记录。数值评价读取实拍，生成和后处理不读取实拍 RGB。报告中的实拍视图也属于评价参照。
+
+若只检查透明提取和注册：
+
+```bash
+python -m motion_proj.worldsim_v9.reference_postprocess_audit \
+  --run /data/S1_reference_conditions_20261204/run \
+  --source /data/S1_reference_conditions_20261204/native_assets/source_jobs/S1_dual_qwen_199_20261202 \
+  --exports /data/reference_cpu_replay/native_exports \
+  --output /data/actor_stage_replay
+```
+
+## C＋既有来源保护的事后对照
+
+复用[原 57 帧资产](ASSETS.json)中的 `inputs`，只从中取冻结 A9 alpha；本次归档也将这 19 项复制到 `C_source_protection/inputs`，可用它替代下列 `--frozen` 路径。C 的原始预测与四个原生输出不变。该离线处理沿用原 `repair` 参数，支持过去和未来的邻帧，不进行新阈值选择。
+
+```bash
+python -m motion_proj.worldsim_v9.reference_writeback \
+  --run /data/S1_reference_conditions_20261204/run \
+  --exports /data/S1_reference_conditions_20261204/native_exports \
+  --frozen /data/S1_local_temporal_probe_20261203/inputs \
+  --output /data/C_source_protection --group C
+
+python -m motion_proj.worldsim_v9.reference_evaluation \
+  --run /data/S1_reference_conditions_20261204/run \
+  --exports /data/C_source_protection/exports \
+  --source-s1 /data/S1_reference_conditions_20261204/native_assets/source_jobs/shadow_takeover_20261201 \
+  --output /data/C_source_protection/metrics --groups C
+```
+
+这项回写基于 PNG 差值与原生 `W/alpha`，在独立目录记录 `native_float_compositor=false`、`baseline_native_float_compositor=true`，不使用正式组的导出接收接口。核心、车辆与原生回接区逐像素检查，A20 文件保留，raw119 整帧旁路。实际结果见[分阶段报告](REFERENCE_RESULTS.md)。
+
+另行计算事后的原始 RGB / 高频诊断，不改主指标或方法参数：
+
+```bash
+python -m motion_proj.worldsim_v9.reference_texture \
+  --run /data/S1_reference_conditions_20261204/run \
+  --exports /data/S1_reference_conditions_20261204/native_exports \
+  --source-s1 /data/S1_reference_conditions_20261204/native_assets/source_jobs/shadow_takeover_20261201 \
+  --output /data/reference_texture_diagnostic
+```
+
+## 新的参考条件 GPU 推理
+
+重新推理须从[准备入口](REFERENCE_PROBE.md)创建新现场；已归档的完成预测会检查并跳过。`reference_inference` 直接使用固定最终文本，不再调用 PE。真实运行使用 32GB GPU、27GiB 进程上限和去噪期常驻 DiT；采样仍为原 40 步、seed 42、CFG 1。先完成真实 smoke，再执行整组。
+
+```bash
+python -m motion_proj.worldsim_v9.reference_inference \
+  --run /data/new_reference_run --group C --limit 2 \
+  --model /data/models/Qwen-Image-2.1 \
+  --model-receipt /data/models/qwen_download.json --cap-gib 27
+```
+
+最大三图、开头 ROI 与删除窗口整帧对象、落盘恢复、历史选择、原生合成及评价需在 smoke 中覆盖。本次已用真实 8 次编辑覆盖这些路径，并以历史单图 raw112 逐像素重放核对采样接口；具体资源与失败尝试分别记录在结果页。
+
+## 当前检查
+
+```bash
+python -m unittest discover -s tests -p 'test_worldsim_v9*.py' -v
+git diff --cached --check
+```
+
+12 项数值和数据流检查通过。真实 A/B CPU 全流程的 224 张正式 PNG、224 张提取对照 PNG 相对既有结果最大像素差 0，四份数值输出分别一致；C、D 各 112 张正式 PNG 相对远端差 0，道路相邻对、对象相邻对和单帧指标行一致。C/D 的 CPU 邻近前景块对照均不改变对象。新准备入口的 120 项图像 / 数组 / JSON 资产与正式现场相同；缺帧位姿中的相同 NaN 按缺数据一致处理。原生逐视图回放与模型接口控制分开核对。
+
+独立生成包含纹理诊断的阶段回放，可在 `reference_report` 命令中加 `--texture-metrics /data/reference_texture_diagnostic`；`--postprocess` 与 `--matte-postprocess` 分别指向正式和 CPU 提取阶段目录。最终报告的三图控制与来源保护链接由归档中的 `analysis/build_reference_final_report_20261204.py` 生成，换机器时先调整脚本顶部的 `BASE`。
+
+## 初次 v9 CPU 发布的历史检查
 
 ```bash
 python -m unittest discover -s tests -p test_worldsim_v9.py -v
@@ -68,8 +148,8 @@ git diff --cached --check
 - raw166–174 完整连续段 9 帧，6 变体×4 输出字段，共 216 张 PNG；新入口相对已有 57 帧归档的最大像素误差为 0，CPU 构建与评价约 42.33 秒。
 - 完整 57 帧输入合同通过；46 个相邻对重算的所有分组指标与原归档完全一致，最终选择为 `repair`，早期诊断候选未晋升。
 - CPU 导入与命令帮助通过，未导入 torch、diffusers、transformers。
-- Qwen 两个脚本做语法检查，采样与 RGBA 检查沿用已运行源代码；本次发布新增 GPU 推理和训练均为 0。
+- 当时 Qwen 两个脚本只做语法检查，该次 CPU 发布新增 GPU 推理和训练均为 0。后续参考条件实验的 GPU 调用另记，不覆盖这份历史回执。
 
-完整资产约 497 MiB，不随 Git 提交。归档文件名、大小、已有 SHA 和原工作区相对位置记录在 [ASSETS.json](ASSETS.json)；该索引用于定位已有本地资产，尚无公开结果下载 URL。
+该次 57 帧 CPU 资产约 497 MiB，不随 Git 提交。归档文件名、大小、已有 SHA 和原工作区相对位置记录在 [ASSETS.json](ASSETS.json)；参考条件运行的资产另见 [REFERENCE_ASSETS.json](REFERENCE_ASSETS.json)。
 
-免责声明：本次发布验证覆盖 CPU 方法与既有结果等价性；未在新机器重建 Qwen GPU 环境或重新运行扩散。原生渲染器、检查点、模型权重及全部结果仍依赖仓库外已归档现场。
+免责声明：CPU 重放覆盖已归档的逐视图资产，不等于在新机器重训场景或生成任意新视角。完整模型权重、场景检查点与结果位于仓库外；本次 HTML 做离线 DOM、路径和图像检查，未完成真实 Chrome 布局验收。

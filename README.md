@@ -2,7 +2,7 @@
 
 驾驶场景重建、物理查询及下游仿真研究代码与证据库。
 
-- [v9 分层扩散编辑与局部时序回接](docs/v9/README.md)：方法、57 帧结果、CPU 复现与输入合同。
+- [v9 分层扩散编辑与参考条件](docs/v9/README.md)：组件、57 帧局部回接、19 帧 A–D 结果与 CPU 复现。
 
 v8.1 从预训练 SVD、RAFT、ProPainter 出发独立复现 Seen-to-Scene 的传播与生成训练体系：[阶段路线与 P0](docs/v81/SEEN_TO_SCENE_P0.md)。源码 ZIP 排除 `docs/autoresearch` 历史附件；完整证据仍可在 GitHub 和继承的 v7.7 提交中浏览。
 

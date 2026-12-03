@@ -89,7 +89,8 @@ def prepare(source, frozen, output):
         if object_sources[raw] not in ("a20", "roi"):
             raise ValueError("未知的原始对象输入组织")
     # 先核对关键资产，再创建现场。observed.png 不进入条件构建。
-    required = [frozen / "poses.npz", frozen / "vehicle_regions.npz"]
+    shared_assets = ("poses.npz", "vehicle_regions.npz", "ground.json", "observation_masks.npz")
+    required = [frozen / name for name in shared_assets]
     for raw in ids:
         folder = frozen / f"frames/{raw:03d}"
         required.extend(folder / name for name in (
@@ -108,7 +109,7 @@ def prepare(source, frozen, output):
     if baseline["frames"]["119"]["baseline_contains_observed_rgb"]:
         raise ValueError("固定道路外观锚点不能包含观测 RGB 后处理")
     output.mkdir(parents=True, exist_ok=True)
-    for name in ("poses.npz", "vehicle_regions.npz"):
+    for name in shared_assets:
         copy(frozen / name, output / "assets" / name)
     for raw in ids:
         folder = frozen / f"frames/{raw:03d}"
@@ -187,13 +188,15 @@ def prepare(source, frozen, output):
         "resources": {"planned_edit_calls": sum(j["bypass"] is None for j in jobs),
                       "actual_edit_calls": 0, "new_training_updates": 0},
         "final_compositor": "existing_native_float_owner_compositor; export required, no 2D alpha substitute",
+        "query_only_assets": ["assets/observation_masks.npz"],
         "human_verdict": None, "problem_solved": False,
         "failure_ledger_refs": ["V82-F01", "V82-F06"], "failure_ledger_delta": "none",
     }
     write(output / "manifest.json", manifest)
     write(output / "01_geometry.json", {"kind": "frozen_inputs", "frame_ids": ids,
           "model_inputs": {str(raw): {layer: f"assets/{raw:03d}/{layer}_model.png" for layer in LAYERS} for raw in ids},
-          "cameras": "assets/poses.npz", "vehicle_regions": "assets/vehicle_regions.npz",
+          "cameras": "assets/poses.npz", "vehicle_regions": "assets/vehicle_regions.npz", "ground": "assets/ground.json",
+          "query_only_masks": "assets/observation_masks.npz",
           "geometry": {str(raw): f"assets/{raw:03d}/geometry.npz" for raw in ids}})
     return manifest
 

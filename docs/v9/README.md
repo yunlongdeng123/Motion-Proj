@@ -11,7 +11,9 @@
 | 仓库外资产定位 | [ASSETS.json](ASSETS.json) |
 | 实际 Qwen 推理配方 | [QWEN_RECIPE.json](QWEN_RECIPE.json) |
 | 固定提示词、共享外观与因果历史 A–D 入口 | [REFERENCE_PROBE](REFERENCE_PROBE.md) |
+| A–D 完成结果、阶段诊断与细纹理负例 | [REFERENCE_RESULTS](REFERENCE_RESULTS.md) |
+| 原始预测、CPU 逐视图资产与报告归档 | [REFERENCE_ASSETS.json](REFERENCE_ASSETS.json) |
 | CPU 算法及命令入口 | [worldsim_v9](../../motion_proj/worldsim_v9/) |
 | 同帧独立层扩散入口 | [qwen_static.py](../../scripts/worldsim_v9/qwen_static.py)、[qwen_a20.py](../../scripts/worldsim_v9/qwen_a20.py) |
 
-该版本发布已执行的逐帧双层编辑接口和冻结 57 帧 CPU probe。训练器继承基线分支；本次新增代码集中于层编辑后的区域保护、运动补偿、亮度一致性和原生可见权重回接。
+该版本包含逐帧双层编辑、区域保护与运动补偿，以及生成阶段的参考条件、分阶段追踪和原生可见权重合成。训练器继承基线分支；冻结 57 帧 CPU probe 与后续 19 帧 A–D 实验分别记录。
