@@ -1,7 +1,13 @@
 # 当前研究状态
 
-更新：2026-11-22（Asia/Singapore）。
+更新：2026-12-03（Asia/Singapore）。
 
-`A20-SCENE-RESIDUAL-CLEANUP-20261122`：[现状报告](autoresearch/a20_scene_residual_cleanup_20261122/report.md)、[同一HTML历史对照](autoresearch/a20_joint_reconstruction_20261122/index.html)、[恢复与选中sidecar](autoresearch/a20_scene_residual_cleanup_20261122/restore_index.json)。本轮封存为partial_cleanup_no_final_acceptance，保留原a20与默认项，14个实际组全部保留。本任务优化器更新0；120步透明度控制CANCELLED_NOT_STARTED，实际0步。主要残影来自未归属静态背景，少量来自其他动态车辆的外露杂散，当前a20主体保持。硬删暗层暴露亮紫层，再删亮紫层又暴露新黑拖影。灰条处道路Alpha约0.09，教师来源支撑不足；保护点不能继续全删。保守cleanup_candidate为959行sidecar：亮红条基本去除，冻结道路RGB参考诊断两帧小改善；1468/1500/1754/2006仅为失败或部分改善消融，r5未通过最终验收，未升级默认。a20/道路字节、真实可见误差及保留车保护保持，sidecar重载差0。当前部分完成、场景未通过；human_verdict/problem_solved=null，failure_ledger_refs=[V82-F06]，failure_ledger_delta=updated:V82-F06。GPU按用户要求保持开机。
+当前交付为 `v9` 分层扩散编辑与局部时序回接，基于 `research/worldsim-v8.2-drivingeditor-v44` 的 `b281da0`。[方法与组件](v9/METHOD.md)、[实验结果](v9/RESULTS.md)、[复现入口](v9/REPRODUCE.md)。
 
-免责声明：冻结道路float RGB和诊断圈用于定位与相对比较，不是地面真值；黑像素下降不能单独判定质量通过。原内部灰模失败保留历史，不作为本轮场景清理的完美硬门。
+本轮范围：把已有同帧静态 / A20 双层 Qwen 编辑入口、冻结 57 帧 CPU probe、输入合同和结果说明提交到新分支。`repair` 保留来源优先级与弱色晕修复，可选 `luma` 进一步施加有界亮度一致性；核心闪烁和车辆形状一致性仍待改善。当前 `human_verdict=null`、`problem_solved=false`。
+
+工程核对：7 项数值检查通过，9 帧 / 6 变体 / 216 张真实结果像素误差 0。原始输入、模型、原生检查点和完整结果位于仓库外，[资产索引](v9/ASSETS.json)记录恢复位置。训练器及旧 GPU 环境沿用基线。
+
+执行边界：本轮新增扩散与训练均为 0；现有 S1 199 帧逐帧双层扩散任务保持原授权，本次发布不调整其队列、默认结果或电源。按用户当前要求保持 AutoDL 开机。本页不以历史快照推断远端实时进度。
+
+下一步：在固定小样中验证核心区的扩散内约束或联合时序去噪，继续独立报告核心、接缝与车辆区域。failure_ledger_refs=[V82-F01,V82-F06]；failure_ledger_delta=updated:V82-F06。

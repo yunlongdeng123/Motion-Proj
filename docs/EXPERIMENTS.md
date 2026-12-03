@@ -1,5 +1,9 @@
 # 实验索引
 
+## 分层扩散编辑与局部时序回接（2026-12-03）
+
+- `WS-V9-S1-LOCAL-TEMPORAL-20261203`：[组件与方法](v9/METHOD.md)、[冻结 57 帧 / 46 对结果](v9/RESULTS.md)、[复现与发布验证](v9/REPRODUCE.md)。新扩散 / 训练 0；`repair` 保守选中，`luma` 可选；failure_ledger_refs=[V82-F01,V82-F06]，failure_ledger_delta=updated:V82-F06。
+
 ## Scene008 a6 插入成像诊断与连续表面（2026-11-05）
 
 - `scene008_a6_insert_artifacts_20261105`：[实际颜色载体、C2 深度与前景 RGBA、viewport 和固定域评价](autoresearch/scene008_a6_insert_artifacts_20261105/README.md)。配置、资源、完整结果与输入角色见报告；failure_ledger_delta=none。 · [49帧拖动与静态双状态图集](autoresearch/scene008_a6_insert_artifacts_20261105/frame_compare/README.md)
