@@ -10,6 +10,6 @@
 
 三现场新增模型编辑103次、4,120步，含31次小样/历史重放、25次中止的独立seed控制、46次C补齐和1次C重放；训练、场景更新、新增PE均0。15项单元检查通过，15个历史输入重构差0、C新进程重放差0、57帧228张原生合成重放差0。Windows/Linux19份指标文件12,987项数值差0，20个核心模块AST一致；报告离线DOM1313视图/1715图像路径通过。完整源与双端资产见[资产索引](v9/HISTORY_LOCAL57_ASSETS.json)。
 
-原108现场CPU恢复到49完整帧，raw041仅静态；保持暂停，不恢复旧108或关闭的199队列。GPU依用户要求保持开机，电源操作0。后续研究需同时守住道路纹理稳定和对象结构，当前不继续追加seed或历史输入变体。
+原108现场CPU恢复到49完整帧，raw041仅静态；保持暂停，不恢复旧108或关闭的199队列。用户随后要求全部实验完成后关闭AutoDL；已确认无运行或排队任务、结果已取回、Git已同步，执行官方 `bash /usr/bin/shutdown` 返回0，远端主动断开SSH，连续3次复查均拒绝连接。最新关机回执在本地 `_remote/autodl_shutdown_20261205/shutdown_receipt.json`，断连前远端记录在 `/root/autodl-tmp/_wsjob/autodl_shutdown_20261205_1796419789`；此前KEEP_ON为历史执行快照。后续研究需同时守住道路纹理稳定和对象结构，当前不继续追加seed或历史输入变体。
 
 task=WS-V9-HISTORY-DUAL57-20261205；human_verdict=null；problem_solved=false；failure_ledger_refs=[V82-F01,V82-F06]；failure_ledger_delta=updated:V82-F06。
