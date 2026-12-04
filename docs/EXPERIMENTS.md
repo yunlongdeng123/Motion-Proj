@@ -1,5 +1,9 @@
 # 实验索引
 
+## 固定外观参考基线扩展（2026-12-04）
+
+- `WS-V9-FIXED-REFERENCE-108-20261204`：[108帧范围、共享显存预检与固定生成协议](v9/FIXED_REFERENCE_108.md)。原C19复用；新增89帧、178次编辑，工程smoke另记。failure_ledger_refs=[V82-F01,V82-F06]；failure_ledger_delta=none。
+
 ## 历史图条件失败追查（2026-12-04）
 
 - `WS-V9-HISTORY-FAILURE-DIAGNOSIS-20261204`：[代码链路、外部复现与固定 seed 核验计划](v9/HISTORY_CONDITION_DIAGNOSIS.md)。31/31历史调用命中同seed/目标网格；GPU正式8次与工程重放2次完成，噪声重用解释获支持，保真仍退化。用户指定 C 为当前最佳扩散、S1影域修正为最佳重建。failure_ledger_refs=[V82-F01,V82-F06]，failure_ledger_delta=updated:V82-F06。

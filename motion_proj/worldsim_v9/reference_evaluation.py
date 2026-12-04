@@ -74,11 +74,12 @@ def canonical_actor(actor, native):
 
 def evaluate(run, exports, source_s1, output, groups=("A", "B", "C", "D"), frame_ids=None):
     run, exports, source_s1, output = (Path(path).resolve() for path in (run, exports, source_s1, output))
-    all_ids = [raw for window in WINDOWS.values() for raw in window]
+    windows = read(run / "manifest.json").get("windows", WINDOWS)
+    all_ids = [raw for window in windows.values() for raw in window]
     ids = all_ids if frame_ids is None else list(frame_ids)
     if not ids or ids != sorted(set(ids)) or not set(ids).issubset(all_ids):
         raise ValueError("评价帧必须是登记窗口中升序、不重复的子集")
-    sequences = {name: [raw for raw in sequence if raw in ids] for name, sequence in WINDOWS.items()}
+    sequences = {name: [raw for raw in sequence if raw in ids] for name, sequence in windows.items()}
     with np.load(run / "assets/poses.npz", allow_pickle=False) as z:
         poses = {key: z[key] for key in z.files}
     with np.load(run / "assets/vehicle_regions.npz", allow_pickle=False) as z:
@@ -159,21 +160,21 @@ def evaluate(run, exports, source_s1, output, groups=("A", "B", "C", "D"), frame
                "road_temporal": [], "actor_temporal": [], "visible_road_quality": []}
     for group in groups:
         for stage in stages:
-            for window in ("all", *WINDOWS):
+            for window in ("all", *windows):
                 rows = [row for row in pair_rows if row["group"] == group and row["stage"] == stage and
                         not row["anchor_boundary"] and (window == "all" or row["window"] == window)]
                 summary["road_temporal"].append({"group": group, "stage": stage, "window": window,
                     "chroma_mae": _stats([row["chroma_mae"] for row in rows if row["chroma_mae"] is not None]),
                     "luma_mae": _stats([row["luma_mae"] for row in rows if row["luma_mae"] is not None]),
                     "minimum_pair_pixels": min((row["pixels"] for row in rows), default=0)})
-            for window in ("all", *WINDOWS):
+            for window in ("all", *windows):
                 rows = [row for row in single_rows if row["group"] == group and row["stage"] == stage and not row["anchor"] and
-                        (window == "all" or row["raw"] in WINDOWS[window])]
+                        (window == "all" or row["raw"] in windows[window])]
                 summary["visible_road_quality"].append({"group": group, "stage": stage, "window": window,
                     "rgb_mae": _stats([row["visible_road_gt_rgb_mae"] for row in rows if row["visible_road_gt_rgb_mae"] is not None]),
                     "upper_rgb_mae": _stats([row["upper_background_rgb_mae"] for row in rows if row["upper_background_rgb_mae"] is not None]),
                     "upper_hf_rms": _stats([row["upper_background_hf_rms"] for row in rows if row["upper_background_hf_rms"] is not None])})
-        for window in ("all", *WINDOWS):
+        for window in ("all", *windows):
             rows = [row for row in actor_rows if row["group"] == group and row.get("status") == "measured" and
                     not row["anchor_boundary"] and (window == "all" or row["window"] == window)]
             summary["actor_temporal"].append({"group": group, "window": window,
@@ -193,7 +194,7 @@ def main(argv=None):
     parser.add_argument("--exports", type=Path, required=True)
     parser.add_argument("--source-s1", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--groups", nargs="+", choices=list("ABCD"), default=list("ABCD"))
+    parser.add_argument("--groups", nargs="+", choices=list("ABCDN"), default=list("ABCD"))
     parser.add_argument("--frames", nargs="+", type=int)
     args = parser.parse_args(argv)
     summary = evaluate(args.run, args.exports, args.source_s1, args.output, args.groups, args.frames)
