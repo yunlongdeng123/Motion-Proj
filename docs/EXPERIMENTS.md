@@ -1,5 +1,9 @@
 # 实验索引
 
+## 历史图条件失败追查（2026-12-04）
+
+- `WS-V9-HISTORY-FAILURE-DIAGNOSIS-20261204`：[代码链路、外部复现与固定 seed 核验计划](v9/HISTORY_CONDITION_DIAGNOSIS.md)。31/31历史调用命中同seed/目标网格；本轮 GPU 0，待用户开卡的8次控制未执行。用户指定 C 为当前最佳扩散、S1影域修正为最佳重建。failure_ledger_refs=[V82-F01,V82-F06]，failure_ledger_delta=updated:V82-F06。
+
 ## 生成阶段的参考条件对照（2026-12-03）
 
 - `WS-V9-S1-REFERENCE-CONDITIONS-20261203` / `S1_reference_conditions_20261204`：[固定协议与入口](v9/REFERENCE_PROBE.md)、[完成结果与资源](v9/REFERENCE_RESULTS.md)、[原始预测和 CPU 资产](v9/REFERENCE_ASSETS.json)。B/C/D 正式 105 次编辑，smoke 与两个工程控制另记 10 次；新增训练 0。failure_ledger_refs=[V82-F01,V82-F06]，failure_ledger_delta=updated:V82-F06。
