@@ -2,7 +2,7 @@
 
 ## 历史图条件失败追查（2026-12-04）
 
-- `WS-V9-HISTORY-FAILURE-DIAGNOSIS-20261204`：[代码链路、外部复现与固定 seed 核验计划](v9/HISTORY_CONDITION_DIAGNOSIS.md)。31/31历史调用命中同seed/目标网格；本轮 GPU 0，待用户开卡的8次控制未执行。用户指定 C 为当前最佳扩散、S1影域修正为最佳重建。failure_ledger_refs=[V82-F01,V82-F06]，failure_ledger_delta=updated:V82-F06。
+- `WS-V9-HISTORY-FAILURE-DIAGNOSIS-20261204`：[代码链路、外部复现与固定 seed 核验计划](v9/HISTORY_CONDITION_DIAGNOSIS.md)。31/31历史调用命中同seed/目标网格；GPU正式8次与工程重放2次完成，噪声重用解释获支持，保真仍退化。用户指定 C 为当前最佳扩散、S1影域修正为最佳重建。failure_ledger_refs=[V82-F01,V82-F06]，failure_ledger_delta=updated:V82-F06。
 
 ## 生成阶段的参考条件对照（2026-12-03）
 

@@ -2,12 +2,12 @@
 
 更新：2026-12-04（Asia/Singapore）。
 
-当前最佳扩散基线按用户评价为固定外观参考 C；最佳重建基线为 S1：D＋影域修正。C 的 19 个真实完成帧已加入原 evaluation_ABC，保留两个57帧保护方案与全部旧节点。[完成结果](v9/REFERENCE_RESULTS.md)、[最新失败追查](v9/HISTORY_CONDITION_DIAGNOSIS.md)、[原始资产](v9/REFERENCE_ASSETS.json)。
+用户指定的当前最佳扩散基线保持固定外观参考C，最佳重建保持S1：D＋影域修正。C的19帧已加入原evaluation_ABC；两个57帧保护方案和全部旧节点保留。
 
-此前 B/C/D 正式 105 次编辑及 10 次 smoke / 工程控制全部交付。新追查新增 GPU 推理、PE、场景更新和训练均为0。35次D调用中31次带历史，全部与供体使用相同seed42、目标尺寸和时间步；两窗口首个供体与 C 输出像素差0。实际执行源码的条件编码为 posterior mode，目标噪声从重新设seed的Generator抽样。结合官方仓库及Diffusers issue，初始噪声重用是当前首要待验证机制。
+历史条件失败的[GPU控制](v9/HISTORY_CONDITION_DIAGNOSIS.md)已完成：固定两个供体，raw001/113、seed43/12345的C/D共8次/320步，均大幅去掉强颗粒；新进程seed42的2次/80步逐像素复现旧噪声图。支持初始噪声重用是本例强污染的主要触发因素。历史条件仍有颜色和结构偏移，四组新seed的可见上部与道路误差均差于C，未替换当前最佳基线。
 
-下一步已准备固定供体 raw000 / raw112、目标 raw001 / raw113、seed43 /12345 的 C/D 配对，共8次 /320步。seed42复用既有结果，先查噪声冲突；若仍失败再查alpha单变量与缓存。不立即启动联合视频生成或后训练。
+本轮合计10次/400步；新增训练、PE及场景优化0。输入、文本、采样和版本核对通过；Linux/Windows指标一致。原始图、无损PNG、原无卡报告和工程记录均保留，恢复入口见[原资产索引](v9/REFERENCE_ASSETS.json)及结果报告。
 
-当前远端无卡开机。8个输入已完成CPU dry-run，状态 `WAIT_USER_GPU_START`；无后台控制器或自动执行队列。用户开GPU并指示继续后才运行。本轮无电源动作，原199帧任务仍收口89帧，不恢复。
+后续若继续历史路线，先采用避开供体噪声的可复现帧/层seed，做短连续片段；本轮尚未运行该扩展，不宣称时序已解决，不启动视频后训练或PE强化学习。原199帧任务仍收口89帧，不恢复。
 
-failure_ledger_refs=[V82-F01,V82-F06]；failure_ledger_delta=updated:V82-F06。
+GPU按用户最新要求保持开机。formal与工程重放完成后不启动额外队列，无电源动作。failure_ledger_refs=[V82-F01,V82-F06]；failure_ledger_delta=updated:V82-F06。
