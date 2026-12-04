@@ -14,6 +14,7 @@
 | A–D 完成结果、阶段诊断与细纹理负例 | [REFERENCE_RESULTS](REFERENCE_RESULTS.md) |
 | 历史图失败、同噪声重用与 GPU 核验 | [HISTORY_CONDITION_DIAGNOSIS](HISTORY_CONDITION_DIAGNOSIS.md) |
 | 固定参考 C 的108帧扩展与执行入口 | [FIXED_REFERENCE_108](FIXED_REFERENCE_108.md) |
+| 固定57帧评价、局部历史与独立记忆负例 | [HISTORY_LOCAL57](HISTORY_LOCAL57.md) |
 | 原始预测、CPU 逐视图资产与报告归档 | [REFERENCE_ASSETS.json](REFERENCE_ASSETS.json) |
 | CPU 算法及命令入口 | [worldsim_v9](../../motion_proj/worldsim_v9/) |
 | 同帧独立层扩散入口 | [qwen_static.py](../../scripts/worldsim_v9/qwen_static.py)、[qwen_a20.py](../../scripts/worldsim_v9/qwen_a20.py) |

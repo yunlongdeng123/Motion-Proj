@@ -1,6 +1,6 @@
 # 固定外观参考基线扩展
 
-用户优先将现有 C 基线从19帧扩展至约100帧；历史图条件57帧 probe 暂缓。task `WS-V9-FIXED-REFERENCE-108-20261204`，远端 `/root/autodl-tmp/_wsjob/S1_fixed_reference_108_20261204`，本地 `deliverables/research/S1_fixed_reference_108_20261204`。
+该现场将C从19帧向约100帧扩展。2026-12-05用户恢复57帧probe后，此队列暂停；当前执行范围见[研究状态](../RESEARCH_STATUS.md)。task `WS-V9-FIXED-REFERENCE-108-20261204`，远端 `/root/autodl-tmp/_wsjob/S1_fixed_reference_108_20261204`，本地 `deliverables/research/S1_fixed_reference_108_20261204`。
 
 ```mermaid
 flowchart LR
@@ -21,7 +21,7 @@ raw000–099 与 raw112–119 共108帧；原C的19帧与35次编辑逐字节复
 
 评价按manifest登记窗口，只连接真正相邻帧，raw119锚点边界单列。N明确表示S1原生重建而非旧逐帧扩散A。冻结原生道路与车辆支撑用于两组共同评分，实拍RGB仅在QUERY读取，不进入生成。当前最佳扩散仍为用户选定C，最佳重建为S1：D＋影域修正。
 
-真实GPU预检已完成：6次、240步，约13.9分钟，峰值19.738GiB；两次进程之间续跑完成，原生合成与评价通过。首个正式raw011背景与smoke的RGBA最大像素差0；正式队列已启动，结果以[资产与现场索引](FIXED_REFERENCE_108_ASSETS.json)中的状态文件为准。
+真实GPU预检已完成：6次、240步，约13.9分钟，峰值19.738GiB；两次进程之间续跑完成，原生合成与评价通过。首个正式raw011背景与smoke的RGBA最大像素差0；现有61次新增正式编辑。车辆处理器检索遗漏按SHA归档的目录，已补查原版本并CPU恢复6帧，合计49个完整帧；raw041仅有静态预测。该工程修复新增扩散0，原现场及修复回执保留。队列当前暂停，结果以[资产与现场索引](FIXED_REFERENCE_108_ASSETS.json)中的状态文件为准。
 
 failure_ledger_refs=[V82-F01,V82-F06]；failure_ledger_delta=none。GPU保持开机，原199帧队列不恢复。
 

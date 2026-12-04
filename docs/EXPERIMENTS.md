@@ -1,5 +1,9 @@
 # 实验索引
 
+## 固定57帧与局部历史条件诊断（2026-12-05）
+
+- `WS-V9-HISTORY-DUAL57-20261205`：[局部输入先验、独立seed与独立记忆的强控制](v9/HISTORY_LOCAL57.md)、[资产与回执](v9/HISTORY_LOCAL57_ASSETS.json)。三组五帧历史小样未超过生产C，停止历史扩展；同一57帧C补齐与完整评价继续。failure_ledger_refs=[V82-F01,V82-F06]；failure_ledger_delta=updated:V82-F06。
+
 ## 固定外观参考基线扩展（2026-12-04）
 
 - `WS-V9-FIXED-REFERENCE-108-20261204`：[108帧范围、共享显存预检与固定生成协议](v9/FIXED_REFERENCE_108.md)。原C19复用；新增89帧、178次编辑，工程smoke另记。failure_ledger_refs=[V82-F01,V82-F06]；failure_ledger_delta=none。

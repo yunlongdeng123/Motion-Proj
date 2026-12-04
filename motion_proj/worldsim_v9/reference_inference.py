@@ -52,6 +52,11 @@ def run(root, group, limit, model=None, model_receipt=None, cap_gib=27, dry_run=
         if dry_run:
             calls.append(call)
             continue
+        if manifest.get("reuse_identical_C") and group == "D" and call.get("history_fallback_to_C"):
+            from .history_probe_runtime import reuse_C, complete_pairs
+            reuse_C(root, manifest, job, call)
+            if manifest.get("compose_after_prediction"):complete_pairs(root, group)
+            continue
         # GPU 依赖延迟导入；CPU 的协议准备与 dry-run 不要求安装 torch。
         if pipe is None:
             import accelerate
@@ -129,6 +134,9 @@ def run(root, group, limit, model=None, model_receipt=None, cap_gib=27, dry_run=
             write(attempt, {"status": "failed", "effective_call": call, "runtime": runtime,
                             "seconds": time.monotonic()-started, "error": repr(error)})
             raise
+        if manifest.get("compose_after_prediction"):
+            from .history_probe_runtime import complete_pairs
+            complete_pairs(root, group)
     if dry_run:
         write(root / f"checks/{group}_dry_run.json", {"status": "CPU_CALL_PREVIEW", "gpu_executed": False, "calls": calls})
     return {"group": group, "dry_run": dry_run, "new_calls": len(calls)}

@@ -1,11 +1,13 @@
 # 当前研究状态
 
-更新：2026-12-04（Asia/Singapore）。
+更新：2026-12-05（Asia/Singapore）。
 
-当前优先级是[固定外观参考C扩展至108帧](v9/FIXED_REFERENCE_108.md)，历史图条件修复与57帧probe按用户最新要求暂缓。范围raw000–099及原raw112–119；原19帧复用，新增89帧双层共178次40步编辑。约14分钟、6次240步真实GPU smoke已通过，峰值显存19.738GiB，进程恢复、原生合成与评价均过；首个正式预测与smoke逐像素相同，正式队列已启动。
+用户恢复固定57帧probe。三种局部历史噪声策略完成五帧真实GPU小样，均未超过生产固定seed42的C；独立记忆流也未通过原质量门槛，停止扩展历史方案，完整57帧H未启动。方法、强控制与失败证据见 [HISTORY_LOCAL57](v9/HISTORY_LOCAL57.md)。
 
-用户指定的最佳扩散仍为C，最佳重建仍为S1：D＋影域修正。原evaluation_ABC的C节点逐步追加真实完成帧，新增连续回放页；新增raw011已完成双层生成与合成。后续运行、逐批取回、评价、视频和双端发布由独立控制器与本地观察器执行，实际完成数与阶段以现场status.json、progress.json、collection.json及delivery_complete.json为准。
+当前只补齐同一57帧的固定外观参考C：复用34帧65个已有预测，新增23帧46个预测。真实小样、两次进程间续跑、原始历史精确重放、原生合成及评价已覆盖；新进程历史重放RGBA差0，峰值显存19.797GiB。进度以现场status.json与run/progress_C.json为准，完整评价、取回、页面与双端发布继续执行。
 
-此次不恢复原199帧控制器，不引入历史参考，不改变C提示词、参考、seed或采样预算。新增训练、PE及场景优化0。此前[历史条件GPU诊断](v9/HISTORY_CONDITION_DIAGNOSIS.md)确认噪声重用触发强颗粒，但新seed仍有保真退化，旧证据保持。
+原108扩展现场因车辆处理器版本检索缺失而中断，现已用原版本CPU恢复合成到49完整帧，raw041仅静态；该队列保持暂停。错误路径和原子合成接线已修复，新增扩散0。原199关闭队列不恢复。
 
-GPU按用户要求保持开机；显存不足停止新调用，不干预其他任务。task=WS-V9-FIXED-REFERENCE-108-20261204；failure_ledger_refs=[V82-F01,V82-F06]；failure_ledger_delta=none。
+当前最佳扩散仍为用户指定固定外观参考C，最佳重建仍为S1：D＋影域修正。训练、场景优化、新增PE均0。旧独立seed诊断在25次C预测后按完整边界暂停，额外开销保留、分列；不按QUERY选seed或选帧。GPU保持开机。
+
+task=WS-V9-HISTORY-DUAL57-20261205；failure_ledger_refs=[V82-F01,V82-F06]；failure_ledger_delta=updated:V82-F06。最终资产与发布回执见 [HISTORY_LOCAL57_ASSETS.json](v9/HISTORY_LOCAL57_ASSETS.json)。

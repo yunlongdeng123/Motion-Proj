@@ -74,12 +74,13 @@ def _fresh_output(source, frozen, output):
         raise ValueError("保留已有现场；输出必须新建或为空")
 
 
-def prepare(source, frozen, output):
+def prepare(source, frozen, output, windows=None, groups=("B", "C", "D")):
     """复制真实 A 组；B–D 只登记任务，不把已有结果伪装成新推理。"""
     source, frozen, output = (Path(p).resolve() for p in (source, frozen, output))
     _fresh_output(source, frozen, output)
     baseline = read(frozen / "manifest.json")
-    ids = [raw for frames in WINDOWS.values() for raw in frames]
+    windows = WINDOWS if windows is None else windows
+    ids = [raw for frames in windows.values() for raw in frames]
     if not set(ids).issubset(baseline["frame_ids"]):
         raise ValueError("冻结输入缺少指定窗口")
     object_sources = {}
@@ -140,7 +141,7 @@ def prepare(source, frozen, output):
         padded.save(output / "assets/references/identity.png")
 
     jobs = []
-    for window, frames in WINDOWS.items():
+    for window, frames in windows.items():
         for raw in frames:
             for layer in LAYERS:
                 original_layer = object_sources[raw] if layer == "a20" else layer
@@ -164,7 +165,7 @@ def prepare(source, frozen, output):
                 write(a_dest.with_suffix(".json"), {"status": "archived_bypass" if raw_skip else "archived_raw_prediction",
                       "prompt": a_prompt, "ordered_images": [{"role": "current_geometry", "path": primary}],
                       "source": str(original), "raw_prediction_before_postprocessing": not raw_skip})
-                for group in "BCD":
+                for group in groups:
                     dest = prediction(group, layer, raw)
                     job = {"group": group, "window": window, "raw": raw, "layer": layer,
                            "primary": primary, "prompt": PROMPTS[layer], "output": dest,
@@ -176,7 +177,7 @@ def prepare(source, frozen, output):
                     jobs.append(job)
     manifest = {
         "task_id": "WS-V9-S1-REFERENCE-CONDITIONS-20261203", "status": "CPU_PREPARED_GPU_NOT_RUN",
-        "windows": WINDOWS, "jobs": jobs, "seed": 42, "num_inference_steps": 40,
+        "windows": windows, "jobs": jobs, "seed": 42, "num_inference_steps": 40,
         "sampling": {"true_cfg_scale": 1.0, "negative_prompt": None, "output_resolution": 1024, "use_kv_cache": True},
         "model_recipe": read(Path(__file__).resolve().parents[2] / "docs/v9/QWEN_RECIPE.json"),
         "references": {"static": "assets/references/road.png", "a20": "assets/references/identity.png"},
@@ -242,11 +243,11 @@ def history_geometry(root, current, donor, layer, settings):
             "score": coverage, "valid_pixels": count, "support_pixels": denominator, "coverage": coverage}
 
 
-def select_history(job, candidates, maximum_gap=2):
+def select_history(job, candidates, maximum_gap=2, required_group="D"):
     """先按版本、状态、窗口及时间过滤，禁止未来帧和其他组输出回流。"""
     valid = []
     for item in candidates:
-        if (item.get("group") == "D" and item.get("window") == job["window"] and
+        if (item.get("group") == required_group and item.get("window") == job["window"] and
                 item.get("layer") == job["layer"] and item.get("state") == job["state"] and
                 item.get("versions") == job["versions"] and item.get("completed") is True and
                 item.get("is_prediction") is True and
@@ -256,6 +257,9 @@ def select_history(job, candidates, maximum_gap=2):
 
 
 def conditions(root, manifest, job):
+    if manifest.get("history_policy") in ("aligned_local_input_v1", "aligned_local_fixed_seed_v1", "aligned_dual_stream_v1") and job["group"] == "D":
+        from .history_prior import conditions as local_conditions
+        return local_conditions(root, manifest, job)
     root = Path(root)
     ordered = [{"role": "current_geometry", "path": job["primary"]}]
     history, candidates = None, []
@@ -280,8 +284,17 @@ def conditions(root, manifest, job):
                             "geometry": history["geometry"]})
     return {"job": job, "prompt": job["prompt"], "ordered_images": ordered,
             "history_candidates": candidates, "history_fallback_to_C": job["group"] == "D" and history is None,
-            "seed": manifest["seed"], "num_inference_steps": manifest["num_inference_steps"],
+            "seed": call_seed(manifest, job), "num_inference_steps": manifest["num_inference_steps"],
             "sampling": manifest["sampling"], "model_recipe": manifest["model_recipe"]}
+
+
+def call_seed(manifest, job):
+    policy = manifest.get("seed_policy")
+    if policy is None:
+        return manifest["seed"]
+    if policy != "unique_frame_layer_v1":
+        raise ValueError("未知 seed 策略")
+    return 100003 + 2 * job["raw"] + (job["layer"] == "a20")
 
 
 def load_conditions(root, call):

@@ -102,7 +102,6 @@ def main():
 if __name__=='__main__':
     try:main()
     except Exception as error:
-        completed()
         status('STOPPED_MEMORY_INSUFFICIENT' if isinstance(error,MemoryError) or 'out of memory' in str(error).lower() else 'STOPPED_ENGINEERING_FAILURE',
                error=repr(error),traceback=traceback.format_exc())
         raise

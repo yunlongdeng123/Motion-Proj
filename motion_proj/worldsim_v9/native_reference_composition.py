@@ -28,8 +28,14 @@ def _module(name, path):
 def _vehicle_module(source, original_record):
     # 使用 A 组原本已记录的处理版本，避免把新 matte 算法混入条件对照。
     wanted = original_record["pipeline_sha256"]
-    for path in (source / "vehicle").glob("process*.py"):
+    candidates = list((source / "vehicle").glob("process*.py"))
+    candidates.append(source / "vehicle/cpu_revisions" / wanted / "process.py")
+    for path in candidates:
+        if not path.is_file():
+            continue
         if hashlib.sha256(path.read_bytes()).hexdigest() == wanted:
+            if str(source / "vehicle") not in sys.path:
+                sys.path.insert(0, str(source / "vehicle"))
             if str(path.parent) not in sys.path:
                 sys.path.insert(0, str(path.parent))
             return _module("reference_vehicle_" + wanted[:12], path), path
