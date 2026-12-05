@@ -1,5 +1,5 @@
 """完整108帧完成后，重放原生合成、核对逐调用条件并归档；CPU工作器，无电源动作。"""
-import hashlib,json,os,sys,time,traceback,zipfile
+import hashlib,json,os,sys,time,traceback,zipfile,shutil
 from pathlib import Path
 import numpy as np
 from PIL import Image
@@ -80,13 +80,17 @@ def pack():
     out=ROOT/'evidence';out.mkdir(exist_ok=True);target=out/'fixed108_evidence.zip'
     assert not target.exists(),'保留已有封包'
     seen=set();manifest=[]
-    with zipfile.ZipFile(target,'w',zipfile.ZIP_DEFLATED) as z:
-        for p,name in files:
+    with zipfile.ZipFile(target,'w',zipfile.ZIP_STORED) as z:
+        for p,name in sorted(files,key=lambda x:x[1]):
             if name in seen:continue
-            seen.add(name);z.write(p,name);manifest.append(dict(path=name,bytes=p.stat().st_size,sha256=sha(p)))
-        z.writestr('file_manifest.json',json.dumps(manifest,ensure_ascii=False,indent=2))
+            seen.add(name);info=zipfile.ZipInfo(name,(2026,12,5,0,0,0));info.create_system=3;info.external_attr=0o100644<<16;info.file_size=p.stat().st_size
+            with p.open('rb') as src,z.open(info,'w') as dst:shutil.copyfileobj(src,dst,8*1024*1024)
+            manifest.append(dict(path=name,bytes=p.stat().st_size,sha256=sha(p)))
+        data=json.dumps(manifest,ensure_ascii=False,indent=2).encode('utf-8');info=zipfile.ZipInfo('file_manifest.json',(2026,12,5,0,0,0));info.create_system=3;info.external_attr=0o100644<<16
+        z.writestr(info,data)
+    (out/'file_manifest.json').write_bytes(data)
     receipt=dict(path=str(target),bytes=target.stat().st_size,sha256=sha(target),files=len(manifest),frames=108,
-        new_formal_calls=117,new_smoke_calls=6,new_replay_calls=1,new_training_updates=0,power_policy='OFF_AFTER_VERIFIED_DELIVERY')
+        new_formal_calls=117,new_smoke_calls=6,new_replay_calls=1,new_training_updates=0,power_policy='OFF_AFTER_VERIFIED_DELIVERY',archive_format='deterministic_stored_fixed_date')
     write(out/'receipt.json',receipt);print(json.dumps(receipt),flush=True)
 
 def main():

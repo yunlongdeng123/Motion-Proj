@@ -4,6 +4,7 @@ from common import *
 from collect import collect
 from report import build
 from build_videos import build as videos
+from content_cache import reconstruct
 
 WORK=WS/'_remote/S1_fixed_reference_108_complete_20261205'
 PY='C:/Program Files/Python311/python.exe'
@@ -58,7 +59,12 @@ def main():
     receipt=json.loads(ssh(f"from pathlib import Path\nprint(Path({REMOTE!r},'evidence/receipt.json').read_text())"))
     raw=WORK/'raw';raw.mkdir(parents=True,exist_ok=True);target=raw/'fixed108_evidence.zip'
     status('TAKING_FULL_REPLAY_ARCHIVE',expected_bytes=receipt['bytes'])
-    if not target.exists():subprocess.run(['scp','wm-vgpu-1011:'+receipt['path'],str(target)],check=True)
+    while True:
+        prefetch=read(LOCAL/'prefetch_state.json');assert prefetch['phase']!='FAILED',prefetch
+        if prefetch['phase']=='DONE':break
+        time.sleep(20)
+    rows=json.loads(ssh(f"from pathlib import Path\nprint(Path({REMOTE!r},'evidence/file_manifest.json').read_text())"))
+    if not target.exists():reconstruct(rows,receipt,target)
     assert target.stat().st_size==receipt['bytes'] and sha(target)==receipt['sha256']
     unpacked=raw/('verified_'+receipt['sha256'][:12]);unpacked.mkdir(exist_ok=True)
     with zipfile.ZipFile(target) as z:
@@ -72,6 +78,14 @@ def main():
             else:dst.write_bytes(data)
     write(raw/'receipt.json',dict(**receipt,local_archive=str(target),verified_files=len(manifest),archive_and_file_SHA_passed=True))
     root=unpacked/'replay';parity=[]
+    calls=[]
+    for j in read(root/'run/manifest.json')['jobs']:
+        if j['bypass']:continue
+        rec=read((root/'run'/j['output']).with_suffix('.json'))
+        assert rec['condition_vae'] and all(x['shape'][1]==4 for x in rec['condition_vae']),(j['raw'],j['layer'])
+        calls.append(dict(raw=j['raw'],layer=j['layer'],vae_shapes=[x['shape'] for x in rec['condition_vae']]))
+    assert len(calls)==213
+    write(LOCAL/'analysis/condition_VAE_validation.json',dict(passed=True,calls=len(calls),all_condition_VAE_four_channels=True,rows=calls))
     for p in (root/'code/motion_proj/worldsim_v9').glob('*.py'):
         local=WS/'tmp/github_v9_20261203/motion_proj/worldsim_v9'/p.name
         assert ast.dump(ast.parse(p.read_text(encoding='utf-8')),include_attributes=False)==ast.dump(ast.parse(local.read_text(encoding='utf-8')),include_attributes=False),p.name

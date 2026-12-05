@@ -9,7 +9,7 @@ def build():
             folder=LOCAL/f'video_frames/{window}_{field}';folder.mkdir(parents=True,exist_ok=True)
             video=LOCAL/f'videos/{window}_{field}.mp4';video.parent.mkdir(exist_ok=True);sources=[]
             for i,raw in enumerate(ids):
-                a=LOCAL/f'frames/{raw:03d}/{field}.png';b=WS/f'deliverables/shadow_takeover_20261201/nodes/S1_010000/frames/{raw:03d}/{field}.png'
+                a=LOCAL/f'frames/{raw:03d}/{field}.png';b=LOCAL/f'native_frames/{raw:03d}/{field}.png'
                 assert a.exists() and b.exists()
                 sources.append(dict(raw=raw,C_sha256=sha(a),N_sha256=sha(b)))
                 if not video.exists():

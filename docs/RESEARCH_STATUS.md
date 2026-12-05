@@ -8,6 +8,6 @@
 
 方法保持生产C：Qwen-Image-2.1固定revision，两张有序参考，冻结最终提示词，seed42、40步、CFG1、KV cache；新增训练、场景更新、PE调用均0。当前最佳扩散仍为用户指定C，最佳重建仍为S1：D＋影域修正。此前57帧低频色度和轮廓改善、高频时序退化及原始车辆形状负例继续有效；本轮是覆盖补齐，不宣称方法修复或历史条件胜出。
 
-后续依次完成108帧原生合成重放、Windows/Linux指标复算、真实连续视频、主页面核验、原始证据取回、双端发布和Git同步。全部交付且确认无其他任务后再执行用户授权关机；历史KEEP_ON回执保持原字节。资产与阶段见[索引](v9/FIXED_REFERENCE_108_COMPLETE_ASSETS.json)。
+本轮N对照已改用实际评价PNG与真实RGBA；冻结输入和已完成预测在GPU生成期间按内容校验预取，原始包以双端确定性ZIP重建核验。后续依次完成108帧原生合成重放、Windows/Linux指标复算、真实连续视频、主页面核验、原始证据取回、双端发布和Git同步。全部交付且确认无其他任务后再执行用户授权关机；历史KEEP_ON回执保持原字节。资产与阶段见[索引](v9/FIXED_REFERENCE_108_COMPLETE_ASSETS.json)。
 
 task=WS-V9-FIXED-REFERENCE-108-COMPLETE-20261205；human_verdict=null；problem_solved=false；failure_ledger_refs=[V82-F01,V82-F06]；failure_ledger_delta=none。

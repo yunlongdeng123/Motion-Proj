@@ -28,10 +28,12 @@ flowchart LR
 
 源码位于 `scripts/worldsim_fixed_reference_108_complete/`。远端部署时将`prepare.py`、`controller.py`、`audit_and_pack.py`复制到独立现场根目录，配套冻结`code/motion_proj/worldsim_v9/`和`code/docs/v9/QWEN_RECIPE.json`。`prepare.py`核对并链接旧输入；`controller.py`只执行当前协议；CPU `audit_and_pack.py`等待正式108帧、核对213次记录并重放432张合成。旧原始现场及模型依赖由资产索引定位，不覆盖旧文件。
 
-本地`common.py`支持`WORLDSIM_WORKSPACE_ROOT`指定用户工作区。`observe.py`增量取回、更新原evaluation_ABC；`take_and_validate.py`等待远端证据就绪、逐文件验证原始包、在Windows复算C/N指标，再构建100帧/8帧各保留和移除A9的10Hz视频。`validate_pages.js`验证动态路径与持久化选择，不作为Chrome布局回执。
+本地`common.py`支持`WORLDSIM_WORKSPACE_ROOT`指定用户工作区。`observe.py`增量取回、更新原evaluation_ABC；`collect_native.py`取回评价N的432张PNG，车辆使用真实RGBA并从其alpha生成灰度图；本轮对照页与裁切图使用这些实际评分输入。`take_and_validate.py`等待远端证据就绪、逐文件验证原始包、在Windows复算C/N指标，再构建100帧/8帧各保留和移除A9的10Hz视频。`validate_pages.js`验证动态路径与持久化选择。
+
+原始证据在生成期间由`prefetch.py`提前同步。`content_cache.py`按SHA复用本地既有原始资产，只把缺失文件分块传输，最多4条连接；每块和每个文件分别核验。远端原始包使用固定时间、排序和权限的ZIP_STORED，本地从同一清单独立组装并比较整包SHA；两端两文件46,104字节的真实协议smoke已字节一致。模型、输入和采样不受传输流程影响。
 
 N为用户指定最佳原生S1：D＋影域修正，不是旧逐帧扩散A。固定道路域评价105个非锚相邻对，原始RGB、高频与轮廓分列；raw118→119认可锚点单列。调用账本分别记录117次正式、6次smoke及1次工程重放；新增训练、场景更新和PE调用均0。
 
-当前阶段为正式生成；最终结果与归档位置见[资产索引](FIXED_REFERENCE_108_COMPLETE_ASSETS.json)及[当前研究状态](../RESEARCH_STATUS.md)。完成结果取回、指标核对、发布与Git同步后，确认无其他任务才执行官方关机。human_verdict=null；failure_ledger_refs=[V82-F01,V82-F06]；failure_ledger_delta=none。
+执行阶段、最终结果与归档位置见[资产索引](FIXED_REFERENCE_108_COMPLETE_ASSETS.json)及[当前研究状态](../RESEARCH_STATUS.md)。完成结果取回、指标核对、发布与Git同步后，确认无其他任务才执行官方关机。human_verdict=null；failure_ledger_refs=[V82-F01,V82-F06]；failure_ledger_delta=none。
 
-免责声明：本轮补齐既有二维扩散基线的覆盖，先前高频时序与车辆部件形状负例继续保留；未证明隐藏几何、物理接地或跨场景一致性通过。
+免责声明：本轮补齐既有二维扩散基线的覆盖，先前高频时序与车辆部件形状负例继续保留；未证明隐藏几何、物理接地或跨场景一致性通过；离线DOM核验不代替Chrome布局验收。
