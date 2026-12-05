@@ -8,4 +8,4 @@
 
 [唯一执行状态与证据](autoresearch/hugsim_alignment_20261206/queue_state.json)。完整数据、权重和 HTML 在 `/root/autodl-tmp/_wsjob/hugsim_alignment_20261206`，本地报告为 `deliverables/research/hugsim_alignment_20261206/index.html`。
 
-用户安排为 KEEP_ON，全部完成后继续保持远端开机。不恢复旧控制器。旧研究状态原字节保存在 [归档](archive/2026-12/STATUS_BEFORE_HUGSIM_ALIGNMENT_20261206.md)。
+最新电源安排见 `queue/power_policy.json`：全部可推进任务、CPU交付、本地SHA核验与Git验证完成后，核对其他任务并执行官方关机；旧KEEP_ON回执保留。不恢复旧控制器。旧研究状态原字节保存在 [归档](archive/2026-12/STATUS_BEFORE_HUGSIM_ALIGNMENT_20261206.md)。

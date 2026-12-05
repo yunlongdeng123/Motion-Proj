@@ -13,5 +13,5 @@ def main():
         info=tarfile.TarInfo('manifest.json');info.size=len(raw);tar.addfile(info,io.BytesIO(raw))
     if state is None:
         data=(pub/'data.json').read_bytes();assert hashlib.sha256(data).hexdigest()==manifest['data.json']['sha256'];state=json.loads(data)
-    q=state['queue'];receipt=dict(path=str(path),sha256=sha(path),bytes=path.stat().st_size,files_changed=len(changed),files=len(manifest),status='FINAL' if q['status'].startswith('COMPLETE') and q.get('phase')=='REMOTE_COMPLETE' else 'LIVE',queue_status=q['status'],updated_unix=state['updated_unix'],power_policy='KEEP_ON');write(folder/'receipt.json',receipt);print(json.dumps(receipt),flush=True)
+    q=state['queue'];receipt=dict(path=str(path),sha256=sha(path),bytes=path.stat().st_size,files_changed=len(changed),files=len(manifest),status='FINAL' if q['status'].startswith('COMPLETE') and q.get('phase')=='REMOTE_COMPLETE' else 'LIVE',queue_status=q['status'],updated_unix=state['updated_unix'],power_policy=q.get('power_policy','KEEP_ON'));write(folder/'receipt.json',receipt);print(json.dumps(receipt),flush=True)
 if __name__=='__main__':main()

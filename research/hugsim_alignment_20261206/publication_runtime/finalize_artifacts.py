@@ -1,7 +1,7 @@
 """CPU closure: stage accounting, selected restore assets and KEEP_ON receipt."""
 import json,subprocess,time,hashlib
 from pathlib import Path
-from align_common import ROOT,write,sha
+from align_common import ROOT,write,sha,power_policy
 
 def main():
     qpath=ROOT/'queue/state.json';q=json.loads(qpath.read_text());assert q['status'].startswith('COMPLETE')
@@ -30,6 +30,7 @@ def main():
         if p.is_file():items.append(dict(relative=str(p.relative_to(ROOT)),bytes=p.stat().st_size,sha256=sha(p)))
     write(ROOT/'queue/restore_assets.json',dict(schema='hugsim.selected_restore_assets.v2',items=items,bytes=sum(x['bytes'] for x in items),lossless_policy_packets=len(packets),retained_full_training_checkpoints='all original stage files remain remote; final models, inference construction data and lossless policy-input evidence are transferred'))
     gpu=subprocess.check_output(['nvidia-smi','--query-gpu=name,uuid,memory.total,memory.used','--format=csv,noheader'],text=True).strip();apps=subprocess.check_output(['nvidia-smi','--query-compute-apps=pid,used_memory','--format=csv,noheader'],text=True).strip()
-    write(ROOT/'queue/final_keep_on_receipt.json',dict(power_policy='KEEP_ON',power_actions=0,gpu=gpu,compute_apps=apps,boot_id=Path('/proc/sys/kernel/random/boot_id').read_text().strip(),unix=time.time(),queue_status=q['status']))
+    policy=power_policy();name='final_keep_on_receipt.json' if policy=='KEEP_ON' else 'final_resource_receipt.json'
+    write(ROOT/'queue'/name,dict(power_policy=policy,power_actions=0,gpu=gpu,compute_apps=apps,boot_id=Path('/proc/sys/kernel/random/boot_id').read_text().strip(),unix=time.time(),queue_status=q['status']))
     print('ARTIFACT_CLOSURE',len(items),sum(x['bytes'] for x in items),flush=True)
 if __name__=='__main__':main()

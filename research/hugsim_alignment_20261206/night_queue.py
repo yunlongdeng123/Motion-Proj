@@ -5,7 +5,7 @@ evidence and block dependent fitting. This controller never powers off the host.
 """
 import fcntl,json,os,subprocess,sys,time,traceback
 from pathlib import Path
-from align_common import ROOT,OLD,CODE,write,sha
+from align_common import ROOT,OLD,CODE,write,sha,power_policy
 from launch_job import launch
 
 PY=ROOT/'env/bin/python';HPY=OLD/'hugsim_env/bin/python'
@@ -18,7 +18,7 @@ class Queue:
         self.state['stages']={k:self.state['stages'].get(k,dict(status='PENDING',message='等待前序接线、smoke或阶段验收')) for k in plan};self.state['formal_budgets']=dict(hugsim_ground_iterations=30000,hugsim_scene_iterations=30000,matched_episodes=48,original_S1_ablation_episodes=24,geometry_road=2000,geometry_actors=2000,geometry_joint=1000,diffusion_calls=0)
         self.state.pop('error',None);self.state.pop('traceback',None);self.state.update(status='RUNNING',pid=os.getpid(),power_policy='KEEP_ON',source_snapshot=str(CODE),source_sha256={p.name:sha(p) for p in CODE.glob('*.py')});self.last_publish=0;self.save()
     def save(self):
-        self.state['updated_unix']=time.time();write(self.folder/'state.json',self.state);write(ROOT/'RESOURCE_LEASE.json',dict(task='HUGSIM items2–5 then original S1 geometry repair',active=self.state['status']=='RUNNING' or self.state.get('phase')=='CPU_CLOSURE',pid=os.getpid(),status=self.state['status'],power_policy='KEEP_ON',updated_unix=time.time(),queue_state=str(self.folder/'state.json')))
+        self.state.update(updated_unix=time.time(),power_policy=power_policy());write(self.folder/'state.json',self.state);write(ROOT/'RESOURCE_LEASE.json',dict(task='HUGSIM items2–5 then original S1 geometry repair',active=self.state['status']=='RUNNING' or self.state.get('phase')=='CPU_CLOSURE',pid=os.getpid(),status=self.state['status'],power_policy=power_policy(),updated_unix=time.time(),queue_state=str(self.folder/'state.json')))
     def publication(self,force=False):
         if not force and time.time()-self.last_publish<90:return
         self.last_publish=time.time()

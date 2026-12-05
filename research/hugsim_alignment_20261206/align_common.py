@@ -16,6 +16,10 @@ def sha(path):
     with Path(path).open('rb') as f:
         for b in iter(lambda:f.read(8<<20),b''):h.update(b)
     return h.hexdigest()
+
+def power_policy():
+    p=ROOT/'queue/power_policy.json'
+    return json.loads(p.read_text())['power_policy'] if p.exists() else 'KEEP_ON'
 def angle(a):return np.arctan2(np.sin(a),np.cos(a))
 def rigid(x=0.,y=0.,z=0.,yaw=0.):
     c,s=np.cos(yaw),np.sin(yaw);T=np.eye(4);T[:3,:3]=[[c,-s,0],[s,c,0],[0,0,1]];T[:3,3]=[x,y,z];return T
