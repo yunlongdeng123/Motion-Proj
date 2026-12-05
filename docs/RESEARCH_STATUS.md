@@ -2,14 +2,12 @@
 
 更新：2026-12-05（Asia/Singapore）。
 
-[固定57帧评价与局部历史诊断](v9/HISTORY_LOCAL57.md)完成。生产固定参考C覆盖同一冻结57帧，复用65个已有预测、新增46个预测；主evaluation_ABC合并旧49与新增23帧，累计72个真实完整C帧。当前最佳扩散保持用户指定的C方法，最佳重建保持S1：D＋影域修正。
+用户要求补齐原固定外观参考C的108帧范围：raw000–099、raw112–119。[独立续作](v9/FIXED_REFERENCE_108_COMPLETE.md)已完成真实GPU预检，进入正式生成。旧108现场49个完整帧及raw041静态共96次预测已按逐调用条件精确核对后复用；剩59帧需要117次编辑。原72帧池中范围外23帧保留，完成后主evaluation_ABC累计131个真实C帧。
 
-三组五帧历史小样均未超过生产C42；同seed42在raw113道路仍有颗粒（HF RMS24.768，C6.917），独立记忆43降到6.970但颜色与轮廓仍退化。按原门槛停止历史扩展，完整H57和93供体记忆队列均未启动。背景退化在原始预测中已出现，不归因于最终合成。
+新现场为 `/root/autodl-tmp/_wsjob/S1_fixed_reference_108_complete_20261205`；旧108、已关闭199及历史条件控制器均未恢复。六次、240步GPU smoke覆盖ROI和完整RGBA输入、保存、进程续跑、原生合成和CPU评价；新增一次新进程重放与旧raw041静态均像素差0，正式raw041车辆入口也像素差0。smoke峰值19.738GiB，正式首调用19.797GiB。实际调用和完成帧读取现场status、progress和账本，不以此快照代替实时状态。
 
-57帧C的道路色差/亮度差由原选版0.269735/1.656183降至0.191350/1.148446，车底IoU由0.852528升至0.913308；原始RGB/高频时序差由2.708912/1.833832升至4.152070/3.559696。排除5个已有观测RGB整理帧后，高频仍退化。raw134/170等帧车底形状偏差保留为负例，未将低频稳定写成整体时序已解决。
+方法保持生产C：Qwen-Image-2.1固定revision，两张有序参考，冻结最终提示词，seed42、40步、CFG1、KV cache；新增训练、场景更新、PE调用均0。当前最佳扩散仍为用户指定C，最佳重建仍为S1：D＋影域修正。此前57帧低频色度和轮廓改善、高频时序退化及原始车辆形状负例继续有效；本轮是覆盖补齐，不宣称方法修复或历史条件胜出。
 
-三现场新增模型编辑103次、4,120步，含31次小样/历史重放、25次中止的独立seed控制、46次C补齐和1次C重放；训练、场景更新、新增PE均0。15项单元检查通过，15个历史输入重构差0、C新进程重放差0、57帧228张原生合成重放差0。Windows/Linux19份指标文件12,987项数值差0，20个核心模块AST一致；报告离线DOM1313视图/1715图像路径通过。完整源与双端资产见[资产索引](v9/HISTORY_LOCAL57_ASSETS.json)。
+后续依次完成108帧原生合成重放、Windows/Linux指标复算、真实连续视频、主页面核验、原始证据取回、双端发布和Git同步。全部交付且确认无其他任务后再执行用户授权关机；历史KEEP_ON回执保持原字节。资产与阶段见[索引](v9/FIXED_REFERENCE_108_COMPLETE_ASSETS.json)。
 
-原108现场CPU恢复到49完整帧，raw041仅静态；保持暂停，不恢复旧108或关闭的199队列。用户随后要求全部实验完成后关闭AutoDL；已确认无运行或排队任务、结果已取回、Git已同步，执行官方 `bash /usr/bin/shutdown` 返回0，远端主动断开SSH，连续3次复查均拒绝连接。最新关机回执在本地 `_remote/autodl_shutdown_20261205/shutdown_receipt.json`，断连前远端记录在 `/root/autodl-tmp/_wsjob/autodl_shutdown_20261205_1796419789`；此前KEEP_ON为历史执行快照。后续研究需同时守住道路纹理稳定和对象结构，当前不继续追加seed或历史输入变体。
-
-task=WS-V9-HISTORY-DUAL57-20261205；human_verdict=null；problem_solved=false；failure_ledger_refs=[V82-F01,V82-F06]；failure_ledger_delta=updated:V82-F06。
+task=WS-V9-FIXED-REFERENCE-108-COMPLETE-20261205；human_verdict=null；problem_solved=false；failure_ledger_refs=[V82-F01,V82-F06]；failure_ledger_delta=none。

@@ -1,5 +1,9 @@
 # 实验索引
 
+## 固定外观参考108帧补齐（2026-12-05）
+
+- `WS-V9-FIXED-REFERENCE-108-COMPLETE-20261205`：[同一108帧范围的精确续作与验收](v9/FIXED_REFERENCE_108_COMPLETE.md)、[资产与阶段](v9/FIXED_REFERENCE_108_COMPLETE_ASSETS.json)。复用96次预测，补59帧、117次编辑；原范围外23帧保留，完成后累计131帧。failure_ledger_refs=[V82-F01,V82-F06]；failure_ledger_delta=none。
+
 ## 固定57帧与局部历史条件诊断（2026-12-05）
 
 - `WS-V9-HISTORY-DUAL57-20261205`：[局部输入先验、独立seed与独立记忆的强控制](v9/HISTORY_LOCAL57.md)、[资产与回执](v9/HISTORY_LOCAL57_ASSETS.json)。三组五帧历史小样未超过生产C，H57未运行；C57完成，低频/轮廓收益与高频/单帧形状负例并列，累计72帧C已汇总。failure_ledger_refs=[V82-F01,V82-F06]；failure_ledger_delta=updated:V82-F06。
