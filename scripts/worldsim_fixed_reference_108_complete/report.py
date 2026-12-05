@@ -24,7 +24,7 @@ def build():
 <p>沿用 C 的模型、最终提示词、固定参考、seed42 与采样设置。复用原49个完整帧及raw041静态预测，本轮补59帧、117次编辑。raw119 保留已认可整帧。</p>
 <div id="videos">__VIDEOS__</div><div id="metrics">__METRICS__</div><div id="audit">__AUDIT__</div>
 <p><a href="contract.json">执行协议</a> · <a href="status.json">执行状态</a> · <a href="collection.json">本地取回记录</a>__EVIDENCE__</p>
-<p class="muted">完成CPU验收、结果取回、双端发布与Git同步后，核对其他任务再关机。原199帧与历史条件队列保持收口。</p>
+<p class="muted"><a href="delivery_complete.json">交付与电源状态</a> · 原199帧与历史条件队列保持收口。</p>
 <p class="muted">免责声明：二维修复与可见贡献合成仍为当前场景的编辑预览；不据此认定隐藏几何、物理接地或跨场景时序已通过。</p>
 <script>const available=__IDS__,q=id=>document.getElementById(id);let timer=null;function seq(){return available.filter(r=>q('window').value==='opening'?r<100:r>=112)}function stop(){clearInterval(timer);timer=null;q('play').textContent='播放'}function render(){const ids=seq();let r=Number(q('raw').value);if(!ids.includes(r))r=ids[0];q('raw').value=r;q('range').min=ids[0];q('range').max=ids[ids.length-1];q('range').value=r;const s=String(r).padStart(3,'0'),f=q('field').value;const c='frames/'+s+'/'+f+'.png',n='native_frames/'+s+'/'+f+'.png';q('c').src=q('clink').href=c;q('n').src=q('nlink').href=n;q('time').textContent='raw'+s+' · '+(r/10).toFixed(1)+'秒';q('note').textContent=r===119?'已认可整帧旁路':(r===56||r===57)?'ROI与完整RGBA输入路线边界':''}function step(d){const ids=seq();q('raw').value=ids[(ids.indexOf(Number(q('raw').value))+d+ids.length)%ids.length];render()}q('prev').onclick=()=>{stop();step(-1)};q('next').onclick=()=>{stop();step(1)};q('play').onclick=()=>{if(timer){stop();return}q('play').textContent='暂停';timer=setInterval(()=>step(1),100)};q('window').onchange=()=>{stop();q('raw').value=seq()[0];render()};q('field').onchange=render;q('raw').onchange=()=>{stop();render()};q('range').oninput=()=>{stop();q('raw').value=q('range').value;render()};document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});render();</script></html>'''
     metrics=''
@@ -41,6 +41,7 @@ def build():
             values=[t['chroma_mae']['median'],t['luma_mae']['median'],z['raw_RGB_temporal_median'] if z else None,z['highpass_RGB_temporal_median'] if z else None,a['lower_half_contour_iou']['mean'],v['rgb_mae']['mean']]
             metrics+='<tr><td>'+label+'</td>'+''.join('<td>'+('—' if value is None else f'{value:.4f}')+'</td>' for value in values)+'</tr>'
         metrics+='</table></div><p class="muted">真实相邻帧运动对齐；BT.601色度与8位灰阶单位。N为原生重建，非旧逐帧扩散A；raw119锚点不计入总体时序。</p>'
+        if (ROOT/'analysis/temporal_traces.png').exists():metrics+='<a href="analysis/temporal_traces.png"><img src="analysis/temporal_traces.png" width="1950" height="1500" alt="道路色度、高频和车辆轮廓、颜色时序曲线"></a>'
     evidence=''
     for f,label in [('smoke_acceptance.json','真实GPU预检'),('formal_entry_replay.json','正式入口重放'),('reuse_audit.json','96次预测复用核对'),('inference_ledger.json','调用账本')]:
         if (ROOT/f).exists():evidence+=f' · <a href="{f}">{label}</a>'
@@ -57,6 +58,13 @@ def build():
     if (ROOT/'analysis/visual_review.json').exists():
         x=json.loads((ROOT/'analysis/visual_review.json').read_text(encoding='utf-8'))
         audit+='<p>'+html.escape(x['summary'])+'</p><p><a href="analysis/visual_review.json">全帧图审记录</a></p>'
+    if (ROOT/'analysis/route_formal_probe.json').exists():
+        x=json.loads((ROOT/'analysis/route_formal_probe.json').read_text(encoding='utf-8'))
+        if 'input_footprint' in x:
+            a,b=x['input_footprint'];ratio=x['frame56_to57_input_alpha128_area_ratio']
+            audit+=f'<h2>raw056→057 输入路线边界</h2><p>局部裁剪放大输入（ROI）切换为完整RGBA后，目标前景（8位alpha≥128）像素从{a["alpha128_pixels"]:,}变为{b["alpha128_pixels"]:,}像素，约为前者的1/{ratio:.2f}。两张模型输入均为480×320。银白、绿色车底条带在raw057原始预测中仍保留；目标分辨率差异需同帧对照核验。</p><a href="analysis/route_boundary/stages_056_057.png"><img style="max-width:960px" src="analysis/route_boundary/stages_056_057.png" width="960" height="480" alt="ROI和完整RGBA输入、原始预测及注册结果"></a><p><a href="analysis/route_formal_probe.json">输入支持与正式预检像素重放记录</a></p>'
+    if (ROOT/'analysis/actor_pair_067_068/receipt.json').exists():
+        audit+='<details><summary>同一路线内的原始预测切换 · raw067–068</summary><p>两帧均为完整RGBA输入，前景像素为1,726／1,762。原始预测分别清除、保留车底条带，最终车辆沿用该差异。</p><a href="analysis/actor_pair_067_068/stages.png"><img style="max-width:960px" src="analysis/actor_pair_067_068/stages.png" width="960" height="480" alt="相同输入路线下的车辆原始预测差异"></a><p><a href="analysis/actor_pair_067_068/receipt.json">实际输入与输出记录</a></p></details>'
     for old,new in [('__COUNT__',str(n)),('__CAPTION__',caption),('__METRICS__',metrics),('__VIDEOS__',videos),('__AUDIT__',audit),('__EVIDENCE__',evidence),('__IDS__',json.dumps(ids))]:page=page.replace(old,new)
     temporary=ROOT/f'index.{os.getpid()}.tmp'
     temporary.write_text(page,encoding='utf-8');temporary.replace(ROOT/'index.html')

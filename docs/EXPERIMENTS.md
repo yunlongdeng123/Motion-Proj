@@ -2,7 +2,7 @@
 
 ## 固定外观参考108帧补齐（2026-12-05）
 
-- `WS-V9-FIXED-REFERENCE-108-COMPLETE-20261205`：[同一108帧范围的精确续作与验收](v9/FIXED_REFERENCE_108_COMPLETE.md)、[资产与阶段](v9/FIXED_REFERENCE_108_COMPLETE_ASSETS.json)。复用96次预测，补59帧、117次编辑；原范围外23帧保留，完成后累计131帧。failure_ledger_refs=[V82-F01,V82-F06]；failure_ledger_delta=none。
+- `WS-V9-FIXED-REFERENCE-108-COMPLETE-20261205`：[同一108帧范围的精确续作与验收](v9/FIXED_REFERENCE_108_COMPLETE.md)、[资产与阶段](v9/FIXED_REFERENCE_108_COMPLETE_ASSETS.json)。复用96次预测，补59帧、117次编辑；原范围外23帧保留，完成后累计131帧。failure_ledger_refs=[V82-F01,V82-F06]；failure_ledger_delta=updated:V82-F06。
 
 ## 固定57帧与局部历史条件诊断（2026-12-05）
 

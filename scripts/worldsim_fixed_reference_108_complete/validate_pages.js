@@ -2,6 +2,7 @@
 const fs=require('fs'),path=require('path'),vm=require('vm'),assert=require('assert');
 const report=path.resolve('deliverables/research/S1_fixed_reference_108_complete_20261205');
 const main=path.resolve('deliverables/editable_abc_20261128/evaluation_ABC');
+const complete=!process.argv.includes('--partial');
 function surface(defaults={},saved=null){
  const nodes={},all=[];
  function el(tag,id='') {
@@ -39,11 +40,13 @@ for(const name of ['S1_FIXED_REFERENCE19','S1_MATCHED_REFERENCE57','S1_LOCAL_HIS
 assert.equal(data.S1_LOCAL_HISTORY57.available_frames.length,5);assert(data.S1_LOCAL_HISTORY57.title.includes('未通过'));
 const restored=setupMain(['GT','A']);assert.deepStrictEqual(restored.all.filter(x=>x.type==='checkbox'&&x.checked).map(x=>x.dataset.node),['GT','A']);
 
-assert.equal(data.S1_FIXED_REFERENCE19.available_frames.length,131);
-const target=[...Array(100).keys(),...Array.from({length:8},(_,i)=>112+i)];
-assert(target.every(x=>data.S1_FIXED_REFERENCE19.available_frames.includes(x)));
+if(complete)assert.equal(data.S1_FIXED_REFERENCE19.available_frames.length,131);
+let target=[...Array(100).keys(),...Array.from({length:8},(_,i)=>112+i)];
+if(complete)assert(target.every(x=>data.S1_FIXED_REFERENCE19.available_frames.includes(x)));
 const html=fs.readFileSync(path.join(report,'index.html'),'utf8');assert(!/__\w+__/.test(html));
 const r=surface({window:'opening',raw:'0',field:'joint'});vm.runInContext(html.match(/<script>([\s\S]*?)<\/script>/)[1],r.c);
+if(!complete)target=JSON.parse(vm.runInContext('JSON.stringify(available)',r.c));
+assert(target.every(x=>data.S1_FIXED_REFERENCE19.available_frames.includes(x)));
 for(const win of ['opening','removal']){
  r.nodes.window.value=win;r.nodes.window.onchange();
  for(const raw of target.filter(x=>win==='opening'?x<100:x>=112))for(const field of ['joint','delete_a9','static','a20','a20_alpha']){
@@ -53,8 +56,9 @@ for(const win of ['opening','removal']){
  }
  r.nodes.next.click();r.nodes.prev.click();r.nodes.play.click();r.nodes.play.click();
 }
-for(const win of ['opening','removal'])for(const field of ['joint','delete_a9']){
+if(complete)for(const win of ['opening','removal'])for(const field of ['joint','delete_a9']){
  const p=path.join(report,'videos',win+'_'+field+'.mp4');assert(fs.existsSync(p),p);
 }
-const result={offline_DOM_views:views,existing_image_requests:images,target_frames:108,baseline_pool_frames:131,history_UI_frames:5,baseline_probe_frames:data.S1_MATCHED_REFERENCE57.available_frames.length,persistent_selection_passed:true,actual_Chrome_layout_verified:false};
-fs.mkdirSync(path.join(report,'analysis'),{recursive:true});fs.writeFileSync(path.join(report,'analysis/page_validation.json'),JSON.stringify(result,null,2));console.log(result);
+for(const match of html.matchAll(/\bsrc="([^"]+)"/g)){assert(fs.existsSync(path.resolve(report,match[1])),match[1]);}
+const result={partial:!complete,offline_DOM_views:views,existing_image_requests:images,target_frames:target.length,baseline_pool_frames:data.S1_FIXED_REFERENCE19.available_frames.length,history_UI_frames:5,baseline_probe_frames:data.S1_MATCHED_REFERENCE57.available_frames.length,persistent_selection_passed:true,actual_Chrome_layout_verified:false};
+fs.mkdirSync(path.join(report,'analysis'),{recursive:true});fs.writeFileSync(path.join(report,'analysis',complete?'page_validation.json':'page_validation.partial.json'),JSON.stringify(result,null,2));console.log(result);

@@ -6,6 +6,13 @@ from common import *
 WORK=WS/'_remote/S1_fixed_reference_108_complete_20261205'
 CACHE=WORK/'cache';BLOBS=CACHE/'blobs'
 
+def copy_remote(args):
+    for trial in range(4):
+        try:return subprocess.run(['scp',*args],check=True)
+        except subprocess.CalledProcessError:
+            if trial==3:raise
+            time.sleep(2**trial)
+
 def inventory():
     script=f'''from pathlib import Path
 import json,hashlib
@@ -36,21 +43,28 @@ def local_sources(rows):
             if h in wanted and h not in result:result[h]=str(p.resolve())
     write(table,cache);return result
 
-def take_missing(rows,sources):
+def take_missing(rows,sources,snapshot_archive='evidence/fixed108_evidence.zip'):
     byhash={x['sha256']:x for x in rows if x['sha256'] not in sources}
     if not byhash:return sources
-    request=CACHE/'request.json';write(request,list(byhash.values()))
-    subprocess.run(['scp',str(request),'wm-vgpu-1011:'+REMOTE+'/evidence/content_request.json'],check=True)
+    nonce=f'{os.getpid()}_{time.time_ns()}';request=CACHE/f'request_{nonce}.json';write(request,list(byhash.values()))
+    remote_request=REMOTE+f'/evidence/content_request_{nonce}.json'
+    copy_remote([str(request),'wm-vgpu-1011:'+remote_request])
     script=f'''from pathlib import Path
 import json,zipfile,hashlib,time
-r=Path({REMOTE!r});rows=json.loads((r/'evidence/content_request.json').read_text());folder=r/f'evidence/content_{{time.time_ns()}}';folder.mkdir();chunks=[];batch=[];size=0
+r=Path({REMOTE!r});rows=json.loads(Path({remote_request!r}).read_text());folder=r/f'evidence/content_{{time.time_ns()}}';folder.mkdir();chunks=[];batch=[];size=0
+snapshot=(r/{snapshot_archive!r}).resolve();assert snapshot.is_relative_to(r.resolve())
 def flush():
  global batch,size
  if not batch:return
  p=folder/f'part_{{len(chunks):03d}}.zip'
  with zipfile.ZipFile(p,'w',zipfile.ZIP_DEFLATED) as z:
   for x in batch:
-   source=(r/x['path'].removeprefix('replay/')).resolve();assert source.is_relative_to(r.resolve());assert source.stat().st_size==x['bytes'];z.write(source,x['sha256'])
+   source=(r/x['path'].removeprefix('replay/')).resolve();assert source.is_relative_to(r.resolve())
+   data=source.read_bytes() if source.is_file() else b''
+   if len(data)!=x['bytes'] or hashlib.sha256(data).hexdigest()!=x['sha256']:
+    with zipfile.ZipFile(snapshot) as frozen:data=frozen.read(x['path'])
+   assert len(data)==x['bytes'] and hashlib.sha256(data).hexdigest()==x['sha256'],x['path']
+   z.writestr(x['sha256'],data)
  chunks.append(dict(path=str(p),bytes=p.stat().st_size,sha256=hashlib.sha256(p.read_bytes()).hexdigest(),members=batch));batch=[];size=0
 for x in rows:
  if size and size+x['bytes']>64*1024*1024:flush()
@@ -59,7 +73,7 @@ flush();print(json.dumps(chunks))'''
     chunks=json.loads(ssh(script));folder=CACHE/'transfers'/Path(chunks[0]['path']).parent.name;folder.mkdir(parents=True)
     def download(chunk):
         target=folder/Path(chunk['path']).name
-        subprocess.run(['scp','wm-vgpu-1011:'+chunk['path'],str(target)],check=True)
+        copy_remote(['wm-vgpu-1011:'+chunk['path'],str(target)])
         assert sha(target)==chunk['sha256']
         with zipfile.ZipFile(target) as z:
             assert set(z.namelist())=={x['sha256'] for x in chunk['members']}
@@ -72,7 +86,8 @@ flush();print(json.dumps(chunks))'''
         return chunk
     with ThreadPoolExecutor(max_workers=4) as pool:done=list(pool.map(download,chunks))
     for h in byhash:sources[h]=str(BLOBS/h)
-    write(CACHE/'last_transfer.json',dict(unique_files=len(byhash),bytes=sum(x['bytes'] for x in done),chunks=len(done),receipt=done))
+    receipt=dict(unique_files=len(byhash),bytes=sum(x['bytes'] for x in done),chunks=len(done),receipt=done)
+    write(folder/'receipt.json',receipt);write(CACHE/'last_transfer.json',receipt)
     return sources
 
 def synchronize(rows):
