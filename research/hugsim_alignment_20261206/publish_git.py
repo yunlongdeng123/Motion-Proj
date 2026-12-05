@@ -7,6 +7,9 @@ def main():
     p=argparse.ArgumentParser();p.add_argument('--final',action='store_true');p.add_argument('--no-push',action='store_true');a=p.parse_args();repo=ROOT/'source_git';task=repo/'research/hugsim_alignment_20261206';task.mkdir(parents=True,exist_ok=True);q=json.loads((ROOT/'queue/state.json').read_text());snapshots=[p for p in (ROOT/'executed').glob('night_queue*/code') if sha(p/'night_queue.py')==q['source_sha256']['night_queue.py']];source=max(snapshots,key=lambda p:p.stat().st_mtime)
     for name,value in q['source_sha256'].items():assert sha(source/name)==value;shutil.copy2(source/name,task/name)
     shutil.copy2(ROOT/'contract.json',task/'contract.json');shutil.copy2(Path(__file__),task/'publish_git.py')
+    publication=task/'publication_runtime';publication.mkdir(exist_ok=True)
+    for name in ['make_report.py','finalize_artifacts.py']:shutil.copy2(ROOT/'code'/name,publication/name)
+    if (ROOT/'observer_local.py').exists():shutil.copy2(ROOT/'observer_local.py',publication/'windows_observer.py')
     docs=repo/'docs/autoresearch/hugsim_alignment_20261206';docs.mkdir(parents=True,exist_ok=True);write(docs/'queue_state.json',q)
     for p in (ROOT/'evidence').glob('*.json'):shutil.copy2(p,docs/p.name)
     for p in (ROOT/'geometry').glob('evaluation_*/metrics.json'):
@@ -52,5 +55,8 @@ flowchart LR
     if not a.no_push:
         env=dict(os.environ,GIT_TERMINAL_PROMPT='0');r=subprocess.run(['git','-C',str(repo),'push','origin','HEAD:refs/heads/'+receipt['branch']],capture_output=True,text=True,env=env,timeout=120);receipt.update(push_returncode=r.returncode,push_output=(r.stdout+r.stderr)[-2500:])
         if not r.returncode:remote=git('ls-remote','origin','refs/heads/'+receipt['branch']).stdout.split()[0];assert remote==head;receipt['remote_ref_verified']=True
-    git('bundle','create',str(ROOT/'research_source.bundle'),'HEAD');write(ROOT/'queue/git_receipt.json',receipt);print(json.dumps(receipt,ensure_ascii=False),flush=True)
+    git('bundle','create',str(ROOT/'research_source.bundle'),'HEAD');write(ROOT/'queue/git_receipt.json',receipt)
+    if a.final:
+        assert receipt.get('remote_ref_verified'),receipt;write(ROOT/'queue/git_final_verified.json',receipt)
+    print(json.dumps(receipt,ensure_ascii=False),flush=True)
 if __name__=='__main__':main()

@@ -16,15 +16,15 @@ class Queue:
         p=self.folder/'state.json';self.state=json.loads(p.read_text()) if p.exists() else dict(schema='hugsim.authorized_night_queue.v1',stages={},created_unix=time.time())
         plan=['geometry_road_smoke','cpu_fixtures','factual_physics_199','ground_restore','geometry_road_replay','geometry_road_restore','geometry_actors_smoke','geometry_actors_replay','geometry_actors_restore','geometry_joint_smoke','geometry_joint_replay','geometry_joint_restore','geometry_eval_wiring_baseline','geometry_eval_wiring_smoke','geometry_probes_wiring','hugsim_scene_smoke','hugsim_scene_replay_r2','hugsim_scene_restore','exposure_packets','adapter_exposure_smoke','score_cuda','hugsim_render_policy_smoke','freeze_inputs','all_smoke_gate','hugsim_ground_formal','hugsim_scene_formal','same_scene_formal_72','items2_to5','geometry_baseline_full','geometry_road_1k','geometry_road_midgate','road_mid_acceptance','geometry_road_2k','geometry_road_finalgate','road_final_acceptance','geometry_actors_formal','geometry_actors_gate','actors_acceptance','geometry_joint_formal','geometry_joint_gate','joint_acceptance','geometry_final_export_probes','edit_acceptance']
         self.state['stages']={k:self.state['stages'].get(k,dict(status='PENDING',message='等待前序接线、smoke或阶段验收')) for k in plan};self.state['formal_budgets']=dict(hugsim_ground_iterations=30000,hugsim_scene_iterations=30000,matched_episodes=48,original_S1_ablation_episodes=24,geometry_road=2000,geometry_actors=2000,geometry_joint=1000,diffusion_calls=0)
-        self.state.pop('error',None);self.state.pop('traceback',None);self.state.update(status='RUNNING',pid=os.getpid(),power_policy='KEEP_ON',source_sha256={p.name:sha(p) for p in CODE.glob('*.py')});self.last_publish=0;self.save()
+        self.state.pop('error',None);self.state.pop('traceback',None);self.state.update(status='RUNNING',pid=os.getpid(),power_policy='KEEP_ON',source_snapshot=str(CODE),source_sha256={p.name:sha(p) for p in CODE.glob('*.py')});self.last_publish=0;self.save()
     def save(self):
-        self.state['updated_unix']=time.time();write(self.folder/'state.json',self.state);write(ROOT/'RESOURCE_LEASE.json',dict(task='HUGSIM items2–5 then original S1 geometry repair',active=self.state['status']=='RUNNING',pid=os.getpid(),status=self.state['status'],power_policy='KEEP_ON',updated_unix=time.time(),queue_state=str(self.folder/'state.json')))
+        self.state['updated_unix']=time.time();write(self.folder/'state.json',self.state);write(ROOT/'RESOURCE_LEASE.json',dict(task='HUGSIM items2–5 then original S1 geometry repair',active=self.state['status']=='RUNNING' or self.state.get('phase')=='CPU_CLOSURE',pid=os.getpid(),status=self.state['status'],power_policy='KEEP_ON',updated_unix=time.time(),queue_state=str(self.folder/'state.json')))
     def publication(self,force=False):
         if not force and time.time()-self.last_publish<90:return
         self.last_publish=time.time()
         try:
             from make_report import publish
-            publish(self.state['status']!='RUNNING')
+            publish(self.state['status'].startswith('COMPLETE') and self.state.get('phase')!='CPU_CLOSURE')
         except Exception as e:write(self.folder/'publication_error.json',dict(error=repr(e),traceback=traceback.format_exc(),time=time.time()))
     def beat(self):self.save();self.publication();time.sleep(10)
     def mark(self,key,status,message=''):
@@ -104,7 +104,9 @@ def main():
         q.run('freeze_inputs','freeze_inputs.py',[],'data/frozen_inputs.json')
         q.mark('all_smoke_gate','PASSED','真实 GPU、完整恢复、下一阶段入口与评分已通过；正式模型不继承 smoke')
         from gpu_adapter_smoke import wait_gpu
-        q.mark('formal_gpu_queue','WAITING','等待既有 GPU 计算自然结束');wait_gpu();q.mark('formal_gpu_queue','PASSED','GPU 已让出，可进入正式阶段')
+        if not (ROOT/'executed/queue_hugsim_ground_formal/launch.json').exists():
+            q.mark('formal_gpu_queue','WAITING','等待既有 GPU 计算自然结束');wait_gpu();q.mark('formal_gpu_queue','PASSED','GPU 已让出，可进入正式阶段')
+        else:q.mark('formal_gpu_queue','PASSED','接管已有正式子进程与检查点；预算沿用')
         q.run('hugsim_ground_formal','train_hugsim.py',['--stage','ground','--phase','formal','--output','hugsim/formal_ground'],'hugsim/formal_ground/complete.json',HPY)
         q.run('hugsim_scene_formal','train_hugsim.py',['--stage','scene','--phase','formal','--output','hugsim/formal_scene','--ground',str(ROOT/'hugsim/formal_ground/inference.pth')],'hugsim/formal_scene/complete.json',HPY)
         q.run('same_scene_formal_72','run_matrix.py',['--output','closed_loop/formal_r1'],'closed_loop/formal_r1/complete.json')
@@ -128,7 +130,12 @@ def main():
         else:
             for name in ['geometry_road_2k','geometry_actors_formal','geometry_joint_formal']:q.mark(name,'BLOCKED','道路1K中期进展/保真门限未通过')
         probes=q.run('geometry_final_export_probes','geometry_probes.py',['--checkpoint',str(last),'--output','geometry/probes_formal'],'geometry/probes_formal/complete.json');q.gate('edit_acceptance',probes)
-        q.state.update(status='COMPLETE_WITH_SCIENTIFIC_FAILURES' if any(v['status'] in ['SCIENTIFIC_GATE_FAILED','BLOCKED'] for v in q.state['stages'].values()) else 'COMPLETE',final_geometry_checkpoint=str(last),completed_unix=time.time());q.save();q.publication(force=True)
+        for key,value in q.state['stages'].items():
+            if value['status']=='PENDING':value.update(status='BLOCKED',message='前序科学门限未通过，未执行依赖入口')
+        q.state.update(status='COMPLETE_WITH_SCIENTIFIC_FAILURES' if any(v['status'] in ['SCIENTIFIC_GATE_FAILED','BLOCKED'] for v in q.state['stages'].values()) else 'COMPLETE',phase='CPU_CLOSURE',final_geometry_checkpoint=str(last),completed_unix=time.time());q.save()
+        q.run('artifact_closure','finalize_artifacts.py',[],'queue/restore_assets.json')
+        q.run('git_publish','publish_git.py',['--final'],'queue/git_final_verified.json')
+        q.state['phase']='REMOTE_COMPLETE';q.save();q.publication(force=True)
     except Exception as e:
         q.state.update(status='ENGINEERING_FAILED',error=repr(e),traceback=traceback.format_exc());q.save();q.publication(force=True);raise
 if __name__=='__main__':main()
