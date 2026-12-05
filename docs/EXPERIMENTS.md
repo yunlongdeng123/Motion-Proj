@@ -74,3 +74,5 @@
 | WS-V74-DOCS-CLEANUP-01 / 20260920 | 文档职责、旧 failure 检索与归档链接修复；无新实验 | [整理记录](archive/2026-09/v74-0920/CLEANUP.md) |
 
 每个 run 的真实完成数量、配置、seed、数据角色、成本和失败边界以该报告及对应 manifest 为准。不同类型执行次数不合并为独立样本。更早版本的实验从[历史归档](archive/README.md)进入。
+
+- `HUGSIM-ALIGN-20261206`：[队列与证据](autoresearch/hugsim_alignment_20261206/queue_state.json)，[执行源码](../research/hugsim_alignment_20261206/README.md)。

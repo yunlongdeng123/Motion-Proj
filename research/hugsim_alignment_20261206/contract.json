@@ -1,0 +1,96 @@
+{
+  "schema": "worldsim.hugsim_alignment.v1",
+  "authorized_scope": [
+    "policy_adapter",
+    "physics_queries",
+    "reactive_traffic",
+    "common_closed_loop_evaluation",
+    "local_geometry_repair_road_actors_joint"
+  ],
+  "scene": "Waymo-065, segment-15021599536622641101_556_150_576_150_with_camera_labels",
+  "power_policy": "KEEP_ON",
+  "original_S1_sha256": "f2473563ab4110b77e722c85d05610e768b5b76a604d54f6aa6b74851f82c428",
+  "official_HUGSIM_commit": "62c690d39fd90020e68a196bd8bcc1c4d4191f2e",
+  "protocols": [
+    "author_compatibility",
+    "physical_state"
+  ],
+  "physical_state": {
+    "world": "map-aligned Waymo metric world; source world plus time-dependent map_pose_offset",
+    "ego_axes": "forward,left,up",
+    "camera_axes": "right,down,forward",
+    "angle_unit": "radian",
+    "ego_reference": "Waymo vehicle frame origin, explicit lidar offset",
+    "yaw_rate": "signed d(yaw)/dt, distinct from steering_rate",
+    "policy_dt_s": 0.5,
+    "physics_dt_s": 0.05,
+    "score_dt_s": 0.25,
+    "waypoint_dt_s": 0.5,
+    "image_colour": "RGB sensor transport; UniAD/VAD trained BGR tensor; LTF RGB",
+    "planning_point": "model LiDAR origin -> common rear reference; UniAD/VAD future yaw estimated from XY increments, LTF predicted yaw preserved"
+  },
+  "upstream_training_updates": "new geometry formal cap5000; HUGSIM reference59998 actual optimizer updates; engineering separately counted",
+  "diffusion_calls": 0,
+  "comparison": {
+    "primary": "identical state, sensor, controller, traffic and physical evaluation assets; renderer is the independent variable",
+    "official_score": "pinned unmodified ScoreCalculator; additional physical metrics named separately",
+    "controlled_tracks": "renderable tracks with declared6s asset support, current-state IDM after fork; other labels explicitly replayed",
+    "counterfactual_fork_s": 0.5,
+    "formal_start_s": 10.4,
+    "navigation": "same fixed straight route command2; no future ego motion is fed to policy",
+    "common_planning_horizon_s": 3
+  },
+  "acceptance": {
+    "geometry_round_trip_m": 1e-06,
+    "parser_tensor_abs": 1e-06,
+    "deterministic_plan_abs_m": 0.0001,
+    "synthetic_collision_fixtures": "all required fixtures",
+    "unknown_space": "explicit; absence of points is never free space"
+  },
+  "formal_matrix": {
+    "backends": [
+      "multiview",
+      "hugsim",
+      "s1"
+    ],
+    "models": [
+      "ltf",
+      "vad",
+      "uniad"
+    ],
+    "traffic": [
+      "replay",
+      "reactive"
+    ],
+    "cases": [
+      "native",
+      "delete_a9",
+      "move_a9",
+      "pulse"
+    ],
+    "episodes": 72,
+    "primary_matched_episodes": 48
+  },
+  "gates": [
+    "CPU geometry/state/physics fixtures",
+    "real GPU parser and forward replay",
+    "real GPU renderer and state resume",
+    "same-scene reference availability",
+    "formal episodes",
+    "score replay, visualization, two-end publication"
+  ],
+  "geometry_budget": {
+    "road": 2000,
+    "scientific_gate_failure": "block dependent fitting, retain diagnostic outputs",
+    "smoke_and_replay": "separately counted",
+    "actors": 2000,
+    "joint": 1000,
+    "formal_parent": "original undiffused S1 f2473563"
+  },
+  "hugsim_training": {
+    "scene_iterations": 30000,
+    "actual_optimizer_updates": 59998,
+    "ground_iterations": 30000,
+    "preprocessing": "measured LiDAR and SegFormer; official renderer/training architecture; adapted preprocessing, not exact original InverseForm preprocessing"
+  }
+}
