@@ -47,6 +47,13 @@ flowchart LR
             if p.suffix=='.py':assert ast.dump(ast.parse(original))==ast.dump(ast.parse(normalized))
             with p.open('w',encoding='utf-8',newline='\n') as stream:stream.write(normalized)
             normalization[str(p.relative_to(task))]=sha(p)
+    # Windows-origin evidence may use CRLF. Normalize only the Git copies;
+    # preserve the original receipt bytes in ROOT/evidence.
+    for p in docs.rglob('*.json'):
+        original=p.read_text(encoding='utf-8-sig');normalized=original.rstrip()+'\n'
+        assert json.loads(original)==json.loads(normalized)
+        with p.open('w',encoding='utf-8',newline='\n') as stream:stream.write(normalized)
+        normalization['docs/'+str(p.relative_to(docs))]=sha(p)
     write(docs/'git_source_normalization.json',dict(note='Git text uses LF and one terminal newline; Python AST checked against executed source; immutable executed bytes retained remotely',normalized_sha256=normalization))
     def git(*args,check=True):return subprocess.run(['git','-C',str(repo),*args],text=True,capture_output=True,check=check)
     paths=['research/hugsim_alignment_20261206','docs/autoresearch/hugsim_alignment_20261206','docs/RESEARCH_STATUS.md','docs/EXPERIMENTS.md','docs/archive/2026-12/STATUS_BEFORE_HUGSIM_ALIGNMENT_20261206.md'];git('add','--',*paths);git('diff','--cached','--check');stat=git('diff','--cached','--stat').stdout

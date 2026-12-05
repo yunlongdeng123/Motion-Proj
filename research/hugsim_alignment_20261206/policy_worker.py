@@ -4,7 +4,7 @@ from pathlib import Path
 from queue import Queue
 import numpy as np
 import torch
-from align_common import OLD,angle
+from align_common import OLD,angle,sha
 
 def plain(x):
     if isinstance(x,np.ndarray):return x.tolist()
@@ -38,7 +38,8 @@ def main():
                 lastdiag.update(can_bus=meta['can_bus'].copy(),scene_token=meta['scene_token'],timestamp=raw[1]['timestamp'],lidar2img=[np.array(x).tolist() for x in meta['lidar2img']],history=None if kind=='uniad' else value['ego_his_trajs'].detach().cpu().numpy().tolist(),image_preprocess_max_abs_error=tensor_error,channel_order='BGR from checkpoint training pipeline' if mode=='physical_state' else 'author RGB input retained')
                 return value
             model.parser=parser
-    print(json.dumps(dict(ready=True,model=kind,protocol=mode,cap_mib=cap,executed_source_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest())),flush=True)
+    weight=OLD/'weights'/('ltf_state_dict.pt' if kind=='ltf' else ('uniad_hugsim_active.pt' if kind=='uniad' else 'VAD_base_inference.pt'));provenance={} if kind=='ltf' else model.provenance
+    print(json.dumps(dict(ready=True,model=kind,protocol=mode,cap_mib=cap,weights_path=str(weight),weights_sha256=sha(weight),model_provenance=provenance,executed_source_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest())),flush=True)
     for line in sys.stdin:
         request=json.loads(line)
         if request.get('op')=='close':break

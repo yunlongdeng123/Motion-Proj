@@ -27,7 +27,9 @@
     "score_dt_s": 0.25,
     "waypoint_dt_s": 0.5,
     "image_colour": "RGB sensor transport; UniAD/VAD trained BGR tensor; LTF RGB",
-    "planning_point": "model LiDAR origin -> common rear reference; UniAD/VAD future yaw estimated from XY increments, LTF predicted yaw preserved"
+    "planning_point": "model LiDAR origin -> common rear reference; UniAD/VAD future yaw estimated from XY increments, LTF predicted yaw preserved",
+    "history_scene_token": "one constant unique token across warm-up and live decisions",
+    "smoke_pulse": "1m/s2 acceleration floor plus .12rad steering probes feedback from standstill; formal uses steering only"
   },
   "upstream_training_updates": "new geometry formal cap5000; HUGSIM reference59998 actual optimizer updates; engineering separately counted",
   "diffusion_calls": 0,
@@ -36,16 +38,23 @@
     "official_score": "pinned unmodified ScoreCalculator; additional physical metrics named separately",
     "controlled_tracks": "renderable tracks with declared6s asset support, current-state IDM after fork; other labels explicitly replayed",
     "counterfactual_fork_s": 0.5,
-    "formal_start_s": 10.4,
+    "formal_start_s": 3.4,
     "navigation": "same fixed straight route command2; no future ego motion is fed to policy",
-    "common_planning_horizon_s": 3
+    "common_planning_horizon_s": 3,
+    "formal_route_length_m": 28.94418091236,
+    "stress_start_s": 10.4,
+    "stress_route_length_m": 0.8318525942404139,
+    "window_rule": "primary route length>=5m; near-stop A9 window retained for engineering stress, not primary RC ranking"
   },
   "acceptance": {
     "geometry_round_trip_m": 1e-06,
     "parser_tensor_abs": 1e-06,
     "deterministic_plan_abs_m": 0.0001,
     "synthetic_collision_fixtures": "all required fixtures",
-    "unknown_space": "explicit; absence of points is never free space"
+    "unknown_space": "explicit; absence of points is never free space",
+    "road_support": "fixed independent measured road after A9 deletion, excluding retained GT OBB occlusion; mask independent of renderer",
+    "contour_evidence": "actual995camera images contain0panoptic labels; 2D boxes do not qualify precise silhouette or wheel-ground acceptance",
+    "evidence_gap": "record missing evidence separately from scientific failure; block dependent fitting when mandatory measurements unavailable"
   },
   "formal_matrix": {
     "backends": [

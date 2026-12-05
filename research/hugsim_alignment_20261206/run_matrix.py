@@ -25,7 +25,7 @@ def main():
                 for traffic in (['reactive'] if a.smoke else ['replay','reactive']):
                     for case in ['native','delete_a9','move_a9','pulse']:
                         dest=out/backend/model/traffic/case;cmd=[str(ROOT/'env/bin/python'),'-Bu',str(CODE/'run_episode.py'),'--backend',backend,'--model',model,'--traffic',traffic,'--case',case,'--duration','1.5' if a.smoke else '6','--renderer-service',str(service/'ready.json'),'--output',str(dest)]
-                        cmd+=['--start','10.4']
+                        cmd+=['--start','10.4' if a.smoke else '3.4']
                         if a.smoke:cmd.append('--smoke')
                         dest.parent.mkdir(parents=True,exist_ok=True)
                         with (dest.parent/(case+'.log')).open('w') as f:subprocess.run(cmd,check=True,stdout=f,stderr=subprocess.STDOUT)

@@ -14,7 +14,7 @@ class Queue:
     def __init__(self):
         self.folder=ROOT/'queue';self.folder.mkdir(exist_ok=True);self.lock=(self.folder/'controller.lock').open('a');fcntl.flock(self.lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
         p=self.folder/'state.json';self.state=json.loads(p.read_text()) if p.exists() else dict(schema='hugsim.authorized_night_queue.v1',stages={},created_unix=time.time())
-        plan=['geometry_road_smoke','cpu_fixtures','factual_physics_199','ground_restore','geometry_road_replay','geometry_road_restore','geometry_actors_smoke','geometry_actors_replay','geometry_actors_restore','geometry_joint_smoke','geometry_joint_replay','geometry_joint_restore','geometry_eval_wiring_baseline','geometry_eval_wiring_smoke','geometry_probes_wiring','hugsim_scene_smoke','hugsim_scene_replay_r2','hugsim_scene_restore','exposure_packets','adapter_exposure_smoke','score_cuda','hugsim_render_policy_smoke','freeze_inputs','all_smoke_gate','hugsim_ground_formal','hugsim_scene_formal','same_scene_formal_72','items2_to5','geometry_baseline_full','geometry_road_1k','geometry_road_midgate','road_mid_acceptance','geometry_road_2k','geometry_road_finalgate','road_final_acceptance','geometry_actors_formal','geometry_actors_gate','actors_acceptance','geometry_joint_formal','geometry_joint_gate','joint_acceptance','geometry_final_export_probes','edit_acceptance']
+        plan=['geometry_road_smoke','cpu_fixtures','factual_physics_199','ground_restore','geometry_road_replay','geometry_road_restore','geometry_actors_smoke','geometry_actors_replay','geometry_actors_restore','geometry_joint_smoke','geometry_joint_replay','geometry_joint_restore','geometry_eval_wiring_baseline','geometry_eval_wiring_smoke','geometry_probes_wiring','hugsim_scene_smoke','hugsim_scene_replay_r2','hugsim_scene_restore','exposure_packets','adapter_exposure_smoke','score_cuda','hugsim_render_policy_smoke_history_r2','freeze_inputs','all_smoke_gate','hugsim_ground_formal','hugsim_scene_formal','same_scene_formal_72','items2_to5','geometry_baseline_full','geometry_road_1k','geometry_road_midgate','road_mid_acceptance','geometry_road_2k','geometry_road_finalgate','road_final_acceptance','geometry_actors_formal','geometry_actors_gate','actors_acceptance','geometry_joint_formal','geometry_joint_gate','joint_acceptance','geometry_final_export_probes','edit_acceptance']
         self.state['stages']={k:self.state['stages'].get(k,dict(status='PENDING',message='等待前序接线、smoke或阶段验收')) for k in plan};self.state['formal_budgets']=dict(hugsim_ground_iterations=30000,hugsim_scene_iterations=30000,matched_episodes=48,original_S1_ablation_episodes=24,geometry_road=2000,geometry_actors=2000,geometry_joint=1000,diffusion_calls=0)
         self.state.pop('error',None);self.state.pop('traceback',None);self.state.update(status='RUNNING',pid=os.getpid(),power_policy='KEEP_ON',source_snapshot=str(CODE),source_sha256={p.name:sha(p) for p in CODE.glob('*.py')});self.last_publish=0;self.save()
     def save(self):
@@ -34,6 +34,8 @@ class Queue:
         while not p.exists():
             try:os.kill(pid,0)
             except ProcessLookupError:raise RuntimeError(f'{key}: external process {pid} ended without {p}')
+            stat=Path(f'/proc/{pid}/stat')
+            if stat.exists() and stat.read_text().split(') ')[1][0]=='Z':raise RuntimeError(f'{key}: external process ended without completion')
             self.beat()
         self.mark(key,'PASSED',success);return json.loads(p.read_text())
     def run(self,key,script,args,success,python=PY,env=None):
@@ -66,7 +68,7 @@ class Queue:
         if rc or not path.exists():self.mark(key,'ENGINEERING_FAILED',str(launch_folder/'console.log'));raise RuntimeError(f'{key} rc={rc}, see {launch_folder}/console.log')
         value=json.loads(path.read_text());self.mark(key,'COMPLETE',success);self.publication(force=True);return value
     def gate(self,key,value):
-        ok=value.get('status')=='PASSED';self.mark(key,'PASSED' if ok else 'SCIENTIFIC_GATE_FAILED',json.dumps(value.get('checks',{}),ensure_ascii=False));return ok
+        ok=value.get('status')=='PASSED';status='EVIDENCE_GAP' if value.get('status')=='INSUFFICIENT_EVIDENCE' else ('PASSED' if ok else 'SCIENTIFIC_GATE_FAILED');self.mark(key,status,json.dumps(dict(checks=value.get('checks',{}),unmeasured=value.get('unmeasured_requirements',[])),ensure_ascii=False));return ok
 
 def main():
     q=Queue()
@@ -100,7 +102,9 @@ def main():
         q.run('exposure_geometry','audit_calibration.py',[],'evidence/calibration_exposure_acceptance.json')
         q.run('adapter_exposure_smoke','gpu_adapter_smoke.py',[],'smoke/adapters_exposure_r3/complete.json',env={'ALIGN_ADAPTER_SMOKE_OUT':'smoke/adapters_exposure_r3'})
         q.run('score_cuda','audit_score.py',[],'evidence/score_cuda_acceptance.json',HPY)
-        q.run('hugsim_render_policy_smoke','run_matrix.py',['--backends','hugsim','--smoke','--output','smoke/hugsim_matrix_r1'],'smoke/hugsim_matrix_r1/complete.json',env={'ALIGN_HUGSIM_MODEL':str(ROOT/'hugsim/smoke_scene_r1')})
+        q.run('hugsim_render_policy_smoke_history_r2','run_matrix.py',['--backends','hugsim','--smoke','--output','smoke/hugsim_matrix_history_r2'],'smoke/hugsim_matrix_history_r2/complete.json',env={'ALIGN_HUGSIM_MODEL':str(ROOT/'hugsim/smoke_scene_r1')})
+        support=q.external('geometry_support_v2','geometry/evaluation_smoke_support_v2/metrics.json',42052);assert support['support_recipe_version']==2
+        recomposition=q.external('geometry_recomposition','geometry/probes_smoke_recomposition_r2/complete.json',42602);assert recomposition['status']=='PASSED'
         q.run('freeze_inputs','freeze_inputs.py',[],'data/frozen_inputs.json')
         q.mark('all_smoke_gate','PASSED','真实 GPU、完整恢复、下一阶段入口与评分已通过；正式模型不继承 smoke')
         from gpu_adapter_smoke import wait_gpu
@@ -111,6 +115,7 @@ def main():
         q.run('hugsim_scene_formal','train_hugsim.py',['--stage','scene','--phase','formal','--output','hugsim/formal_scene','--ground',str(ROOT/'hugsim/formal_ground/inference.pth')],'hugsim/formal_scene/complete.json',HPY)
         q.run('same_scene_formal_72','run_matrix.py',['--output','closed_loop/formal_r1'],'closed_loop/formal_r1/complete.json')
         q.mark('items2_to5','COMPLETE','三模型适配、物理/交通查询与72回合同场景评测完成')
+        q.external('full_edit_validation_smoke','geometry/probes_smoke_full_edits_r4/complete.json',46799)
         # Fresh original S1: 1K gate + exact continuation to 2K, never a smoke parent.
         q.run('geometry_baseline_full','geometry_evaluate.py',['--output','geometry/evaluation_baseline_full'],'geometry/evaluation_baseline_full/metrics.json')
         q.run('geometry_road_1k','geometry_train.py',['--stage','road','--phase','formal','--output','geometry/formal_road_1k','--steps','1000'],'geometry/formal_road_1k/complete.json')
@@ -132,7 +137,7 @@ def main():
         probes=q.run('geometry_final_export_probes','geometry_probes.py',['--checkpoint',str(last),'--output','geometry/probes_formal'],'geometry/probes_formal/complete.json');q.gate('edit_acceptance',probes)
         for key,value in q.state['stages'].items():
             if value['status']=='PENDING':value.update(status='BLOCKED',message='前序科学门限未通过，未执行依赖入口')
-        q.state.update(status='COMPLETE_WITH_SCIENTIFIC_FAILURES' if any(v['status'] in ['SCIENTIFIC_GATE_FAILED','BLOCKED'] for v in q.state['stages'].values()) else 'COMPLETE',phase='CPU_CLOSURE',final_geometry_checkpoint=str(last),completed_unix=time.time());q.save()
+        outcome='COMPLETE_WITH_EVIDENCE_GAPS' if any(v['status']=='EVIDENCE_GAP' for v in q.state['stages'].values()) else ('COMPLETE_WITH_SCIENTIFIC_FAILURES' if any(v['status'] in ['SCIENTIFIC_GATE_FAILED','BLOCKED'] for v in q.state['stages'].values()) else 'COMPLETE');q.state.update(status=outcome,phase='CPU_CLOSURE',final_geometry_checkpoint=str(last),completed_unix=time.time());q.save()
         q.run('artifact_closure','finalize_artifacts.py',[],'queue/restore_assets.json')
         q.run('git_publish','publish_git.py',['--final'],'queue/git_final_verified.json')
         q.state['phase']='REMOTE_COMPLETE';q.save();q.publication(force=True)
