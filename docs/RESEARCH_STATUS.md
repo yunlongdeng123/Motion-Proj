@@ -10,6 +10,6 @@
 
 本轮正式117次／4680步，加6次smoke和1次工程重放，总124次／4960步；峰值19.797GiB，训练、场景更新、新增PE均0。108帧432张合成重放差0，N显示432图与评分输入差0，20模块AST一致；Windows/Linux7份文件17,282项数值差0。100/100/8/8帧四段10Hz视频与离线DOM1500视图／2040路径通过，真实Chrome布局本轮未验。原始包2,791项双端SHA一致，见[资产与回执](v9/FIXED_REFERENCE_108_COMPLETE_ASSETS.json)。
 
-远端 `/root/autodl-tmp/_wsjob/S1_fixed_reference_108_complete_20261205`，GPU工作已结束；本地与双端发布已完成，2,143项发布文件及两端297,140,176字节ZIP的SHA一致（00058c2f…）。正在完成Git同步及资源审计，随后按长期授权关机。旧108／199控制器及历史H57／93供体队列均未恢复。
+远端 `/root/autodl-tmp/_wsjob/S1_fixed_reference_108_complete_20261205`，本轮GPU、CPU、取回与双端发布已完成；2,143项发布文件及两端297,140,176字节ZIP的SHA一致（00058c2f…）。方法与完整结果提交81224aeb已独立核对。最终审计确认另一现场 `hugsim_alignment_20261206` 的物理／几何准备正在运行，其活动租约及最新用户安排明确KEEP_ON，因此保留GPU实例开机，电源动作0；本轮GPU资源已释放。旧108／199控制器及历史H57／93供体队列均未恢复。
 
 task=WS-V9-FIXED-REFERENCE-108-COMPLETE-20261205；human_verdict=null；problem_solved=false；failure_ledger_refs=[V82-F01,V82-F06]；failure_ledger_delta=updated:V82-F06。

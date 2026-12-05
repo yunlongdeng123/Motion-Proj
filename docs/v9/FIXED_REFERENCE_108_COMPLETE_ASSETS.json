@@ -1,6 +1,6 @@
 {
   "task_id": "WS-V9-FIXED-REFERENCE-108-COMPLETE-20261205",
-  "state": "PUBLISHED_VALIDATED_GIT_PENDING",
+  "state": "COMPLETE_KEEP_ON_OTHER_AUTHORIZED_TASK",
   "remote_root": "/root/autodl-tmp/_wsjob/S1_fixed_reference_108_complete_20261205",
   "local_root": "C:\\Users\\dengyunlong\\Desktop\\worldsim_cursor\\deliverables\\research\\S1_fixed_reference_108_complete_20261205",
   "main_page": "C:\\Users\\dengyunlong\\Desktop\\worldsim_cursor\\deliverables\\editable_abc_20261128\\evaluation_ABC\\index.html",
@@ -121,7 +121,7 @@
   "expected_pool_frames": 131,
   "preserved_extra_frames": 23,
   "reference_model_sha256": "f2473563ab4110b77e722c85d05610e768b5b76a604d54f6aa6b74851f82c428",
-  "power_policy": "OFF_AFTER_VERIFIED_DELIVERY_AND_NO_OTHER_TASKS",
+  "power_policy": "KEEP_ON_OTHER_AUTHORIZED_TASK",
   "human_verdict": null,
   "failure_ledger_refs": [
     "V82-F01",
@@ -228,5 +228,27 @@
     "local_verified_files": 2143,
     "both_archives_identical": true
   },
-  "power_state": "ON_PENDING_FINAL_GIT_AND_RESOURCE_AUDIT"
+  "power_state": "KEEP_ON_OTHER_AUTHORIZED_TASK",
+  "power_receipt": {
+    "state": "KEEP_ON_OTHER_AUTHORIZED_TASK",
+    "power_policy": "KEEP_ON",
+    "power_actions": 0,
+    "reason": "hugsim_alignment_20261206 active resource lease explicitly KEEP_ON; physics and geometry preparation observed running",
+    "other_task_root": "/root/autodl-tmp/_wsjob/hugsim_alignment_20261206",
+    "identity": {
+      "boot_id": "81f72984-0729-4646-82aa-ae9f1494dd76",
+      "pid1_start_ticks": "1246980869",
+      "hostname": "autodl-container-396445a2a1-1984c713",
+      "pid1_cgroup": "0::/",
+      "gpu_uuid": "GPU-c1da28c5-62c7-07dc-c309-287a47c5dc3f"
+    },
+    "audit_file": "pre_shutdown_audit.json",
+    "other_lease_file": "other_resource_lease.json",
+    "fixed108_GPU_and_CPU_work_complete": true,
+    "fixed108_GPU_resource_released": true,
+    "local_and_remote_publication_verified": true,
+    "cloud_console_queried": false,
+    "checked_unix": 1796498820.9705012
+  },
+  "implementation_commit": "81224aebdfc31819c1a4387c2f256bea25b76d5f"
 }
