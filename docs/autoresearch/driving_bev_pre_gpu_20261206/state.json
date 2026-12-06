@@ -1,23 +1,29 @@
 {
   "status": "RUNNING",
-  "phase": "GPU_FORMAL",
-  "pid": 12398,
+  "phase": "GIT_PUBLISH",
+  "pid": 26003,
   "reconstruction_changes": 0,
-  "created_unix": 1796568796.7331946,
+  "created_unix": 1796575753.5226731,
   "power_policy": "complete validation and delivery before power decision",
   "gpu_compute_pids": "",
-  "available_host_bytes": 35899674624,
-  "reclaimable_file_bytes": 15001051136,
-  "effective_available_host_bytes": 50900725760,
+  "available_host_bytes": 58583973888,
+  "reclaimable_file_bytes": 5493927936,
+  "effective_available_host_bytes": 64077901824,
   "preceding_leases": [
     {
-      "path": "/root/autodl-tmp/_wsjob/S1_full_scene_retrain_20261206_followup/RESOURCE_LEASE.json",
-      "pid": 5058,
-      "task": "S1 full-scene continuation and same-pose HUGSIM; same authorized experiment",
-      "phase": "CONDITIONAL_10K_AND_SAME_POSE_GPU_FOLLOWUP"
+      "path": "/root/autodl-tmp/_wsjob/hugsim_native_bridge_20261207/RESOURCE_LEASE.json",
+      "pid": 23017,
+      "task": "HUGSIM native baseline and upstream bridge",
+      "phase": "CPU_NATIVE_PREFLIGHT"
+    },
+    {
+      "path": "/root/autodl-tmp/_wsjob/S1_novel_view_diagnosis_20261207/RESOURCE_LEASE.json",
+      "pid": 24423,
+      "task": "S1 unedited novel-view diagnosis and proposed 5K plan",
+      "phase": "CPU_ANALYSIS_PLAN_AND_PUBLICATION"
     }
   ],
-  "updated_unix": 1796570278.4667993,
-  "child_pid": 16197,
-  "gpu_smoke_returncode": 0
+  "updated_unix": 1796577032.037935,
+  "child_pid": 26018,
+  "gpu_formal_returncode": 0
 }

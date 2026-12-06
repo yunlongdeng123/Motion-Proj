@@ -76,6 +76,7 @@ def main():
     action.add_argument('--smoke', action='store_true')
     action.add_argument('--formal', action='store_true')
     parser.add_argument('--minimum-smoke-seconds', type=int, default=600)
+    parser.add_argument('--resume-formal-run', type=Path)
     a = parser.parse_args()
     if a.preflight_only:
         print(json.dumps(preflight(), ensure_ascii=False, indent=2))
@@ -140,10 +141,31 @@ def main():
         passed = read(base/'gpu_smoke_pass.json')
         assert passed['status']=='PASSED' and passed['elapsed_s']>=600
         assert passed['contract_sha256']==sha(STAGE/'gpu_contract.json')
-        run = base/('formal_'+str(time.time_ns()))
-        run.mkdir()
+        run = a.resume_formal_run.resolve() if a.resume_formal_run else base/('formal_'+str(time.time_ns()))
+        assert run.parent==base.resolve() and run.name.startswith('formal_')
+        run.mkdir(exist_ok=bool(a.resume_formal_run))
         rows = []
         for i, choice in enumerate(contract['formal_cases']):
+            completed=run/str(i)/'episode.json'
+            if completed.exists() and (completed.parent/'official_score.json').exists():
+                e=read(completed);m=e['driving_extension']
+                assert e['status']=='COMPLETE' and e['model']==choice['model'] and e['case']==choice['case']
+                assert all(m[k]==choice[k] for k in ['controller','traffic_version','probe'])
+                rows.append(dict(path=str(completed),choice=choice,reused_verified_complete=True))
+                write(run/'progress.json',dict(rows=rows));continue
+            partial=run/str(i)
+            if partial.exists():
+                assert partial.resolve().parent==run
+                archive=STAGE/'engineering'/(run.name+'_incomplete_'+str(i)+'_'+str(time.time_ns()))
+                archive.parent.mkdir(exist_ok=True);partial.rename(archive)
+                write(run/('recovery_'+str(i)+'.json'),dict(preserved_incomplete=str(archive),new_policy_forwards_before_failure=0 if not (archive/'policy').exists() else None))
+            while True:
+                current=int(Path('/sys/fs/cgroup/memory.current').read_text());limit=int(Path('/sys/fs/cgroup/memory.max').read_text())
+                stats=dict((v.split()[0],int(v.split()[1])) for v in Path('/sys/fs/cgroup/memory.stat').read_text().splitlines())
+                available=limit-current+stats.get('inactive_file',0)
+                if available>40*(1<<30):break
+                write(run/'resource_wait.json',dict(next_episode=i,effective_available_host_bytes=available,reason='protect heavy scene initialization',updated_unix=time.time()))
+                time.sleep(10)
             dest = str((run/str(i)).relative_to(ALIGN_REMOTE))
             path, _ = run_episode(**choice, output=dest)
             rows.append(dict(path=str(path), choice=choice))

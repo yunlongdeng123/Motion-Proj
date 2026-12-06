@@ -1,0 +1,5159 @@
+{
+  "status": "GPU_EVALUATION_COMPLETE",
+  "run": "extension/driving_bev_pre_gpu_20261206/formal_1796569808389184097",
+  "episodes": [
+    {
+      "path": "extension/driving_bev_pre_gpu_20261206/formal_1796569808389184097/0",
+      "model": "uniad",
+      "variant": {
+        "controller": "v1",
+        "traffic_version": "replay",
+        "probe": "none",
+        "fixture": {},
+        "source_sha256": {
+          "driving_lab/build.py": "93e6a385d660138c943811529883c867638a14404c6ed99762f9c2b42368a974",
+          "driving_lab/common.py": "4f848b96e4f29fb6741897a973b0affd68946aa50b333e45bb0845e99053515f",
+          "driving_lab/controller.py": "e6d20dbece4636730cb467bba496c0067694ff95c72325d6f4abf9c4b4a5626a",
+          "driving_lab/dynamics.py": "44d4f961ee3f22697c9b64779b4d0890598bae49b7a8ae84c25fc6d98ca83f9c",
+          "driving_lab/evidence.py": "2b3155556daf27e4f08261216e749245946f4f861dd229f40fa7a04a3165d17d",
+          "driving_lab/fixed_inputs.py": "be066a2d8e00a098e04a5882ab92c2c5521072c0f0ed5cd87b6ff7ac910b2232",
+          "driving_lab/live.py": "5004f38b7e78c8e1e231b7c1b75a67ff1b805335538a765af57ee9404556d325",
+          "driving_lab/perception.py": "8caa8a5af4554f0498aa4bb5a6bad25de18224dcd5a1ea2694207bf4b6a89d5d",
+          "driving_lab/replay.py": "49fa3c68ba70938f6a67711f35ad3510a75d52698061a91d3a57e2b6035f0bc3",
+          "driving_lab/scenarios.py": "05a9c65767d816aa4db0a883ba5861c39c2ce2f433bcbc866f70008930c5bfb3",
+          "driving_lab/scene_probes.py": "2937d3edb4b5ce828250117adb28d833bb1edf45f0cfdfdcc1ce9ff2dc7a6899",
+          "driving_lab/static_stops.py": "be1fe1ae82dd78b89eb6ea7762fe3e703373e58681f50470f2426939f25f7d88",
+          "driving_lab/traffic.py": "425a0f598a5c383bc9a43f94f197326b724949ab0a0517b51ce6623b94f41fd7",
+          "driving_lab/__init__.py": "5b67902f9218f69952d36a53b27cb05ebdb4dd47dc1f36529e23610b44eeed07"
+        },
+        "perception": "actual neural box API through forward tap",
+        "reconstruction_changes": 0,
+        "control_source": "model_plan_controller"
+      },
+      "case": "native",
+      "traffic": "replay",
+      "duration_s": 5.549999999999988,
+      "policy_forwards": 16,
+      "end_reason": "physical_collision",
+      "physical_contacts": [
+        {
+          "static_occupied_voxels": 1,
+          "static_collision": true,
+          "dynamic_contacts": [],
+          "collision": true,
+          "time_s": 8.941666666666656
+        }
+      ],
+      "official_score": {
+        "mean_score": 0.0,
+        "route_completion": 0.36666666666666664,
+        "hdscore": 0.0,
+        "components": {
+          "nc": 0.08333333333333333,
+          "dac": 1.0,
+          "ttc": 0.0,
+          "c": 0.0,
+          "pdms": 0.0
+        },
+        "details": {
+          "0.0": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "0.5": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "1.0": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "1.5": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "2.0": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "2.5": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "3.0": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "3.5": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "4.0": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "4.5": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "5.0": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "5.5": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          }
+        },
+        "source_sha256": "f405d96bb70ced9f1abe72cd52cbe5a169a1865db004b369f238e8558adcc3ac",
+        "math": "unmodified pinned ScoreCalculator; unused optional imports omitted"
+      },
+      "perception_frames": 12
+    },
+    {
+      "path": "extension/driving_bev_pre_gpu_20261206/formal_1796569808389184097/1",
+      "model": "uniad",
+      "variant": {
+        "controller": "v1",
+        "traffic_version": "replay",
+        "probe": "none",
+        "fixture": {},
+        "source_sha256": {
+          "driving_lab/build.py": "93e6a385d660138c943811529883c867638a14404c6ed99762f9c2b42368a974",
+          "driving_lab/common.py": "4f848b96e4f29fb6741897a973b0affd68946aa50b333e45bb0845e99053515f",
+          "driving_lab/controller.py": "e6d20dbece4636730cb467bba496c0067694ff95c72325d6f4abf9c4b4a5626a",
+          "driving_lab/dynamics.py": "44d4f961ee3f22697c9b64779b4d0890598bae49b7a8ae84c25fc6d98ca83f9c",
+          "driving_lab/evidence.py": "2b3155556daf27e4f08261216e749245946f4f861dd229f40fa7a04a3165d17d",
+          "driving_lab/fixed_inputs.py": "be066a2d8e00a098e04a5882ab92c2c5521072c0f0ed5cd87b6ff7ac910b2232",
+          "driving_lab/live.py": "5004f38b7e78c8e1e231b7c1b75a67ff1b805335538a765af57ee9404556d325",
+          "driving_lab/perception.py": "8caa8a5af4554f0498aa4bb5a6bad25de18224dcd5a1ea2694207bf4b6a89d5d",
+          "driving_lab/replay.py": "49fa3c68ba70938f6a67711f35ad3510a75d52698061a91d3a57e2b6035f0bc3",
+          "driving_lab/scenarios.py": "05a9c65767d816aa4db0a883ba5861c39c2ce2f433bcbc866f70008930c5bfb3",
+          "driving_lab/scene_probes.py": "2937d3edb4b5ce828250117adb28d833bb1edf45f0cfdfdcc1ce9ff2dc7a6899",
+          "driving_lab/static_stops.py": "be1fe1ae82dd78b89eb6ea7762fe3e703373e58681f50470f2426939f25f7d88",
+          "driving_lab/traffic.py": "425a0f598a5c383bc9a43f94f197326b724949ab0a0517b51ce6623b94f41fd7",
+          "driving_lab/__init__.py": "5b67902f9218f69952d36a53b27cb05ebdb4dd47dc1f36529e23610b44eeed07"
+        },
+        "perception": "actual neural box API through forward tap",
+        "reconstruction_changes": 0,
+        "control_source": "model_plan_controller"
+      },
+      "case": "delete_a9",
+      "traffic": "replay",
+      "duration_s": 5.4999999999999885,
+      "policy_forwards": 15,
+      "end_reason": "physical_collision",
+      "physical_contacts": [
+        {
+          "static_occupied_voxels": 1,
+          "static_collision": true,
+          "dynamic_contacts": [],
+          "collision": true,
+          "time_s": 8.88333333333332
+        }
+      ],
+      "official_score": {
+        "mean_score": 0.06493506493506494,
+        "route_completion": 0.36666666666666664,
+        "hdscore": 0.02380952380952381,
+        "components": {
+          "nc": 0.09090909090909091,
+          "dac": 1.0,
+          "ttc": 0.09090909090909091,
+          "c": 0.0,
+          "pdms": 0.06493506493506494
+        },
+        "details": {
+          "0.0": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 1.0,
+            "c": 0.0,
+            "pdms": 0.7142857142857143
+          },
+          "0.5": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "1.0": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "1.5": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "2.0": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "2.5": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "3.0": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "3.5": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "4.0": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "4.5": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "5.0": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          }
+        },
+        "source_sha256": "f405d96bb70ced9f1abe72cd52cbe5a169a1865db004b369f238e8558adcc3ac",
+        "math": "unmodified pinned ScoreCalculator; unused optional imports omitted"
+      },
+      "perception_frames": 11
+    },
+    {
+      "path": "extension/driving_bev_pre_gpu_20261206/formal_1796569808389184097/10",
+      "model": "uniad",
+      "variant": {
+        "controller": "v1",
+        "traffic_version": "idm_v2",
+        "probe": "none",
+        "fixture": {},
+        "source_sha256": {
+          "driving_lab/build.py": "93e6a385d660138c943811529883c867638a14404c6ed99762f9c2b42368a974",
+          "driving_lab/common.py": "4f848b96e4f29fb6741897a973b0affd68946aa50b333e45bb0845e99053515f",
+          "driving_lab/controller.py": "e6d20dbece4636730cb467bba496c0067694ff95c72325d6f4abf9c4b4a5626a",
+          "driving_lab/dynamics.py": "44d4f961ee3f22697c9b64779b4d0890598bae49b7a8ae84c25fc6d98ca83f9c",
+          "driving_lab/evidence.py": "2b3155556daf27e4f08261216e749245946f4f861dd229f40fa7a04a3165d17d",
+          "driving_lab/fixed_inputs.py": "be066a2d8e00a098e04a5882ab92c2c5521072c0f0ed5cd87b6ff7ac910b2232",
+          "driving_lab/live.py": "5004f38b7e78c8e1e231b7c1b75a67ff1b805335538a765af57ee9404556d325",
+          "driving_lab/perception.py": "8caa8a5af4554f0498aa4bb5a6bad25de18224dcd5a1ea2694207bf4b6a89d5d",
+          "driving_lab/replay.py": "49fa3c68ba70938f6a67711f35ad3510a75d52698061a91d3a57e2b6035f0bc3",
+          "driving_lab/scenarios.py": "05a9c65767d816aa4db0a883ba5861c39c2ce2f433bcbc866f70008930c5bfb3",
+          "driving_lab/scene_probes.py": "2937d3edb4b5ce828250117adb28d833bb1edf45f0cfdfdcc1ce9ff2dc7a6899",
+          "driving_lab/static_stops.py": "be1fe1ae82dd78b89eb6ea7762fe3e703373e58681f50470f2426939f25f7d88",
+          "driving_lab/traffic.py": "425a0f598a5c383bc9a43f94f197326b724949ab0a0517b51ce6623b94f41fd7",
+          "driving_lab/__init__.py": "5b67902f9218f69952d36a53b27cb05ebdb4dd47dc1f36529e23610b44eeed07"
+        },
+        "perception": "actual neural box API through forward tap",
+        "reconstruction_changes": 0,
+        "control_source": "model_plan_controller"
+      },
+      "case": "move_a9",
+      "traffic": "reactive",
+      "duration_s": 5.699999999999988,
+      "policy_forwards": 16,
+      "end_reason": "physical_collision",
+      "physical_contacts": [
+        {
+          "static_occupied_voxels": 1,
+          "static_collision": true,
+          "dynamic_contacts": [],
+          "collision": true,
+          "time_s": 9.091666666666654
+        }
+      ],
+      "official_score": {
+        "mean_score": 0.0,
+        "route_completion": 0.36666666666666664,
+        "hdscore": 0.0,
+        "components": {
+          "nc": 0.16666666666666666,
+          "dac": 1.0,
+          "ttc": 0.0,
+          "c": 0.0,
+          "pdms": 0.0
+        },
+        "details": {
+          "0.0": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "0.5": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "1.0": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "1.5": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "2.0": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "2.5": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "3.0": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "3.5": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "4.0": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "4.5": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "5.0": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "5.5": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          }
+        },
+        "source_sha256": "f405d96bb70ced9f1abe72cd52cbe5a169a1865db004b369f238e8558adcc3ac",
+        "math": "unmodified pinned ScoreCalculator; unused optional imports omitted"
+      },
+      "perception_frames": 12
+    },
+    {
+      "path": "extension/driving_bev_pre_gpu_20261206/formal_1796569808389184097/11",
+      "model": "uniad",
+      "variant": {
+        "controller": "v1",
+        "traffic_version": "idm_v2",
+        "probe": "none",
+        "fixture": {},
+        "source_sha256": {
+          "driving_lab/build.py": "93e6a385d660138c943811529883c867638a14404c6ed99762f9c2b42368a974",
+          "driving_lab/common.py": "4f848b96e4f29fb6741897a973b0affd68946aa50b333e45bb0845e99053515f",
+          "driving_lab/controller.py": "e6d20dbece4636730cb467bba496c0067694ff95c72325d6f4abf9c4b4a5626a",
+          "driving_lab/dynamics.py": "44d4f961ee3f22697c9b64779b4d0890598bae49b7a8ae84c25fc6d98ca83f9c",
+          "driving_lab/evidence.py": "2b3155556daf27e4f08261216e749245946f4f861dd229f40fa7a04a3165d17d",
+          "driving_lab/fixed_inputs.py": "be066a2d8e00a098e04a5882ab92c2c5521072c0f0ed5cd87b6ff7ac910b2232",
+          "driving_lab/live.py": "5004f38b7e78c8e1e231b7c1b75a67ff1b805335538a765af57ee9404556d325",
+          "driving_lab/perception.py": "8caa8a5af4554f0498aa4bb5a6bad25de18224dcd5a1ea2694207bf4b6a89d5d",
+          "driving_lab/replay.py": "49fa3c68ba70938f6a67711f35ad3510a75d52698061a91d3a57e2b6035f0bc3",
+          "driving_lab/scenarios.py": "05a9c65767d816aa4db0a883ba5861c39c2ce2f433bcbc866f70008930c5bfb3",
+          "driving_lab/scene_probes.py": "2937d3edb4b5ce828250117adb28d833bb1edf45f0cfdfdcc1ce9ff2dc7a6899",
+          "driving_lab/static_stops.py": "be1fe1ae82dd78b89eb6ea7762fe3e703373e58681f50470f2426939f25f7d88",
+          "driving_lab/traffic.py": "425a0f598a5c383bc9a43f94f197326b724949ab0a0517b51ce6623b94f41fd7",
+          "driving_lab/__init__.py": "5b67902f9218f69952d36a53b27cb05ebdb4dd47dc1f36529e23610b44eeed07"
+        },
+        "perception": "actual neural box API through forward tap",
+        "reconstruction_changes": 0,
+        "control_source": "model_plan_controller"
+      },
+      "case": "pulse",
+      "traffic": "reactive",
+      "duration_s": 5.999999999999987,
+      "policy_forwards": 16,
+      "end_reason": "horizon",
+      "physical_contacts": [],
+      "official_score": {
+        "mean_score": 0.35714285714285715,
+        "route_completion": 0.4,
+        "hdscore": 0.14285714285714288,
+        "components": {
+          "nc": 0.9166666666666666,
+          "dac": 0.9166666666666666,
+          "ttc": 0.5,
+          "c": 0.0,
+          "pdms": 0.35714285714285715
+        },
+        "details": {
+          "0.0": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "0.5": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "1.0": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "1.5": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 1.0,
+            "c": 0.0,
+            "pdms": 0.7142857142857143
+          },
+          "2.0": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 1.0,
+            "c": 0.0,
+            "pdms": 0.7142857142857143
+          },
+          "2.5": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 1.0,
+            "c": 0.0,
+            "pdms": 0.7142857142857143
+          },
+          "3.0": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 1.0,
+            "c": 0.0,
+            "pdms": 0.7142857142857143
+          },
+          "3.5": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 1.0,
+            "c": 0.0,
+            "pdms": 0.7142857142857143
+          },
+          "4.0": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 1.0,
+            "c": 0.0,
+            "pdms": 0.7142857142857143
+          },
+          "4.5": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "5.0": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "5.5": {
+            "nc": 1.0,
+            "dac": 0.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          }
+        },
+        "source_sha256": "f405d96bb70ced9f1abe72cd52cbe5a169a1865db004b369f238e8558adcc3ac",
+        "math": "unmodified pinned ScoreCalculator; unused optional imports omitted"
+      },
+      "perception_frames": 12
+    },
+    {
+      "path": "extension/driving_bev_pre_gpu_20261206/formal_1796569808389184097/12",
+      "model": "uniad",
+      "variant": {
+        "controller": "v2",
+        "traffic_version": "replay",
+        "probe": "none",
+        "fixture": {},
+        "source_sha256": {
+          "driving_lab/build.py": "93e6a385d660138c943811529883c867638a14404c6ed99762f9c2b42368a974",
+          "driving_lab/common.py": "4f848b96e4f29fb6741897a973b0affd68946aa50b333e45bb0845e99053515f",
+          "driving_lab/controller.py": "e6d20dbece4636730cb467bba496c0067694ff95c72325d6f4abf9c4b4a5626a",
+          "driving_lab/dynamics.py": "44d4f961ee3f22697c9b64779b4d0890598bae49b7a8ae84c25fc6d98ca83f9c",
+          "driving_lab/evidence.py": "2b3155556daf27e4f08261216e749245946f4f861dd229f40fa7a04a3165d17d",
+          "driving_lab/fixed_inputs.py": "be066a2d8e00a098e04a5882ab92c2c5521072c0f0ed5cd87b6ff7ac910b2232",
+          "driving_lab/live.py": "5004f38b7e78c8e1e231b7c1b75a67ff1b805335538a765af57ee9404556d325",
+          "driving_lab/perception.py": "8caa8a5af4554f0498aa4bb5a6bad25de18224dcd5a1ea2694207bf4b6a89d5d",
+          "driving_lab/replay.py": "49fa3c68ba70938f6a67711f35ad3510a75d52698061a91d3a57e2b6035f0bc3",
+          "driving_lab/scenarios.py": "05a9c65767d816aa4db0a883ba5861c39c2ce2f433bcbc866f70008930c5bfb3",
+          "driving_lab/scene_probes.py": "2937d3edb4b5ce828250117adb28d833bb1edf45f0cfdfdcc1ce9ff2dc7a6899",
+          "driving_lab/static_stops.py": "be1fe1ae82dd78b89eb6ea7762fe3e703373e58681f50470f2426939f25f7d88",
+          "driving_lab/traffic.py": "425a0f598a5c383bc9a43f94f197326b724949ab0a0517b51ce6623b94f41fd7",
+          "driving_lab/__init__.py": "5b67902f9218f69952d36a53b27cb05ebdb4dd47dc1f36529e23610b44eeed07"
+        },
+        "perception": "actual neural box API through forward tap",
+        "reconstruction_changes": 0,
+        "control_source": "model_plan_controller"
+      },
+      "case": "native",
+      "traffic": "replay",
+      "duration_s": 5.999999999999987,
+      "policy_forwards": 16,
+      "end_reason": "physical_collision",
+      "physical_contacts": [
+        {
+          "static_occupied_voxels": 0,
+          "static_collision": false,
+          "dynamic_contacts": [
+            "YvA59bBZRRmPjWGrqz0zGg"
+          ],
+          "collision": true,
+          "time_s": 9.362499999999986
+        }
+      ],
+      "official_score": {
+        "mean_score": 0.0,
+        "route_completion": 0.4,
+        "hdscore": 0.0,
+        "components": {
+          "nc": 0.16666666666666666,
+          "dac": 1.0,
+          "ttc": 0.0,
+          "c": 0.0,
+          "pdms": 0.0
+        },
+        "details": {
+          "0.0": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "0.5": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "1.0": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "1.5": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "2.0": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "2.5": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "3.0": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "3.5": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "4.0": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "4.5": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "5.0": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "5.5": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          }
+        },
+        "source_sha256": "f405d96bb70ced9f1abe72cd52cbe5a169a1865db004b369f238e8558adcc3ac",
+        "math": "unmodified pinned ScoreCalculator; unused optional imports omitted"
+      },
+      "perception_frames": 12
+    },
+    {
+      "path": "extension/driving_bev_pre_gpu_20261206/formal_1796569808389184097/13",
+      "model": "uniad",
+      "variant": {
+        "controller": "v2",
+        "traffic_version": "replay",
+        "probe": "none",
+        "fixture": {},
+        "source_sha256": {
+          "driving_lab/build.py": "93e6a385d660138c943811529883c867638a14404c6ed99762f9c2b42368a974",
+          "driving_lab/common.py": "4f848b96e4f29fb6741897a973b0affd68946aa50b333e45bb0845e99053515f",
+          "driving_lab/controller.py": "e6d20dbece4636730cb467bba496c0067694ff95c72325d6f4abf9c4b4a5626a",
+          "driving_lab/dynamics.py": "44d4f961ee3f22697c9b64779b4d0890598bae49b7a8ae84c25fc6d98ca83f9c",
+          "driving_lab/evidence.py": "2b3155556daf27e4f08261216e749245946f4f861dd229f40fa7a04a3165d17d",
+          "driving_lab/fixed_inputs.py": "be066a2d8e00a098e04a5882ab92c2c5521072c0f0ed5cd87b6ff7ac910b2232",
+          "driving_lab/live.py": "5004f38b7e78c8e1e231b7c1b75a67ff1b805335538a765af57ee9404556d325",
+          "driving_lab/perception.py": "8caa8a5af4554f0498aa4bb5a6bad25de18224dcd5a1ea2694207bf4b6a89d5d",
+          "driving_lab/replay.py": "49fa3c68ba70938f6a67711f35ad3510a75d52698061a91d3a57e2b6035f0bc3",
+          "driving_lab/scenarios.py": "05a9c65767d816aa4db0a883ba5861c39c2ce2f433bcbc866f70008930c5bfb3",
+          "driving_lab/scene_probes.py": "2937d3edb4b5ce828250117adb28d833bb1edf45f0cfdfdcc1ce9ff2dc7a6899",
+          "driving_lab/static_stops.py": "be1fe1ae82dd78b89eb6ea7762fe3e703373e58681f50470f2426939f25f7d88",
+          "driving_lab/traffic.py": "425a0f598a5c383bc9a43f94f197326b724949ab0a0517b51ce6623b94f41fd7",
+          "driving_lab/__init__.py": "5b67902f9218f69952d36a53b27cb05ebdb4dd47dc1f36529e23610b44eeed07"
+        },
+        "perception": "actual neural box API through forward tap",
+        "reconstruction_changes": 0,
+        "control_source": "model_plan_controller"
+      },
+      "case": "delete_a9",
+      "traffic": "replay",
+      "duration_s": 5.999999999999987,
+      "policy_forwards": 16,
+      "end_reason": "physical_collision",
+      "physical_contacts": [
+        {
+          "static_occupied_voxels": 0,
+          "static_collision": false,
+          "dynamic_contacts": [
+            "YvA59bBZRRmPjWGrqz0zGg"
+          ],
+          "collision": true,
+          "time_s": 9.366666666666653
+        }
+      ],
+      "official_score": {
+        "mean_score": 0.05952380952380953,
+        "route_completion": 0.4,
+        "hdscore": 0.02380952380952381,
+        "components": {
+          "nc": 0.25,
+          "dac": 1.0,
+          "ttc": 0.08333333333333333,
+          "c": 0.0,
+          "pdms": 0.05952380952380953
+        },
+        "details": {
+          "0.0": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 1.0,
+            "c": 0.0,
+            "pdms": 0.7142857142857143
+          },
+          "0.5": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "1.0": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "1.5": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "2.0": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "2.5": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "3.0": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "3.5": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "4.0": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "4.5": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "5.0": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "5.5": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          }
+        },
+        "source_sha256": "f405d96bb70ced9f1abe72cd52cbe5a169a1865db004b369f238e8558adcc3ac",
+        "math": "unmodified pinned ScoreCalculator; unused optional imports omitted"
+      },
+      "perception_frames": 12
+    },
+    {
+      "path": "extension/driving_bev_pre_gpu_20261206/formal_1796569808389184097/14",
+      "model": "uniad",
+      "variant": {
+        "controller": "v2",
+        "traffic_version": "replay",
+        "probe": "none",
+        "fixture": {},
+        "source_sha256": {
+          "driving_lab/build.py": "93e6a385d660138c943811529883c867638a14404c6ed99762f9c2b42368a974",
+          "driving_lab/common.py": "4f848b96e4f29fb6741897a973b0affd68946aa50b333e45bb0845e99053515f",
+          "driving_lab/controller.py": "e6d20dbece4636730cb467bba496c0067694ff95c72325d6f4abf9c4b4a5626a",
+          "driving_lab/dynamics.py": "44d4f961ee3f22697c9b64779b4d0890598bae49b7a8ae84c25fc6d98ca83f9c",
+          "driving_lab/evidence.py": "2b3155556daf27e4f08261216e749245946f4f861dd229f40fa7a04a3165d17d",
+          "driving_lab/fixed_inputs.py": "be066a2d8e00a098e04a5882ab92c2c5521072c0f0ed5cd87b6ff7ac910b2232",
+          "driving_lab/live.py": "5004f38b7e78c8e1e231b7c1b75a67ff1b805335538a765af57ee9404556d325",
+          "driving_lab/perception.py": "8caa8a5af4554f0498aa4bb5a6bad25de18224dcd5a1ea2694207bf4b6a89d5d",
+          "driving_lab/replay.py": "49fa3c68ba70938f6a67711f35ad3510a75d52698061a91d3a57e2b6035f0bc3",
+          "driving_lab/scenarios.py": "05a9c65767d816aa4db0a883ba5861c39c2ce2f433bcbc866f70008930c5bfb3",
+          "driving_lab/scene_probes.py": "2937d3edb4b5ce828250117adb28d833bb1edf45f0cfdfdcc1ce9ff2dc7a6899",
+          "driving_lab/static_stops.py": "be1fe1ae82dd78b89eb6ea7762fe3e703373e58681f50470f2426939f25f7d88",
+          "driving_lab/traffic.py": "425a0f598a5c383bc9a43f94f197326b724949ab0a0517b51ce6623b94f41fd7",
+          "driving_lab/__init__.py": "5b67902f9218f69952d36a53b27cb05ebdb4dd47dc1f36529e23610b44eeed07"
+        },
+        "perception": "actual neural box API through forward tap",
+        "reconstruction_changes": 0,
+        "control_source": "model_plan_controller"
+      },
+      "case": "move_a9",
+      "traffic": "replay",
+      "duration_s": 5.799999999999987,
+      "policy_forwards": 16,
+      "end_reason": "physical_collision",
+      "physical_contacts": [
+        {
+          "static_occupied_voxels": 0,
+          "static_collision": false,
+          "dynamic_contacts": [
+            "YvA59bBZRRmPjWGrqz0zGg"
+          ],
+          "collision": true,
+          "time_s": 9.191666666666654
+        }
+      ],
+      "official_score": {
+        "mean_score": 0.0,
+        "route_completion": 0.4,
+        "hdscore": 0.0,
+        "components": {
+          "nc": 0.16666666666666666,
+          "dac": 1.0,
+          "ttc": 0.0,
+          "c": 0.0,
+          "pdms": 0.0
+        },
+        "details": {
+          "0.0": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "0.5": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "1.0": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "1.5": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "2.0": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "2.5": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "3.0": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "3.5": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "4.0": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "4.5": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "5.0": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "5.5": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          }
+        },
+        "source_sha256": "f405d96bb70ced9f1abe72cd52cbe5a169a1865db004b369f238e8558adcc3ac",
+        "math": "unmodified pinned ScoreCalculator; unused optional imports omitted"
+      },
+      "perception_frames": 12
+    },
+    {
+      "path": "extension/driving_bev_pre_gpu_20261206/formal_1796569808389184097/15",
+      "model": "uniad",
+      "variant": {
+        "controller": "v2",
+        "traffic_version": "replay",
+        "probe": "none",
+        "fixture": {},
+        "source_sha256": {
+          "driving_lab/build.py": "93e6a385d660138c943811529883c867638a14404c6ed99762f9c2b42368a974",
+          "driving_lab/common.py": "4f848b96e4f29fb6741897a973b0affd68946aa50b333e45bb0845e99053515f",
+          "driving_lab/controller.py": "e6d20dbece4636730cb467bba496c0067694ff95c72325d6f4abf9c4b4a5626a",
+          "driving_lab/dynamics.py": "44d4f961ee3f22697c9b64779b4d0890598bae49b7a8ae84c25fc6d98ca83f9c",
+          "driving_lab/evidence.py": "2b3155556daf27e4f08261216e749245946f4f861dd229f40fa7a04a3165d17d",
+          "driving_lab/fixed_inputs.py": "be066a2d8e00a098e04a5882ab92c2c5521072c0f0ed5cd87b6ff7ac910b2232",
+          "driving_lab/live.py": "5004f38b7e78c8e1e231b7c1b75a67ff1b805335538a765af57ee9404556d325",
+          "driving_lab/perception.py": "8caa8a5af4554f0498aa4bb5a6bad25de18224dcd5a1ea2694207bf4b6a89d5d",
+          "driving_lab/replay.py": "49fa3c68ba70938f6a67711f35ad3510a75d52698061a91d3a57e2b6035f0bc3",
+          "driving_lab/scenarios.py": "05a9c65767d816aa4db0a883ba5861c39c2ce2f433bcbc866f70008930c5bfb3",
+          "driving_lab/scene_probes.py": "2937d3edb4b5ce828250117adb28d833bb1edf45f0cfdfdcc1ce9ff2dc7a6899",
+          "driving_lab/static_stops.py": "be1fe1ae82dd78b89eb6ea7762fe3e703373e58681f50470f2426939f25f7d88",
+          "driving_lab/traffic.py": "425a0f598a5c383bc9a43f94f197326b724949ab0a0517b51ce6623b94f41fd7",
+          "driving_lab/__init__.py": "5b67902f9218f69952d36a53b27cb05ebdb4dd47dc1f36529e23610b44eeed07"
+        },
+        "perception": "actual neural box API through forward tap",
+        "reconstruction_changes": 0,
+        "control_source": "model_plan_controller"
+      },
+      "case": "pulse",
+      "traffic": "replay",
+      "duration_s": 5.999999999999987,
+      "policy_forwards": 16,
+      "end_reason": "horizon",
+      "physical_contacts": [],
+      "official_score": {
+        "mean_score": 0.0,
+        "route_completion": 0.38333333333333336,
+        "hdscore": 0.0,
+        "components": {
+          "nc": 0.8333333333333334,
+          "dac": 1.0,
+          "ttc": 0.0,
+          "c": 0.0,
+          "pdms": 0.0
+        },
+        "details": {
+          "0.0": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "0.5": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "1.0": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "1.5": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "2.0": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "2.5": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "3.0": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "3.5": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "4.0": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "4.5": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "5.0": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "5.5": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          }
+        },
+        "source_sha256": "f405d96bb70ced9f1abe72cd52cbe5a169a1865db004b369f238e8558adcc3ac",
+        "math": "unmodified pinned ScoreCalculator; unused optional imports omitted"
+      },
+      "perception_frames": 12
+    },
+    {
+      "path": "extension/driving_bev_pre_gpu_20261206/formal_1796569808389184097/16",
+      "model": "uniad",
+      "variant": {
+        "controller": "v2",
+        "traffic_version": "idm_v1",
+        "probe": "none",
+        "fixture": {},
+        "source_sha256": {
+          "driving_lab/build.py": "93e6a385d660138c943811529883c867638a14404c6ed99762f9c2b42368a974",
+          "driving_lab/common.py": "4f848b96e4f29fb6741897a973b0affd68946aa50b333e45bb0845e99053515f",
+          "driving_lab/controller.py": "e6d20dbece4636730cb467bba496c0067694ff95c72325d6f4abf9c4b4a5626a",
+          "driving_lab/dynamics.py": "44d4f961ee3f22697c9b64779b4d0890598bae49b7a8ae84c25fc6d98ca83f9c",
+          "driving_lab/evidence.py": "2b3155556daf27e4f08261216e749245946f4f861dd229f40fa7a04a3165d17d",
+          "driving_lab/fixed_inputs.py": "be066a2d8e00a098e04a5882ab92c2c5521072c0f0ed5cd87b6ff7ac910b2232",
+          "driving_lab/live.py": "5004f38b7e78c8e1e231b7c1b75a67ff1b805335538a765af57ee9404556d325",
+          "driving_lab/perception.py": "8caa8a5af4554f0498aa4bb5a6bad25de18224dcd5a1ea2694207bf4b6a89d5d",
+          "driving_lab/replay.py": "49fa3c68ba70938f6a67711f35ad3510a75d52698061a91d3a57e2b6035f0bc3",
+          "driving_lab/scenarios.py": "05a9c65767d816aa4db0a883ba5861c39c2ce2f433bcbc866f70008930c5bfb3",
+          "driving_lab/scene_probes.py": "2937d3edb4b5ce828250117adb28d833bb1edf45f0cfdfdcc1ce9ff2dc7a6899",
+          "driving_lab/static_stops.py": "be1fe1ae82dd78b89eb6ea7762fe3e703373e58681f50470f2426939f25f7d88",
+          "driving_lab/traffic.py": "425a0f598a5c383bc9a43f94f197326b724949ab0a0517b51ce6623b94f41fd7",
+          "driving_lab/__init__.py": "5b67902f9218f69952d36a53b27cb05ebdb4dd47dc1f36529e23610b44eeed07"
+        },
+        "perception": "actual neural box API through forward tap",
+        "reconstruction_changes": 0,
+        "control_source": "model_plan_controller"
+      },
+      "case": "native",
+      "traffic": "reactive",
+      "duration_s": 5.999999999999987,
+      "policy_forwards": 16,
+      "end_reason": "horizon",
+      "physical_contacts": [],
+      "official_score": {
+        "mean_score": 0.0,
+        "route_completion": 0.4,
+        "hdscore": 0.0,
+        "components": {
+          "nc": 0.25,
+          "dac": 1.0,
+          "ttc": 0.0,
+          "c": 0.0,
+          "pdms": 0.0
+        },
+        "details": {
+          "0.0": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "0.5": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "1.0": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "1.5": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "2.0": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "2.5": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "3.0": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "3.5": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "4.0": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "4.5": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "5.0": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "5.5": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          }
+        },
+        "source_sha256": "f405d96bb70ced9f1abe72cd52cbe5a169a1865db004b369f238e8558adcc3ac",
+        "math": "unmodified pinned ScoreCalculator; unused optional imports omitted"
+      },
+      "perception_frames": 12
+    },
+    {
+      "path": "extension/driving_bev_pre_gpu_20261206/formal_1796569808389184097/17",
+      "model": "uniad",
+      "variant": {
+        "controller": "v2",
+        "traffic_version": "idm_v1",
+        "probe": "none",
+        "fixture": {},
+        "source_sha256": {
+          "driving_lab/build.py": "93e6a385d660138c943811529883c867638a14404c6ed99762f9c2b42368a974",
+          "driving_lab/common.py": "4f848b96e4f29fb6741897a973b0affd68946aa50b333e45bb0845e99053515f",
+          "driving_lab/controller.py": "e6d20dbece4636730cb467bba496c0067694ff95c72325d6f4abf9c4b4a5626a",
+          "driving_lab/dynamics.py": "44d4f961ee3f22697c9b64779b4d0890598bae49b7a8ae84c25fc6d98ca83f9c",
+          "driving_lab/evidence.py": "2b3155556daf27e4f08261216e749245946f4f861dd229f40fa7a04a3165d17d",
+          "driving_lab/fixed_inputs.py": "be066a2d8e00a098e04a5882ab92c2c5521072c0f0ed5cd87b6ff7ac910b2232",
+          "driving_lab/live.py": "5004f38b7e78c8e1e231b7c1b75a67ff1b805335538a765af57ee9404556d325",
+          "driving_lab/perception.py": "8caa8a5af4554f0498aa4bb5a6bad25de18224dcd5a1ea2694207bf4b6a89d5d",
+          "driving_lab/replay.py": "49fa3c68ba70938f6a67711f35ad3510a75d52698061a91d3a57e2b6035f0bc3",
+          "driving_lab/scenarios.py": "05a9c65767d816aa4db0a883ba5861c39c2ce2f433bcbc866f70008930c5bfb3",
+          "driving_lab/scene_probes.py": "2937d3edb4b5ce828250117adb28d833bb1edf45f0cfdfdcc1ce9ff2dc7a6899",
+          "driving_lab/static_stops.py": "be1fe1ae82dd78b89eb6ea7762fe3e703373e58681f50470f2426939f25f7d88",
+          "driving_lab/traffic.py": "425a0f598a5c383bc9a43f94f197326b724949ab0a0517b51ce6623b94f41fd7",
+          "driving_lab/__init__.py": "5b67902f9218f69952d36a53b27cb05ebdb4dd47dc1f36529e23610b44eeed07"
+        },
+        "perception": "actual neural box API through forward tap",
+        "reconstruction_changes": 0,
+        "control_source": "model_plan_controller"
+      },
+      "case": "delete_a9",
+      "traffic": "reactive",
+      "duration_s": 5.999999999999987,
+      "policy_forwards": 16,
+      "end_reason": "horizon",
+      "physical_contacts": [],
+      "official_score": {
+        "mean_score": 0.05952380952380953,
+        "route_completion": 0.4166666666666667,
+        "hdscore": 0.024801587301587304,
+        "components": {
+          "nc": 0.16666666666666666,
+          "dac": 1.0,
+          "ttc": 0.08333333333333333,
+          "c": 0.0,
+          "pdms": 0.05952380952380953
+        },
+        "details": {
+          "0.0": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 1.0,
+            "c": 0.0,
+            "pdms": 0.7142857142857143
+          },
+          "0.5": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "1.0": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "1.5": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "2.0": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "2.5": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "3.0": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "3.5": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "4.0": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "4.5": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "5.0": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "5.5": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          }
+        },
+        "source_sha256": "f405d96bb70ced9f1abe72cd52cbe5a169a1865db004b369f238e8558adcc3ac",
+        "math": "unmodified pinned ScoreCalculator; unused optional imports omitted"
+      },
+      "perception_frames": 12
+    },
+    {
+      "path": "extension/driving_bev_pre_gpu_20261206/formal_1796569808389184097/18",
+      "model": "uniad",
+      "variant": {
+        "controller": "v2",
+        "traffic_version": "idm_v1",
+        "probe": "none",
+        "fixture": {},
+        "source_sha256": {
+          "driving_lab/build.py": "93e6a385d660138c943811529883c867638a14404c6ed99762f9c2b42368a974",
+          "driving_lab/common.py": "4f848b96e4f29fb6741897a973b0affd68946aa50b333e45bb0845e99053515f",
+          "driving_lab/controller.py": "e6d20dbece4636730cb467bba496c0067694ff95c72325d6f4abf9c4b4a5626a",
+          "driving_lab/dynamics.py": "44d4f961ee3f22697c9b64779b4d0890598bae49b7a8ae84c25fc6d98ca83f9c",
+          "driving_lab/evidence.py": "2b3155556daf27e4f08261216e749245946f4f861dd229f40fa7a04a3165d17d",
+          "driving_lab/fixed_inputs.py": "be066a2d8e00a098e04a5882ab92c2c5521072c0f0ed5cd87b6ff7ac910b2232",
+          "driving_lab/live.py": "5004f38b7e78c8e1e231b7c1b75a67ff1b805335538a765af57ee9404556d325",
+          "driving_lab/perception.py": "8caa8a5af4554f0498aa4bb5a6bad25de18224dcd5a1ea2694207bf4b6a89d5d",
+          "driving_lab/replay.py": "49fa3c68ba70938f6a67711f35ad3510a75d52698061a91d3a57e2b6035f0bc3",
+          "driving_lab/scenarios.py": "05a9c65767d816aa4db0a883ba5861c39c2ce2f433bcbc866f70008930c5bfb3",
+          "driving_lab/scene_probes.py": "2937d3edb4b5ce828250117adb28d833bb1edf45f0cfdfdcc1ce9ff2dc7a6899",
+          "driving_lab/static_stops.py": "be1fe1ae82dd78b89eb6ea7762fe3e703373e58681f50470f2426939f25f7d88",
+          "driving_lab/traffic.py": "425a0f598a5c383bc9a43f94f197326b724949ab0a0517b51ce6623b94f41fd7",
+          "driving_lab/__init__.py": "5b67902f9218f69952d36a53b27cb05ebdb4dd47dc1f36529e23610b44eeed07"
+        },
+        "perception": "actual neural box API through forward tap",
+        "reconstruction_changes": 0,
+        "control_source": "model_plan_controller"
+      },
+      "case": "move_a9",
+      "traffic": "reactive",
+      "duration_s": 5.999999999999987,
+      "policy_forwards": 16,
+      "end_reason": "horizon",
+      "physical_contacts": [],
+      "official_score": {
+        "mean_score": 0.0,
+        "route_completion": 0.4166666666666667,
+        "hdscore": 0.0,
+        "components": {
+          "nc": 0.16666666666666666,
+          "dac": 0.9166666666666666,
+          "ttc": 0.0,
+          "c": 0.0,
+          "pdms": 0.0
+        },
+        "details": {
+          "0.0": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "0.5": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "1.0": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "1.5": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "2.0": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "2.5": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "3.0": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "3.5": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "4.0": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "4.5": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "5.0": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "5.5": {
+            "nc": 0.0,
+            "dac": 0.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          }
+        },
+        "source_sha256": "f405d96bb70ced9f1abe72cd52cbe5a169a1865db004b369f238e8558adcc3ac",
+        "math": "unmodified pinned ScoreCalculator; unused optional imports omitted"
+      },
+      "perception_frames": 12
+    },
+    {
+      "path": "extension/driving_bev_pre_gpu_20261206/formal_1796569808389184097/19",
+      "model": "uniad",
+      "variant": {
+        "controller": "v2",
+        "traffic_version": "idm_v1",
+        "probe": "none",
+        "fixture": {},
+        "source_sha256": {
+          "driving_lab/build.py": "93e6a385d660138c943811529883c867638a14404c6ed99762f9c2b42368a974",
+          "driving_lab/common.py": "4f848b96e4f29fb6741897a973b0affd68946aa50b333e45bb0845e99053515f",
+          "driving_lab/controller.py": "e6d20dbece4636730cb467bba496c0067694ff95c72325d6f4abf9c4b4a5626a",
+          "driving_lab/dynamics.py": "44d4f961ee3f22697c9b64779b4d0890598bae49b7a8ae84c25fc6d98ca83f9c",
+          "driving_lab/evidence.py": "2b3155556daf27e4f08261216e749245946f4f861dd229f40fa7a04a3165d17d",
+          "driving_lab/fixed_inputs.py": "be066a2d8e00a098e04a5882ab92c2c5521072c0f0ed5cd87b6ff7ac910b2232",
+          "driving_lab/live.py": "5004f38b7e78c8e1e231b7c1b75a67ff1b805335538a765af57ee9404556d325",
+          "driving_lab/perception.py": "8caa8a5af4554f0498aa4bb5a6bad25de18224dcd5a1ea2694207bf4b6a89d5d",
+          "driving_lab/replay.py": "49fa3c68ba70938f6a67711f35ad3510a75d52698061a91d3a57e2b6035f0bc3",
+          "driving_lab/scenarios.py": "05a9c65767d816aa4db0a883ba5861c39c2ce2f433bcbc866f70008930c5bfb3",
+          "driving_lab/scene_probes.py": "2937d3edb4b5ce828250117adb28d833bb1edf45f0cfdfdcc1ce9ff2dc7a6899",
+          "driving_lab/static_stops.py": "be1fe1ae82dd78b89eb6ea7762fe3e703373e58681f50470f2426939f25f7d88",
+          "driving_lab/traffic.py": "425a0f598a5c383bc9a43f94f197326b724949ab0a0517b51ce6623b94f41fd7",
+          "driving_lab/__init__.py": "5b67902f9218f69952d36a53b27cb05ebdb4dd47dc1f36529e23610b44eeed07"
+        },
+        "perception": "actual neural box API through forward tap",
+        "reconstruction_changes": 0,
+        "control_source": "model_plan_controller"
+      },
+      "case": "pulse",
+      "traffic": "reactive",
+      "duration_s": 5.999999999999987,
+      "policy_forwards": 16,
+      "end_reason": "horizon",
+      "physical_contacts": [],
+      "official_score": {
+        "mean_score": 0.2976190476190476,
+        "route_completion": 0.4,
+        "hdscore": 0.11904761904761905,
+        "components": {
+          "nc": 1.0,
+          "dac": 1.0,
+          "ttc": 0.4166666666666667,
+          "c": 0.0,
+          "pdms": 0.2976190476190476
+        },
+        "details": {
+          "0.0": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "0.5": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "1.0": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "1.5": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 1.0,
+            "c": 0.0,
+            "pdms": 0.7142857142857143
+          },
+          "2.0": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "2.5": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 1.0,
+            "c": 0.0,
+            "pdms": 0.7142857142857143
+          },
+          "3.0": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 1.0,
+            "c": 0.0,
+            "pdms": 0.7142857142857143
+          },
+          "3.5": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 1.0,
+            "c": 0.0,
+            "pdms": 0.7142857142857143
+          },
+          "4.0": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 1.0,
+            "c": 0.0,
+            "pdms": 0.7142857142857143
+          },
+          "4.5": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "5.0": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "5.5": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          }
+        },
+        "source_sha256": "f405d96bb70ced9f1abe72cd52cbe5a169a1865db004b369f238e8558adcc3ac",
+        "math": "unmodified pinned ScoreCalculator; unused optional imports omitted"
+      },
+      "perception_frames": 12
+    },
+    {
+      "path": "extension/driving_bev_pre_gpu_20261206/formal_1796569808389184097/2",
+      "model": "uniad",
+      "variant": {
+        "controller": "v1",
+        "traffic_version": "replay",
+        "probe": "none",
+        "fixture": {},
+        "source_sha256": {
+          "driving_lab/build.py": "93e6a385d660138c943811529883c867638a14404c6ed99762f9c2b42368a974",
+          "driving_lab/common.py": "4f848b96e4f29fb6741897a973b0affd68946aa50b333e45bb0845e99053515f",
+          "driving_lab/controller.py": "e6d20dbece4636730cb467bba496c0067694ff95c72325d6f4abf9c4b4a5626a",
+          "driving_lab/dynamics.py": "44d4f961ee3f22697c9b64779b4d0890598bae49b7a8ae84c25fc6d98ca83f9c",
+          "driving_lab/evidence.py": "2b3155556daf27e4f08261216e749245946f4f861dd229f40fa7a04a3165d17d",
+          "driving_lab/fixed_inputs.py": "be066a2d8e00a098e04a5882ab92c2c5521072c0f0ed5cd87b6ff7ac910b2232",
+          "driving_lab/live.py": "5004f38b7e78c8e1e231b7c1b75a67ff1b805335538a765af57ee9404556d325",
+          "driving_lab/perception.py": "8caa8a5af4554f0498aa4bb5a6bad25de18224dcd5a1ea2694207bf4b6a89d5d",
+          "driving_lab/replay.py": "49fa3c68ba70938f6a67711f35ad3510a75d52698061a91d3a57e2b6035f0bc3",
+          "driving_lab/scenarios.py": "05a9c65767d816aa4db0a883ba5861c39c2ce2f433bcbc866f70008930c5bfb3",
+          "driving_lab/scene_probes.py": "2937d3edb4b5ce828250117adb28d833bb1edf45f0cfdfdcc1ce9ff2dc7a6899",
+          "driving_lab/static_stops.py": "be1fe1ae82dd78b89eb6ea7762fe3e703373e58681f50470f2426939f25f7d88",
+          "driving_lab/traffic.py": "425a0f598a5c383bc9a43f94f197326b724949ab0a0517b51ce6623b94f41fd7",
+          "driving_lab/__init__.py": "5b67902f9218f69952d36a53b27cb05ebdb4dd47dc1f36529e23610b44eeed07"
+        },
+        "perception": "actual neural box API through forward tap",
+        "reconstruction_changes": 0,
+        "control_source": "model_plan_controller"
+      },
+      "case": "move_a9",
+      "traffic": "replay",
+      "duration_s": 5.649999999999988,
+      "policy_forwards": 16,
+      "end_reason": "physical_collision",
+      "physical_contacts": [
+        {
+          "static_occupied_voxels": 1,
+          "static_collision": true,
+          "dynamic_contacts": [],
+          "collision": true,
+          "time_s": 9.00833333333332
+        }
+      ],
+      "official_score": {
+        "mean_score": 0.0,
+        "route_completion": 0.36666666666666664,
+        "hdscore": 0.0,
+        "components": {
+          "nc": 0.08333333333333333,
+          "dac": 1.0,
+          "ttc": 0.0,
+          "c": 0.0,
+          "pdms": 0.0
+        },
+        "details": {
+          "0.0": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "0.5": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "1.0": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "1.5": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "2.0": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "2.5": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "3.0": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "3.5": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "4.0": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "4.5": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "5.0": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "5.5": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          }
+        },
+        "source_sha256": "f405d96bb70ced9f1abe72cd52cbe5a169a1865db004b369f238e8558adcc3ac",
+        "math": "unmodified pinned ScoreCalculator; unused optional imports omitted"
+      },
+      "perception_frames": 12
+    },
+    {
+      "path": "extension/driving_bev_pre_gpu_20261206/formal_1796569808389184097/20",
+      "model": "uniad",
+      "variant": {
+        "controller": "v2",
+        "traffic_version": "idm_v2",
+        "probe": "none",
+        "fixture": {},
+        "source_sha256": {
+          "driving_lab/build.py": "93e6a385d660138c943811529883c867638a14404c6ed99762f9c2b42368a974",
+          "driving_lab/common.py": "4f848b96e4f29fb6741897a973b0affd68946aa50b333e45bb0845e99053515f",
+          "driving_lab/controller.py": "e6d20dbece4636730cb467bba496c0067694ff95c72325d6f4abf9c4b4a5626a",
+          "driving_lab/dynamics.py": "44d4f961ee3f22697c9b64779b4d0890598bae49b7a8ae84c25fc6d98ca83f9c",
+          "driving_lab/evidence.py": "2b3155556daf27e4f08261216e749245946f4f861dd229f40fa7a04a3165d17d",
+          "driving_lab/fixed_inputs.py": "be066a2d8e00a098e04a5882ab92c2c5521072c0f0ed5cd87b6ff7ac910b2232",
+          "driving_lab/live.py": "5004f38b7e78c8e1e231b7c1b75a67ff1b805335538a765af57ee9404556d325",
+          "driving_lab/perception.py": "8caa8a5af4554f0498aa4bb5a6bad25de18224dcd5a1ea2694207bf4b6a89d5d",
+          "driving_lab/replay.py": "49fa3c68ba70938f6a67711f35ad3510a75d52698061a91d3a57e2b6035f0bc3",
+          "driving_lab/scenarios.py": "05a9c65767d816aa4db0a883ba5861c39c2ce2f433bcbc866f70008930c5bfb3",
+          "driving_lab/scene_probes.py": "2937d3edb4b5ce828250117adb28d833bb1edf45f0cfdfdcc1ce9ff2dc7a6899",
+          "driving_lab/static_stops.py": "be1fe1ae82dd78b89eb6ea7762fe3e703373e58681f50470f2426939f25f7d88",
+          "driving_lab/traffic.py": "425a0f598a5c383bc9a43f94f197326b724949ab0a0517b51ce6623b94f41fd7",
+          "driving_lab/__init__.py": "5b67902f9218f69952d36a53b27cb05ebdb4dd47dc1f36529e23610b44eeed07"
+        },
+        "perception": "actual neural box API through forward tap",
+        "reconstruction_changes": 0,
+        "control_source": "model_plan_controller"
+      },
+      "case": "native",
+      "traffic": "reactive",
+      "duration_s": 5.999999999999987,
+      "policy_forwards": 16,
+      "end_reason": "horizon",
+      "physical_contacts": [],
+      "official_score": {
+        "mean_score": 0.0,
+        "route_completion": 0.4,
+        "hdscore": 0.0,
+        "components": {
+          "nc": 0.16666666666666666,
+          "dac": 1.0,
+          "ttc": 0.0,
+          "c": 0.0,
+          "pdms": 0.0
+        },
+        "details": {
+          "0.0": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "0.5": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "1.0": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "1.5": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "2.0": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "2.5": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "3.0": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "3.5": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "4.0": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "4.5": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "5.0": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "5.5": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          }
+        },
+        "source_sha256": "f405d96bb70ced9f1abe72cd52cbe5a169a1865db004b369f238e8558adcc3ac",
+        "math": "unmodified pinned ScoreCalculator; unused optional imports omitted"
+      },
+      "perception_frames": 12
+    },
+    {
+      "path": "extension/driving_bev_pre_gpu_20261206/formal_1796569808389184097/21",
+      "model": "uniad",
+      "variant": {
+        "controller": "v2",
+        "traffic_version": "idm_v2",
+        "probe": "none",
+        "fixture": {},
+        "source_sha256": {
+          "driving_lab/build.py": "93e6a385d660138c943811529883c867638a14404c6ed99762f9c2b42368a974",
+          "driving_lab/common.py": "4f848b96e4f29fb6741897a973b0affd68946aa50b333e45bb0845e99053515f",
+          "driving_lab/controller.py": "e6d20dbece4636730cb467bba496c0067694ff95c72325d6f4abf9c4b4a5626a",
+          "driving_lab/dynamics.py": "44d4f961ee3f22697c9b64779b4d0890598bae49b7a8ae84c25fc6d98ca83f9c",
+          "driving_lab/evidence.py": "2b3155556daf27e4f08261216e749245946f4f861dd229f40fa7a04a3165d17d",
+          "driving_lab/fixed_inputs.py": "be066a2d8e00a098e04a5882ab92c2c5521072c0f0ed5cd87b6ff7ac910b2232",
+          "driving_lab/live.py": "5004f38b7e78c8e1e231b7c1b75a67ff1b805335538a765af57ee9404556d325",
+          "driving_lab/perception.py": "8caa8a5af4554f0498aa4bb5a6bad25de18224dcd5a1ea2694207bf4b6a89d5d",
+          "driving_lab/replay.py": "49fa3c68ba70938f6a67711f35ad3510a75d52698061a91d3a57e2b6035f0bc3",
+          "driving_lab/scenarios.py": "05a9c65767d816aa4db0a883ba5861c39c2ce2f433bcbc866f70008930c5bfb3",
+          "driving_lab/scene_probes.py": "2937d3edb4b5ce828250117adb28d833bb1edf45f0cfdfdcc1ce9ff2dc7a6899",
+          "driving_lab/static_stops.py": "be1fe1ae82dd78b89eb6ea7762fe3e703373e58681f50470f2426939f25f7d88",
+          "driving_lab/traffic.py": "425a0f598a5c383bc9a43f94f197326b724949ab0a0517b51ce6623b94f41fd7",
+          "driving_lab/__init__.py": "5b67902f9218f69952d36a53b27cb05ebdb4dd47dc1f36529e23610b44eeed07"
+        },
+        "perception": "actual neural box API through forward tap",
+        "reconstruction_changes": 0,
+        "control_source": "model_plan_controller"
+      },
+      "case": "delete_a9",
+      "traffic": "reactive",
+      "duration_s": 5.999999999999987,
+      "policy_forwards": 16,
+      "end_reason": "horizon",
+      "physical_contacts": [],
+      "official_score": {
+        "mean_score": 0.05952380952380953,
+        "route_completion": 0.4166666666666667,
+        "hdscore": 0.024801587301587304,
+        "components": {
+          "nc": 0.16666666666666666,
+          "dac": 1.0,
+          "ttc": 0.08333333333333333,
+          "c": 0.0,
+          "pdms": 0.05952380952380953
+        },
+        "details": {
+          "0.0": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 1.0,
+            "c": 0.0,
+            "pdms": 0.7142857142857143
+          },
+          "0.5": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "1.0": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "1.5": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "2.0": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "2.5": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "3.0": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "3.5": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "4.0": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "4.5": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "5.0": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "5.5": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          }
+        },
+        "source_sha256": "f405d96bb70ced9f1abe72cd52cbe5a169a1865db004b369f238e8558adcc3ac",
+        "math": "unmodified pinned ScoreCalculator; unused optional imports omitted"
+      },
+      "perception_frames": 12
+    },
+    {
+      "path": "extension/driving_bev_pre_gpu_20261206/formal_1796569808389184097/22",
+      "model": "uniad",
+      "variant": {
+        "controller": "v2",
+        "traffic_version": "idm_v2",
+        "probe": "none",
+        "fixture": {},
+        "source_sha256": {
+          "driving_lab/build.py": "93e6a385d660138c943811529883c867638a14404c6ed99762f9c2b42368a974",
+          "driving_lab/common.py": "4f848b96e4f29fb6741897a973b0affd68946aa50b333e45bb0845e99053515f",
+          "driving_lab/controller.py": "e6d20dbece4636730cb467bba496c0067694ff95c72325d6f4abf9c4b4a5626a",
+          "driving_lab/dynamics.py": "44d4f961ee3f22697c9b64779b4d0890598bae49b7a8ae84c25fc6d98ca83f9c",
+          "driving_lab/evidence.py": "2b3155556daf27e4f08261216e749245946f4f861dd229f40fa7a04a3165d17d",
+          "driving_lab/fixed_inputs.py": "be066a2d8e00a098e04a5882ab92c2c5521072c0f0ed5cd87b6ff7ac910b2232",
+          "driving_lab/live.py": "5004f38b7e78c8e1e231b7c1b75a67ff1b805335538a765af57ee9404556d325",
+          "driving_lab/perception.py": "8caa8a5af4554f0498aa4bb5a6bad25de18224dcd5a1ea2694207bf4b6a89d5d",
+          "driving_lab/replay.py": "49fa3c68ba70938f6a67711f35ad3510a75d52698061a91d3a57e2b6035f0bc3",
+          "driving_lab/scenarios.py": "05a9c65767d816aa4db0a883ba5861c39c2ce2f433bcbc866f70008930c5bfb3",
+          "driving_lab/scene_probes.py": "2937d3edb4b5ce828250117adb28d833bb1edf45f0cfdfdcc1ce9ff2dc7a6899",
+          "driving_lab/static_stops.py": "be1fe1ae82dd78b89eb6ea7762fe3e703373e58681f50470f2426939f25f7d88",
+          "driving_lab/traffic.py": "425a0f598a5c383bc9a43f94f197326b724949ab0a0517b51ce6623b94f41fd7",
+          "driving_lab/__init__.py": "5b67902f9218f69952d36a53b27cb05ebdb4dd47dc1f36529e23610b44eeed07"
+        },
+        "perception": "actual neural box API through forward tap",
+        "reconstruction_changes": 0,
+        "control_source": "model_plan_controller"
+      },
+      "case": "move_a9",
+      "traffic": "reactive",
+      "duration_s": 5.999999999999987,
+      "policy_forwards": 16,
+      "end_reason": "horizon",
+      "physical_contacts": [],
+      "official_score": {
+        "mean_score": 0.0,
+        "route_completion": 0.4166666666666667,
+        "hdscore": 0.0,
+        "components": {
+          "nc": 0.16666666666666666,
+          "dac": 1.0,
+          "ttc": 0.0,
+          "c": 0.0,
+          "pdms": 0.0
+        },
+        "details": {
+          "0.0": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "0.5": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "1.0": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "1.5": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "2.0": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "2.5": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "3.0": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "3.5": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "4.0": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "4.5": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "5.0": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "5.5": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          }
+        },
+        "source_sha256": "f405d96bb70ced9f1abe72cd52cbe5a169a1865db004b369f238e8558adcc3ac",
+        "math": "unmodified pinned ScoreCalculator; unused optional imports omitted"
+      },
+      "perception_frames": 12
+    },
+    {
+      "path": "extension/driving_bev_pre_gpu_20261206/formal_1796569808389184097/23",
+      "model": "uniad",
+      "variant": {
+        "controller": "v2",
+        "traffic_version": "idm_v2",
+        "probe": "none",
+        "fixture": {},
+        "source_sha256": {
+          "driving_lab/build.py": "93e6a385d660138c943811529883c867638a14404c6ed99762f9c2b42368a974",
+          "driving_lab/common.py": "4f848b96e4f29fb6741897a973b0affd68946aa50b333e45bb0845e99053515f",
+          "driving_lab/controller.py": "e6d20dbece4636730cb467bba496c0067694ff95c72325d6f4abf9c4b4a5626a",
+          "driving_lab/dynamics.py": "44d4f961ee3f22697c9b64779b4d0890598bae49b7a8ae84c25fc6d98ca83f9c",
+          "driving_lab/evidence.py": "2b3155556daf27e4f08261216e749245946f4f861dd229f40fa7a04a3165d17d",
+          "driving_lab/fixed_inputs.py": "be066a2d8e00a098e04a5882ab92c2c5521072c0f0ed5cd87b6ff7ac910b2232",
+          "driving_lab/live.py": "5004f38b7e78c8e1e231b7c1b75a67ff1b805335538a765af57ee9404556d325",
+          "driving_lab/perception.py": "8caa8a5af4554f0498aa4bb5a6bad25de18224dcd5a1ea2694207bf4b6a89d5d",
+          "driving_lab/replay.py": "49fa3c68ba70938f6a67711f35ad3510a75d52698061a91d3a57e2b6035f0bc3",
+          "driving_lab/scenarios.py": "05a9c65767d816aa4db0a883ba5861c39c2ce2f433bcbc866f70008930c5bfb3",
+          "driving_lab/scene_probes.py": "2937d3edb4b5ce828250117adb28d833bb1edf45f0cfdfdcc1ce9ff2dc7a6899",
+          "driving_lab/static_stops.py": "be1fe1ae82dd78b89eb6ea7762fe3e703373e58681f50470f2426939f25f7d88",
+          "driving_lab/traffic.py": "425a0f598a5c383bc9a43f94f197326b724949ab0a0517b51ce6623b94f41fd7",
+          "driving_lab/__init__.py": "5b67902f9218f69952d36a53b27cb05ebdb4dd47dc1f36529e23610b44eeed07"
+        },
+        "perception": "actual neural box API through forward tap",
+        "reconstruction_changes": 0,
+        "control_source": "model_plan_controller"
+      },
+      "case": "pulse",
+      "traffic": "reactive",
+      "duration_s": 5.999999999999987,
+      "policy_forwards": 16,
+      "end_reason": "horizon",
+      "physical_contacts": [],
+      "official_score": {
+        "mean_score": 0.17857142857142858,
+        "route_completion": 0.4,
+        "hdscore": 0.07142857142857144,
+        "components": {
+          "nc": 1.0,
+          "dac": 1.0,
+          "ttc": 0.25,
+          "c": 0.0,
+          "pdms": 0.17857142857142858
+        },
+        "details": {
+          "0.0": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "0.5": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "1.0": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "1.5": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 1.0,
+            "c": 0.0,
+            "pdms": 0.7142857142857143
+          },
+          "2.0": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "2.5": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "3.0": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 1.0,
+            "c": 0.0,
+            "pdms": 0.7142857142857143
+          },
+          "3.5": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 1.0,
+            "c": 0.0,
+            "pdms": 0.7142857142857143
+          },
+          "4.0": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "4.5": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "5.0": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "5.5": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          }
+        },
+        "source_sha256": "f405d96bb70ced9f1abe72cd52cbe5a169a1865db004b369f238e8558adcc3ac",
+        "math": "unmodified pinned ScoreCalculator; unused optional imports omitted"
+      },
+      "perception_frames": 12
+    },
+    {
+      "path": "extension/driving_bev_pre_gpu_20261206/formal_1796569808389184097/24",
+      "model": "ltf",
+      "variant": {
+        "controller": "v1",
+        "traffic_version": "idm_v2",
+        "probe": "none",
+        "fixture": {},
+        "source_sha256": {
+          "driving_lab/build.py": "93e6a385d660138c943811529883c867638a14404c6ed99762f9c2b42368a974",
+          "driving_lab/common.py": "4f848b96e4f29fb6741897a973b0affd68946aa50b333e45bb0845e99053515f",
+          "driving_lab/controller.py": "e6d20dbece4636730cb467bba496c0067694ff95c72325d6f4abf9c4b4a5626a",
+          "driving_lab/dynamics.py": "44d4f961ee3f22697c9b64779b4d0890598bae49b7a8ae84c25fc6d98ca83f9c",
+          "driving_lab/evidence.py": "2b3155556daf27e4f08261216e749245946f4f861dd229f40fa7a04a3165d17d",
+          "driving_lab/fixed_inputs.py": "be066a2d8e00a098e04a5882ab92c2c5521072c0f0ed5cd87b6ff7ac910b2232",
+          "driving_lab/live.py": "5004f38b7e78c8e1e231b7c1b75a67ff1b805335538a765af57ee9404556d325",
+          "driving_lab/perception.py": "8caa8a5af4554f0498aa4bb5a6bad25de18224dcd5a1ea2694207bf4b6a89d5d",
+          "driving_lab/replay.py": "49fa3c68ba70938f6a67711f35ad3510a75d52698061a91d3a57e2b6035f0bc3",
+          "driving_lab/scenarios.py": "05a9c65767d816aa4db0a883ba5861c39c2ce2f433bcbc866f70008930c5bfb3",
+          "driving_lab/scene_probes.py": "2937d3edb4b5ce828250117adb28d833bb1edf45f0cfdfdcc1ce9ff2dc7a6899",
+          "driving_lab/static_stops.py": "be1fe1ae82dd78b89eb6ea7762fe3e703373e58681f50470f2426939f25f7d88",
+          "driving_lab/traffic.py": "425a0f598a5c383bc9a43f94f197326b724949ab0a0517b51ce6623b94f41fd7",
+          "driving_lab/__init__.py": "5b67902f9218f69952d36a53b27cb05ebdb4dd47dc1f36529e23610b44eeed07"
+        },
+        "perception": "actual neural box API through forward tap",
+        "reconstruction_changes": 0,
+        "control_source": "model_plan_controller"
+      },
+      "case": "native",
+      "traffic": "reactive",
+      "duration_s": 5.999999999999987,
+      "policy_forwards": 16,
+      "end_reason": "route_complete",
+      "physical_contacts": [],
+      "official_score": {
+        "mean_score": 1.0,
+        "route_completion": 1.0,
+        "hdscore": 1.0,
+        "components": {
+          "nc": 1.0,
+          "dac": 1.0,
+          "ttc": 1.0,
+          "c": 1.0,
+          "pdms": 1.0
+        },
+        "details": {
+          "0.0": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 1.0,
+            "c": 1.0,
+            "pdms": 1.0
+          },
+          "0.5": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 1.0,
+            "c": 1.0,
+            "pdms": 1.0
+          },
+          "1.0": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 1.0,
+            "c": 1.0,
+            "pdms": 1.0
+          },
+          "1.5": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 1.0,
+            "c": 1.0,
+            "pdms": 1.0
+          },
+          "2.0": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 1.0,
+            "c": 1.0,
+            "pdms": 1.0
+          },
+          "2.5": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 1.0,
+            "c": 1.0,
+            "pdms": 1.0
+          },
+          "3.0": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 1.0,
+            "c": 1.0,
+            "pdms": 1.0
+          },
+          "3.5": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 1.0,
+            "c": 1.0,
+            "pdms": 1.0
+          },
+          "4.0": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 1.0,
+            "c": 1.0,
+            "pdms": 1.0
+          },
+          "4.5": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 1.0,
+            "c": 1.0,
+            "pdms": 1.0
+          },
+          "5.0": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 1.0,
+            "c": 1.0,
+            "pdms": 1.0
+          },
+          "5.5": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 1.0,
+            "c": 1.0,
+            "pdms": 1.0
+          }
+        },
+        "source_sha256": "f405d96bb70ced9f1abe72cd52cbe5a169a1865db004b369f238e8558adcc3ac",
+        "math": "unmodified pinned ScoreCalculator; unused optional imports omitted"
+      },
+      "perception_frames": 0
+    },
+    {
+      "path": "extension/driving_bev_pre_gpu_20261206/formal_1796569808389184097/25",
+      "model": "ltf",
+      "variant": {
+        "controller": "v1",
+        "traffic_version": "idm_v2",
+        "probe": "none",
+        "fixture": {},
+        "source_sha256": {
+          "driving_lab/build.py": "93e6a385d660138c943811529883c867638a14404c6ed99762f9c2b42368a974",
+          "driving_lab/common.py": "4f848b96e4f29fb6741897a973b0affd68946aa50b333e45bb0845e99053515f",
+          "driving_lab/controller.py": "e6d20dbece4636730cb467bba496c0067694ff95c72325d6f4abf9c4b4a5626a",
+          "driving_lab/dynamics.py": "44d4f961ee3f22697c9b64779b4d0890598bae49b7a8ae84c25fc6d98ca83f9c",
+          "driving_lab/evidence.py": "2b3155556daf27e4f08261216e749245946f4f861dd229f40fa7a04a3165d17d",
+          "driving_lab/fixed_inputs.py": "be066a2d8e00a098e04a5882ab92c2c5521072c0f0ed5cd87b6ff7ac910b2232",
+          "driving_lab/live.py": "5004f38b7e78c8e1e231b7c1b75a67ff1b805335538a765af57ee9404556d325",
+          "driving_lab/perception.py": "8caa8a5af4554f0498aa4bb5a6bad25de18224dcd5a1ea2694207bf4b6a89d5d",
+          "driving_lab/replay.py": "49fa3c68ba70938f6a67711f35ad3510a75d52698061a91d3a57e2b6035f0bc3",
+          "driving_lab/scenarios.py": "05a9c65767d816aa4db0a883ba5861c39c2ce2f433bcbc866f70008930c5bfb3",
+          "driving_lab/scene_probes.py": "2937d3edb4b5ce828250117adb28d833bb1edf45f0cfdfdcc1ce9ff2dc7a6899",
+          "driving_lab/static_stops.py": "be1fe1ae82dd78b89eb6ea7762fe3e703373e58681f50470f2426939f25f7d88",
+          "driving_lab/traffic.py": "425a0f598a5c383bc9a43f94f197326b724949ab0a0517b51ce6623b94f41fd7",
+          "driving_lab/__init__.py": "5b67902f9218f69952d36a53b27cb05ebdb4dd47dc1f36529e23610b44eeed07"
+        },
+        "perception": "actual neural box API through forward tap",
+        "reconstruction_changes": 0,
+        "control_source": "model_plan_controller"
+      },
+      "case": "pulse",
+      "traffic": "reactive",
+      "duration_s": 1.6500000000000008,
+      "policy_forwards": 8,
+      "end_reason": "physical_collision",
+      "physical_contacts": [
+        {
+          "static_occupied_voxels": 1,
+          "static_collision": true,
+          "dynamic_contacts": [],
+          "collision": true,
+          "time_s": 5.047727272727274
+        }
+      ],
+      "official_score": {
+        "mean_score": 0.8214285714285714,
+        "route_completion": 0.26666666666666666,
+        "hdscore": 0.21904761904761905,
+        "components": {
+          "nc": 1.0,
+          "dac": 1.0,
+          "ttc": 0.75,
+          "c": 1.0,
+          "pdms": 0.8214285714285714
+        },
+        "details": {
+          "0.0": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 1.0,
+            "c": 1.0,
+            "pdms": 1.0
+          },
+          "0.5": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 1.0,
+            "c": 1.0,
+            "pdms": 1.0
+          },
+          "1.0": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 1.0,
+            "c": 1.0,
+            "pdms": 1.0
+          },
+          "1.5": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 1.0,
+            "pdms": 0.2857142857142857
+          }
+        },
+        "source_sha256": "f405d96bb70ced9f1abe72cd52cbe5a169a1865db004b369f238e8558adcc3ac",
+        "math": "unmodified pinned ScoreCalculator; unused optional imports omitted"
+      },
+      "perception_frames": 0
+    },
+    {
+      "path": "extension/driving_bev_pre_gpu_20261206/formal_1796569808389184097/26",
+      "model": "ltf",
+      "variant": {
+        "controller": "v2",
+        "traffic_version": "idm_v2",
+        "probe": "none",
+        "fixture": {},
+        "source_sha256": {
+          "driving_lab/build.py": "93e6a385d660138c943811529883c867638a14404c6ed99762f9c2b42368a974",
+          "driving_lab/common.py": "4f848b96e4f29fb6741897a973b0affd68946aa50b333e45bb0845e99053515f",
+          "driving_lab/controller.py": "e6d20dbece4636730cb467bba496c0067694ff95c72325d6f4abf9c4b4a5626a",
+          "driving_lab/dynamics.py": "44d4f961ee3f22697c9b64779b4d0890598bae49b7a8ae84c25fc6d98ca83f9c",
+          "driving_lab/evidence.py": "2b3155556daf27e4f08261216e749245946f4f861dd229f40fa7a04a3165d17d",
+          "driving_lab/fixed_inputs.py": "be066a2d8e00a098e04a5882ab92c2c5521072c0f0ed5cd87b6ff7ac910b2232",
+          "driving_lab/live.py": "5004f38b7e78c8e1e231b7c1b75a67ff1b805335538a765af57ee9404556d325",
+          "driving_lab/perception.py": "8caa8a5af4554f0498aa4bb5a6bad25de18224dcd5a1ea2694207bf4b6a89d5d",
+          "driving_lab/replay.py": "49fa3c68ba70938f6a67711f35ad3510a75d52698061a91d3a57e2b6035f0bc3",
+          "driving_lab/scenarios.py": "05a9c65767d816aa4db0a883ba5861c39c2ce2f433bcbc866f70008930c5bfb3",
+          "driving_lab/scene_probes.py": "2937d3edb4b5ce828250117adb28d833bb1edf45f0cfdfdcc1ce9ff2dc7a6899",
+          "driving_lab/static_stops.py": "be1fe1ae82dd78b89eb6ea7762fe3e703373e58681f50470f2426939f25f7d88",
+          "driving_lab/traffic.py": "425a0f598a5c383bc9a43f94f197326b724949ab0a0517b51ce6623b94f41fd7",
+          "driving_lab/__init__.py": "5b67902f9218f69952d36a53b27cb05ebdb4dd47dc1f36529e23610b44eeed07"
+        },
+        "perception": "actual neural box API through forward tap",
+        "reconstruction_changes": 0,
+        "control_source": "model_plan_controller"
+      },
+      "case": "native",
+      "traffic": "reactive",
+      "duration_s": 5.999999999999987,
+      "policy_forwards": 16,
+      "end_reason": "horizon",
+      "physical_contacts": [],
+      "official_score": {
+        "mean_score": 1.0,
+        "route_completion": 0.31666666666666665,
+        "hdscore": 0.31666666666666665,
+        "components": {
+          "nc": 1.0,
+          "dac": 1.0,
+          "ttc": 1.0,
+          "c": 1.0,
+          "pdms": 1.0
+        },
+        "details": {
+          "0.0": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 1.0,
+            "c": 1.0,
+            "pdms": 1.0
+          },
+          "0.5": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 1.0,
+            "c": 1.0,
+            "pdms": 1.0
+          },
+          "1.0": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 1.0,
+            "c": 1.0,
+            "pdms": 1.0
+          },
+          "1.5": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 1.0,
+            "c": 1.0,
+            "pdms": 1.0
+          },
+          "2.0": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 1.0,
+            "c": 1.0,
+            "pdms": 1.0
+          },
+          "2.5": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 1.0,
+            "c": 1.0,
+            "pdms": 1.0
+          },
+          "3.0": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 1.0,
+            "c": 1.0,
+            "pdms": 1.0
+          },
+          "3.5": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 1.0,
+            "c": 1.0,
+            "pdms": 1.0
+          },
+          "4.0": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 1.0,
+            "c": 1.0,
+            "pdms": 1.0
+          },
+          "4.5": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 1.0,
+            "c": 1.0,
+            "pdms": 1.0
+          },
+          "5.0": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 1.0,
+            "c": 1.0,
+            "pdms": 1.0
+          },
+          "5.5": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 1.0,
+            "c": 1.0,
+            "pdms": 1.0
+          }
+        },
+        "source_sha256": "f405d96bb70ced9f1abe72cd52cbe5a169a1865db004b369f238e8558adcc3ac",
+        "math": "unmodified pinned ScoreCalculator; unused optional imports omitted"
+      },
+      "perception_frames": 0
+    },
+    {
+      "path": "extension/driving_bev_pre_gpu_20261206/formal_1796569808389184097/27",
+      "model": "ltf",
+      "variant": {
+        "controller": "v2",
+        "traffic_version": "idm_v2",
+        "probe": "none",
+        "fixture": {},
+        "source_sha256": {
+          "driving_lab/build.py": "93e6a385d660138c943811529883c867638a14404c6ed99762f9c2b42368a974",
+          "driving_lab/common.py": "4f848b96e4f29fb6741897a973b0affd68946aa50b333e45bb0845e99053515f",
+          "driving_lab/controller.py": "e6d20dbece4636730cb467bba496c0067694ff95c72325d6f4abf9c4b4a5626a",
+          "driving_lab/dynamics.py": "44d4f961ee3f22697c9b64779b4d0890598bae49b7a8ae84c25fc6d98ca83f9c",
+          "driving_lab/evidence.py": "2b3155556daf27e4f08261216e749245946f4f861dd229f40fa7a04a3165d17d",
+          "driving_lab/fixed_inputs.py": "be066a2d8e00a098e04a5882ab92c2c5521072c0f0ed5cd87b6ff7ac910b2232",
+          "driving_lab/live.py": "5004f38b7e78c8e1e231b7c1b75a67ff1b805335538a765af57ee9404556d325",
+          "driving_lab/perception.py": "8caa8a5af4554f0498aa4bb5a6bad25de18224dcd5a1ea2694207bf4b6a89d5d",
+          "driving_lab/replay.py": "49fa3c68ba70938f6a67711f35ad3510a75d52698061a91d3a57e2b6035f0bc3",
+          "driving_lab/scenarios.py": "05a9c65767d816aa4db0a883ba5861c39c2ce2f433bcbc866f70008930c5bfb3",
+          "driving_lab/scene_probes.py": "2937d3edb4b5ce828250117adb28d833bb1edf45f0cfdfdcc1ce9ff2dc7a6899",
+          "driving_lab/static_stops.py": "be1fe1ae82dd78b89eb6ea7762fe3e703373e58681f50470f2426939f25f7d88",
+          "driving_lab/traffic.py": "425a0f598a5c383bc9a43f94f197326b724949ab0a0517b51ce6623b94f41fd7",
+          "driving_lab/__init__.py": "5b67902f9218f69952d36a53b27cb05ebdb4dd47dc1f36529e23610b44eeed07"
+        },
+        "perception": "actual neural box API through forward tap",
+        "reconstruction_changes": 0,
+        "control_source": "model_plan_controller"
+      },
+      "case": "pulse",
+      "traffic": "reactive",
+      "duration_s": 5.999999999999987,
+      "policy_forwards": 16,
+      "end_reason": "horizon",
+      "physical_contacts": [],
+      "official_score": {
+        "mean_score": 0.7619047619047619,
+        "route_completion": 0.3,
+        "hdscore": 0.22857142857142854,
+        "components": {
+          "nc": 1.0,
+          "dac": 1.0,
+          "ttc": 0.6666666666666666,
+          "c": 1.0,
+          "pdms": 0.7619047619047619
+        },
+        "details": {
+          "0.0": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 1.0,
+            "c": 1.0,
+            "pdms": 1.0
+          },
+          "0.5": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 1.0,
+            "c": 1.0,
+            "pdms": 1.0
+          },
+          "1.0": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 1.0,
+            "c": 1.0,
+            "pdms": 1.0
+          },
+          "1.5": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 1.0,
+            "c": 1.0,
+            "pdms": 1.0
+          },
+          "2.0": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 1.0,
+            "c": 1.0,
+            "pdms": 1.0
+          },
+          "2.5": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 1.0,
+            "c": 1.0,
+            "pdms": 1.0
+          },
+          "3.0": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 1.0,
+            "c": 1.0,
+            "pdms": 1.0
+          },
+          "3.5": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 1.0,
+            "pdms": 0.2857142857142857
+          },
+          "4.0": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 1.0,
+            "pdms": 0.2857142857142857
+          },
+          "4.5": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 1.0,
+            "pdms": 0.2857142857142857
+          },
+          "5.0": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 1.0,
+            "pdms": 0.2857142857142857
+          },
+          "5.5": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 1.0,
+            "c": 1.0,
+            "pdms": 1.0
+          }
+        },
+        "source_sha256": "f405d96bb70ced9f1abe72cd52cbe5a169a1865db004b369f238e8558adcc3ac",
+        "math": "unmodified pinned ScoreCalculator; unused optional imports omitted"
+      },
+      "perception_frames": 0
+    },
+    {
+      "path": "extension/driving_bev_pre_gpu_20261206/formal_1796569808389184097/28",
+      "model": "vad",
+      "variant": {
+        "controller": "v1",
+        "traffic_version": "idm_v2",
+        "probe": "none",
+        "fixture": {},
+        "source_sha256": {
+          "driving_lab/build.py": "93e6a385d660138c943811529883c867638a14404c6ed99762f9c2b42368a974",
+          "driving_lab/common.py": "4f848b96e4f29fb6741897a973b0affd68946aa50b333e45bb0845e99053515f",
+          "driving_lab/controller.py": "e6d20dbece4636730cb467bba496c0067694ff95c72325d6f4abf9c4b4a5626a",
+          "driving_lab/dynamics.py": "44d4f961ee3f22697c9b64779b4d0890598bae49b7a8ae84c25fc6d98ca83f9c",
+          "driving_lab/evidence.py": "2b3155556daf27e4f08261216e749245946f4f861dd229f40fa7a04a3165d17d",
+          "driving_lab/fixed_inputs.py": "be066a2d8e00a098e04a5882ab92c2c5521072c0f0ed5cd87b6ff7ac910b2232",
+          "driving_lab/live.py": "5004f38b7e78c8e1e231b7c1b75a67ff1b805335538a765af57ee9404556d325",
+          "driving_lab/perception.py": "8caa8a5af4554f0498aa4bb5a6bad25de18224dcd5a1ea2694207bf4b6a89d5d",
+          "driving_lab/replay.py": "49fa3c68ba70938f6a67711f35ad3510a75d52698061a91d3a57e2b6035f0bc3",
+          "driving_lab/scenarios.py": "05a9c65767d816aa4db0a883ba5861c39c2ce2f433bcbc866f70008930c5bfb3",
+          "driving_lab/scene_probes.py": "2937d3edb4b5ce828250117adb28d833bb1edf45f0cfdfdcc1ce9ff2dc7a6899",
+          "driving_lab/static_stops.py": "be1fe1ae82dd78b89eb6ea7762fe3e703373e58681f50470f2426939f25f7d88",
+          "driving_lab/traffic.py": "425a0f598a5c383bc9a43f94f197326b724949ab0a0517b51ce6623b94f41fd7",
+          "driving_lab/__init__.py": "5b67902f9218f69952d36a53b27cb05ebdb4dd47dc1f36529e23610b44eeed07"
+        },
+        "perception": "actual neural box API through forward tap",
+        "reconstruction_changes": 0,
+        "control_source": "model_plan_controller"
+      },
+      "case": "native",
+      "traffic": "reactive",
+      "duration_s": 5.249999999999989,
+      "policy_forwards": 15,
+      "end_reason": "physical_collision",
+      "physical_contacts": [
+        {
+          "static_occupied_voxels": 0,
+          "static_collision": false,
+          "dynamic_contacts": [
+            "YvA59bBZRRmPjWGrqz0zGg"
+          ],
+          "collision": true,
+          "time_s": 8.645833333333323
+        }
+      ],
+      "official_score": {
+        "mean_score": 0.3896103896103896,
+        "route_completion": 0.5833333333333334,
+        "hdscore": 0.22727272727272727,
+        "components": {
+          "nc": 0.45454545454545453,
+          "dac": 1.0,
+          "ttc": 0.36363636363636365,
+          "c": 1.0,
+          "pdms": 0.3896103896103896
+        },
+        "details": {
+          "0.0": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 1.0,
+            "c": 1.0,
+            "pdms": 1.0
+          },
+          "0.5": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 1.0,
+            "c": 1.0,
+            "pdms": 1.0
+          },
+          "1.0": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 1.0,
+            "c": 1.0,
+            "pdms": 1.0
+          },
+          "1.5": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 1.0,
+            "c": 1.0,
+            "pdms": 1.0
+          },
+          "2.0": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 1.0,
+            "pdms": 0.2857142857142857
+          },
+          "2.5": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 1.0,
+            "pdms": 0.0
+          },
+          "3.0": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 1.0,
+            "pdms": 0.0
+          },
+          "3.5": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 1.0,
+            "pdms": 0.0
+          },
+          "4.0": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 1.0,
+            "pdms": 0.0
+          },
+          "4.5": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 1.0,
+            "pdms": 0.0
+          },
+          "5.0": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 1.0,
+            "pdms": 0.0
+          }
+        },
+        "source_sha256": "f405d96bb70ced9f1abe72cd52cbe5a169a1865db004b369f238e8558adcc3ac",
+        "math": "unmodified pinned ScoreCalculator; unused optional imports omitted"
+      },
+      "perception_frames": 11
+    },
+    {
+      "path": "extension/driving_bev_pre_gpu_20261206/formal_1796569808389184097/29",
+      "model": "vad",
+      "variant": {
+        "controller": "v1",
+        "traffic_version": "idm_v2",
+        "probe": "none",
+        "fixture": {},
+        "source_sha256": {
+          "driving_lab/build.py": "93e6a385d660138c943811529883c867638a14404c6ed99762f9c2b42368a974",
+          "driving_lab/common.py": "4f848b96e4f29fb6741897a973b0affd68946aa50b333e45bb0845e99053515f",
+          "driving_lab/controller.py": "e6d20dbece4636730cb467bba496c0067694ff95c72325d6f4abf9c4b4a5626a",
+          "driving_lab/dynamics.py": "44d4f961ee3f22697c9b64779b4d0890598bae49b7a8ae84c25fc6d98ca83f9c",
+          "driving_lab/evidence.py": "2b3155556daf27e4f08261216e749245946f4f861dd229f40fa7a04a3165d17d",
+          "driving_lab/fixed_inputs.py": "be066a2d8e00a098e04a5882ab92c2c5521072c0f0ed5cd87b6ff7ac910b2232",
+          "driving_lab/live.py": "5004f38b7e78c8e1e231b7c1b75a67ff1b805335538a765af57ee9404556d325",
+          "driving_lab/perception.py": "8caa8a5af4554f0498aa4bb5a6bad25de18224dcd5a1ea2694207bf4b6a89d5d",
+          "driving_lab/replay.py": "49fa3c68ba70938f6a67711f35ad3510a75d52698061a91d3a57e2b6035f0bc3",
+          "driving_lab/scenarios.py": "05a9c65767d816aa4db0a883ba5861c39c2ce2f433bcbc866f70008930c5bfb3",
+          "driving_lab/scene_probes.py": "2937d3edb4b5ce828250117adb28d833bb1edf45f0cfdfdcc1ce9ff2dc7a6899",
+          "driving_lab/static_stops.py": "be1fe1ae82dd78b89eb6ea7762fe3e703373e58681f50470f2426939f25f7d88",
+          "driving_lab/traffic.py": "425a0f598a5c383bc9a43f94f197326b724949ab0a0517b51ce6623b94f41fd7",
+          "driving_lab/__init__.py": "5b67902f9218f69952d36a53b27cb05ebdb4dd47dc1f36529e23610b44eeed07"
+        },
+        "perception": "actual neural box API through forward tap",
+        "reconstruction_changes": 0,
+        "control_source": "model_plan_controller"
+      },
+      "case": "pulse",
+      "traffic": "reactive",
+      "duration_s": 4.699999999999991,
+      "policy_forwards": 14,
+      "end_reason": "physical_collision",
+      "physical_contacts": [
+        {
+          "static_occupied_voxels": 1,
+          "static_collision": true,
+          "dynamic_contacts": [],
+          "collision": true,
+          "time_s": 8.057692307692298
+        }
+      ],
+      "official_score": {
+        "mean_score": 0.9285714285714286,
+        "route_completion": 0.5166666666666667,
+        "hdscore": 0.47976190476190483,
+        "components": {
+          "nc": 1.0,
+          "dac": 1.0,
+          "ttc": 0.9,
+          "c": 1.0,
+          "pdms": 0.9285714285714286
+        },
+        "details": {
+          "0.0": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 1.0,
+            "c": 1.0,
+            "pdms": 1.0
+          },
+          "0.5": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 1.0,
+            "c": 1.0,
+            "pdms": 1.0
+          },
+          "1.0": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 1.0,
+            "c": 1.0,
+            "pdms": 1.0
+          },
+          "1.5": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 1.0,
+            "c": 1.0,
+            "pdms": 1.0
+          },
+          "2.0": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 1.0,
+            "c": 1.0,
+            "pdms": 1.0
+          },
+          "2.5": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 1.0,
+            "c": 1.0,
+            "pdms": 1.0
+          },
+          "3.0": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 1.0,
+            "c": 1.0,
+            "pdms": 1.0
+          },
+          "3.5": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 1.0,
+            "c": 1.0,
+            "pdms": 1.0
+          },
+          "4.0": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 1.0,
+            "c": 1.0,
+            "pdms": 1.0
+          },
+          "4.5": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 1.0,
+            "pdms": 0.2857142857142857
+          }
+        },
+        "source_sha256": "f405d96bb70ced9f1abe72cd52cbe5a169a1865db004b369f238e8558adcc3ac",
+        "math": "unmodified pinned ScoreCalculator; unused optional imports omitted"
+      },
+      "perception_frames": 10
+    },
+    {
+      "path": "extension/driving_bev_pre_gpu_20261206/formal_1796569808389184097/3",
+      "model": "uniad",
+      "variant": {
+        "controller": "v1",
+        "traffic_version": "replay",
+        "probe": "none",
+        "fixture": {},
+        "source_sha256": {
+          "driving_lab/build.py": "93e6a385d660138c943811529883c867638a14404c6ed99762f9c2b42368a974",
+          "driving_lab/common.py": "4f848b96e4f29fb6741897a973b0affd68946aa50b333e45bb0845e99053515f",
+          "driving_lab/controller.py": "e6d20dbece4636730cb467bba496c0067694ff95c72325d6f4abf9c4b4a5626a",
+          "driving_lab/dynamics.py": "44d4f961ee3f22697c9b64779b4d0890598bae49b7a8ae84c25fc6d98ca83f9c",
+          "driving_lab/evidence.py": "2b3155556daf27e4f08261216e749245946f4f861dd229f40fa7a04a3165d17d",
+          "driving_lab/fixed_inputs.py": "be066a2d8e00a098e04a5882ab92c2c5521072c0f0ed5cd87b6ff7ac910b2232",
+          "driving_lab/live.py": "5004f38b7e78c8e1e231b7c1b75a67ff1b805335538a765af57ee9404556d325",
+          "driving_lab/perception.py": "8caa8a5af4554f0498aa4bb5a6bad25de18224dcd5a1ea2694207bf4b6a89d5d",
+          "driving_lab/replay.py": "49fa3c68ba70938f6a67711f35ad3510a75d52698061a91d3a57e2b6035f0bc3",
+          "driving_lab/scenarios.py": "05a9c65767d816aa4db0a883ba5861c39c2ce2f433bcbc866f70008930c5bfb3",
+          "driving_lab/scene_probes.py": "2937d3edb4b5ce828250117adb28d833bb1edf45f0cfdfdcc1ce9ff2dc7a6899",
+          "driving_lab/static_stops.py": "be1fe1ae82dd78b89eb6ea7762fe3e703373e58681f50470f2426939f25f7d88",
+          "driving_lab/traffic.py": "425a0f598a5c383bc9a43f94f197326b724949ab0a0517b51ce6623b94f41fd7",
+          "driving_lab/__init__.py": "5b67902f9218f69952d36a53b27cb05ebdb4dd47dc1f36529e23610b44eeed07"
+        },
+        "perception": "actual neural box API through forward tap",
+        "reconstruction_changes": 0,
+        "control_source": "model_plan_controller"
+      },
+      "case": "pulse",
+      "traffic": "replay",
+      "duration_s": 5.999999999999987,
+      "policy_forwards": 16,
+      "end_reason": "horizon",
+      "physical_contacts": [],
+      "official_score": {
+        "mean_score": 0.0,
+        "route_completion": 0.4,
+        "hdscore": 0.0,
+        "components": {
+          "nc": 0.6666666666666666,
+          "dac": 1.0,
+          "ttc": 0.0,
+          "c": 0.0,
+          "pdms": 0.0
+        },
+        "details": {
+          "0.0": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "0.5": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "1.0": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "1.5": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "2.0": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "2.5": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "3.0": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "3.5": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "4.0": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "4.5": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "5.0": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "5.5": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          }
+        },
+        "source_sha256": "f405d96bb70ced9f1abe72cd52cbe5a169a1865db004b369f238e8558adcc3ac",
+        "math": "unmodified pinned ScoreCalculator; unused optional imports omitted"
+      },
+      "perception_frames": 12
+    },
+    {
+      "path": "extension/driving_bev_pre_gpu_20261206/formal_1796569808389184097/30",
+      "model": "vad",
+      "variant": {
+        "controller": "v2",
+        "traffic_version": "idm_v2",
+        "probe": "none",
+        "fixture": {},
+        "source_sha256": {
+          "driving_lab/build.py": "93e6a385d660138c943811529883c867638a14404c6ed99762f9c2b42368a974",
+          "driving_lab/common.py": "4f848b96e4f29fb6741897a973b0affd68946aa50b333e45bb0845e99053515f",
+          "driving_lab/controller.py": "e6d20dbece4636730cb467bba496c0067694ff95c72325d6f4abf9c4b4a5626a",
+          "driving_lab/dynamics.py": "44d4f961ee3f22697c9b64779b4d0890598bae49b7a8ae84c25fc6d98ca83f9c",
+          "driving_lab/evidence.py": "2b3155556daf27e4f08261216e749245946f4f861dd229f40fa7a04a3165d17d",
+          "driving_lab/fixed_inputs.py": "be066a2d8e00a098e04a5882ab92c2c5521072c0f0ed5cd87b6ff7ac910b2232",
+          "driving_lab/live.py": "5004f38b7e78c8e1e231b7c1b75a67ff1b805335538a765af57ee9404556d325",
+          "driving_lab/perception.py": "8caa8a5af4554f0498aa4bb5a6bad25de18224dcd5a1ea2694207bf4b6a89d5d",
+          "driving_lab/replay.py": "49fa3c68ba70938f6a67711f35ad3510a75d52698061a91d3a57e2b6035f0bc3",
+          "driving_lab/scenarios.py": "05a9c65767d816aa4db0a883ba5861c39c2ce2f433bcbc866f70008930c5bfb3",
+          "driving_lab/scene_probes.py": "2937d3edb4b5ce828250117adb28d833bb1edf45f0cfdfdcc1ce9ff2dc7a6899",
+          "driving_lab/static_stops.py": "be1fe1ae82dd78b89eb6ea7762fe3e703373e58681f50470f2426939f25f7d88",
+          "driving_lab/traffic.py": "425a0f598a5c383bc9a43f94f197326b724949ab0a0517b51ce6623b94f41fd7",
+          "driving_lab/__init__.py": "5b67902f9218f69952d36a53b27cb05ebdb4dd47dc1f36529e23610b44eeed07"
+        },
+        "perception": "actual neural box API through forward tap",
+        "reconstruction_changes": 0,
+        "control_source": "model_plan_controller"
+      },
+      "case": "native",
+      "traffic": "reactive",
+      "duration_s": 5.449999999999989,
+      "policy_forwards": 15,
+      "end_reason": "physical_collision",
+      "physical_contacts": [
+        {
+          "static_occupied_voxels": 0,
+          "static_collision": false,
+          "dynamic_contacts": [
+            "YvA59bBZRRmPjWGrqz0zGg"
+          ],
+          "collision": true,
+          "time_s": 8.837499999999988
+        }
+      ],
+      "official_score": {
+        "mean_score": 0.3896103896103896,
+        "route_completion": 0.6,
+        "hdscore": 0.23376623376623373,
+        "components": {
+          "nc": 0.45454545454545453,
+          "dac": 1.0,
+          "ttc": 0.36363636363636365,
+          "c": 1.0,
+          "pdms": 0.3896103896103896
+        },
+        "details": {
+          "0.0": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 1.0,
+            "c": 1.0,
+            "pdms": 1.0
+          },
+          "0.5": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 1.0,
+            "c": 1.0,
+            "pdms": 1.0
+          },
+          "1.0": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 1.0,
+            "c": 1.0,
+            "pdms": 1.0
+          },
+          "1.5": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 1.0,
+            "c": 1.0,
+            "pdms": 1.0
+          },
+          "2.0": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 1.0,
+            "pdms": 0.2857142857142857
+          },
+          "2.5": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 1.0,
+            "pdms": 0.0
+          },
+          "3.0": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 1.0,
+            "pdms": 0.0
+          },
+          "3.5": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 1.0,
+            "pdms": 0.0
+          },
+          "4.0": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 1.0,
+            "pdms": 0.0
+          },
+          "4.5": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 1.0,
+            "pdms": 0.0
+          },
+          "5.0": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 1.0,
+            "pdms": 0.0
+          }
+        },
+        "source_sha256": "f405d96bb70ced9f1abe72cd52cbe5a169a1865db004b369f238e8558adcc3ac",
+        "math": "unmodified pinned ScoreCalculator; unused optional imports omitted"
+      },
+      "perception_frames": 11
+    },
+    {
+      "path": "extension/driving_bev_pre_gpu_20261206/formal_1796569808389184097/31",
+      "model": "vad",
+      "variant": {
+        "controller": "v2",
+        "traffic_version": "idm_v2",
+        "probe": "none",
+        "fixture": {},
+        "source_sha256": {
+          "driving_lab/build.py": "93e6a385d660138c943811529883c867638a14404c6ed99762f9c2b42368a974",
+          "driving_lab/common.py": "4f848b96e4f29fb6741897a973b0affd68946aa50b333e45bb0845e99053515f",
+          "driving_lab/controller.py": "e6d20dbece4636730cb467bba496c0067694ff95c72325d6f4abf9c4b4a5626a",
+          "driving_lab/dynamics.py": "44d4f961ee3f22697c9b64779b4d0890598bae49b7a8ae84c25fc6d98ca83f9c",
+          "driving_lab/evidence.py": "2b3155556daf27e4f08261216e749245946f4f861dd229f40fa7a04a3165d17d",
+          "driving_lab/fixed_inputs.py": "be066a2d8e00a098e04a5882ab92c2c5521072c0f0ed5cd87b6ff7ac910b2232",
+          "driving_lab/live.py": "5004f38b7e78c8e1e231b7c1b75a67ff1b805335538a765af57ee9404556d325",
+          "driving_lab/perception.py": "8caa8a5af4554f0498aa4bb5a6bad25de18224dcd5a1ea2694207bf4b6a89d5d",
+          "driving_lab/replay.py": "49fa3c68ba70938f6a67711f35ad3510a75d52698061a91d3a57e2b6035f0bc3",
+          "driving_lab/scenarios.py": "05a9c65767d816aa4db0a883ba5861c39c2ce2f433bcbc866f70008930c5bfb3",
+          "driving_lab/scene_probes.py": "2937d3edb4b5ce828250117adb28d833bb1edf45f0cfdfdcc1ce9ff2dc7a6899",
+          "driving_lab/static_stops.py": "be1fe1ae82dd78b89eb6ea7762fe3e703373e58681f50470f2426939f25f7d88",
+          "driving_lab/traffic.py": "425a0f598a5c383bc9a43f94f197326b724949ab0a0517b51ce6623b94f41fd7",
+          "driving_lab/__init__.py": "5b67902f9218f69952d36a53b27cb05ebdb4dd47dc1f36529e23610b44eeed07"
+        },
+        "perception": "actual neural box API through forward tap",
+        "reconstruction_changes": 0,
+        "control_source": "model_plan_controller"
+      },
+      "case": "pulse",
+      "traffic": "reactive",
+      "duration_s": 4.849999999999991,
+      "policy_forwards": 14,
+      "end_reason": "physical_collision",
+      "physical_contacts": [
+        {
+          "static_occupied_voxels": 1,
+          "static_collision": true,
+          "dynamic_contacts": [],
+          "collision": true,
+          "time_s": 8.207692307692298
+        }
+      ],
+      "official_score": {
+        "mean_score": 1.0,
+        "route_completion": 0.5166666666666667,
+        "hdscore": 0.5166666666666667,
+        "components": {
+          "nc": 1.0,
+          "dac": 1.0,
+          "ttc": 1.0,
+          "c": 1.0,
+          "pdms": 1.0
+        },
+        "details": {
+          "0.0": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 1.0,
+            "c": 1.0,
+            "pdms": 1.0
+          },
+          "0.5": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 1.0,
+            "c": 1.0,
+            "pdms": 1.0
+          },
+          "1.0": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 1.0,
+            "c": 1.0,
+            "pdms": 1.0
+          },
+          "1.5": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 1.0,
+            "c": 1.0,
+            "pdms": 1.0
+          },
+          "2.0": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 1.0,
+            "c": 1.0,
+            "pdms": 1.0
+          },
+          "2.5": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 1.0,
+            "c": 1.0,
+            "pdms": 1.0
+          },
+          "3.0": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 1.0,
+            "c": 1.0,
+            "pdms": 1.0
+          },
+          "3.5": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 1.0,
+            "c": 1.0,
+            "pdms": 1.0
+          },
+          "4.0": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 1.0,
+            "c": 1.0,
+            "pdms": 1.0
+          },
+          "4.5": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 1.0,
+            "c": 1.0,
+            "pdms": 1.0
+          }
+        },
+        "source_sha256": "f405d96bb70ced9f1abe72cd52cbe5a169a1865db004b369f238e8558adcc3ac",
+        "math": "unmodified pinned ScoreCalculator; unused optional imports omitted"
+      },
+      "perception_frames": 10
+    },
+    {
+      "path": "extension/driving_bev_pre_gpu_20261206/formal_1796569808389184097/32",
+      "model": "uniad",
+      "variant": {
+        "controller": "v1",
+        "traffic_version": "idm_v2",
+        "probe": "follow_cruise",
+        "fixture": {
+          "track_id": "NTjq-OhZ_97OMJ4xwJAxXg",
+          "pose_world": [
+            [
+              0.9999247093212159,
+              -0.012270928607151847,
+              0.0,
+              2252.012496636289
+            ],
+            [
+              0.012270928607151847,
+              0.9999247093212159,
+              0.0,
+              1366.2964207538025
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              -19.43162885402049
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "speed_mps": 8.368102582165436,
+          "source": "existing A9 asset moved behind ego",
+          "offset_m": 25.0,
+          "world_delta": [
+            -63.7476311010937,
+            -0.45355495742205676,
+            0.0
+          ]
+        },
+        "source_sha256": {
+          "driving_lab/build.py": "93e6a385d660138c943811529883c867638a14404c6ed99762f9c2b42368a974",
+          "driving_lab/common.py": "4f848b96e4f29fb6741897a973b0affd68946aa50b333e45bb0845e99053515f",
+          "driving_lab/controller.py": "e6d20dbece4636730cb467bba496c0067694ff95c72325d6f4abf9c4b4a5626a",
+          "driving_lab/dynamics.py": "44d4f961ee3f22697c9b64779b4d0890598bae49b7a8ae84c25fc6d98ca83f9c",
+          "driving_lab/evidence.py": "2b3155556daf27e4f08261216e749245946f4f861dd229f40fa7a04a3165d17d",
+          "driving_lab/fixed_inputs.py": "be066a2d8e00a098e04a5882ab92c2c5521072c0f0ed5cd87b6ff7ac910b2232",
+          "driving_lab/live.py": "5004f38b7e78c8e1e231b7c1b75a67ff1b805335538a765af57ee9404556d325",
+          "driving_lab/perception.py": "8caa8a5af4554f0498aa4bb5a6bad25de18224dcd5a1ea2694207bf4b6a89d5d",
+          "driving_lab/replay.py": "49fa3c68ba70938f6a67711f35ad3510a75d52698061a91d3a57e2b6035f0bc3",
+          "driving_lab/scenarios.py": "05a9c65767d816aa4db0a883ba5861c39c2ce2f433bcbc866f70008930c5bfb3",
+          "driving_lab/scene_probes.py": "2937d3edb4b5ce828250117adb28d833bb1edf45f0cfdfdcc1ce9ff2dc7a6899",
+          "driving_lab/static_stops.py": "be1fe1ae82dd78b89eb6ea7762fe3e703373e58681f50470f2426939f25f7d88",
+          "driving_lab/traffic.py": "425a0f598a5c383bc9a43f94f197326b724949ab0a0517b51ce6623b94f41fd7",
+          "driving_lab/__init__.py": "5b67902f9218f69952d36a53b27cb05ebdb4dd47dc1f36529e23610b44eeed07"
+        },
+        "perception": "actual neural box API through forward tap",
+        "reconstruction_changes": 0,
+        "control_source": "scripted_action_probe"
+      },
+      "case": "native",
+      "traffic": "reactive",
+      "duration_s": 4.99999999999999,
+      "policy_forwards": 14,
+      "end_reason": "route_deviation_over_10m",
+      "physical_contacts": [],
+      "official_score": {
+        "mean_score": 0.35714285714285715,
+        "route_completion": 1.0,
+        "hdscore": 0.35714285714285715,
+        "components": {
+          "nc": 1.0,
+          "dac": 0.8,
+          "ttc": 0.5,
+          "c": 0.0,
+          "pdms": 0.35714285714285715
+        },
+        "details": {
+          "0.0": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 1.0,
+            "c": 0.0,
+            "pdms": 0.7142857142857143
+          },
+          "0.5": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 1.0,
+            "c": 0.0,
+            "pdms": 0.7142857142857143
+          },
+          "1.0": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 1.0,
+            "c": 0.0,
+            "pdms": 0.7142857142857143
+          },
+          "1.5": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "2.0": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 1.0,
+            "c": 0.0,
+            "pdms": 0.7142857142857143
+          },
+          "2.5": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 1.0,
+            "c": 0.0,
+            "pdms": 0.7142857142857143
+          },
+          "3.0": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "3.5": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "4.0": {
+            "nc": 1.0,
+            "dac": 0.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "4.5": {
+            "nc": 1.0,
+            "dac": 0.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          }
+        },
+        "source_sha256": "f405d96bb70ced9f1abe72cd52cbe5a169a1865db004b369f238e8558adcc3ac",
+        "math": "unmodified pinned ScoreCalculator; unused optional imports omitted"
+      },
+      "perception_frames": 10
+    },
+    {
+      "path": "extension/driving_bev_pre_gpu_20261206/formal_1796569808389184097/33",
+      "model": "uniad",
+      "variant": {
+        "controller": "v1",
+        "traffic_version": "idm_v2",
+        "probe": "follow_brake",
+        "fixture": {
+          "track_id": "NTjq-OhZ_97OMJ4xwJAxXg",
+          "pose_world": [
+            [
+              0.9999247093212159,
+              -0.012270928607151847,
+              0.0,
+              2252.012496636289
+            ],
+            [
+              0.012270928607151847,
+              0.9999247093212159,
+              0.0,
+              1366.2964207538025
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              -19.43162885402049
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "speed_mps": 8.368102582165436,
+          "source": "existing A9 asset moved behind ego",
+          "offset_m": 25.0,
+          "world_delta": [
+            -63.7476311010937,
+            -0.45355495742205676,
+            0.0
+          ]
+        },
+        "source_sha256": {
+          "driving_lab/build.py": "93e6a385d660138c943811529883c867638a14404c6ed99762f9c2b42368a974",
+          "driving_lab/common.py": "4f848b96e4f29fb6741897a973b0affd68946aa50b333e45bb0845e99053515f",
+          "driving_lab/controller.py": "e6d20dbece4636730cb467bba496c0067694ff95c72325d6f4abf9c4b4a5626a",
+          "driving_lab/dynamics.py": "44d4f961ee3f22697c9b64779b4d0890598bae49b7a8ae84c25fc6d98ca83f9c",
+          "driving_lab/evidence.py": "2b3155556daf27e4f08261216e749245946f4f861dd229f40fa7a04a3165d17d",
+          "driving_lab/fixed_inputs.py": "be066a2d8e00a098e04a5882ab92c2c5521072c0f0ed5cd87b6ff7ac910b2232",
+          "driving_lab/live.py": "5004f38b7e78c8e1e231b7c1b75a67ff1b805335538a765af57ee9404556d325",
+          "driving_lab/perception.py": "8caa8a5af4554f0498aa4bb5a6bad25de18224dcd5a1ea2694207bf4b6a89d5d",
+          "driving_lab/replay.py": "49fa3c68ba70938f6a67711f35ad3510a75d52698061a91d3a57e2b6035f0bc3",
+          "driving_lab/scenarios.py": "05a9c65767d816aa4db0a883ba5861c39c2ce2f433bcbc866f70008930c5bfb3",
+          "driving_lab/scene_probes.py": "2937d3edb4b5ce828250117adb28d833bb1edf45f0cfdfdcc1ce9ff2dc7a6899",
+          "driving_lab/static_stops.py": "be1fe1ae82dd78b89eb6ea7762fe3e703373e58681f50470f2426939f25f7d88",
+          "driving_lab/traffic.py": "425a0f598a5c383bc9a43f94f197326b724949ab0a0517b51ce6623b94f41fd7",
+          "driving_lab/__init__.py": "5b67902f9218f69952d36a53b27cb05ebdb4dd47dc1f36529e23610b44eeed07"
+        },
+        "perception": "actual neural box API through forward tap",
+        "reconstruction_changes": 0,
+        "control_source": "scripted_action_probe"
+      },
+      "case": "native",
+      "traffic": "reactive",
+      "duration_s": 5.999999999999987,
+      "policy_forwards": 16,
+      "end_reason": "horizon",
+      "physical_contacts": [],
+      "official_score": {
+        "mean_score": 0.2976190476190476,
+        "route_completion": 0.65,
+        "hdscore": 0.19345238095238096,
+        "components": {
+          "nc": 0.5833333333333334,
+          "dac": 1.0,
+          "ttc": 0.4166666666666667,
+          "c": 0.0,
+          "pdms": 0.2976190476190476
+        },
+        "details": {
+          "0.0": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 1.0,
+            "c": 0.0,
+            "pdms": 0.7142857142857143
+          },
+          "0.5": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 1.0,
+            "c": 0.0,
+            "pdms": 0.7142857142857143
+          },
+          "1.0": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 1.0,
+            "c": 0.0,
+            "pdms": 0.7142857142857143
+          },
+          "1.5": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "2.0": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 1.0,
+            "c": 0.0,
+            "pdms": 0.7142857142857143
+          },
+          "2.5": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 1.0,
+            "c": 0.0,
+            "pdms": 0.7142857142857143
+          },
+          "3.0": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "3.5": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "4.0": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "4.5": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "5.0": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "5.5": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          }
+        },
+        "source_sha256": "f405d96bb70ced9f1abe72cd52cbe5a169a1865db004b369f238e8558adcc3ac",
+        "math": "unmodified pinned ScoreCalculator; unused optional imports omitted"
+      },
+      "perception_frames": 12
+    },
+    {
+      "path": "extension/driving_bev_pre_gpu_20261206/formal_1796569808389184097/34",
+      "model": "ltf",
+      "variant": {
+        "controller": "v1",
+        "traffic_version": "idm_v2",
+        "probe": "follow_cruise",
+        "fixture": {
+          "track_id": "NTjq-OhZ_97OMJ4xwJAxXg",
+          "pose_world": [
+            [
+              0.9999247093212159,
+              -0.012270928607151847,
+              0.0,
+              2252.012496636289
+            ],
+            [
+              0.012270928607151847,
+              0.9999247093212159,
+              0.0,
+              1366.2964207538025
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              -19.43162885402049
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "speed_mps": 8.368102582165436,
+          "source": "existing A9 asset moved behind ego",
+          "offset_m": 25.0,
+          "world_delta": [
+            -63.7476311010937,
+            -0.45355495742205676,
+            0.0
+          ]
+        },
+        "source_sha256": {
+          "driving_lab/build.py": "93e6a385d660138c943811529883c867638a14404c6ed99762f9c2b42368a974",
+          "driving_lab/common.py": "4f848b96e4f29fb6741897a973b0affd68946aa50b333e45bb0845e99053515f",
+          "driving_lab/controller.py": "e6d20dbece4636730cb467bba496c0067694ff95c72325d6f4abf9c4b4a5626a",
+          "driving_lab/dynamics.py": "44d4f961ee3f22697c9b64779b4d0890598bae49b7a8ae84c25fc6d98ca83f9c",
+          "driving_lab/evidence.py": "2b3155556daf27e4f08261216e749245946f4f861dd229f40fa7a04a3165d17d",
+          "driving_lab/fixed_inputs.py": "be066a2d8e00a098e04a5882ab92c2c5521072c0f0ed5cd87b6ff7ac910b2232",
+          "driving_lab/live.py": "5004f38b7e78c8e1e231b7c1b75a67ff1b805335538a765af57ee9404556d325",
+          "driving_lab/perception.py": "8caa8a5af4554f0498aa4bb5a6bad25de18224dcd5a1ea2694207bf4b6a89d5d",
+          "driving_lab/replay.py": "49fa3c68ba70938f6a67711f35ad3510a75d52698061a91d3a57e2b6035f0bc3",
+          "driving_lab/scenarios.py": "05a9c65767d816aa4db0a883ba5861c39c2ce2f433bcbc866f70008930c5bfb3",
+          "driving_lab/scene_probes.py": "2937d3edb4b5ce828250117adb28d833bb1edf45f0cfdfdcc1ce9ff2dc7a6899",
+          "driving_lab/static_stops.py": "be1fe1ae82dd78b89eb6ea7762fe3e703373e58681f50470f2426939f25f7d88",
+          "driving_lab/traffic.py": "425a0f598a5c383bc9a43f94f197326b724949ab0a0517b51ce6623b94f41fd7",
+          "driving_lab/__init__.py": "5b67902f9218f69952d36a53b27cb05ebdb4dd47dc1f36529e23610b44eeed07"
+        },
+        "perception": "actual neural box API through forward tap",
+        "reconstruction_changes": 0,
+        "control_source": "scripted_action_probe"
+      },
+      "case": "native",
+      "traffic": "reactive",
+      "duration_s": 4.99999999999999,
+      "policy_forwards": 14,
+      "end_reason": "route_deviation_over_10m",
+      "physical_contacts": [],
+      "official_score": {
+        "mean_score": 0.5,
+        "route_completion": 1.0,
+        "hdscore": 0.5,
+        "components": {
+          "nc": 1.0,
+          "dac": 0.5,
+          "ttc": 0.9,
+          "c": 1.0,
+          "pdms": 0.5
+        },
+        "details": {
+          "0.0": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 1.0,
+            "c": 1.0,
+            "pdms": 1.0
+          },
+          "0.5": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 1.0,
+            "c": 1.0,
+            "pdms": 1.0
+          },
+          "1.0": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 1.0,
+            "c": 1.0,
+            "pdms": 1.0
+          },
+          "1.5": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 1.0,
+            "c": 1.0,
+            "pdms": 1.0
+          },
+          "2.0": {
+            "nc": 1.0,
+            "dac": 0.0,
+            "ttc": 1.0,
+            "c": 1.0,
+            "pdms": 0.0
+          },
+          "2.5": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 1.0,
+            "c": 1.0,
+            "pdms": 1.0
+          },
+          "3.0": {
+            "nc": 1.0,
+            "dac": 0.0,
+            "ttc": 1.0,
+            "c": 1.0,
+            "pdms": 0.0
+          },
+          "3.5": {
+            "nc": 1.0,
+            "dac": 0.0,
+            "ttc": 1.0,
+            "c": 1.0,
+            "pdms": 0.0
+          },
+          "4.0": {
+            "nc": 1.0,
+            "dac": 0.0,
+            "ttc": 1.0,
+            "c": 1.0,
+            "pdms": 0.0
+          },
+          "4.5": {
+            "nc": 1.0,
+            "dac": 0.0,
+            "ttc": 0.0,
+            "c": 1.0,
+            "pdms": 0.0
+          }
+        },
+        "source_sha256": "f405d96bb70ced9f1abe72cd52cbe5a169a1865db004b369f238e8558adcc3ac",
+        "math": "unmodified pinned ScoreCalculator; unused optional imports omitted"
+      },
+      "perception_frames": 0
+    },
+    {
+      "path": "extension/driving_bev_pre_gpu_20261206/formal_1796569808389184097/35",
+      "model": "ltf",
+      "variant": {
+        "controller": "v1",
+        "traffic_version": "idm_v2",
+        "probe": "follow_brake",
+        "fixture": {
+          "track_id": "NTjq-OhZ_97OMJ4xwJAxXg",
+          "pose_world": [
+            [
+              0.9999247093212159,
+              -0.012270928607151847,
+              0.0,
+              2252.012496636289
+            ],
+            [
+              0.012270928607151847,
+              0.9999247093212159,
+              0.0,
+              1366.2964207538025
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              -19.43162885402049
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "speed_mps": 8.368102582165436,
+          "source": "existing A9 asset moved behind ego",
+          "offset_m": 25.0,
+          "world_delta": [
+            -63.7476311010937,
+            -0.45355495742205676,
+            0.0
+          ]
+        },
+        "source_sha256": {
+          "driving_lab/build.py": "93e6a385d660138c943811529883c867638a14404c6ed99762f9c2b42368a974",
+          "driving_lab/common.py": "4f848b96e4f29fb6741897a973b0affd68946aa50b333e45bb0845e99053515f",
+          "driving_lab/controller.py": "e6d20dbece4636730cb467bba496c0067694ff95c72325d6f4abf9c4b4a5626a",
+          "driving_lab/dynamics.py": "44d4f961ee3f22697c9b64779b4d0890598bae49b7a8ae84c25fc6d98ca83f9c",
+          "driving_lab/evidence.py": "2b3155556daf27e4f08261216e749245946f4f861dd229f40fa7a04a3165d17d",
+          "driving_lab/fixed_inputs.py": "be066a2d8e00a098e04a5882ab92c2c5521072c0f0ed5cd87b6ff7ac910b2232",
+          "driving_lab/live.py": "5004f38b7e78c8e1e231b7c1b75a67ff1b805335538a765af57ee9404556d325",
+          "driving_lab/perception.py": "8caa8a5af4554f0498aa4bb5a6bad25de18224dcd5a1ea2694207bf4b6a89d5d",
+          "driving_lab/replay.py": "49fa3c68ba70938f6a67711f35ad3510a75d52698061a91d3a57e2b6035f0bc3",
+          "driving_lab/scenarios.py": "05a9c65767d816aa4db0a883ba5861c39c2ce2f433bcbc866f70008930c5bfb3",
+          "driving_lab/scene_probes.py": "2937d3edb4b5ce828250117adb28d833bb1edf45f0cfdfdcc1ce9ff2dc7a6899",
+          "driving_lab/static_stops.py": "be1fe1ae82dd78b89eb6ea7762fe3e703373e58681f50470f2426939f25f7d88",
+          "driving_lab/traffic.py": "425a0f598a5c383bc9a43f94f197326b724949ab0a0517b51ce6623b94f41fd7",
+          "driving_lab/__init__.py": "5b67902f9218f69952d36a53b27cb05ebdb4dd47dc1f36529e23610b44eeed07"
+        },
+        "perception": "actual neural box API through forward tap",
+        "reconstruction_changes": 0,
+        "control_source": "scripted_action_probe"
+      },
+      "case": "native",
+      "traffic": "reactive",
+      "duration_s": 5.999999999999987,
+      "policy_forwards": 16,
+      "end_reason": "horizon",
+      "physical_contacts": [],
+      "official_score": {
+        "mean_score": 1.0,
+        "route_completion": 0.65,
+        "hdscore": 0.65,
+        "components": {
+          "nc": 1.0,
+          "dac": 1.0,
+          "ttc": 1.0,
+          "c": 1.0,
+          "pdms": 1.0
+        },
+        "details": {
+          "0.0": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 1.0,
+            "c": 1.0,
+            "pdms": 1.0
+          },
+          "0.5": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 1.0,
+            "c": 1.0,
+            "pdms": 1.0
+          },
+          "1.0": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 1.0,
+            "c": 1.0,
+            "pdms": 1.0
+          },
+          "1.5": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 1.0,
+            "c": 1.0,
+            "pdms": 1.0
+          },
+          "2.0": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 1.0,
+            "c": 1.0,
+            "pdms": 1.0
+          },
+          "2.5": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 1.0,
+            "c": 1.0,
+            "pdms": 1.0
+          },
+          "3.0": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 1.0,
+            "c": 1.0,
+            "pdms": 1.0
+          },
+          "3.5": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 1.0,
+            "c": 1.0,
+            "pdms": 1.0
+          },
+          "4.0": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 1.0,
+            "c": 1.0,
+            "pdms": 1.0
+          },
+          "4.5": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 1.0,
+            "c": 1.0,
+            "pdms": 1.0
+          },
+          "5.0": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 1.0,
+            "c": 1.0,
+            "pdms": 1.0
+          },
+          "5.5": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 1.0,
+            "c": 1.0,
+            "pdms": 1.0
+          }
+        },
+        "source_sha256": "f405d96bb70ced9f1abe72cd52cbe5a169a1865db004b369f238e8558adcc3ac",
+        "math": "unmodified pinned ScoreCalculator; unused optional imports omitted"
+      },
+      "perception_frames": 0
+    },
+    {
+      "path": "extension/driving_bev_pre_gpu_20261206/formal_1796569808389184097/4",
+      "model": "uniad",
+      "variant": {
+        "controller": "v1",
+        "traffic_version": "idm_v1",
+        "probe": "none",
+        "fixture": {},
+        "source_sha256": {
+          "driving_lab/build.py": "93e6a385d660138c943811529883c867638a14404c6ed99762f9c2b42368a974",
+          "driving_lab/common.py": "4f848b96e4f29fb6741897a973b0affd68946aa50b333e45bb0845e99053515f",
+          "driving_lab/controller.py": "e6d20dbece4636730cb467bba496c0067694ff95c72325d6f4abf9c4b4a5626a",
+          "driving_lab/dynamics.py": "44d4f961ee3f22697c9b64779b4d0890598bae49b7a8ae84c25fc6d98ca83f9c",
+          "driving_lab/evidence.py": "2b3155556daf27e4f08261216e749245946f4f861dd229f40fa7a04a3165d17d",
+          "driving_lab/fixed_inputs.py": "be066a2d8e00a098e04a5882ab92c2c5521072c0f0ed5cd87b6ff7ac910b2232",
+          "driving_lab/live.py": "5004f38b7e78c8e1e231b7c1b75a67ff1b805335538a765af57ee9404556d325",
+          "driving_lab/perception.py": "8caa8a5af4554f0498aa4bb5a6bad25de18224dcd5a1ea2694207bf4b6a89d5d",
+          "driving_lab/replay.py": "49fa3c68ba70938f6a67711f35ad3510a75d52698061a91d3a57e2b6035f0bc3",
+          "driving_lab/scenarios.py": "05a9c65767d816aa4db0a883ba5861c39c2ce2f433bcbc866f70008930c5bfb3",
+          "driving_lab/scene_probes.py": "2937d3edb4b5ce828250117adb28d833bb1edf45f0cfdfdcc1ce9ff2dc7a6899",
+          "driving_lab/static_stops.py": "be1fe1ae82dd78b89eb6ea7762fe3e703373e58681f50470f2426939f25f7d88",
+          "driving_lab/traffic.py": "425a0f598a5c383bc9a43f94f197326b724949ab0a0517b51ce6623b94f41fd7",
+          "driving_lab/__init__.py": "5b67902f9218f69952d36a53b27cb05ebdb4dd47dc1f36529e23610b44eeed07"
+        },
+        "perception": "actual neural box API through forward tap",
+        "reconstruction_changes": 0,
+        "control_source": "model_plan_controller"
+      },
+      "case": "native",
+      "traffic": "reactive",
+      "duration_s": 5.549999999999988,
+      "policy_forwards": 16,
+      "end_reason": "physical_collision",
+      "physical_contacts": [
+        {
+          "static_occupied_voxels": 1,
+          "static_collision": true,
+          "dynamic_contacts": [],
+          "collision": true,
+          "time_s": 8.924999999999988
+        }
+      ],
+      "official_score": {
+        "mean_score": 0.0,
+        "route_completion": 0.36666666666666664,
+        "hdscore": 0.0,
+        "components": {
+          "nc": 0.16666666666666666,
+          "dac": 1.0,
+          "ttc": 0.0,
+          "c": 0.0,
+          "pdms": 0.0
+        },
+        "details": {
+          "0.0": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "0.5": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "1.0": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "1.5": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "2.0": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "2.5": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "3.0": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "3.5": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "4.0": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "4.5": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "5.0": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "5.5": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          }
+        },
+        "source_sha256": "f405d96bb70ced9f1abe72cd52cbe5a169a1865db004b369f238e8558adcc3ac",
+        "math": "unmodified pinned ScoreCalculator; unused optional imports omitted"
+      },
+      "perception_frames": 12
+    },
+    {
+      "path": "extension/driving_bev_pre_gpu_20261206/formal_1796569808389184097/5",
+      "model": "uniad",
+      "variant": {
+        "controller": "v1",
+        "traffic_version": "idm_v1",
+        "probe": "none",
+        "fixture": {},
+        "source_sha256": {
+          "driving_lab/build.py": "93e6a385d660138c943811529883c867638a14404c6ed99762f9c2b42368a974",
+          "driving_lab/common.py": "4f848b96e4f29fb6741897a973b0affd68946aa50b333e45bb0845e99053515f",
+          "driving_lab/controller.py": "e6d20dbece4636730cb467bba496c0067694ff95c72325d6f4abf9c4b4a5626a",
+          "driving_lab/dynamics.py": "44d4f961ee3f22697c9b64779b4d0890598bae49b7a8ae84c25fc6d98ca83f9c",
+          "driving_lab/evidence.py": "2b3155556daf27e4f08261216e749245946f4f861dd229f40fa7a04a3165d17d",
+          "driving_lab/fixed_inputs.py": "be066a2d8e00a098e04a5882ab92c2c5521072c0f0ed5cd87b6ff7ac910b2232",
+          "driving_lab/live.py": "5004f38b7e78c8e1e231b7c1b75a67ff1b805335538a765af57ee9404556d325",
+          "driving_lab/perception.py": "8caa8a5af4554f0498aa4bb5a6bad25de18224dcd5a1ea2694207bf4b6a89d5d",
+          "driving_lab/replay.py": "49fa3c68ba70938f6a67711f35ad3510a75d52698061a91d3a57e2b6035f0bc3",
+          "driving_lab/scenarios.py": "05a9c65767d816aa4db0a883ba5861c39c2ce2f433bcbc866f70008930c5bfb3",
+          "driving_lab/scene_probes.py": "2937d3edb4b5ce828250117adb28d833bb1edf45f0cfdfdcc1ce9ff2dc7a6899",
+          "driving_lab/static_stops.py": "be1fe1ae82dd78b89eb6ea7762fe3e703373e58681f50470f2426939f25f7d88",
+          "driving_lab/traffic.py": "425a0f598a5c383bc9a43f94f197326b724949ab0a0517b51ce6623b94f41fd7",
+          "driving_lab/__init__.py": "5b67902f9218f69952d36a53b27cb05ebdb4dd47dc1f36529e23610b44eeed07"
+        },
+        "perception": "actual neural box API through forward tap",
+        "reconstruction_changes": 0,
+        "control_source": "model_plan_controller"
+      },
+      "case": "delete_a9",
+      "traffic": "reactive",
+      "duration_s": 5.4999999999999885,
+      "policy_forwards": 15,
+      "end_reason": "physical_collision",
+      "physical_contacts": [
+        {
+          "static_occupied_voxels": 1,
+          "static_collision": true,
+          "dynamic_contacts": [],
+          "collision": true,
+          "time_s": 8.879166666666654
+        }
+      ],
+      "official_score": {
+        "mean_score": 0.06493506493506494,
+        "route_completion": 0.36666666666666664,
+        "hdscore": 0.02380952380952381,
+        "components": {
+          "nc": 0.18181818181818182,
+          "dac": 1.0,
+          "ttc": 0.09090909090909091,
+          "c": 0.0,
+          "pdms": 0.06493506493506494
+        },
+        "details": {
+          "0.0": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 1.0,
+            "c": 0.0,
+            "pdms": 0.7142857142857143
+          },
+          "0.5": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "1.0": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "1.5": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "2.0": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "2.5": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "3.0": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "3.5": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "4.0": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "4.5": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "5.0": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          }
+        },
+        "source_sha256": "f405d96bb70ced9f1abe72cd52cbe5a169a1865db004b369f238e8558adcc3ac",
+        "math": "unmodified pinned ScoreCalculator; unused optional imports omitted"
+      },
+      "perception_frames": 11
+    },
+    {
+      "path": "extension/driving_bev_pre_gpu_20261206/formal_1796569808389184097/6",
+      "model": "uniad",
+      "variant": {
+        "controller": "v1",
+        "traffic_version": "idm_v1",
+        "probe": "none",
+        "fixture": {},
+        "source_sha256": {
+          "driving_lab/build.py": "93e6a385d660138c943811529883c867638a14404c6ed99762f9c2b42368a974",
+          "driving_lab/common.py": "4f848b96e4f29fb6741897a973b0affd68946aa50b333e45bb0845e99053515f",
+          "driving_lab/controller.py": "e6d20dbece4636730cb467bba496c0067694ff95c72325d6f4abf9c4b4a5626a",
+          "driving_lab/dynamics.py": "44d4f961ee3f22697c9b64779b4d0890598bae49b7a8ae84c25fc6d98ca83f9c",
+          "driving_lab/evidence.py": "2b3155556daf27e4f08261216e749245946f4f861dd229f40fa7a04a3165d17d",
+          "driving_lab/fixed_inputs.py": "be066a2d8e00a098e04a5882ab92c2c5521072c0f0ed5cd87b6ff7ac910b2232",
+          "driving_lab/live.py": "5004f38b7e78c8e1e231b7c1b75a67ff1b805335538a765af57ee9404556d325",
+          "driving_lab/perception.py": "8caa8a5af4554f0498aa4bb5a6bad25de18224dcd5a1ea2694207bf4b6a89d5d",
+          "driving_lab/replay.py": "49fa3c68ba70938f6a67711f35ad3510a75d52698061a91d3a57e2b6035f0bc3",
+          "driving_lab/scenarios.py": "05a9c65767d816aa4db0a883ba5861c39c2ce2f433bcbc866f70008930c5bfb3",
+          "driving_lab/scene_probes.py": "2937d3edb4b5ce828250117adb28d833bb1edf45f0cfdfdcc1ce9ff2dc7a6899",
+          "driving_lab/static_stops.py": "be1fe1ae82dd78b89eb6ea7762fe3e703373e58681f50470f2426939f25f7d88",
+          "driving_lab/traffic.py": "425a0f598a5c383bc9a43f94f197326b724949ab0a0517b51ce6623b94f41fd7",
+          "driving_lab/__init__.py": "5b67902f9218f69952d36a53b27cb05ebdb4dd47dc1f36529e23610b44eeed07"
+        },
+        "perception": "actual neural box API through forward tap",
+        "reconstruction_changes": 0,
+        "control_source": "model_plan_controller"
+      },
+      "case": "move_a9",
+      "traffic": "reactive",
+      "duration_s": 5.999999999999987,
+      "policy_forwards": 16,
+      "end_reason": "horizon",
+      "physical_contacts": [],
+      "official_score": {
+        "mean_score": 0.0,
+        "route_completion": 0.38333333333333336,
+        "hdscore": 0.0,
+        "components": {
+          "nc": 0.16666666666666666,
+          "dac": 1.0,
+          "ttc": 0.0,
+          "c": 0.0,
+          "pdms": 0.0
+        },
+        "details": {
+          "0.0": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "0.5": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "1.0": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "1.5": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "2.0": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "2.5": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "3.0": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "3.5": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "4.0": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "4.5": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "5.0": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "5.5": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          }
+        },
+        "source_sha256": "f405d96bb70ced9f1abe72cd52cbe5a169a1865db004b369f238e8558adcc3ac",
+        "math": "unmodified pinned ScoreCalculator; unused optional imports omitted"
+      },
+      "perception_frames": 12
+    },
+    {
+      "path": "extension/driving_bev_pre_gpu_20261206/formal_1796569808389184097/7",
+      "model": "uniad",
+      "variant": {
+        "controller": "v1",
+        "traffic_version": "idm_v1",
+        "probe": "none",
+        "fixture": {},
+        "source_sha256": {
+          "driving_lab/build.py": "93e6a385d660138c943811529883c867638a14404c6ed99762f9c2b42368a974",
+          "driving_lab/common.py": "4f848b96e4f29fb6741897a973b0affd68946aa50b333e45bb0845e99053515f",
+          "driving_lab/controller.py": "e6d20dbece4636730cb467bba496c0067694ff95c72325d6f4abf9c4b4a5626a",
+          "driving_lab/dynamics.py": "44d4f961ee3f22697c9b64779b4d0890598bae49b7a8ae84c25fc6d98ca83f9c",
+          "driving_lab/evidence.py": "2b3155556daf27e4f08261216e749245946f4f861dd229f40fa7a04a3165d17d",
+          "driving_lab/fixed_inputs.py": "be066a2d8e00a098e04a5882ab92c2c5521072c0f0ed5cd87b6ff7ac910b2232",
+          "driving_lab/live.py": "5004f38b7e78c8e1e231b7c1b75a67ff1b805335538a765af57ee9404556d325",
+          "driving_lab/perception.py": "8caa8a5af4554f0498aa4bb5a6bad25de18224dcd5a1ea2694207bf4b6a89d5d",
+          "driving_lab/replay.py": "49fa3c68ba70938f6a67711f35ad3510a75d52698061a91d3a57e2b6035f0bc3",
+          "driving_lab/scenarios.py": "05a9c65767d816aa4db0a883ba5861c39c2ce2f433bcbc866f70008930c5bfb3",
+          "driving_lab/scene_probes.py": "2937d3edb4b5ce828250117adb28d833bb1edf45f0cfdfdcc1ce9ff2dc7a6899",
+          "driving_lab/static_stops.py": "be1fe1ae82dd78b89eb6ea7762fe3e703373e58681f50470f2426939f25f7d88",
+          "driving_lab/traffic.py": "425a0f598a5c383bc9a43f94f197326b724949ab0a0517b51ce6623b94f41fd7",
+          "driving_lab/__init__.py": "5b67902f9218f69952d36a53b27cb05ebdb4dd47dc1f36529e23610b44eeed07"
+        },
+        "perception": "actual neural box API through forward tap",
+        "reconstruction_changes": 0,
+        "control_source": "model_plan_controller"
+      },
+      "case": "pulse",
+      "traffic": "reactive",
+      "duration_s": 5.999999999999987,
+      "policy_forwards": 16,
+      "end_reason": "horizon",
+      "physical_contacts": [],
+      "official_score": {
+        "mean_score": 0.35714285714285715,
+        "route_completion": 0.4,
+        "hdscore": 0.14285714285714288,
+        "components": {
+          "nc": 0.9166666666666666,
+          "dac": 0.9166666666666666,
+          "ttc": 0.5,
+          "c": 0.0,
+          "pdms": 0.35714285714285715
+        },
+        "details": {
+          "0.0": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "0.5": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "1.0": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "1.5": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 1.0,
+            "c": 0.0,
+            "pdms": 0.7142857142857143
+          },
+          "2.0": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 1.0,
+            "c": 0.0,
+            "pdms": 0.7142857142857143
+          },
+          "2.5": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 1.0,
+            "c": 0.0,
+            "pdms": 0.7142857142857143
+          },
+          "3.0": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 1.0,
+            "c": 0.0,
+            "pdms": 0.7142857142857143
+          },
+          "3.5": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 1.0,
+            "c": 0.0,
+            "pdms": 0.7142857142857143
+          },
+          "4.0": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 1.0,
+            "c": 0.0,
+            "pdms": 0.7142857142857143
+          },
+          "4.5": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "5.0": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "5.5": {
+            "nc": 1.0,
+            "dac": 0.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          }
+        },
+        "source_sha256": "f405d96bb70ced9f1abe72cd52cbe5a169a1865db004b369f238e8558adcc3ac",
+        "math": "unmodified pinned ScoreCalculator; unused optional imports omitted"
+      },
+      "perception_frames": 12
+    },
+    {
+      "path": "extension/driving_bev_pre_gpu_20261206/formal_1796569808389184097/8",
+      "model": "uniad",
+      "variant": {
+        "controller": "v1",
+        "traffic_version": "idm_v2",
+        "probe": "none",
+        "fixture": {},
+        "source_sha256": {
+          "driving_lab/build.py": "93e6a385d660138c943811529883c867638a14404c6ed99762f9c2b42368a974",
+          "driving_lab/common.py": "4f848b96e4f29fb6741897a973b0affd68946aa50b333e45bb0845e99053515f",
+          "driving_lab/controller.py": "e6d20dbece4636730cb467bba496c0067694ff95c72325d6f4abf9c4b4a5626a",
+          "driving_lab/dynamics.py": "44d4f961ee3f22697c9b64779b4d0890598bae49b7a8ae84c25fc6d98ca83f9c",
+          "driving_lab/evidence.py": "2b3155556daf27e4f08261216e749245946f4f861dd229f40fa7a04a3165d17d",
+          "driving_lab/fixed_inputs.py": "be066a2d8e00a098e04a5882ab92c2c5521072c0f0ed5cd87b6ff7ac910b2232",
+          "driving_lab/live.py": "5004f38b7e78c8e1e231b7c1b75a67ff1b805335538a765af57ee9404556d325",
+          "driving_lab/perception.py": "8caa8a5af4554f0498aa4bb5a6bad25de18224dcd5a1ea2694207bf4b6a89d5d",
+          "driving_lab/replay.py": "49fa3c68ba70938f6a67711f35ad3510a75d52698061a91d3a57e2b6035f0bc3",
+          "driving_lab/scenarios.py": "05a9c65767d816aa4db0a883ba5861c39c2ce2f433bcbc866f70008930c5bfb3",
+          "driving_lab/scene_probes.py": "2937d3edb4b5ce828250117adb28d833bb1edf45f0cfdfdcc1ce9ff2dc7a6899",
+          "driving_lab/static_stops.py": "be1fe1ae82dd78b89eb6ea7762fe3e703373e58681f50470f2426939f25f7d88",
+          "driving_lab/traffic.py": "425a0f598a5c383bc9a43f94f197326b724949ab0a0517b51ce6623b94f41fd7",
+          "driving_lab/__init__.py": "5b67902f9218f69952d36a53b27cb05ebdb4dd47dc1f36529e23610b44eeed07"
+        },
+        "perception": "actual neural box API through forward tap",
+        "reconstruction_changes": 0,
+        "control_source": "model_plan_controller"
+      },
+      "case": "native",
+      "traffic": "reactive",
+      "duration_s": 5.649999999999988,
+      "policy_forwards": 16,
+      "end_reason": "physical_collision",
+      "physical_contacts": [
+        {
+          "static_occupied_voxels": 1,
+          "static_collision": true,
+          "dynamic_contacts": [],
+          "collision": true,
+          "time_s": 9.00833333333332
+        }
+      ],
+      "official_score": {
+        "mean_score": 0.0,
+        "route_completion": 0.36666666666666664,
+        "hdscore": 0.0,
+        "components": {
+          "nc": 0.16666666666666666,
+          "dac": 1.0,
+          "ttc": 0.0,
+          "c": 0.0,
+          "pdms": 0.0
+        },
+        "details": {
+          "0.0": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "0.5": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "1.0": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "1.5": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "2.0": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "2.5": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "3.0": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "3.5": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "4.0": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "4.5": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "5.0": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "5.5": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          }
+        },
+        "source_sha256": "f405d96bb70ced9f1abe72cd52cbe5a169a1865db004b369f238e8558adcc3ac",
+        "math": "unmodified pinned ScoreCalculator; unused optional imports omitted"
+      },
+      "perception_frames": 12
+    },
+    {
+      "path": "extension/driving_bev_pre_gpu_20261206/formal_1796569808389184097/9",
+      "model": "uniad",
+      "variant": {
+        "controller": "v1",
+        "traffic_version": "idm_v2",
+        "probe": "none",
+        "fixture": {},
+        "source_sha256": {
+          "driving_lab/build.py": "93e6a385d660138c943811529883c867638a14404c6ed99762f9c2b42368a974",
+          "driving_lab/common.py": "4f848b96e4f29fb6741897a973b0affd68946aa50b333e45bb0845e99053515f",
+          "driving_lab/controller.py": "e6d20dbece4636730cb467bba496c0067694ff95c72325d6f4abf9c4b4a5626a",
+          "driving_lab/dynamics.py": "44d4f961ee3f22697c9b64779b4d0890598bae49b7a8ae84c25fc6d98ca83f9c",
+          "driving_lab/evidence.py": "2b3155556daf27e4f08261216e749245946f4f861dd229f40fa7a04a3165d17d",
+          "driving_lab/fixed_inputs.py": "be066a2d8e00a098e04a5882ab92c2c5521072c0f0ed5cd87b6ff7ac910b2232",
+          "driving_lab/live.py": "5004f38b7e78c8e1e231b7c1b75a67ff1b805335538a765af57ee9404556d325",
+          "driving_lab/perception.py": "8caa8a5af4554f0498aa4bb5a6bad25de18224dcd5a1ea2694207bf4b6a89d5d",
+          "driving_lab/replay.py": "49fa3c68ba70938f6a67711f35ad3510a75d52698061a91d3a57e2b6035f0bc3",
+          "driving_lab/scenarios.py": "05a9c65767d816aa4db0a883ba5861c39c2ce2f433bcbc866f70008930c5bfb3",
+          "driving_lab/scene_probes.py": "2937d3edb4b5ce828250117adb28d833bb1edf45f0cfdfdcc1ce9ff2dc7a6899",
+          "driving_lab/static_stops.py": "be1fe1ae82dd78b89eb6ea7762fe3e703373e58681f50470f2426939f25f7d88",
+          "driving_lab/traffic.py": "425a0f598a5c383bc9a43f94f197326b724949ab0a0517b51ce6623b94f41fd7",
+          "driving_lab/__init__.py": "5b67902f9218f69952d36a53b27cb05ebdb4dd47dc1f36529e23610b44eeed07"
+        },
+        "perception": "actual neural box API through forward tap",
+        "reconstruction_changes": 0,
+        "control_source": "model_plan_controller"
+      },
+      "case": "delete_a9",
+      "traffic": "reactive",
+      "duration_s": 5.4999999999999885,
+      "policy_forwards": 15,
+      "end_reason": "physical_collision",
+      "physical_contacts": [
+        {
+          "static_occupied_voxels": 1,
+          "static_collision": true,
+          "dynamic_contacts": [],
+          "collision": true,
+          "time_s": 8.862499999999986
+        }
+      ],
+      "official_score": {
+        "mean_score": 0.06493506493506494,
+        "route_completion": 0.36666666666666664,
+        "hdscore": 0.02380952380952381,
+        "components": {
+          "nc": 0.18181818181818182,
+          "dac": 1.0,
+          "ttc": 0.09090909090909091,
+          "c": 0.0,
+          "pdms": 0.06493506493506494
+        },
+        "details": {
+          "0.0": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 1.0,
+            "c": 0.0,
+            "pdms": 0.7142857142857143
+          },
+          "0.5": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "1.0": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "1.5": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "2.0": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "2.5": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "3.0": {
+            "nc": 1.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "3.5": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "4.0": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "4.5": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          },
+          "5.0": {
+            "nc": 0.0,
+            "dac": 1.0,
+            "ttc": 0.0,
+            "c": 0.0,
+            "pdms": 0.0
+          }
+        },
+        "source_sha256": "f405d96bb70ced9f1abe72cd52cbe5a169a1865db004b369f238e8558adcc3ac",
+        "math": "unmodified pinned ScoreCalculator; unused optional imports omitted"
+      },
+      "perception_frames": 11
+    }
+  ],
+  "episode_count": 36,
+  "formal_policy_forwards": 555,
+  "packet_recovery_checks": 411,
+  "manifest_files": 2035,
+  "reconstruction_changes": 0,
+  "gpu_smoke": {
+    "status": "PASSED",
+    "elapsed_s": 985.550194196403,
+    "contract_sha256": "41cfe02f50402c21d58b2ee583af65e8350ab5c87d4b0355db9caf9dea8de638",
+    "rows": [
+      {
+        "path": "/root/autodl-tmp/_wsjob/hugsim_alignment_20261206/extension/driving_bev_pre_gpu_20261206/smoke_1796568817399570806/0/episode.json",
+        "choice": {
+          "model": "uniad",
+          "controller": "v1",
+          "traffic_version": "idm_v2",
+          "case": "native",
+          "probe": "none"
+        },
+        "forwards": 8
+      },
+      {
+        "path": "/root/autodl-tmp/_wsjob/hugsim_alignment_20261206/extension/driving_bev_pre_gpu_20261206/smoke_1796568817399570806/1/episode.json",
+        "choice": {
+          "model": "uniad",
+          "controller": "v2",
+          "traffic_version": "idm_v2",
+          "case": "native",
+          "probe": "none"
+        },
+        "forwards": 8
+      },
+      {
+        "path": "/root/autodl-tmp/_wsjob/hugsim_alignment_20261206/extension/driving_bev_pre_gpu_20261206/smoke_1796568817399570806/2/episode.json",
+        "choice": {
+          "model": "uniad",
+          "controller": "v2",
+          "traffic_version": "idm_v2",
+          "case": "pulse",
+          "probe": "none"
+        },
+        "forwards": 8
+      },
+      {
+        "path": "/root/autodl-tmp/_wsjob/hugsim_alignment_20261206/extension/driving_bev_pre_gpu_20261206/smoke_1796568817399570806/3/episode.json",
+        "choice": {
+          "model": "uniad",
+          "controller": "v1",
+          "traffic_version": "idm_v2",
+          "case": "native",
+          "probe": "follow_brake"
+        },
+        "forwards": 8
+      },
+      {
+        "path": "/root/autodl-tmp/_wsjob/hugsim_alignment_20261206/extension/driving_bev_pre_gpu_20261206/smoke_1796568817399570806/4/episode.json",
+        "choice": {
+          "model": "uniad",
+          "controller": "v1",
+          "traffic_version": "replay",
+          "case": "native",
+          "probe": "none"
+        },
+        "forwards": 8
+      },
+      {
+        "path": "/root/autodl-tmp/_wsjob/hugsim_alignment_20261206/extension/driving_bev_pre_gpu_20261206/smoke_1796568817399570806/5/episode.json",
+        "choice": {
+          "model": "ltf",
+          "controller": "v1",
+          "traffic_version": "idm_v2",
+          "case": "native",
+          "probe": "none"
+        },
+        "forwards": 8
+      },
+      {
+        "path": "/root/autodl-tmp/_wsjob/hugsim_alignment_20261206/extension/driving_bev_pre_gpu_20261206/smoke_1796568817399570806/6/episode.json",
+        "choice": {
+          "model": "vad",
+          "controller": "v1",
+          "traffic_version": "idm_v2",
+          "case": "native",
+          "probe": "none"
+        },
+        "forwards": 8
+      }
+    ],
+    "cold_history_replay": {
+      "status": "PASSED",
+      "max_plan_or_box_difference": 0.0,
+      "actual_forward_calls": 8
+    },
+    "capture_disabled_plan_equivalence": {
+      "status": "PASSED",
+      "max_plan_or_box_difference": 0.0,
+      "actual_forward_calls": 8
+    },
+    "full_state_next_decision": {
+      "status": "PASSED",
+      "saved_state": "/root/autodl-tmp/_wsjob/hugsim_alignment_20261206/extension/driving_bev_pre_gpu_20261206/smoke_1796568817399570806/0/resume_state.json",
+      "restoration": "deterministic full input/state replay then one additional real GPU decision",
+      "maximum_prefix_error": 0.0,
+      "extra_episode": "/root/autodl-tmp/_wsjob/hugsim_alignment_20261206/extension/driving_bev_pre_gpu_20261206/smoke_1796568817399570806/0_state_restore_next_step/episode.json"
+    },
+    "reconstruction_changes": 0,
+    "power_actions": 0,
+    "next_stage": "explicit --formal only"
+  },
+  "inference_ledger": {
+    "saved_gpu_response_counts": {
+      "bounded_wiring_1796565938208897810": 8,
+      "smoke_1796568817399570806": 81,
+      "formal_1796569808389184097": 555
+    },
+    "recorded_input_successful_forwards": 32,
+    "first_capture_failed_after_one_real_response": 1,
+    "total_received_policy_forwards": 677,
+    "definition": "One saved response per real call; repeated captures and engineering history replays included separately"
+  },
+  "completed_unix": 1796577009.2192166,
+  "power_actions": 0
+}

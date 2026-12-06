@@ -18,6 +18,8 @@ def write(path, value):
 
 
 def main():
+    import argparse
+    parser=argparse.ArgumentParser();parser.add_argument('--resume-formal-run');args=parser.parse_args()
     queue=ROOT/'queue';queue.mkdir(exist_ok=True)
     lock=(queue/'controller.lock').open('a');fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
     state=dict(status='RUNNING',phase='WAIT_RESOURCE',pid=os.getpid(),reconstruction_changes=0,
@@ -53,10 +55,13 @@ def main():
             save()
             if quiet and time.time()-quiet>=15:break
             time.sleep(10)
-        for phase,flag in [('GPU_SMOKE','--smoke'),('GPU_FORMAL','--formal')]:
+        phases=[('GPU_FORMAL','--formal')] if args.resume_formal_run else [('GPU_SMOKE','--smoke'),('GPU_FORMAL','--formal')]
+        for phase,flag in phases:
             state.update(phase=phase);save()
-            log=(queue/(phase.lower()+'.log')).open('w')
-            child=subprocess.Popen([PY,'-Bu',str(ROOT/'run_gpu.py'),flag],cwd=ROOT,env=environment,
+            log=(queue/(phase.lower()+'.log')).open('a' if args.resume_formal_run else 'w')
+            command=[PY,'-Bu',str(ROOT/'run_gpu.py'),flag]
+            if args.resume_formal_run:command+=['--resume-formal-run',args.resume_formal_run]
+            child=subprocess.Popen(command,cwd=ROOT,env=environment,
                 stdin=subprocess.DEVNULL,stdout=log,stderr=subprocess.STDOUT,start_new_session=True)
             state['child_pid']=child.pid;save()
             while child.poll() is None:save();time.sleep(10)
