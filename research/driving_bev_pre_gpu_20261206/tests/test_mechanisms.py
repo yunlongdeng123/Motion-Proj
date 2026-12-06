@@ -196,6 +196,13 @@ class CoreTests(unittest.TestCase):
         self.assertLess(np.max(abs(expected-np.array(value['boxes'][0]['corners_world']))), 1e-12)
         self.assertFalse(value['fabricated'])
         self.assertEqual(len(value['boxes'][0]['footprint_world']), 4)
+        points['track_ids'] = np.array([47])
+        flat = capture_result(points, physical, ['car'])
+        self.assertEqual(flat['result_layout'], 'top_level_tracking')
+        self.assertEqual(flat['boxes'][0]['track_id'], 47)
+        self.assertEqual(flat['boxes'][0]['corners_world'], value['boxes'][0]['corners_world'])
+        points.update(boxes_3d_det=Boxes(),scores_3d_det=np.array([.4]),labels_3d_det=np.array([0]))
+        self.assertEqual(capture_result(points,physical,['car'])['detection_boxes'][0]['score'],.4)
 
     def test_capture_forward_does_not_change_plan(self):
         class Boxes:

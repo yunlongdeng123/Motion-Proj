@@ -25,10 +25,12 @@ def hull(points):
 
 
 def capture_result(result, physical, classes=()):
-    points = result.get('pts_bbox', {})
+    # UniAD_SIM merges tracking outputs into each result; VAD nests detections.
+    layout = 'pts_bbox' if 'boxes_3d' in result.get('pts_bbox', {}) else 'top_level_tracking'
+    points = result.get('pts_bbox', {}) if layout == 'pts_bbox' else result
     boxes = points.get('boxes_3d')
     if boxes is None:
-        return dict(available=False, reason='model_result_has_no_boxes_3d', recorded_keys=list(points))
+        return dict(available=False, reason='model_result_has_no_boxes_3d', recorded_keys=list(result), result_layout=layout)
     if not hasattr(boxes, 'corners'):
         return dict(available=False, reason='box_object_has_no_corner_api')
     corners = array(boxes.corners)
@@ -45,8 +47,15 @@ def capture_result(result, physical, classes=()):
             footprint_world=hull(world[i]),
             score=float(scores[i]), label=label, class_name=classes[label] if 0 <= label < len(classes) else str(label),
             track_id=None if track_ids is None else int(track_ids[i])))
-    return dict(available=True, boxes=outputs, reference='model LiDAR box.corners API -> calibrated vehicle -> metric world',
-                source='actual neural pts_bbox output', world_transform=T.tolist(), fabricated=False)
+    value = dict(available=True, boxes=outputs, reference='model LiDAR box.corners API -> calibrated vehicle -> metric world',
+                source='actual neural box output', result_layout=layout,
+                collection='tracking' if layout=='top_level_tracking' else 'detection',
+                world_transform=T.tolist(), fabricated=False)
+    if layout=='top_level_tracking' and 'boxes_3d_det' in result:
+        raw=dict(boxes_3d=result['boxes_3d_det'], scores_3d=result['scores_3d_det'], labels_3d=result['labels_3d_det'])
+        value['detection_boxes']=capture_result(dict(pts_bbox=raw),physical,classes)['boxes']
+        value['detection_collection_source']='UniAD actual boxes_3d_det; independent of active track filtering'
+    return value
 
 
 class ForwardTap:

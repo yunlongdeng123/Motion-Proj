@@ -31,7 +31,8 @@ def main():
     for sub in ['driving_lab','tests','web','vendor']:
         selected.extend(p for p in (ROOT/sub).rglob('*') if p.is_file() and '__pycache__' not in p.parts and p.suffix in ['.py','.js','.json','.html','.css'])
     for name in ['README.md','requirements-cpu.txt','gpu_contract.json','run_cpu.py','run_gpu.py','import_gpu.py',
-                 'policy_capture_worker.py','export_preview.py','gpu_queue.py','export_gpu_results.py','publish_git.py']:
+                 'policy_capture_worker.py','renderer_bounded_worker.py','run_bounded_probe.py','collect_recorded_gpu.py','import_recorded_capture.py',
+                 'local_delivery.py','post_delivery_power.py','freeze_delivery.py','analyse_gpu.py','audit_perception.py','export_preview.py','export_perception_preview.py','gpu_queue.py','export_gpu_results.py','publish_git.py']:
         if (ROOT/name).exists():selected.append(ROOT/name)
     selected+=list((ROOT/'handoff').glob('*.json'))
     for p in selected:
@@ -39,7 +40,8 @@ def main():
     # Preserve the audited exact source bytes through every checkout platform.
     (task/'.gitattributes').write_text('* -text\n')
     docs=repo/'docs/autoresearch/driving_bev_pre_gpu_20261206';docs.mkdir(parents=True,exist_ok=True)
-    for p in [ROOT/'linux_cpu_acceptance.json',ROOT/'queue/state.json',ROOT/'queue/gpu_summary.json']:
+    for p in [ROOT/'linux_cpu_acceptance.json',ROOT/'queue/state.json',ROOT/'queue/gpu_summary.json',
+              ROOT/'queue/gpu_behaviour_analysis.json',ROOT/'queue/recorded_capture_receipt.json',ROOT/'queue/perception_task_diagnostic.json']:
         if p.exists():shutil.copy2(p,docs/p.name)
     git(repo,'add','--','research/driving_bev_pre_gpu_20261206','docs/autoresearch/driving_bev_pre_gpu_20261206')
     # Keep audited vendor bytes, including their original terminal blank lines.

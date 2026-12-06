@@ -32,10 +32,10 @@ def main():
         restored = reconstruct(e, evidence)
         case = package_replay(key, restored, evidence, view)
         meta = e['driving_extension']
-        case.update(kind='recorded_model_closed_loop', id=key, map_id='waymo065',
+        case.update(kind='new_model_closed_loop', id=key, map_id='waymo065',
                     variant='GPU '+meta['controller']+' / '+meta['traffic_version'],
                     title=e['model'].upper()+' / '+meta['probe']+' / '+e['case'],
-                    comparison_group='gpu_'+e['model']+'_'+e['case']+'_'+meta['probe'])
+                    comparison_group='gpu_'+e['model']+'_'+e['case']+'_'+meta['probe']+'_'+meta['traffic_version'])
         for i, dec in enumerate(case['decisions']):
             control = e['rows'][i]['policy'].get('control_candidate')
             if control:

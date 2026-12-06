@@ -168,6 +168,8 @@ def main(reuse_recorded=False):
     (OUT/'catalog.js').write_text('window.DRIVING_CATALOG='+json.dumps(slim(catalog), ensure_ascii=False, separators=(',', ':'))+';', encoding='utf-8')
     for name in ['index.html', 'viewer.js', 'style.css']:
         shutil.copy2(STAGE/'web'/name, OUT/name)
+    if not (OUT/'queue_live.js').exists():
+        (OUT/'queue_live.js').write_text('window.DRIVING_QUEUE={};',encoding='utf-8')
     shutil.copy2(STAGE/'gpu_contract.json', OUT/'gpu_contract.json')
     print('CPU_BUILD_COMPLETE', len(catalog), flush=True)
     return summary

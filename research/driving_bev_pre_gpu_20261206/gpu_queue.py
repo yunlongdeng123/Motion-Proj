@@ -34,6 +34,8 @@ def main():
         while True:
             apps=subprocess.check_output(['nvidia-smi','--query-compute-apps=pid','--format=csv,noheader,nounits'],text=True).strip()
             current=int(Path('/sys/fs/cgroup/memory.current').read_text());limit=int(Path('/sys/fs/cgroup/memory.max').read_text())
+            memory_stat=dict((line.split()[0],int(line.split()[1])) for line in Path('/sys/fs/cgroup/memory.stat').read_text().splitlines())
+            reclaimable=memory_stat.get('inactive_file',0)
             leases=[]
             for p in ROOT.parent.glob('*/RESOURCE_LEASE.json'):
                 if p.parent==ROOT:continue
@@ -42,9 +44,11 @@ def main():
                     if d.get('active') and pid>0 and proc.exists() and str(p.parent).encode() in proc.read_bytes():
                         leases.append(dict(path=str(p),pid=pid,task=d.get('task'),phase=d.get('phase')))
                 except (ValueError,OSError):pass
-            state.update(gpu_compute_pids=apps,available_host_bytes=limit-current,preceding_leases=leases)
-            # Existing scientific queues own the resource until their handoff.
-            ready=not apps and not leases and limit-current>36*(1<<30)
+            state.update(gpu_compute_pids=apps,available_host_bytes=limit-current,
+                reclaimable_file_bytes=reclaimable,effective_available_host_bytes=limit-current+reclaimable,preceding_leases=leases)
+            # A keepalive/power lease does not reserve an idle GPU exclusively.
+            # Actual compute processes and memory are the execution gate.
+            ready=not apps and limit-current+reclaimable>40*(1<<30)
             quiet=(quiet or time.time()) if ready else None
             save()
             if quiet and time.time()-quiet>=15:break

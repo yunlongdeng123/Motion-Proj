@@ -18,6 +18,9 @@ OLD_REMOTE = Path('/root/autodl-tmp/_wsjob/closed_loop_hugsim_20261203')
 
 
 def patch_episode_source(source, probe):
+    renderer_needle="str(CODE/'renderer_worker.py')"
+    assert source.count(renderer_needle)==1
+    source=source.replace(renderer_needle,repr(str(STAGE/'renderer_bounded_worker.py')))
     needle = "if a.smoke and a.case=='pulse' and pulse_start<=step<pulse_start+3:accel=max(accel,1.)"
     assert source.count(needle) == 1
     extra = "\n            if DRIVING_PROBE in ['follow_cruise','follow_brake']:\n                accel=0.;steer=0.\n                if DRIVING_PROBE=='follow_brake' and elapsed>=1.5:accel=-3."

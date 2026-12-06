@@ -39,7 +39,8 @@ def main():
         for ready in ep.parent.glob('policy/ready.json'):add(ready)
     for p in sorted(run.glob('*/episode.json')):
         e=json.loads(p.read_text());score=json.loads((p.parent/'official_score.json').read_text())
-        for item in p.parent.rglob('*.json'):add(item)
+        for item in p.parent.rglob('*.json'):
+            if 'render' not in item.relative_to(p.parent).parts:add(item)
         for image in p.parent.glob('*_CAM_*.png'):add(image)
         for warm in e['warmup']:
             for image in warm['image_files'].values():add(ALIGN/image)
@@ -62,14 +63,26 @@ def main():
             official_score=score,perception_frames=sum(bool(r['policy'].get('perception',{}).get('available')) for r in rows)))
     assert len(episodes)==36,len(episodes)
     manifest={relative:dict(bytes=p.stat().st_size,sha256=sha(p)) for relative,p in sorted(selected.items())}
+    saved_responses={}
+    for folder in extension.iterdir():
+        if not folder.is_dir():continue
+        count=sum(p.stem.isdigit() and p.parent.name in ['policy','cold_policy_replay','capture_disabled_plan_equivalence']
+                  for p in folder.rglob('*.json'))
+        if count:saved_responses[folder.name]=count
+    captures=[json.loads(p.read_text()) for p in (ROOT/'recorded_capture').glob('run_*/complete.json')]
+    recorded_calls=sum(c['forward_calls'] for c in captures)
+    ledger=dict(saved_gpu_response_counts=saved_responses,recorded_input_successful_forwards=recorded_calls,
+        first_capture_failed_after_one_real_response=1,total_received_policy_forwards=sum(saved_responses.values())+recorded_calls+1,
+        definition='One saved response per real call; repeated captures and engineering history replays included separately')
     summary=dict(status='GPU_EVALUATION_COMPLETE',run=str(run.relative_to(ALIGN)),episodes=episodes,
         episode_count=len(episodes),formal_policy_forwards=sum(e['policy_forwards'] for e in episodes),
         packet_recovery_checks=packet_count,manifest_files=len(manifest),reconstruction_changes=0,
         gpu_smoke=smoke_receipt,
+        inference_ledger=ledger,
         completed_unix=time.time(),power_actions=0)
     write(ROOT/'queue/gpu_summary.json',summary);write(out/'manifest.json',manifest);write(out/'summary.json',summary)
     archive=out/'gpu_results.tar.gz'
-    with tarfile.open(archive,'w:gz',compresslevel=1) as tar:
+    with tarfile.open(archive,'w:gz',compresslevel=1,dereference=True) as tar:
         for relative,p in sorted(selected.items()):tar.add(p,arcname=relative,recursive=False)
         tar.add(out/'manifest.json',arcname='manifest.json',recursive=False)
         tar.add(out/'summary.json',arcname='summary.json',recursive=False)
