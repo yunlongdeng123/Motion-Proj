@@ -1,0 +1,338 @@
+{
+  "schema": "driving.pre_gpu.v1",
+  "scope": [
+    "policy_adapter",
+    "trajectory_execution",
+    "physical_evidence",
+    "reactive_agents",
+    "paired_evaluation"
+  ],
+  "reconstruction_changes": 0,
+  "gpu_started": false,
+  "default_controller": "v1",
+  "candidate_controller": "v2_reachable_plan_first_step_guard",
+  "policy_waypoint_dt_s": 0.5,
+  "physics_dt_s": 0.05,
+  "coordinate": {
+    "position": "metres; world map-aligned; UI x forward/y left from shared start",
+    "angle": "radian",
+    "ego_reference": "vehicle/rear proxy, 1.458m offset to nominal box centre"
+  },
+  "smoke_minimum_seconds": 600,
+  "smoke_checks": [
+    "actual forward and capture API",
+    "capture-on/off plan equivalence",
+    "cold complete history replay",
+    "state save and next-stage entrance",
+    "render/physical edited-pose synchrony",
+    "collision evidence export"
+  ],
+  "power_policy": "no power action in this preparation",
+  "promotion": "candidate stays diagnostic until real GPU feedback validation",
+  "smoke_cases": [
+    {
+      "model": "uniad",
+      "controller": "v1",
+      "traffic_version": "idm_v2",
+      "case": "native",
+      "probe": "none"
+    },
+    {
+      "model": "uniad",
+      "controller": "v2",
+      "traffic_version": "idm_v2",
+      "case": "native",
+      "probe": "none"
+    },
+    {
+      "model": "uniad",
+      "controller": "v2",
+      "traffic_version": "idm_v2",
+      "case": "pulse",
+      "probe": "none"
+    },
+    {
+      "model": "uniad",
+      "controller": "v1",
+      "traffic_version": "idm_v2",
+      "case": "native",
+      "probe": "follow_brake"
+    },
+    {
+      "model": "uniad",
+      "controller": "v1",
+      "traffic_version": "replay",
+      "case": "native",
+      "probe": "none"
+    },
+    {
+      "model": "ltf",
+      "controller": "v1",
+      "traffic_version": "idm_v2",
+      "case": "native",
+      "probe": "none"
+    },
+    {
+      "model": "vad",
+      "controller": "v1",
+      "traffic_version": "idm_v2",
+      "case": "native",
+      "probe": "none"
+    }
+  ],
+  "formal_cases": [
+    {
+      "model": "uniad",
+      "controller": "v1",
+      "traffic_version": "replay",
+      "case": "native",
+      "probe": "none"
+    },
+    {
+      "model": "uniad",
+      "controller": "v1",
+      "traffic_version": "replay",
+      "case": "delete_a9",
+      "probe": "none"
+    },
+    {
+      "model": "uniad",
+      "controller": "v1",
+      "traffic_version": "replay",
+      "case": "move_a9",
+      "probe": "none"
+    },
+    {
+      "model": "uniad",
+      "controller": "v1",
+      "traffic_version": "replay",
+      "case": "pulse",
+      "probe": "none"
+    },
+    {
+      "model": "uniad",
+      "controller": "v1",
+      "traffic_version": "idm_v1",
+      "case": "native",
+      "probe": "none"
+    },
+    {
+      "model": "uniad",
+      "controller": "v1",
+      "traffic_version": "idm_v1",
+      "case": "delete_a9",
+      "probe": "none"
+    },
+    {
+      "model": "uniad",
+      "controller": "v1",
+      "traffic_version": "idm_v1",
+      "case": "move_a9",
+      "probe": "none"
+    },
+    {
+      "model": "uniad",
+      "controller": "v1",
+      "traffic_version": "idm_v1",
+      "case": "pulse",
+      "probe": "none"
+    },
+    {
+      "model": "uniad",
+      "controller": "v1",
+      "traffic_version": "idm_v2",
+      "case": "native",
+      "probe": "none"
+    },
+    {
+      "model": "uniad",
+      "controller": "v1",
+      "traffic_version": "idm_v2",
+      "case": "delete_a9",
+      "probe": "none"
+    },
+    {
+      "model": "uniad",
+      "controller": "v1",
+      "traffic_version": "idm_v2",
+      "case": "move_a9",
+      "probe": "none"
+    },
+    {
+      "model": "uniad",
+      "controller": "v1",
+      "traffic_version": "idm_v2",
+      "case": "pulse",
+      "probe": "none"
+    },
+    {
+      "model": "uniad",
+      "controller": "v2",
+      "traffic_version": "replay",
+      "case": "native",
+      "probe": "none"
+    },
+    {
+      "model": "uniad",
+      "controller": "v2",
+      "traffic_version": "replay",
+      "case": "delete_a9",
+      "probe": "none"
+    },
+    {
+      "model": "uniad",
+      "controller": "v2",
+      "traffic_version": "replay",
+      "case": "move_a9",
+      "probe": "none"
+    },
+    {
+      "model": "uniad",
+      "controller": "v2",
+      "traffic_version": "replay",
+      "case": "pulse",
+      "probe": "none"
+    },
+    {
+      "model": "uniad",
+      "controller": "v2",
+      "traffic_version": "idm_v1",
+      "case": "native",
+      "probe": "none"
+    },
+    {
+      "model": "uniad",
+      "controller": "v2",
+      "traffic_version": "idm_v1",
+      "case": "delete_a9",
+      "probe": "none"
+    },
+    {
+      "model": "uniad",
+      "controller": "v2",
+      "traffic_version": "idm_v1",
+      "case": "move_a9",
+      "probe": "none"
+    },
+    {
+      "model": "uniad",
+      "controller": "v2",
+      "traffic_version": "idm_v1",
+      "case": "pulse",
+      "probe": "none"
+    },
+    {
+      "model": "uniad",
+      "controller": "v2",
+      "traffic_version": "idm_v2",
+      "case": "native",
+      "probe": "none"
+    },
+    {
+      "model": "uniad",
+      "controller": "v2",
+      "traffic_version": "idm_v2",
+      "case": "delete_a9",
+      "probe": "none"
+    },
+    {
+      "model": "uniad",
+      "controller": "v2",
+      "traffic_version": "idm_v2",
+      "case": "move_a9",
+      "probe": "none"
+    },
+    {
+      "model": "uniad",
+      "controller": "v2",
+      "traffic_version": "idm_v2",
+      "case": "pulse",
+      "probe": "none"
+    },
+    {
+      "model": "ltf",
+      "controller": "v1",
+      "traffic_version": "idm_v2",
+      "case": "native",
+      "probe": "none"
+    },
+    {
+      "model": "ltf",
+      "controller": "v1",
+      "traffic_version": "idm_v2",
+      "case": "pulse",
+      "probe": "none"
+    },
+    {
+      "model": "ltf",
+      "controller": "v2",
+      "traffic_version": "idm_v2",
+      "case": "native",
+      "probe": "none"
+    },
+    {
+      "model": "ltf",
+      "controller": "v2",
+      "traffic_version": "idm_v2",
+      "case": "pulse",
+      "probe": "none"
+    },
+    {
+      "model": "vad",
+      "controller": "v1",
+      "traffic_version": "idm_v2",
+      "case": "native",
+      "probe": "none"
+    },
+    {
+      "model": "vad",
+      "controller": "v1",
+      "traffic_version": "idm_v2",
+      "case": "pulse",
+      "probe": "none"
+    },
+    {
+      "model": "vad",
+      "controller": "v2",
+      "traffic_version": "idm_v2",
+      "case": "native",
+      "probe": "none"
+    },
+    {
+      "model": "vad",
+      "controller": "v2",
+      "traffic_version": "idm_v2",
+      "case": "pulse",
+      "probe": "none"
+    },
+    {
+      "model": "uniad",
+      "controller": "v1",
+      "traffic_version": "idm_v2",
+      "case": "native",
+      "probe": "follow_cruise"
+    },
+    {
+      "model": "uniad",
+      "controller": "v1",
+      "traffic_version": "idm_v2",
+      "case": "native",
+      "probe": "follow_brake"
+    },
+    {
+      "model": "ltf",
+      "controller": "v1",
+      "traffic_version": "idm_v2",
+      "case": "native",
+      "probe": "follow_cruise"
+    },
+    {
+      "model": "ltf",
+      "controller": "v1",
+      "traffic_version": "idm_v2",
+      "case": "native",
+      "probe": "follow_brake"
+    }
+  ],
+  "formal_episodes": 36
+}
