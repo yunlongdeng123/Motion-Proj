@@ -49,11 +49,9 @@ def deliver(status):
     folder=STAGE/'gpu_download';folder.mkdir(exist_ok=True)
     archive=folder/'gpu_results.tar.gz'
     if not archive.exists() or sha(archive)!=exported['sha256']:
-        part=folder/'gpu_results.tar.gz.part'
-        p=subprocess.run(['scp',HOST+':'+exported['path'],str(part)],capture_output=True,text=True,timeout=1200)
-        assert p.returncode==0,p.stderr[-1000:]
-        assert part.stat().st_size==exported['bytes'] and sha(part)==exported['sha256']
-        part.replace(archive)
+        from fetch_resumable import fetch
+        fetch(exported['path'],archive,exported['sha256'])
+        assert archive.stat().st_size==exported['bytes'] and sha(archive)==exported['sha256']
     dest=folder/exported['sha256'][:16];manifest=unpack_verified(archive,dest)
     # Independently verify that the exact exported pixels recover each model packet.
     import numpy as np

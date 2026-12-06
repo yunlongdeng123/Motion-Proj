@@ -32,7 +32,7 @@ def main():
         selected.extend(p for p in (ROOT/sub).rglob('*') if p.is_file() and '__pycache__' not in p.parts and p.suffix in ['.py','.js','.json','.html','.css'])
     for name in ['README.md','requirements-cpu.txt','gpu_contract.json','run_cpu.py','run_gpu.py','import_gpu.py',
                  'policy_capture_worker.py','renderer_bounded_worker.py','run_bounded_probe.py','collect_recorded_gpu.py','import_recorded_capture.py',
-                 'local_delivery.py','post_delivery_power.py','freeze_delivery.py','analyse_gpu.py','audit_perception.py','export_preview.py','export_perception_preview.py','gpu_queue.py','export_gpu_results.py','publish_git.py']:
+                 'local_delivery.py','fetch_resumable.py','post_delivery_power.py','freeze_delivery.py','analyse_gpu.py','audit_perception.py','export_preview.py','export_perception_preview.py','gpu_queue.py','export_gpu_results.py','publish_git.py']:
         if (ROOT/name).exists():selected.append(ROOT/name)
     selected+=list((ROOT/'handoff').glob('*.json'))
     for p in selected:
