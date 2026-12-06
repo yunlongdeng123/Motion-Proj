@@ -44,7 +44,7 @@ def main():
     assert git('status','--porcelain')==''
     receipt=dict(status='PUSHED_AND_REF_VERIFIED',commit=head,branch=BRANCH,base=BASE,changed_files=len(changed),
         worktree=str(repo),worktree_clean=True,remote_ref_verified=True,original_native_sources_modified=False,
-        checkout='sparse isolated worktree; no unrelated checkout changes staged',remote_execution=False)
+        checkout='sparse isolated worktree; no unrelated checkout changes staged',publication_on_remote=False,gpu_execution_verified=(ROOT/'gpu_input_acceptance.json').exists())
     for path in [ROOT/'git_receipt.json',OUT/'git_receipt.json']:path.write_text(json.dumps(receipt,indent=2)+'\n',encoding='utf-8')
     print(json.dumps(receipt))
 
