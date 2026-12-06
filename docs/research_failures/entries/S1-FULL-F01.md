@@ -22,4 +22,15 @@
 
 证据：[诊断](../../autoresearch/s1_novel_view_diagnosis_20261207/diagnosis.json)，[CPU复核](../../autoresearch/s1_novel_view_diagnosis_20261207/cpu_verification.json)，[方案](../../autoresearch/s1_novel_view_diagnosis_20261207/plan_5k.json)。
 
+## 2026-12-07 · 四项分量诊断
+
+task/run `S1-GEOMETRY-COMPONENTS-20261207/read_only_4_controls`。原S1与三摄5K、raw119/194、实际前视与横移±1m，新增366次只读raster，无优化/扩散。12历史PNG与12组冷恢复float重放完全相同；SH0深度/alpha逐位不变。此处真实SH0与上轮冻结原机位颜色为独立控制，不能混称。
+
+道路附近法向sigma的P90在三摄5K约0.106m；法向sigma>0.05m的道路高斯实际承担约43.5%–48.2%静态可见质量，非仅离线计数。白SUV A9/actor10多数核最大sigma中位0.0249m、P95约0.224m；车体侧缘拖影在独立实例仍在，射线深度分散与少量大核并存，不能归为所有车辆高斯过大。白车高alpha核心静态alphaT约0.04%–0.13%；半透明边缘存在正常多层混合。移除车后的背景灰块RGB约66%–85%来自环境透射，独立背景灰块不直接等于完整场景的静态几何泄漏。
+
+三摄5K的SH0全图变化约2.8–3.3灰阶，结构问题仍在。新增证据支持优先约束道路实际可见表面厚度、车辆已观测表面与深度分布，继续做共享天空曝光一致性。未改变旧门限、最佳权重或5K训练预算；本轮未启动新5K。
+
+[诊断](../../autoresearch/s1_geometry_components_20261207/diagnosis.json) · [方法与组件图](../../../research/s1_geometry_components_20261207/README.md)。failure_ledger_delta: updated S1-FULL-F01；human_verdict:null。
+
+
 免责声明：当前结论约束本次5K配方，完整三摄重训族的有效性及额外步数的作用尚待独立验证。177真实相机评价含39回归与20增量留出，原S1可能见过后者；固定视角探针含raw170拟合时刻。绕视光心位移4.4–19.5米，独立于原地偏航。HUGSIM预算与资产不同，仅作同位姿参考；期望光学深度仅在稀疏实测支持域评价。原固定参考二维扩散未参与本轮训练，三维删车图不代表既有二维修复结果。

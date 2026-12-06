@@ -80,3 +80,5 @@
 - `S1-FULL-SCENE-20261206`：[三前视完整场景重训](../research/s1_full_scene_retrain_20261206/README.md)，[状态与证据](autoresearch/s1_full_scene_retrain_20261206/queue_state.json)。
 
 - `S1-NOVEL-VIEW-20261207`：[原生新机位诊断与5K方案](../research/s1_novel_view_diagnosis_20261207/README.md)，[数值/合同](autoresearch/s1_novel_view_diagnosis_20261207/diagnosis.json)。
+
+- `S1-GEOMETRY-COMPONENTS-20261207`：[四项补充诊断](../research/s1_geometry_components_20261207/README.md)，[完整数值](autoresearch/s1_geometry_components_20261207/diagnosis.json)。
