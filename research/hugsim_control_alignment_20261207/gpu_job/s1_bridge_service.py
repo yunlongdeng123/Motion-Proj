@@ -11,7 +11,7 @@ from scipy.spatial.transform import Rotation
 import torch
 
 ROOT=Path(__file__).resolve().parent
-sys.path.insert(0,str(ROOT.parent/'s1_multiview_a9_20261204/code'))
+sys.path.insert(0,str(ROOT.parents[1]/'s1_multiview_a9_20261204/code'))
 
 
 def main():

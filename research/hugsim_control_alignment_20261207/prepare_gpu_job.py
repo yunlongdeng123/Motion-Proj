@@ -58,6 +58,9 @@ def main():
     runner=runner.replace("ad='official UniAD parser/model/FIFO'","ad='UniAD original head/FIFO; input_mode explicitly recorded'")
     runner=runner.replace("simulation_logic='official HUGSIM environment, planner, iLQR, collision and scorer'","simulation_logic='HUGSIM environment, planner, collision/scorer; controller and input patch explicitly recorded'")
     (job/'run_native_episode.py').write_text(runner,encoding='utf-8',newline='\n')
+    service=(job/'s1_bridge_service.py').read_text(encoding='utf-8')
+    service=replace_one(service,"ROOT.parent/'s1_multiview_a9_20261204/code'","ROOT.parents[1]/'s1_multiview_a9_20261204/code'")
+    (job/'s1_bridge_service.py').write_text(service,encoding='utf-8',newline='\n')
     # Launch helper asks for zsh but each launcher is a bash script, as in the previous job.
     binary=job/'bin';binary.mkdir(exist_ok=True)
     (binary/'zsh').write_text('#!/bin/bash\nexec /bin/bash "$@"\n',encoding='utf-8',newline='\n')
@@ -71,7 +74,9 @@ def main():
         if file.is_file() and not any(p in ['__pycache__','env','vendor'] for p in file.relative_to(job).parts):
             if file.suffix=='.py':ast.parse(file.read_text(encoding='utf-8'),filename=str(file))
             files[file.relative_to(job).as_posix()]=hashlib.sha256(file.read_bytes()).hexdigest()
-    receipt=dict(status='CPU_ASSEMBLED_GPU_PENDING',files=files,old_job_modified=False,remote_executed=False,
+    virtual_job=Path('/root/autodl-tmp/_wsjob')/ROOT.name/'gpu_job'
+    assert virtual_job.parents[1]/'s1_multiview_a9_20261204/code'==Path('/root/autodl-tmp/_wsjob/s1_multiview_a9_20261204/code')
+    receipt=dict(status='CPU_ASSEMBLED_GPU_PENDING',files=files,old_job_modified=False,remote_executed=False,nested_s1_dependency_path_verified=True,
                  entry='gpu_job/run_native_episode.py',neural_forwards=0,vendor='read-only pinned native dependency',assembled_only=a.assemble_only)
     (ROOT/'gpu_job_manifest.json').write_text(json.dumps(receipt,indent=2)+'\n',encoding='utf-8');print(json.dumps({k:v for k,v in receipt.items() if k!='files'}))
 
