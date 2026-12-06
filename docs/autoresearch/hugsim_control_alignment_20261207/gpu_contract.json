@@ -1,0 +1,87 @@
+{
+  "status": "CPU_PREPARED_NOT_LAUNCHED",
+  "required_remote_root": "/root/autodl-tmp/_wsjob/hugsim_control_alignment_20261207",
+  "remote_entry": "env from native bridge: python -Bu run_gpu_queue.py",
+  "formal_episodes": 25,
+  "methods": [
+    {
+      "name": "native_fullsolve",
+      "control": "official_reference",
+      "input_mode": "native"
+    },
+    {
+      "name": "aligned_plant",
+      "control": "heading_time_plant",
+      "input_mode": "native"
+    },
+    {
+      "name": "aligned_gyro",
+      "control": "heading_time_plant",
+      "input_mode": "gyro"
+    },
+    {
+      "name": "aligned_gyro_lidar",
+      "control": "heading_time_plant",
+      "input_mode": "gyro_lidar_pose"
+    },
+    {
+      "name": "control_origin_compensated",
+      "control": "control_origin_compensated",
+      "input_mode": "gyro_lidar_pose"
+    }
+  ],
+  "cases": [
+    {
+      "name": "public_easy",
+      "arguments": []
+    },
+    {
+      "name": "hugsim_retain",
+      "arguments": [
+        "--scene065",
+        "native"
+      ]
+    },
+    {
+      "name": "hugsim_delete",
+      "arguments": [
+        "--scene065",
+        "delete_a9"
+      ]
+    },
+    {
+      "name": "s1_retain",
+      "arguments": [
+        "--scene065",
+        "native",
+        "--renderer",
+        "s1"
+      ]
+    },
+    {
+      "name": "s1_delete",
+      "arguments": [
+        "--scene065",
+        "delete_a9",
+        "--renderer",
+        "s1"
+      ]
+    }
+  ],
+  "immutable_weight_sha256": "3525040811bf284b25f2cc361dc29efca6176a4bc2f35b3af841725852228732",
+  "native_commit": "62c690d39fd90020e68a196bd8bcc1c4d4191f2e",
+  "smoke": {
+    "minimum_real_gpu_wall_seconds": 600,
+    "original_input_replay": true,
+    "tap_on_off": true,
+    "environment_checkpoint_next_RGB": true,
+    "full_policy_history_cold_restore": true,
+    "head_pre_post_capture": true,
+    "score_evaluation": true,
+    "s1_next_stage_entry": true
+  },
+  "fixed_physics": "native traffic, native dt, ego dimensions, collision and scorer; same scene065 shared geometry across HUGSIM/S1 renderers",
+  "solver_budget": "native author replay keeps 50ms; five new method comparisons all use max100 iterations and no wall-clock cutoff",
+  "cpu_only_diagnostic": "direct physical LiDAR target is excluded from formal GPU queue; reference point changes are separately labeled",
+  "completion": "GPU completion requires subsequent CPU metrics, plots, SHA transfer and Git publication; no automatic power action in this queue"
+}

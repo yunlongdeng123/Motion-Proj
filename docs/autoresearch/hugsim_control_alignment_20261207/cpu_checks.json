@@ -1,0 +1,175 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "native_plant_analytic_jacobian_100_interior_states",
+      "passed": true,
+      "maximum_error": 7.484004527213983e-10
+    },
+    {
+      "name": "straight_reference_axes_heading_and_0p25_interpolation",
+      "passed": true
+    },
+    {
+      "name": "preserved_official_90_degree_heading_control",
+      "passed": true
+    },
+    {
+      "name": "three_feasible_synthetic_plans",
+      "passed": true,
+      "details": [
+        {
+          "name": "steady",
+          "result": {
+            "variant": "heading_time_plant",
+            "first_action": [
+              -3.3933524782142736e-14,
+              0.0
+            ],
+            "execution_0p25": [
+              1.4999999999999978,
+              0.0,
+              0.0,
+              5.999999999999991,
+              0.0
+            ],
+            "execution_0p5": [
+              2.9999999999999947,
+              0.0,
+              0.0,
+              5.9999999999999885,
+              0.0
+            ],
+            "predicted_0p5": [
+              2.9999999999999947,
+              0.0,
+              0.0,
+              5.9999999999999885,
+              0.0
+            ],
+            "reference_0p5": [
+              3.0,
+              0.0
+            ],
+            "plant_prediction_error_0p5_m": 0.0,
+            "fixed_plan_tracking_error_0p5_m": 5.329070518200751e-15,
+            "first_yaw_mismatch_rad": 0.0,
+            "solver_iterations": 1,
+            "initial_cost": 7.454306611221348e-26,
+            "final_cost": 2.4102405107024478e-26,
+            "best_cost": 2.4102405107024478e-26,
+            "wall_time_budget": null,
+            "source": "same frozen neural plan and initial state; CPU fixed-plan rollout, not a new neural closed loop"
+          }
+        },
+        {
+          "name": "brake",
+          "result": {
+            "variant": "heading_time_plant",
+            "first_action": [
+              -1.2247396774531787,
+              0.0
+            ],
+            "execution_0p25": [
+              1.4234537701591763,
+              0.0,
+              0.0,
+              5.693815080636705,
+              0.0
+            ],
+            "execution_0p5": [
+              2.7767619688784415,
+              0.0,
+              0.0,
+              5.413232794877061,
+              0.0
+            ],
+            "predicted_0p5": [
+              2.7767619688784415,
+              0.0,
+              0.0,
+              5.413232794877061,
+              0.0
+            ],
+            "reference_0p5": [
+              2.8125,
+              0.0
+            ],
+            "plant_prediction_error_0p5_m": 0.0,
+            "fixed_plan_tracking_error_0p5_m": 0.03573803112155849,
+            "first_yaw_mismatch_rad": 0.0,
+            "solver_iterations": 30,
+            "initial_cost": 15.622048413256225,
+            "final_cost": 7.656201521918627,
+            "best_cost": 7.656201521918627,
+            "wall_time_budget": null,
+            "source": "same frozen neural plan and initial state; CPU fixed-plan rollout, not a new neural closed loop"
+          }
+        },
+        {
+          "name": "turn",
+          "result": {
+            "variant": "heading_time_plant",
+            "first_action": [
+              -0.009898488368512686,
+              0.004999905395363935
+            ],
+            "execution_0p25": [
+              1.499381344476968,
+              0.0,
+              0.04521980970256915,
+              5.997525377907872,
+              0.08124997634884099
+            ],
+            "execution_0p5": [
+              2.996846553600501,
+              0.0677612848865503,
+              0.09039054273190902,
+              5.9959901858023255,
+              0.08118287269259444
+            ],
+            "predicted_0p5": [
+              2.996846553600501,
+              0.06776128488655057,
+              0.09039054273190938,
+              5.9959901858023255,
+              0.08118287269259444
+            ],
+            "reference_0p5": [
+              2.998512420472095,
+              0.06678716711212576
+            ],
+            "plant_prediction_error_0p5_m": 2.7755575615628914e-16,
+            "fixed_plan_tracking_error_0p5_m": 0.0019297714559824155,
+            "first_yaw_mismatch_rad": 4.440892098500626e-16,
+            "solver_iterations": 21,
+            "initial_cost": 21.889028991689493,
+            "final_cost": 0.25289876190509053,
+            "best_cost": 0.25289876190509053,
+            "wall_time_budget": null,
+            "source": "same frozen neural plan and initial state; CPU fixed-plan rollout, not a new neural closed loop"
+          }
+        }
+      ]
+    },
+    {
+      "name": "saved_cpu_input_restore_and_next_control_exact",
+      "passed": true,
+      "control": [
+        1.3964046499970235,
+        0.04127603672442848
+      ]
+    },
+    {
+      "name": "physical_lidar_world_roundtrip_199_saved_states",
+      "passed": true
+    },
+    {
+      "name": "future_lidar_lever_arm_cancels_for_straight_motion_and_stationary_plan",
+      "passed": true
+    }
+  ],
+  "new_neural_forwards": 0,
+  "device": "CPU",
+  "gpu_smoke": false
+}

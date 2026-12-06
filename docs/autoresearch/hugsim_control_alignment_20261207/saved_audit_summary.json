@@ -1,0 +1,49 @@
+{
+  "status": "CPU_AUDITED",
+  "episodes": 17,
+  "transitions": 199,
+  "actual_gpu_saved_native_step_replay_max_error": 8.881784197001252e-16,
+  "coarse_predictor_vs_native_0p5_m": {
+    "count": 199,
+    "mean": 0.297156911030777,
+    "median": 0.20924217639286133,
+    "p90": 0.5628495678977186,
+    "maximum": 0.5695663668022106
+  },
+  "gyro_rate_error_radps": {
+    "count": 199,
+    "mean": 0.07257062712383328,
+    "median": 0.0517952700307988,
+    "p90": 0.18616285533042842,
+    "maximum": 0.33133495466632634
+  },
+  "l2g_translation_error_m": {
+    "count": 199,
+    "mean": 1.1195562688338097,
+    "median": 0.7350812173854349,
+    "p90": 1.549023081621891,
+    "maximum": 1.5490230816218926
+  },
+  "l2g_rotation_error_deg": {
+    "count": 199,
+    "mean": 1.8776882867468587,
+    "median": 3.239899666570351,
+    "p90": 3.2398996665703517,
+    "maximum": 3.239899666570352
+  },
+  "straight_goal_samples": 144,
+  "straight_goal_outside_count": 132,
+  "straight_goal_outside_distance_m": {
+    "count": 144,
+    "mean": 1.6704566094874016,
+    "median": 1.9909108728443814,
+    "p90": 2.357339266861356,
+    "maximum": 3.0403007800583195
+  },
+  "renderer_geometry_unchanged": true,
+  "new_neural_forwards": 0,
+  "new_rendering_calls": 0,
+  "remote_commands": 0,
+  "rotation_convention": "UniAD row vectors xyz @ l2g_r_mat + l2g_t; camera transform transposed",
+  "caveat": "Straight reachability assumes zero curvature, bounds +/-3m/s2 and native semi-implicit integration; not a global all-steering reachable-set proof"
+}

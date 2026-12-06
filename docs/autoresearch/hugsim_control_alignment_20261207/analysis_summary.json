@@ -1,0 +1,30 @@
+{
+  "status": "CPU_COMPLETE_GPU_PENDING",
+  "source_episodes": 17,
+  "source_states": 199,
+  "paired_frozen_plan_solves": 1194,
+  "original_reference_mean_tracking_m": 2.154014171961133,
+  "aligned_mean_tracking_m": 2.0019626064032723,
+  "paired_mean_reduction_fraction": 0.07058986312027116,
+  "planned_gyro_fix": "CAN[12] = -v*tan(wheel_angle)/2.7, remaining CAN fields unchanged",
+  "calibrated_lidar_pose": "xyz(row) @ (P_native_to_lidar_world @ T_native_from_lidar.R).T + P @ T.t",
+  "controller_reference": "UniAD future pseudo boxes originate at each future LiDAR; convert to native control origin using rotated mounting offset; future yaw estimated from plan tangents",
+  "native_timing": "environment and native policy calls 0.25s; six neural plan points correspond to 0.5s labels",
+  "head_readout": "unchanged: adapter parameters present in checkpoint; raw regression/time cumsum/post-optimizer hooks ready",
+  "projects": {
+    "2": "CPU adapters, references, dynamics and input fields audited; real GPU ablations pending",
+    "3": "reuse native contact points and original shared semantic geometry, unchanged",
+    "4": "reuse native traffic, unchanged; original custom IDM evidence stays separate",
+    "5": "native historical baseline preserved; identical five cases across five GPU methods queued locally"
+  },
+  "new_neural_forwards": 0,
+  "new_rendering_calls": 0,
+  "new_training_updates": 0,
+  "ssh_commands": 0,
+  "power_commands": 0,
+  "default_promoted": false,
+  "environment": {
+    "python": "3.11.9",
+    "numpy": "2.2.6"
+  }
+}

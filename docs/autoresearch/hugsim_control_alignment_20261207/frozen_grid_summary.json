@@ -1,0 +1,69 @@
+{
+  "status": "CPU_FIXED_PLAN_COMPLETE",
+  "states": 199,
+  "solves": 1194,
+  "seconds": 18.012926799972774,
+  "workers": 4,
+  "max_iterations": 100,
+  "wall_time_budget": null,
+  "new_neural_forwards": 0,
+  "new_rendering_calls": 0,
+  "source_samples_sha256": "f65e4aff53f00e41678eed0b28c21820cb80e1b52f1a688cd003620269e76d84",
+  "variants": {
+    "official_reference": {
+      "count": 199,
+      "tracking_mean_m": 2.154014171961133,
+      "tracking_median_m": 2.484246967028633,
+      "tracking_p90_m": 2.967409544356645,
+      "plant_mean_m": 0.2994868724311921,
+      "plant_max_m": 0.5695663656556886,
+      "cpu_mean_seconds": 0.04153445879367166
+    },
+    "heading_only": {
+      "count": 199,
+      "tracking_mean_m": 2.1458177690104203,
+      "tracking_median_m": 2.471232333221987,
+      "tracking_p90_m": 2.9522573642696406,
+      "plant_mean_m": 0.2918800316382405,
+      "plant_max_m": 0.566996557246014,
+      "cpu_mean_seconds": 0.03899501658415647
+    },
+    "heading_time": {
+      "count": 199,
+      "tracking_mean_m": 2.0777796337687273,
+      "tracking_median_m": 2.409438765566839,
+      "tracking_p90_m": 2.8532830859403235,
+      "plant_mean_m": 0.20399921827542306,
+      "plant_max_m": 0.37713956382171687,
+      "cpu_mean_seconds": 0.06716653467381219
+    },
+    "heading_time_plant": {
+      "count": 199,
+      "tracking_mean_m": 2.0019626064032723,
+      "tracking_median_m": 2.3408687891467257,
+      "tracking_p90_m": 2.683541461393222,
+      "plant_mean_m": 1.9577180687406625e-16,
+      "plant_max_m": 5.273559366969494e-16,
+      "cpu_mean_seconds": 0.05830143869432724
+    },
+    "physical_lidar_diagnostic": {
+      "count": 199,
+      "tracking_mean_m": 2.9492387174800148,
+      "tracking_median_m": 3.5213928370998184,
+      "tracking_p90_m": 3.870712367996106,
+      "plant_mean_m": 1.9309240468162243e-16,
+      "plant_max_m": 5.593023969348752e-16,
+      "cpu_mean_seconds": 0.06006311406992755
+    },
+    "control_origin_compensated": {
+      "count": 199,
+      "tracking_mean_m": 2.0159305616943874,
+      "tracking_median_m": 2.349231036900364,
+      "tracking_p90_m": 2.7870503519583627,
+      "plant_mean_m": 1.8532473851968797e-16,
+      "plant_max_m": 6.134939766467765e-16,
+      "cpu_mean_seconds": 0.05976068693442486
+    }
+  },
+  "classification": "CPU frozen neural plan and native kinematic rollout; not new neural closed-loop episodes"
+}
