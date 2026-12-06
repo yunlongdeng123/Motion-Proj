@@ -1,0 +1,129 @@
+{
+  "schema": "S1.full_scene.front3.refinement.v1",
+  "status": "CPU_LOCAL_PREPARED_REMOTE_AUDIT_PENDING",
+  "scene": "Waymo scene-065 / segment15021599536622641101_556_150_576_150",
+  "parent": {
+    "name": "S1：D＋影域修正",
+    "original_updates": 10000,
+    "sha256": "f2473563ab4110b77e722c85d05610e768b5b76a604d54f6aa6b74851f82c428",
+    "initialization": "warm start best S1 weights; fresh Adam for the new objective"
+  },
+  "formal_added_updates": {
+    "first_stop": 5000,
+    "conditional_total": 10000,
+    "native_total_at_first_stop": 15000,
+    "native_total_at_final": 20000,
+    "lr_schedule_end_added_update": 10000
+  },
+  "job_root": "/root/autodl-tmp/_wsjob/S1_full_scene_retrain_20261206",
+  "remote_sources": {
+    "parent_checkpoint": "/root/autodl-tmp/_wsjob/shadow_takeover_20261201/runs/S1/complete_010000.pt",
+    "multiview_root": "/root/autodl-tmp/_wsjob/s1_multiview_a9_20261204",
+    "alignment_root": "/root/autodl-tmp/_wsjob/hugsim_alignment_20261206",
+    "geometry_views_sha256": "bbebabefee31bd2de35cc56b8a76bfdca64e5725324d95ef2a12aa1e9d84a8fe",
+    "geometry_split_sha256": "4eae7c8702e3b24b43f3dd5ef0a6a59d4d588bb0908fcc255f069b60f1a34880",
+    "native_helper": "/root/autodl-tmp/_wsjob/closed_loop_pre_gpu_20261202/native/native_backend.py",
+    "native_helper_sha256": "e9d2943a12aa80f78e434bb1c78bea361b6d613e08c66efed53b467d81a39622",
+    "python": "/root/autodl-tmp/envs/drivingeditor/bin/python"
+  },
+  "training_scope": {
+    "sky": "shared environment cubemap, sky-only gradients from all three real cameras",
+    "static": "all native static centres, scales, rotations, opacity and shared DC/SH appearance",
+    "road": "overlapping local measured planes; ground-only normal/thickness regularization; trainable in-plane support",
+    "actors": "all native canonical geometry and appearance within frozen GT-track boxes, observed surfaces only",
+    "frozen": [
+      "camera calibration",
+      "exposure poses",
+      "trajectories",
+      "learned shadow strengths/light",
+      "instance identity"
+    ],
+    "diffusion_calls": 0,
+    "new_2d_teacher_frames": 0
+  },
+  "learning_rates": {
+    "xyz": 2e-05,
+    "xyz_final_ratio": 0.1,
+    "f_dc": 0.0005,
+    "f_rest": 2.5e-05,
+    "opacity": 0.002,
+    "scaling": 0.0005,
+    "rotation": 0.00025,
+    "environment": 0.001
+  },
+  "support": {
+    "voxel_m": 0.15,
+    "cap": 180000,
+    "distinct_fitting_times_required": 2,
+    "depth_source": "existing static LiDAR optical-z cache; source-world camera exposure coordinates",
+    "sampling": "up to8000 static depth samples per real camera; no sky or moving-object samples",
+    "road_normal_min_up_cos": 0.9,
+    "road_local_rmse_max_m": 0.08,
+    "native_road_attachment_radius_m": 0.3,
+    "normal_sigma_m": 0.015,
+    "topology": "native rows preserved; measured extra rows fixed before optimization; no in-run densification/pruning"
+  },
+  "native_point_counts_from_verified_S1": {
+    "static": 1297899,
+    "dynamic": 997952
+  },
+  "sampling": {
+    "fitting_times": 140,
+    "fitting_images": 420,
+    "regression_times": 39,
+    "incremental_holdout_times": 20,
+    "validation_images": 177,
+    "seed": 20261206,
+    "camera_policy": "round robin; shuffled complete time epochs per camera",
+    "exposure": "actual rectified K and exposure pose; physical model_timestamp per camera",
+    "note": "The original S1 may have seen incremental20. Regression39 and incremental20 remain separate."
+  },
+  "smoke": {
+    "real_gpu_minimum_seconds": 600,
+    "minimum_updates": 300,
+    "checkpoint_boundary": 100,
+    "replay_next_update": 101,
+    "full_state_restore": true,
+    "all_parameter_groups_nonzero_gradients": true,
+    "evaluation_real_camera_rows": 9,
+    "evaluation_front_probe_rows": 33,
+    "next_stage": "fresh original S1, never promote smoke weights",
+    "extra_updates_separately_accounted": true
+  },
+  "gate5k": {
+    "numerical": "fs_common.continuation_gate",
+    "visual": "bound review by Codex or user; no prefilled passing verdict",
+    "fail_action": "preserve added5K weights and evidence; do not continue to10K or alter thresholds",
+    "front_psnr_allowed_drop_db": 0.2,
+    "front_lpips_allowed_increase": 0.005,
+    "side_psnr_required_gain_db": 3,
+    "side_lpips_required_ratio": 0.8,
+    "geometry_5k": {
+      "road_median_m": 0.2,
+      "road_p90_m": 0.5,
+      "correct_road_mass": 0.8,
+      "wrong_road_mass": 0.15,
+      "coverage": 0.95
+    },
+    "geometry_10k": {
+      "road_median_m": 0.15,
+      "road_p90_m": 0.3,
+      "correct_road_mass": 0.9,
+      "wrong_road_mass": 0.05,
+      "coverage": 0.98
+    },
+    "new_views": {
+      "sky_gray_fraction": 0.01,
+      "sky_seam_jump_gray": 8,
+      "yaw_overlap_mae_gray": 5,
+      "supported_sparse_depth_p90_m": 0.75
+    }
+  },
+  "power": {
+    "this_cpu_turn_ssh_calls": 0,
+    "this_cpu_turn_gpu_runs": 0,
+    "this_cpu_turn_power_actions": 0,
+    "inherited_state": "OFF per latest verified receipt",
+    "automatic_power_control_in_package": false
+  }
+}

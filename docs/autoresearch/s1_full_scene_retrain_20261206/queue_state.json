@@ -1,0 +1,105 @@
+{
+  "status": "RUNNING",
+  "pid": 2707,
+  "stages": {
+    "remote_cpu": {
+      "status": "COMPLETE",
+      "started_unix": 1796562680.4286973,
+      "argv": [
+        "/root/autodl-tmp/envs/drivingeditor/bin/python",
+        "/root/autodl-tmp/_wsjob/S1_full_scene_retrain_20261206/ops/fs_prepare_remote.py",
+        "--plan",
+        "/root/autodl-tmp/_wsjob/S1_full_scene_retrain_20261206/plan.json",
+        "--output",
+        "/root/autodl-tmp/_wsjob/S1_full_scene_retrain_20261206/prepared"
+      ],
+      "pid": 2708,
+      "returncode": 0,
+      "finished_unix": 1796562696.0379548
+    },
+    "gpu_smoke": {
+      "status": "COMPLETE",
+      "started_unix": 1796562696.1157877,
+      "argv": [
+        "/root/autodl-tmp/envs/drivingeditor/bin/python",
+        "/root/autodl-tmp/_wsjob/S1_full_scene_retrain_20261206/ops/fs_train.py",
+        "--plan",
+        "/root/autodl-tmp/_wsjob/S1_full_scene_retrain_20261206/plan.json",
+        "--inputs",
+        "/root/autodl-tmp/_wsjob/S1_full_scene_retrain_20261206/prepared",
+        "--phase",
+        "smoke",
+        "--until",
+        "300",
+        "--output",
+        "/root/autodl-tmp/_wsjob/S1_full_scene_retrain_20261206/smoke"
+      ],
+      "pid": 2719,
+      "returncode": 0,
+      "finished_unix": 1796563529.9392395
+    },
+    "gpu_replay": {
+      "status": "COMPLETE",
+      "started_unix": 1796563530.042144,
+      "argv": [
+        "/root/autodl-tmp/envs/drivingeditor/bin/python",
+        "/root/autodl-tmp/_wsjob/S1_full_scene_retrain_20261206/ops/fs_train.py",
+        "--plan",
+        "/root/autodl-tmp/_wsjob/S1_full_scene_retrain_20261206/plan.json",
+        "--inputs",
+        "/root/autodl-tmp/_wsjob/S1_full_scene_retrain_20261206/prepared",
+        "--phase",
+        "replay",
+        "--resume",
+        "/root/autodl-tmp/_wsjob/S1_full_scene_retrain_20261206/smoke/boundary_000100.pt",
+        "--output",
+        "/root/autodl-tmp/_wsjob/S1_full_scene_retrain_20261206/replay"
+      ],
+      "pid": 3715,
+      "returncode": 0,
+      "finished_unix": 1796563602.276357
+    },
+    "accept_smoke": {
+      "status": "COMPLETE",
+      "started_unix": 1796563602.2773392,
+      "argv": [
+        "/root/autodl-tmp/envs/drivingeditor/bin/python",
+        "/root/autodl-tmp/_wsjob/S1_full_scene_retrain_20261206/ops/fs_accept_smoke.py",
+        "--smoke",
+        "/root/autodl-tmp/_wsjob/S1_full_scene_retrain_20261206/smoke",
+        "--replay",
+        "/root/autodl-tmp/_wsjob/S1_full_scene_retrain_20261206/replay",
+        "--output",
+        "/root/autodl-tmp/_wsjob/S1_full_scene_retrain_20261206/smoke_accepted.json"
+      ],
+      "pid": 4107,
+      "returncode": 0,
+      "finished_unix": 1796563606.8879113
+    },
+    "formal_added5k": {
+      "status": "RUNNING",
+      "started_unix": 1796563606.946105,
+      "argv": [
+        "/root/autodl-tmp/envs/drivingeditor/bin/python",
+        "/root/autodl-tmp/_wsjob/S1_full_scene_retrain_20261206/ops/fs_train.py",
+        "--plan",
+        "/root/autodl-tmp/_wsjob/S1_full_scene_retrain_20261206/plan.json",
+        "--inputs",
+        "/root/autodl-tmp/_wsjob/S1_full_scene_retrain_20261206/prepared",
+        "--phase",
+        "formal",
+        "--until",
+        "5000",
+        "--smoke-receipt",
+        "/root/autodl-tmp/_wsjob/S1_full_scene_retrain_20261206/smoke_accepted.json",
+        "--output",
+        "/root/autodl-tmp/_wsjob/S1_full_scene_retrain_20261206/formal_added5k"
+      ],
+      "pid": 4115
+    }
+  },
+  "started_unix": 1796562680.4284132,
+  "formal_budget": 5000,
+  "conditional_total": 10000,
+  "current": "formal_added5k"
+}

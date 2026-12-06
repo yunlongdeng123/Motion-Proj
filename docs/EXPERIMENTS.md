@@ -76,3 +76,5 @@
 每个 run 的真实完成数量、配置、seed、数据角色、成本和失败边界以该报告及对应 manifest 为准。不同类型执行次数不合并为独立样本。更早版本的实验从[历史归档](archive/README.md)进入。
 
 - `HUGSIM-ALIGN-20261206`：[队列与证据](autoresearch/hugsim_alignment_20261206/queue_state.json)，[执行源码](../research/hugsim_alignment_20261206/README.md)。
+
+- `S1-FULL-SCENE-20261206`：[三前视完整场景重训](../research/s1_full_scene_retrain_20261206/README.md)，[状态与证据](autoresearch/s1_full_scene_retrain_20261206/queue_state.json)。

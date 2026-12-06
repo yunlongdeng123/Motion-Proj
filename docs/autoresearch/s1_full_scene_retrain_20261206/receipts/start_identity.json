@@ -1,0 +1,9 @@
+{
+  "utc": "2026-12-06T13:11:20Z",
+  "boot_id": "81f72984-0729-4646-82aa-ae9f1494dd76",
+  "pid1_stat": "1 (bash) S 0 1 1 0 -1 4194560 2511 98768 0 1043 5 5 120 134 20 0 1 0 1254655868 4575232 843 18446744073709551615 94445304287232 94445305200397 140727402631424 0 0 0 65536 4 65538 1 0 0 17 99 0 0 0 0 0 94445305445040 94445305493072 94445323694080 140727402636295 140727402636319 140727402636319 140727402639338 0\n",
+  "gpu": "GPU-8bf8bb69-95f1-d2af-44f4-657ab1740754, NVIDIA GeForce RTX 4080 SUPER, 32760 MiB, 32230 MiB",
+  "processes": "   PID   PPID     ELAPSED COMMAND\n     1      0       53:48 bash /init/boot/boot.sh\n   859      1       53:45 /bin/supervisord -c /init/supervisor/supervisor.ini\n   880    859       53:45 sshd: /usr/sbin/sshd -D [listener] 0 of 10-100 startups\n   881    859       53:45 /root/miniconda3/bin/python /root/miniconda3/bin/tensorboard --host 0.0.0.0 --port 6007 --logdir /root/tf-logs\n   882    859       53:45 autopanel serve --work-dir=/root/autodl-tmp --cache-dir=/root/autodl-tmp\n   883    859       53:45 /root/miniconda3/bin/python /root/miniconda3/bin/jupyter-lab --allow-root --config=/init/jupyter/jupyter_config.py\n   884    859       53:45 proxy -c /init/proxy/proxy.ini\n   886    859       53:45 proxy -c /init/proxy/proxy-hot-backup.ini\n   980    881       53:44 /root/miniconda3/lib/python3.10/site-packages/tensorboard_data_server/bin/server --logdir=/root/tf-logs --reload=5 --samples-per-plugin= --port=0 --port-file=/tmp/tensorboard_data_server_h7m5l76k/port --die-after-stdin --error-file=/tmp/tensorboard_data_server_h7m5l76k/startup_error\n  2690    880       00:02 sshd: root@notty\n  2701   2690       00:01 /root/autodl-tmp/envs/drivingeditor/bin/python -\n  2706   2701       00:00 ps -eo pid,ppid,etime,args\n",
+  "bundle_sha256": "dfb9c814a24a0d68c27aa4cb9056b80d8107652eea6c14237558733b76e27111",
+  "other_experiments_running": false
+}
