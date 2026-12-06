@@ -1,9 +1,9 @@
 # 当前研究状态
 
-2026-12-06 · 最佳 S1 三前视完整场景重训。
+2026-12-07 · 原生场景新机位诊断完成，新的5K训练方案待实施。
 
-当前队列状态：`COMPLETE_WITH_SCIENTIFIC_FAILURES`，当前阶段：`COMPLETE_ADDED5K_GATE_BLOCKED`。
+用户要求先定位原机位附近/远偏移退化，再提供完整5K方案。只读完成原S1、三摄5K、HUGSIM共1134同位姿渲染，另有84颜色控制和84分量raster。相机链最大光心误差1.54微米，594历史图逐像素复现；10–25cm整体较稳，约0.5m起局部退化，1–2m加重。实际同刻天空存在曝光相关色差，fit内部曝光重放：左14.44→3.00、右35.01→2.95灰阶。旧三摄5K深度缓存与损失排除车辆，新增实测车面约束需独立提取。
 
-正式新增5K完成，继续门限7/20通过，10K未启动。侧向真实相机改善、支持天空灰区降至0；前视背景退化，天空接缝、道路可见贡献和横移几何未达标。原S1仍为当前最佳基线。真实GPU smoke及恢复共1650工程更新单列，正式5000；新增扩散/策略前向0。
+下一轮正式仍从用户最佳原S1 f2473563…82c428 初始化，新增5K：4100真实RGB步骤与900虚拟几何步骤；相机响应/共享天空、局部表面与错误可见贡献、车辆已观测表面和可恢复拓扑管理。现有三摄5K作为对照。新训练器和新方法smoke尚未实施；训练/扩散/下游前向新增0。
 
-[唯一队列状态](autoresearch/s1_full_scene_retrain_20261206/queue_state.json)，[方法与源码](../research/s1_full_scene_retrain_20261206/README.md)，[失败边界](research_failures/entries/S1-FULL-F01.md)。完整恢复与推理权重已双端核验，原生字段和输入保留；交互报告包含原S1、新5K、HUGSIM同位姿396图及实际相机光心。其他独立驾驶任务运行期间保持AutoDL开机，不干预其控制器。
+[唯一诊断与方案](autoresearch/s1_novel_view_diagnosis_20261207/diagnosis.json) · [方法源码与输入角色](../research/s1_novel_view_diagnosis_20261207/README.md) · [完整5K合同](autoresearch/s1_novel_view_diagnosis_20261207/plan_5k.json) · [既有失败卡](research_failures/entries/S1-FULL-F01.md)。其他独立驾驶/原生HUGSIM任务继续，未干预其进程或电源。

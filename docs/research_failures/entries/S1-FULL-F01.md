@@ -12,4 +12,14 @@
 
 [方法组件图与源码](../../../research/s1_full_scene_retrain_20261206/README.md) · [固定判定](../../autoresearch/s1_full_scene_retrain_20261206/gate5k.json) · [图审](../../autoresearch/s1_full_scene_retrain_20261206/formal_added5k/evaluation/visual_review.json)
 
+
+
+## 2026-12-07 · 小位移诊断
+
+只读追加证据，原科学门限与权重不变。6时刻、21机位、3摄、3后端1134主图，raw170拟合帧单列，主归约其余5个回归时刻。原S1/三摄5K/HUGSIM各198旧图像素差0，实际光心传递误差最大1.54微米。重点帧119/194的10–25cm整体较稳，约0.5m起近车/细杆局部拖影，1–2m明显加重；三摄5K道路支持域P90中位数原位0.121、0.5m0.210、1m0.565、2m0.964m。冻结颜色控制仍有主要形变，±0.5m渲染差中位0.396灰阶。
+
+同刻/同世界天空方向的三摄RGB有曝光相关差异；fit140内部70时刻估计低维曝光响应，另外70拟合时刻左14.439→2.995、右35.006→2.954灰阶。旧lidar_fast主动剔除标注车辆点且fs_losses只约束instance==0，新5K需单独提取车辆实测表面监督。新5K拟从原最佳S1重启目标，加入颜色响应、显式三维贡献与新机位几何约束、可恢复拓扑；尚未实现或启动。failure_ledger_delta: updated S1-FULL-F01；human_verdict:null。
+
+证据：[诊断](../../autoresearch/s1_novel_view_diagnosis_20261207/diagnosis.json)，[CPU复核](../../autoresearch/s1_novel_view_diagnosis_20261207/cpu_verification.json)，[方案](../../autoresearch/s1_novel_view_diagnosis_20261207/plan_5k.json)。
+
 免责声明：当前结论约束本次5K配方，完整三摄重训族的有效性及额外步数的作用尚待独立验证。177真实相机评价含39回归与20增量留出，原S1可能见过后者；固定视角探针含raw170拟合时刻。绕视光心位移4.4–19.5米，独立于原地偏航。HUGSIM预算与资产不同，仅作同位姿参考；期望光学深度仅在稀疏实测支持域评价。原固定参考二维扩散未参与本轮训练，三维删车图不代表既有二维修复结果。

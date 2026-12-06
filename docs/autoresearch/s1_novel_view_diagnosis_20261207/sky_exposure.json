@@ -1,0 +1,43 @@
+{
+  "status": "FIT_INTERNAL_EXPOSURE_REPLAY",
+  "model": "diagnostic additive RGB offset = A*log(side/front shutter)+B",
+  "summaries": {
+    "CAM_FRONT_LEFT": {
+      "log_shutter_ratio_vs_mean_RGB_offset_correlation": 0.9994631610831203,
+      "calibration_times": 70,
+      "check_times": 70,
+      "coefficient_RGB_by_log_shutter": [
+        38.78038040737138,
+        55.021017202100374,
+        77.75696197878747
+      ],
+      "intercept_RGB": [
+        -1.7101759269876466,
+        2.986399284556604,
+        3.038892637218567
+      ],
+      "check_before_full_RGB_mae_gray": 14.438888891789716,
+      "check_after_full_RGB_mae_gray": 2.995044629504112
+    },
+    "CAM_FRONT_RIGHT": {
+      "log_shutter_ratio_vs_mean_RGB_offset_correlation": 0.8524423942251534,
+      "calibration_times": 70,
+      "check_times": 70,
+      "coefficient_RGB_by_log_shutter": [
+        20.30996131755921,
+        41.41658444179842,
+        56.74367596855699
+      ],
+      "intercept_RGB": [
+        11.494172608289732,
+        10.069164102042745,
+        16.863857503868623
+      ],
+      "check_before_full_RGB_mae_gray": 35.00577269739034,
+      "check_after_full_RGB_mae_gray": 2.9540350695383126
+    }
+  },
+  "inputs": "fit140 actual shutter metadata, same-direction true sky overlap",
+  "scene_updated": false,
+  "note": "该天空诊断不等同完整场景相机响应标定；完整方案还使用静态表面对照"
+}
