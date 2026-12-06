@@ -105,6 +105,9 @@ def main():
                 write(OUT/'gpu_delivery_failure.json',dict(remote_state=state,observed_unix=time.time()));return 2
             if state['phase'] in ['GPU_COMPLETE_AWAITING_DELIVERY','DELIVERY_VERIFIED']:
                 ack=deliver(data);write(STAGE/'handoff/local_observer_complete.json',dict(**own,ack=ack))
+                data['state.json'].update(phase='LOCAL_DELIVERY_VERIFIED',status='LOCAL_VERIFIED')
+                write(OUT/'queue_live.json',data)
+                (OUT/'queue_live.js').write_text('window.DRIVING_QUEUE='+json.dumps(data,ensure_ascii=False,separators=(',',':'))+';',encoding='utf-8')
                 result=subprocess.run([sys.executable,'-Bu',str(STAGE/'post_delivery_power.py')])
                 return result.returncode
             if args.once:return 0
