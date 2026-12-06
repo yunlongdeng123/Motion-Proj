@@ -50,7 +50,7 @@
   <div class="stats wrap" aria-label="已完成实验概况">
     <div><strong>108<span>帧</span></strong><p>固定参考编辑已完成</p></div>
     <div><strong>177<span>图</span></strong><p>三前视真实相机评价</p></div>
-    <div><strong>3<span>模型</span></strong><p>LTF · VAD · UniAD 真实 GPU 闭环</p></div>
+    <div><strong>3<span>模型</span></strong><p>LTF · VAD · UniAD<br class="mobile-break"> 真实 GPU 闭环</p></div>
     <div><strong>396<span>张</span></strong><p>HUGSIM 同状态对照图像</p></div>
   </div>
 
@@ -110,7 +110,7 @@
         <div class="trajectory-panel"><div class="panel-heading"><h3>反事实轨迹回放</h3><span>LTF / 日志交通</span></div><div class="loop-toolbar"><label class="select-label" for="loop-case">干预方式<select id="loop-case"><option value="move_a9">移动目标</option><option value="delete_a9">删除目标</option></select></label><span class="outline-tag small-tag">6 s 真实闭环</span></div><canvas id="trajectory" width="960" height="600" role="img" aria-label="实际执行的原始与反事实驾驶轨迹，横轴为前进距离，纵轴为横向位置，单位米"></canvas><div class="legend"><span><i class="legend-line original"></i>原始场景</span><span><i class="legend-line edited"></i>反事实场景</span><span><i class="legend-line planned"></i>当前规划</span></div><div class="playback"><button id="play-loop" type="button" aria-label="播放闭环轨迹回放">播放</button><label for="loop-time" class="sr-only">闭环回放时间</label><input id="loop-time" type="range" min="0" max="120" value="0" step="1"><output id="loop-time-label" for="loop-time">0.00 s</output></div></div>
         <div class="loop-observation"><figure><div class="panel-heading"><h3>原始分支 · 前视观测</h3><span id="observation-time">0.0 s</span></div><img id="loop-image" src="assets/loop/native-00.png" width="800" height="450" loading="lazy" alt="LTF 闭环原始分支在当前决策时刻的真实三维渲染输入"><figcaption>三摄外观与局部编辑版 · 已归档 GPU 闭环</figcaption></figure><div class="loop-facts"><div><span>干预前位姿差</span><strong>0 <small>m</small></strong></div><div><span>同刻决策帧最大轨迹差</span><strong id="trajectory-difference">0.339 <small>m</small></strong></div></div><p class="loop-note">轨迹来自策略实际执行；拖动时间轴可同时查看位置、规划与原生观测。</p></div>
       </div>
-      <div class="application-strip"><div><strong>72</strong><span>已完成正式回合</span></div><div><strong>1,008</strong><span>真实策略前向</span></div><p>覆盖三种场景表示、三种驾驶模型、两种交通设置和四种干预。上方展示完整执行的 LTF 配对回合。</p></div>
+      <div class="application-strip"><div><strong>72</strong><span>已完成正式回合</span></div><div><strong>1,008</strong><span>真实策略前向</span></div><p>覆盖三种场景表示、三种驾驶模型、两种交通设置，以及原始、删车、移车和转向四种条件。上方展示完整执行的 LTF 配对回合。</p></div>
     </div>
   </section>
 
