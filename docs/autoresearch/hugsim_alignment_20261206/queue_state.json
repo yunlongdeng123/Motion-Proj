@@ -147,74 +147,87 @@
       "pid": 38543
     },
     "same_scene_formal_72": {
-      "status": "RUNNING",
-      "message": "恢复监视既有子进程，未重复启动",
-      "updated_unix": 1796513514.781551,
+      "status": "COMPLETE",
+      "message": "closed_loop/formal_r1/complete.json",
+      "updated_unix": 1796520017.3125339,
       "pid": 50732
     },
     "items2_to5": {
-      "status": "PENDING",
-      "message": "等待前序接线、smoke或阶段验收"
+      "status": "COMPLETE",
+      "message": "三模型适配、物理/交通查询与72回合同场景评测完成",
+      "updated_unix": 1796520035.0647
     },
     "geometry_baseline_full": {
-      "status": "PENDING",
-      "message": "等待前序接线、smoke或阶段验收"
+      "status": "COMPLETE",
+      "message": "geometry/evaluation_baseline_full/metrics.json",
+      "updated_unix": 1796520035.0671225
     },
     "geometry_road_1k": {
-      "status": "PENDING",
-      "message": "等待前序接线、smoke或阶段验收"
+      "status": "COMPLETE",
+      "message": "geometry/formal_road_1k/complete.json",
+      "updated_unix": 1796520367.5412924,
+      "pid": 65775
     },
     "geometry_road_midgate": {
-      "status": "PENDING",
-      "message": "等待前序接线、smoke或阶段验收"
+      "status": "COMPLETE",
+      "message": "geometry/evaluation_road_mid/metrics.json",
+      "updated_unix": 1796520904.8121355,
+      "pid": 66460
     },
     "road_mid_acceptance": {
-      "status": "PENDING",
-      "message": "等待前序接线、smoke或阶段验收"
+      "status": "SCIENTIFIC_GATE_FAILED",
+      "message": "{\"checks\": {\"front_psnr\": true, \"front_outside_psnr\": false, \"front_lpips\": true, \"CAM_FRONT_LEFT_no_regression\": true, \"CAM_FRONT_RIGHT_no_regression\": true, \"road_progress\": true}, \"unmeasured\": []}",
+      "updated_unix": 1796520922.2439346
     },
     "geometry_road_2k": {
-      "status": "PENDING",
-      "message": "等待前序接线、smoke或阶段验收"
+      "status": "BLOCKED",
+      "message": "道路1K中期进展/保真门限未通过",
+      "updated_unix": 1796520922.2448418
     },
     "geometry_road_finalgate": {
-      "status": "PENDING",
-      "message": "等待前序接线、smoke或阶段验收"
+      "status": "BLOCKED",
+      "message": "前序科学门限未通过，未执行依赖入口"
     },
     "road_final_acceptance": {
-      "status": "PENDING",
-      "message": "等待前序接线、smoke或阶段验收"
+      "status": "BLOCKED",
+      "message": "前序科学门限未通过，未执行依赖入口"
     },
     "geometry_actors_formal": {
-      "status": "PENDING",
-      "message": "等待前序接线、smoke或阶段验收"
+      "status": "BLOCKED",
+      "message": "道路1K中期进展/保真门限未通过",
+      "updated_unix": 1796520922.2454674
     },
     "geometry_actors_gate": {
-      "status": "PENDING",
-      "message": "等待前序接线、smoke或阶段验收"
+      "status": "BLOCKED",
+      "message": "前序科学门限未通过，未执行依赖入口"
     },
     "actors_acceptance": {
-      "status": "PENDING",
-      "message": "等待前序接线、smoke或阶段验收"
+      "status": "BLOCKED",
+      "message": "前序科学门限未通过，未执行依赖入口"
     },
     "geometry_joint_formal": {
-      "status": "PENDING",
-      "message": "等待前序接线、smoke或阶段验收"
+      "status": "BLOCKED",
+      "message": "道路1K中期进展/保真门限未通过",
+      "updated_unix": 1796520922.2460577
     },
     "geometry_joint_gate": {
-      "status": "PENDING",
-      "message": "等待前序接线、smoke或阶段验收"
+      "status": "BLOCKED",
+      "message": "前序科学门限未通过，未执行依赖入口"
     },
     "joint_acceptance": {
-      "status": "PENDING",
-      "message": "等待前序接线、smoke或阶段验收"
+      "status": "BLOCKED",
+      "message": "前序科学门限未通过，未执行依赖入口"
     },
     "geometry_final_export_probes": {
-      "status": "PENDING",
-      "message": "等待前序接线、smoke或阶段验收"
+      "status": "COMPLETE",
+      "message": "geometry/probes_formal/complete.json",
+      "updated_unix": 1796521132.0746946,
+      "pid": 67392
     },
     "edit_acceptance": {
-      "status": "PENDING",
-      "message": "等待前序接线、smoke或阶段验收"
+      "status": "PASSED",
+      "message": "{\"checks\": {}, \"unmeasured\": []}",
+      "updated_unix": 1796521155.7647583
     },
     "actor_independent_lidar": {
       "status": "COMPLETE",
@@ -240,6 +253,23 @@
       "status": "PASSED",
       "message": "接管已有正式子进程与检查点；预算沿用",
       "updated_unix": 1796513514.7782137
+    },
+    "full_edit_validation_smoke": {
+      "status": "PASSED",
+      "message": "geometry/probes_smoke_full_edits_r4/complete.json",
+      "updated_unix": 1796520035.0662653
+    },
+    "artifact_closure": {
+      "status": "COMPLETE",
+      "message": "queue/restore_assets.json",
+      "updated_unix": 1796521195.8349652,
+      "pid": 67785
+    },
+    "git_publish": {
+      "status": "RUNNING",
+      "message": "publish_git.py --final",
+      "updated_unix": 1796521219.3358042,
+      "pid": 67843
     }
   },
   "created_unix": 1796504058.1218016,
@@ -253,7 +283,7 @@
     "geometry_joint": 1000,
     "diffusion_calls": 0
   },
-  "status": "RUNNING",
+  "status": "COMPLETE_WITH_SCIENTIFIC_FAILURES",
   "pid": 52439,
   "power_policy": "SHUTDOWN_AFTER_VERIFIED_DELIVERY",
   "source_sha256": {
@@ -302,6 +332,9 @@
     "serial_readonly_checks.py": "b77da456ea1bd4b13785e2e775ac6c954808808d3f8ca50c1718c54197ce6e4d",
     "shutdown_guard.py": "7bbd6f007f44ba9e3f89a9422749128d3b64a4d507a767e623aba2a8976af671"
   },
-  "updated_unix": 1796513604.573147,
-  "source_snapshot": "/root/autodl-tmp/_wsjob/hugsim_alignment_20261206/executed/night_queue_r12/code"
+  "updated_unix": 1796521219.3497064,
+  "source_snapshot": "/root/autodl-tmp/_wsjob/hugsim_alignment_20261206/executed/night_queue_r12/code",
+  "phase": "CPU_CLOSURE",
+  "final_geometry_checkpoint": "/root/autodl-tmp/_wsjob/hugsim_alignment_20261206/geometry/formal_road_1k/complete.pt",
+  "completed_unix": 1796521155.7657244
 }
