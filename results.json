@@ -1,0 +1,183 @@
+{
+  "updated": "2026-12-06",
+  "selection": "精选原始实验输出；原机位；不包含偏移压力组",
+  "comparison": "同场景、物理相机位姿、内参、时刻；各方法保留自身训练预算",
+  "editing": "固定参考 C 图像域编辑；119 为既有认可参考帧",
+  "closed_loop": "已归档 GPU 神经策略闭环；背景交通采用日志回放",
+  "metrics": {
+    "side_views": [
+      {
+        "camera": "左前视",
+        "before_psnr": 18.02358714604782,
+        "after_psnr": 25.726152937291033,
+        "before_lpips": 0.6050737187013788,
+        "after_lpips": 0.2550742315538859
+      },
+      {
+        "camera": "右前视",
+        "before_psnr": 16.6132879903761,
+        "after_psnr": 24.21383340479964,
+        "before_lpips": 0.6463736578569574,
+        "after_lpips": 0.3164993691242347
+      }
+    ],
+    "evaluation_timestamps": 59,
+    "evaluation_images": 177,
+    "fixed_reference_frames": 108,
+    "completed_formal_episodes": 72,
+    "formal_policy_forwards": 1008
+  },
+  "sources": [
+    {
+      "asset": "assets/comparison/119-cam_front-ours.png",
+      "experiment": "S1_full_scene_retrain_20261206",
+      "source": "S1_full_scene_retrain_20261206/results/s1/119_yaw+0_CAM_FRONT.png"
+    },
+    {
+      "asset": "assets/comparison/119-cam_front-hugsim.png",
+      "experiment": "S1_full_scene_retrain_20261206",
+      "source": "S1_full_scene_retrain_20261206/results/hugsim/119_yaw+0_CAM_FRONT.png"
+    },
+    {
+      "asset": "assets/comparison/194-cam_front-ours.png",
+      "experiment": "S1_full_scene_retrain_20261206",
+      "source": "S1_full_scene_retrain_20261206/results/s1/194_yaw+0_CAM_FRONT.png"
+    },
+    {
+      "asset": "assets/comparison/194-cam_front-hugsim.png",
+      "experiment": "S1_full_scene_retrain_20261206",
+      "source": "S1_full_scene_retrain_20261206/results/hugsim/194_yaw+0_CAM_FRONT.png"
+    },
+    {
+      "asset": "assets/comparison/119-cam_front_left-ours.png",
+      "experiment": "S1_full_scene_retrain_20261206",
+      "source": "S1_full_scene_retrain_20261206/results/added5k/119_yaw+0_CAM_FRONT_LEFT.png"
+    },
+    {
+      "asset": "assets/comparison/119-cam_front_left-hugsim.png",
+      "experiment": "S1_full_scene_retrain_20261206",
+      "source": "S1_full_scene_retrain_20261206/results/hugsim/119_yaw+0_CAM_FRONT_LEFT.png"
+    },
+    {
+      "asset": "assets/comparison/194-cam_front_right-ours.png",
+      "experiment": "S1_full_scene_retrain_20261206",
+      "source": "S1_full_scene_retrain_20261206/results/added5k/194_yaw+0_CAM_FRONT_RIGHT.png"
+    },
+    {
+      "asset": "assets/comparison/194-cam_front_right-hugsim.png",
+      "experiment": "S1_full_scene_retrain_20261206",
+      "source": "S1_full_scene_retrain_20261206/results/hugsim/194_yaw+0_CAM_FRONT_RIGHT.png"
+    },
+    {
+      "asset": "assets/editing/029-joint.png",
+      "experiment": "S1_fixed_reference_108_complete_20261205",
+      "source": "S1_fixed_reference_108_complete_20261205/frames/029/joint.png"
+    },
+    {
+      "asset": "assets/editing/029-delete_a9.png",
+      "experiment": "S1_fixed_reference_108_complete_20261205",
+      "source": "S1_fixed_reference_108_complete_20261205/frames/029/delete_a9.png"
+    },
+    {
+      "asset": "assets/editing/029-native.png",
+      "experiment": "S1_fixed_reference_108_complete_20261205",
+      "source": "S1_fixed_reference_108_complete_20261205/native_frames/029/joint.png"
+    },
+    {
+      "asset": "assets/editing/114-joint.png",
+      "experiment": "S1_fixed_reference_108_complete_20261205",
+      "source": "S1_fixed_reference_108_complete_20261205/frames/114/joint.png"
+    },
+    {
+      "asset": "assets/editing/114-delete_a9.png",
+      "experiment": "S1_fixed_reference_108_complete_20261205",
+      "source": "S1_fixed_reference_108_complete_20261205/frames/114/delete_a9.png"
+    },
+    {
+      "asset": "assets/editing/114-native.png",
+      "experiment": "S1_fixed_reference_108_complete_20261205",
+      "source": "S1_fixed_reference_108_complete_20261205/native_frames/114/joint.png"
+    },
+    {
+      "asset": "assets/editing/119-joint.png",
+      "experiment": "S1_fixed_reference_108_complete_20261205",
+      "source": "S1_fixed_reference_108_complete_20261205/frames/119/joint.png"
+    },
+    {
+      "asset": "assets/editing/119-delete_a9.png",
+      "experiment": "S1_fixed_reference_108_complete_20261205",
+      "source": "S1_fixed_reference_108_complete_20261205/frames/119/delete_a9.png"
+    },
+    {
+      "asset": "assets/editing/119-native.png",
+      "experiment": "S1_fixed_reference_108_complete_20261205",
+      "source": "S1_fixed_reference_108_complete_20261205/native_frames/119/joint.png"
+    },
+    {
+      "asset": "assets/loop/native-00.png",
+      "experiment": "hugsim_alignment_20261206",
+      "source": "hugsim_alignment_20261206/assets/closed_loop_formal_r1_multiview_ltf_replay_native/000.png"
+    },
+    {
+      "asset": "assets/loop/native-01.png",
+      "experiment": "hugsim_alignment_20261206",
+      "source": "hugsim_alignment_20261206/assets/closed_loop_formal_r1_multiview_ltf_replay_native/001.png"
+    },
+    {
+      "asset": "assets/loop/native-02.png",
+      "experiment": "hugsim_alignment_20261206",
+      "source": "hugsim_alignment_20261206/assets/closed_loop_formal_r1_multiview_ltf_replay_native/002.png"
+    },
+    {
+      "asset": "assets/loop/native-03.png",
+      "experiment": "hugsim_alignment_20261206",
+      "source": "hugsim_alignment_20261206/assets/closed_loop_formal_r1_multiview_ltf_replay_native/003.png"
+    },
+    {
+      "asset": "assets/loop/native-04.png",
+      "experiment": "hugsim_alignment_20261206",
+      "source": "hugsim_alignment_20261206/assets/closed_loop_formal_r1_multiview_ltf_replay_native/004.png"
+    },
+    {
+      "asset": "assets/loop/native-05.png",
+      "experiment": "hugsim_alignment_20261206",
+      "source": "hugsim_alignment_20261206/assets/closed_loop_formal_r1_multiview_ltf_replay_native/005.png"
+    },
+    {
+      "asset": "assets/loop/native-06.png",
+      "experiment": "hugsim_alignment_20261206",
+      "source": "hugsim_alignment_20261206/assets/closed_loop_formal_r1_multiview_ltf_replay_native/006.png"
+    },
+    {
+      "asset": "assets/loop/native-07.png",
+      "experiment": "hugsim_alignment_20261206",
+      "source": "hugsim_alignment_20261206/assets/closed_loop_formal_r1_multiview_ltf_replay_native/007.png"
+    },
+    {
+      "asset": "assets/loop/native-08.png",
+      "experiment": "hugsim_alignment_20261206",
+      "source": "hugsim_alignment_20261206/assets/closed_loop_formal_r1_multiview_ltf_replay_native/008.png"
+    },
+    {
+      "asset": "assets/loop/native-09.png",
+      "experiment": "hugsim_alignment_20261206",
+      "source": "hugsim_alignment_20261206/assets/closed_loop_formal_r1_multiview_ltf_replay_native/009.png"
+    },
+    {
+      "asset": "assets/loop/native-10.png",
+      "experiment": "hugsim_alignment_20261206",
+      "source": "hugsim_alignment_20261206/assets/closed_loop_formal_r1_multiview_ltf_replay_native/010.png"
+    },
+    {
+      "asset": "assets/loop/native-11.png",
+      "experiment": "hugsim_alignment_20261206",
+      "source": "hugsim_alignment_20261206/assets/closed_loop_formal_r1_multiview_ltf_replay_native/011.png"
+    }
+  ],
+  "code": {
+    "reconstruction": "https://github.com/yunlongdeng123/Motion-Proj/tree/982416f2929a5fc82c71cee6d0c1b33885286aef",
+    "editing": "https://github.com/yunlongdeng123/Motion-Proj/tree/23b1bbf2c7fa487756016a96168ceb687bd03f76",
+    "closed_loop": "https://github.com/yunlongdeng123/Motion-Proj/tree/c31e13c81a32597cdc1bc58e8e77212ccdc196a9",
+    "hugsim": "https://github.com/hyzhou404/HUGSIM"
+  }
+}
