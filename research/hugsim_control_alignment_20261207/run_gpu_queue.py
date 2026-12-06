@@ -45,7 +45,8 @@ def main():
     execute([sys.executable,str(ROOT/'prepare_gpu_job.py')],'assemble')
     initial=dict(status='GPU_SMOKE',pid=os.getpid(),started_unix=time.time(),device=subprocess.check_output(['nvidia-smi','-L'],text=True).strip())
     write(queue/'state.json',initial)
-    write(ROOT/'RESOURCE_LEASE.json',dict(task=ROOT.name,owner_pid=os.getpid(),status='ACTIVE',gpu_required=True,cpu_delivery_pending=True))
+    lease=dict(task=ROOT.name,pid=os.getpid(),owner_pid=os.getpid(),active=True,exclusive_gpu=True,power_dependency=True,status='ACTIVE',gpu_required=True,cpu_delivery_pending=True,updated_unix=time.time())
+    write(ROOT/'RESOURCE_LEASE.json',lease);write(ROOT/'POWER_DEPENDENCY.json',lease)
     service=None
     try:
         # Do not accept a new input adapter until the original capture remains reproducible.
@@ -97,7 +98,8 @@ def main():
                 cmdline=Path('/proc',str(service.pid),'cmdline').read_bytes()
                 assert str(JOB/'s1_bridge_service.py').encode() in cmdline
                 os.killpg(service.pid,signal.SIGTERM);service.wait(timeout=30)
-        write(ROOT/'RESOURCE_LEASE.json',dict(task=ROOT.name,owner_pid=os.getpid(),status='GPU_RELEASED',gpu_required=False,cpu_delivery_pending=True))
+        lease=dict(task=ROOT.name,pid=os.getpid(),owner_pid=os.getpid(),active=True,exclusive_gpu=False,power_dependency=True,status='GPU_RELEASED_CPU_PENDING',gpu_required=False,cpu_delivery_pending=True,updated_unix=time.time())
+        write(ROOT/'RESOURCE_LEASE.json',lease);write(ROOT/'POWER_DEPENDENCY.json',lease)
 
 
 if __name__=='__main__':main()

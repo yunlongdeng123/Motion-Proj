@@ -24,10 +24,10 @@ last={};counter=0
 
 def traced_parse(raw,*args,**kwargs):
     result=original_parse(raw,*args,**kwargs)
-    from input_contract import patch_result
+    from input_contract import patch_result,metadata
     mode=os.environ.get('HUGSIM_INPUT_MODE','native')
     patch_result(result,raw[1],mode,float(os.environ.get('HUGSIM_INPUT_RECT_Y','0')))
-    last['input_fields']=dict(mode=mode,can_bus=result['img_metas']['can_bus'].tolist(),l2g_r_mat=result['l2g_r_mat'].detach().cpu().numpy().tolist(),l2g_t=result['l2g_t'].detach().cpu().numpy().tolist())
+    last['input_fields']=dict(mode=mode,can_bus=metadata(result)['can_bus'].tolist(),l2g_r_mat=result['l2g_r_mat'].detach().cpu().numpy().tolist(),l2g_t=result['l2g_t'].detach().cpu().numpy().tolist())
     last['info']=raw[1]
     last['tensor_sha256']=hashlib.sha256(result['img'].detach().cpu().numpy().tobytes()).hexdigest()
     return result

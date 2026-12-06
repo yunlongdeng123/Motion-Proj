@@ -2,7 +2,7 @@
 import json
 import numpy as np
 from alignment import ROOT,lidar_matrix,wrap
-from input_contract import fields,patch_result,P_NATIVE_TO_LIDAR_WORLD
+from input_contract import fields,patch_result,metadata,P_NATIVE_TO_LIDAR_WORLD
 from head_probe import attach
 
 
@@ -23,9 +23,9 @@ def main():
         world_camera=(p@T[:3,:3].T+T[:3,3])@P_NATIVE_TO_LIDAR_WORLD.T
         maximum=max(maximum,float(abs(world_row-world_camera).max()))
         assert np.allclose(world_row,world_camera,atol=1e-12)
-        original=np.arange(18,dtype=float);result=dict(img_metas=dict(can_bus=original.copy()),l2g_t=Tensor(np.zeros(3)),l2g_r_mat=Tensor(np.eye(3)))
+        original=np.arange(18,dtype=float);result=dict(img_metas=[[dict(can_bus=original.copy())]],l2g_t=Tensor(np.zeros(3)),l2g_r_mat=Tensor(np.eye(3)))
         patch_result(result,info,'gyro_lidar_pose',rect[1,3])
-        assert np.array_equal(np.delete(result['img_metas']['can_bus'],12),np.delete(original,12))
+        assert np.array_equal(np.delete(metadata(result)['can_bus'],12),np.delete(original,12))
         assert fields(info,'native')=={}
     checks.append(dict(name='row_vector_lidar_to_global_matches_camera_calibration_199_states_796_points',passed=True,maximum_error_m=maximum))
     checks.append(dict(name='gyro_patch_changes_only_CAN_index_12_other_fields_preserved',passed=True))

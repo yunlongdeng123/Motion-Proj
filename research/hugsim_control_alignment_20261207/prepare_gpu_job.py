@@ -28,25 +28,25 @@ def main():
         target=job/'control'/name;text=target.read_text(encoding='utf-8')
         old='/root/autodl-tmp/_wsjob/'+OLD_NAME+'/control/uniad_launch.sh'
         new='/root/autodl-tmp/_wsjob/'+ROOT.name+'/gpu_job/control/uniad_launch.sh'
-        target.write_text(replace_one(text,old,new),encoding='utf-8',newline='\n')
+        target.write_text(replace_one(text,old,new),encoding='utf-8')
     launch=(job/'control/uniad_launch.sh').read_text(encoding='utf-8')
     launch=replace_one(launch,'/root/autodl-tmp/_wsjob/'+OLD_NAME+'/native_client_entry.py',
         '/root/autodl-tmp/_wsjob/'+ROOT.name+'/gpu_job/native_client_entry.py')
-    (job/'control/uniad_launch.sh').write_text(launch,encoding='utf-8',newline='\n')
+    (job/'control/uniad_launch.sh').write_text(launch,encoding='utf-8')
     bootstrap=(job/'native_bootstrap.py').read_text(encoding='utf-8')
     bootstrap=replace_one(bootstrap,'from native_trace import install,verify_restoration',
         'from runtime_controller import install as install_aligned_controller\ninstall_aligned_controller()\nfrom native_trace import install,verify_restoration')
-    (job/'native_bootstrap.py').write_text(bootstrap,encoding='utf-8',newline='\n')
+    (job/'native_bootstrap.py').write_text(bootstrap,encoding='utf-8')
     entry=(job/'native_client_entry.py').read_text(encoding='utf-8')
     entry=replace_one(entry,"    result=original_parse(raw,*args,**kwargs)",
-        "    result=original_parse(raw,*args,**kwargs)\n    from input_contract import patch_result\n    mode=os.environ.get('HUGSIM_INPUT_MODE','native')\n    patch_result(result,raw[1],mode,float(os.environ.get('HUGSIM_INPUT_RECT_Y','0')))\n    last['input_fields']=dict(mode=mode,can_bus=result['img_metas']['can_bus'].tolist(),l2g_r_mat=result['l2g_r_mat'].detach().cpu().numpy().tolist(),l2g_t=result['l2g_t'].detach().cpu().numpy().tolist())")
+        "    result=original_parse(raw,*args,**kwargs)\n    from input_contract import patch_result,metadata\n    mode=os.environ.get('HUGSIM_INPUT_MODE','native')\n    patch_result(result,raw[1],mode,float(os.environ.get('HUGSIM_INPUT_RECT_Y','0')))\n    last['input_fields']=dict(mode=mode,can_bus=metadata(result)['can_bus'].tolist(),l2g_r_mat=result['l2g_r_mat'].detach().cpu().numpy().tolist(),l2g_t=result['l2g_t'].detach().cpu().numpy().tolist())")
     entry=replace_one(entry,'        result=super().__call__(*args,**kwargs)',
         "        if not hasattr(self,'alignment_head_snapshot'):\n            from head_probe import attach\n            self.alignment_head_snapshot=attach(self.module)\n        result=super().__call__(*args,**kwargs)")
     entry=replace_one(entry,"if os.environ.get('HUGSIM_NATIVE_DISABLE_TAP') != '1':\n    dataparser.parse_raw=traced_parse",
         "if os.environ.get('HUGSIM_NATIVE_DISABLE_TAP') != '1' or os.environ.get('HUGSIM_INPUT_MODE','native')!='native':\n    dataparser.parse_raw=traced_parse")
     entry=replace_one(entry,"            source='actual official UniAD result; plan/FIFO/parser unchanged',fabricated=False,",
         "            source='actual UniAD result; head and FIFO unchanged; input patch explicitly recorded',fabricated=False,\n            input_fields=last['input_fields'],head_probe=self.alignment_head_snapshot(),")
-    (job/'native_client_entry.py').write_text(entry,encoding='utf-8',newline='\n')
+    (job/'native_client_entry.py').write_text(entry,encoding='utf-8')
     runner=(job/'run_native_episode.py').read_text(encoding='utf-8')
     runner=replace_one(runner,"    a=p.parse_args();from omegaconf import OmegaConf",
         "    p.add_argument('--aligned-control',choices=['official','official_reference','heading_only','heading_time','heading_time_plant','physical_lidar_diagnostic','control_origin_compensated'],default='official')\n    p.add_argument('--input-mode',choices=['native','gyro','lidar_pose','gyro_lidar_pose'],default='native')\n    a=p.parse_args();from omegaconf import OmegaConf")
@@ -57,13 +57,13 @@ def main():
     runner=runner.replace("a.scene065 is None and a.control=='official'","a.scene065 is None and a.control=='official' and a.aligned_control=='official' and a.input_mode=='native'")
     runner=runner.replace("ad='official UniAD parser/model/FIFO'","ad='UniAD original head/FIFO; input_mode explicitly recorded'")
     runner=runner.replace("simulation_logic='official HUGSIM environment, planner, iLQR, collision and scorer'","simulation_logic='HUGSIM environment, planner, collision/scorer; controller and input patch explicitly recorded'")
-    (job/'run_native_episode.py').write_text(runner,encoding='utf-8',newline='\n')
+    (job/'run_native_episode.py').write_text(runner,encoding='utf-8')
     service=(job/'s1_bridge_service.py').read_text(encoding='utf-8')
     service=replace_one(service,"ROOT.parent/'s1_multiview_a9_20261204/code'","ROOT.parents[1]/'s1_multiview_a9_20261204/code'")
-    (job/'s1_bridge_service.py').write_text(service,encoding='utf-8',newline='\n')
+    (job/'s1_bridge_service.py').write_text(service,encoding='utf-8')
     # Launch helper asks for zsh but each launcher is a bash script, as in the previous job.
     binary=job/'bin';binary.mkdir(exist_ok=True)
-    (binary/'zsh').write_text('#!/bin/bash\nexec /bin/bash "$@"\n',encoding='utf-8',newline='\n')
+    (binary/'zsh').write_text('#!/bin/bash\nexec /bin/bash "$@"\n',encoding='utf-8')
     if not a.assemble_only:
         assert os.name=='posix' and str(ROOT).startswith('/root/autodl-tmp/_wsjob/')
         for name,target in [('env',previous/'env'),('vendor',previous/'vendor')]:
