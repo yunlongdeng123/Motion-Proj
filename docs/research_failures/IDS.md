@@ -7,6 +7,7 @@
 | H1 | 6 | 2 | [8 个](ids/H1.md) |
 | N1 | 26 | 0 | [26 个](ids/N1.md) |
 | PIVOT | 34 | 0 | [34 个](ids/PIVOT.md) |
+| S1-FULL | 1 | 0 | [1 个](ids/S1-FULL.md) |
 | V1 | 0 | 6 | [6 个](ids/V1.md) |
 | V2 | 0 | 9 | [9 个](ids/V2.md) |
 | V3 | 20 | 18 | [38 个](ids/V3.md) |

@@ -1,0 +1,491 @@
+{
+  "status": "CODEX_REVIEW_FAILED",
+  "reviewer": "Codex",
+  "checkpoint_sha256": "2f6628168976ea774956385995a76c52e8d98b09c2fcf23f546ab4e76d250ba6",
+  "evidence_sha256": "52f2a03dfe3a25eff35e2e71ec16d49dbf406a255333903da7085e7c528fb839",
+  "sky_continuous": false,
+  "trees_poles_stable": false,
+  "road_stable": false,
+  "observed_vehicle_surfaces_stable": false,
+  "human_verdict": null,
+  "unknown_vehicle_surfaces": "A9 has no measured full side/front; inspect and report separately",
+  "notes": [
+    "三前视共同训练补齐了原地偏航15°的大部分灰区，左右真实相机画质显著提高。",
+    "天空连续性未通过：raw119偏航+15°、raw039原机位出现直边色块；raw004/039天空保留浅色灯杆状污染。",
+    "树木与杆件未通过：raw119横移+1m/+2m仍有重复灯杆、树冠拉伸及物体边缘的蓝色缺口。",
+    "道路未通过：raw039横移+2m车道线存在延伸和重影；道路深度P90为0.549m，正确可见贡献49.8%。",
+    "已观测车辆表面未通过：raw119横移+1m的近场白车后部仍有横向拖影，raw039近场车尾模糊。",
+    "HUGSIM同位姿参考的背景、细杆和道路更清晰；其车辆在横移1–2m及绕视时也出现碎裂，应同时查看。",
+    "正式5K未通过继续门限，新增10K未启动；保留新权重用于定位问题，原S1仍为当前最佳基线。"
+  ],
+  "reviewed_images": [
+    {
+      "model": "s1",
+      "path": "results/s1/004_lat+2_CAM_FRONT_delete_a9.png",
+      "sha256": "57cc9d58901261c9b5940ac3ee02d551d8ef0768e9f1243e9b80178163f08814"
+    },
+    {
+      "model": "added5k",
+      "path": "results/added5k/004_lat+2_CAM_FRONT_delete_a9.png",
+      "sha256": "a2a3e42f2791c818ec92d766b98febebf48f7c037e496ae593ddfe0c99e61d75"
+    },
+    {
+      "model": "hugsim",
+      "path": "results/hugsim/004_lat+2_CAM_FRONT_delete_a9.png",
+      "sha256": "17dd9db53bb6a0dd8ee5f225e80ce11c34754b7e5c26ed0fe4ca3aa291e4707b"
+    },
+    {
+      "model": "s1",
+      "path": "results/s1/039_lat+2_CAM_FRONT_delete_a9.png",
+      "sha256": "7731121ce1a5da7d1f770fec52f1a704a3b8f25c8ded6b82fbe3e8b80da130cb"
+    },
+    {
+      "model": "added5k",
+      "path": "results/added5k/039_lat+2_CAM_FRONT_delete_a9.png",
+      "sha256": "98746282cc3cadc0bfea6f25206b008ee7773d4708141d120ac7e9064d0194b8"
+    },
+    {
+      "model": "hugsim",
+      "path": "results/hugsim/039_lat+2_CAM_FRONT_delete_a9.png",
+      "sha256": "72a7be5dc059239ac96ef725c5538de3c754be5c9df4b75ab0a7efee6ef83e51"
+    },
+    {
+      "model": "s1",
+      "path": "results/s1/119_lat+2_CAM_FRONT_delete_a9.png",
+      "sha256": "982e9584dd81e1928feb7a812b877551e28f4e9f0c9dcae49b352997b8fb3169"
+    },
+    {
+      "model": "added5k",
+      "path": "results/added5k/119_lat+2_CAM_FRONT_delete_a9.png",
+      "sha256": "a21e7a2e5d166f934e3cd7b78dad41a8858e83f4b6da3987bf7155d8b8867fe2"
+    },
+    {
+      "model": "hugsim",
+      "path": "results/hugsim/119_lat+2_CAM_FRONT_delete_a9.png",
+      "sha256": "6995e9526625cc40d003edb01d81fec87a5d0c2f6114eb2b40370cc0caf33a8b"
+    },
+    {
+      "model": "s1",
+      "path": "results/s1/134_lat+2_CAM_FRONT_delete_a9.png",
+      "sha256": "ee49d500321ec51766dbe2a5855e4cbe10815bd9bace3978a110d47df8933ea8"
+    },
+    {
+      "model": "added5k",
+      "path": "results/added5k/134_lat+2_CAM_FRONT_delete_a9.png",
+      "sha256": "02578a3e3bbeb3889686c49a1256ca19ce39077ce011bff4f51b48cf9b123772"
+    },
+    {
+      "model": "hugsim",
+      "path": "results/hugsim/134_lat+2_CAM_FRONT_delete_a9.png",
+      "sha256": "80c7749d0b6b1d547ead254a75c6dd82b7f56492833f09f9bc7f4f87d68fd602"
+    },
+    {
+      "model": "s1",
+      "path": "results/s1/170_lat+2_CAM_FRONT_delete_a9.png",
+      "sha256": "1a2d9f0f7812055c1d410725322fb5d61fcf15b24ca478e8ce83186a49a6054c"
+    },
+    {
+      "model": "added5k",
+      "path": "results/added5k/170_lat+2_CAM_FRONT_delete_a9.png",
+      "sha256": "4c372f82d161f0fc7986e2ca2a3b975c373f714f9e7c329a6d06445d2060a734"
+    },
+    {
+      "model": "hugsim",
+      "path": "results/hugsim/170_lat+2_CAM_FRONT_delete_a9.png",
+      "sha256": "8b0eb1d01cb2b3f6496a8b0da0c86aa29c8f48e7d9f0de5dbc2500939d9e6e44"
+    },
+    {
+      "model": "s1",
+      "path": "results/s1/194_lat+2_CAM_FRONT_delete_a9.png",
+      "sha256": "7cda4400a197209a67a02535aeb12e422fccbe9da450df10fbaef08846810e31"
+    },
+    {
+      "model": "added5k",
+      "path": "results/added5k/194_lat+2_CAM_FRONT_delete_a9.png",
+      "sha256": "b6d3377c123bb2ab1a3395b19179934d9b5763b3c7451622795ce81ce6ff8c7a"
+    },
+    {
+      "model": "hugsim",
+      "path": "results/hugsim/194_lat+2_CAM_FRONT_delete_a9.png",
+      "sha256": "fd558360f5c5b3041b5c17534e32f321242d21c9e2cf33680a10878b01faa870"
+    },
+    {
+      "model": "s1",
+      "path": "results/s1/004_orbit+15_CAM_FRONT.png",
+      "sha256": "a1ad0fdc003efed020edcad5c0275d3c85479c7f02dca924bc22be649007ba5b"
+    },
+    {
+      "model": "added5k",
+      "path": "results/added5k/004_orbit+15_CAM_FRONT.png",
+      "sha256": "d01a7383064f252c6e0b88a7ee70d389831288363c13f500c3d42695065af122"
+    },
+    {
+      "model": "hugsim",
+      "path": "results/hugsim/004_orbit+15_CAM_FRONT.png",
+      "sha256": "1aa3be2c4692aa9e39817084741ce132e08a92fe6eb7a0660e0c6ebb33d9762a"
+    },
+    {
+      "model": "s1",
+      "path": "results/s1/039_orbit+15_CAM_FRONT.png",
+      "sha256": "7d5258c13b39432f7fe0640e2cee5f29c46c396a74dac34c1eb869b7a526f9c6"
+    },
+    {
+      "model": "added5k",
+      "path": "results/added5k/039_orbit+15_CAM_FRONT.png",
+      "sha256": "c0719fc1c3fbe75a236745905bf4fb6440bcf355659a1cfe1c22632e1b61f993"
+    },
+    {
+      "model": "hugsim",
+      "path": "results/hugsim/039_orbit+15_CAM_FRONT.png",
+      "sha256": "437a0411b4a1e7d0ec40aa8feeb892a61a95b7260724e2fb2cf68048282a501a"
+    },
+    {
+      "model": "s1",
+      "path": "results/s1/119_orbit+15_CAM_FRONT.png",
+      "sha256": "8bd6ff5823c2c1918cbb771da67004831a06f17be91602ef41eff96b20172cca"
+    },
+    {
+      "model": "added5k",
+      "path": "results/added5k/119_orbit+15_CAM_FRONT.png",
+      "sha256": "f5e1e4c1e2ad5b32683379eb1420f8577e0d87599b083a38bd7fd4ba1cc6625c"
+    },
+    {
+      "model": "hugsim",
+      "path": "results/hugsim/119_orbit+15_CAM_FRONT.png",
+      "sha256": "3f5c52329f6f6bde700b39c641cca61eacf63a62865f4cb5e9e472a24583b4e7"
+    },
+    {
+      "model": "s1",
+      "path": "results/s1/134_orbit+15_CAM_FRONT.png",
+      "sha256": "905592042a8bb6f71b5a4182f68ca1aacf92e2c337a822aed3b18daf6b1d57bf"
+    },
+    {
+      "model": "added5k",
+      "path": "results/added5k/134_orbit+15_CAM_FRONT.png",
+      "sha256": "48b166513f86d005af461983ec1614d5a4d5e3ea5dbaf5587b5f7fc9bd71b389"
+    },
+    {
+      "model": "hugsim",
+      "path": "results/hugsim/134_orbit+15_CAM_FRONT.png",
+      "sha256": "5513e307e92e24c919d418936ce24243a42f7dabf35a5f445e2a65cab3cf127d"
+    },
+    {
+      "model": "s1",
+      "path": "results/s1/170_orbit+15_CAM_FRONT.png",
+      "sha256": "f2ebfab6d9857e65a4a0ec98e4154dcebede71e40537e11218b8e3c36a2b2399"
+    },
+    {
+      "model": "added5k",
+      "path": "results/added5k/170_orbit+15_CAM_FRONT.png",
+      "sha256": "528ae3584259dbad3f877c0857db0ac023b033f8402d4b0360f431d30b7c45eb"
+    },
+    {
+      "model": "hugsim",
+      "path": "results/hugsim/170_orbit+15_CAM_FRONT.png",
+      "sha256": "49c601c9376f5ec9bee30aeaa446ed426685e949987bea89c6dc2d2a506daa5d"
+    },
+    {
+      "model": "s1",
+      "path": "results/s1/194_orbit+15_CAM_FRONT.png",
+      "sha256": "f1a0238407013df27f4332af774d60e581dfd185d740c5838d31f34862a8115a"
+    },
+    {
+      "model": "added5k",
+      "path": "results/added5k/194_orbit+15_CAM_FRONT.png",
+      "sha256": "991a34464f13edd6f316320aa75a9907acd022fca04d6fc6f79d978900464eb3"
+    },
+    {
+      "model": "hugsim",
+      "path": "results/hugsim/194_orbit+15_CAM_FRONT.png",
+      "sha256": "81cdba5af83ce1c7d9b8c8253aef1e921924902b0116ef91924ef00b9abe9ef4"
+    },
+    {
+      "model": "s1",
+      "path": "results/s1/119_lat+1_CAM_FRONT.png",
+      "sha256": "ef5c6aa118c9ca81e4b617ffc7cdd695238800b028bdf3fcf38d05a0c0837c41"
+    },
+    {
+      "model": "added5k",
+      "path": "results/added5k/119_lat+1_CAM_FRONT.png",
+      "sha256": "68f30fe2abe48e5c9bea35948a33ec4582a6b1521432ff7a31911a34c7d3feb4"
+    },
+    {
+      "model": "hugsim",
+      "path": "results/hugsim/119_lat+1_CAM_FRONT.png",
+      "sha256": "90096e5334c4742e4c8371471daaf6a5fa2b620fbdff48d44bce58e1219491c1"
+    },
+    {
+      "model": "s1",
+      "path": "results/s1/119_lat-1_CAM_FRONT.png",
+      "sha256": "1110bb042cec96ff148cde78c78e86ca78cf73e3f96c025861c229425fc443ab"
+    },
+    {
+      "model": "added5k",
+      "path": "results/added5k/119_lat-1_CAM_FRONT.png",
+      "sha256": "ff076af2cabd9749755f7b61f1447ada147c07803d5d1e1094439e36bb6ce021"
+    },
+    {
+      "model": "hugsim",
+      "path": "results/hugsim/119_lat-1_CAM_FRONT.png",
+      "sha256": "ffa683e09efbfc648db85176e7e0fb2350d6c5ee069ebbfc0650e3ec3b90df6e"
+    },
+    {
+      "model": "s1",
+      "path": "results/s1/119_yaw-15_CAM_FRONT_LEFT_delete_a9.png",
+      "sha256": "700d8c674c5b9039afba9c578c8b5bb7381dcefc9ba5efd73783b1963cb969a3"
+    },
+    {
+      "model": "added5k",
+      "path": "results/added5k/119_yaw-15_CAM_FRONT_LEFT_delete_a9.png",
+      "sha256": "7aabf8eb12d734bf3f8b4c2dfca9003cc8039bbf7f41755681ac03c4b6243e90"
+    },
+    {
+      "model": "hugsim",
+      "path": "results/hugsim/119_yaw-15_CAM_FRONT_LEFT_delete_a9.png",
+      "sha256": "63c1f388d8cf7070d47df6f2dbd322d11e3d0745e09c5868e298080106df529c"
+    },
+    {
+      "model": "s1",
+      "path": "results/s1/119_yaw+15_CAM_FRONT_RIGHT_delete_a9.png",
+      "sha256": "4a5aee3141e1257d96abe08fcb861c62f5e7a4d8a0f170bf538fd4e59137ec7a"
+    },
+    {
+      "model": "added5k",
+      "path": "results/added5k/119_yaw+15_CAM_FRONT_RIGHT_delete_a9.png",
+      "sha256": "f7715fe52c21d0cf378337a71721009cbee53147a40fc55c2fb31970ccfc4476"
+    },
+    {
+      "model": "hugsim",
+      "path": "results/hugsim/119_yaw+15_CAM_FRONT_RIGHT_delete_a9.png",
+      "sha256": "de41a97627c9412effdb97f471863936bfcf9c72ed7059f59a2498a46646dc67"
+    },
+    {
+      "model": "s1",
+      "path": "results/s1/039_yaw+0_CAM_FRONT_LEFT.png",
+      "sha256": "8bb7ddf483cca69fc818b798bf47df468bea1cd5d215dff55bdb0b5882125797"
+    },
+    {
+      "model": "added5k",
+      "path": "results/added5k/039_yaw+0_CAM_FRONT_LEFT.png",
+      "sha256": "de53051db213e3e6a3c792e5a3dd05202908c34f58caf032d3bb37d924e07967"
+    },
+    {
+      "model": "hugsim",
+      "path": "results/hugsim/039_yaw+0_CAM_FRONT_LEFT.png",
+      "sha256": "0ac7955f0dc5de5e5ce4da59b8233068577d73e32ebe3d80ab79843e9634bf44"
+    },
+    {
+      "model": "s1",
+      "path": "results/s1/194_yaw+0_CAM_FRONT_RIGHT.png",
+      "sha256": "daf22df65e860c83d0475822855ef3b8551bc868cb2266d639b4f7972f89b987"
+    },
+    {
+      "model": "added5k",
+      "path": "results/added5k/194_yaw+0_CAM_FRONT_RIGHT.png",
+      "sha256": "cfcd990ee46b786497c7bd9d84efd49d5c906ea56e6f30f48b26d5247232d829"
+    },
+    {
+      "model": "hugsim",
+      "path": "results/hugsim/194_yaw+0_CAM_FRONT_RIGHT.png",
+      "sha256": "39b16f3aabccd0734aaa1a46b469a05606f23817f3a29913c7ff18bd1c14742f"
+    },
+    {
+      "model": "s1",
+      "path": "results/s1/004_yaw+0_CAM_FRONT.png",
+      "sha256": "7d61512a80727a1c5c2abdf2469297edaa662965190cfaa9e5e8daa301932321"
+    },
+    {
+      "model": "added5k",
+      "path": "results/added5k/004_yaw+0_CAM_FRONT.png",
+      "sha256": "8bcbff00d6541c6ff48211dfe030f53f4b6c2df52892c5502b15f76ed8982876"
+    },
+    {
+      "model": "hugsim",
+      "path": "results/hugsim/004_yaw+0_CAM_FRONT.png",
+      "sha256": "f69dec0f1137be62ae836c3c8f76ae1cbea24bdbf25903522a05f83ef1015d0c"
+    },
+    {
+      "model": "s1",
+      "path": "results/s1/039_yaw+0_CAM_FRONT.png",
+      "sha256": "b1ddcbf15d4f4927440ea6aeb7e7c440bdaef5933504249a647744294506c1d3"
+    },
+    {
+      "model": "added5k",
+      "path": "results/added5k/039_yaw+0_CAM_FRONT.png",
+      "sha256": "1b80402de5c8b2f556bbe2f7b63137aa6fbf3c8976e174690ce8d8fc6adc105e"
+    },
+    {
+      "model": "hugsim",
+      "path": "results/hugsim/039_yaw+0_CAM_FRONT.png",
+      "sha256": "ee839f0a478b995435acf470e4aca8348dd5ceb02a4d6cbe7f298c4dfcf45e6d"
+    },
+    {
+      "model": "s1",
+      "path": "results/s1/119_yaw+0_CAM_FRONT.png",
+      "sha256": "914a875ae010209d951cafc0a632e50c582e39857f0d120b02c79a80d669b1a3"
+    },
+    {
+      "model": "added5k",
+      "path": "results/added5k/119_yaw+0_CAM_FRONT.png",
+      "sha256": "7187b6d33b6746d7ab81c0aef70fda26d1addf11171b9544daf8b984c8eafb38"
+    },
+    {
+      "model": "hugsim",
+      "path": "results/hugsim/119_yaw+0_CAM_FRONT.png",
+      "sha256": "9ffb588c486bd8fd9ffceb2615b2ad575d40d45fff249fec397722f450458bff"
+    },
+    {
+      "model": "s1",
+      "path": "results/s1/134_yaw+0_CAM_FRONT.png",
+      "sha256": "fb708a61c8240c209ace174887086fd93b648b04a57122d345039422789be3ed"
+    },
+    {
+      "model": "added5k",
+      "path": "results/added5k/134_yaw+0_CAM_FRONT.png",
+      "sha256": "cfcde0d41a5f11137b647e0406123a0e3a5245be642e23b12d3f544315ff19b8"
+    },
+    {
+      "model": "hugsim",
+      "path": "results/hugsim/134_yaw+0_CAM_FRONT.png",
+      "sha256": "ec0df60e76b44bab7185a5ade2ec518f511568c35b99d8eba55183de45b661f8"
+    },
+    {
+      "model": "s1",
+      "path": "results/s1/170_yaw+0_CAM_FRONT.png",
+      "sha256": "9544e0d89fac62297241324bde58e38f4e80916a320c89f28a199e45e15e9441"
+    },
+    {
+      "model": "added5k",
+      "path": "results/added5k/170_yaw+0_CAM_FRONT.png",
+      "sha256": "e0d2f506268d948e904d816e1960663ba55c85f741e196e26e306a03e5d8a467"
+    },
+    {
+      "model": "hugsim",
+      "path": "results/hugsim/170_yaw+0_CAM_FRONT.png",
+      "sha256": "462b17e11569b5da7e597c44eee9ce8f601cff8fd8a15a664d40989f5a777afa"
+    },
+    {
+      "model": "s1",
+      "path": "results/s1/194_yaw+0_CAM_FRONT.png",
+      "sha256": "63f8473bb39570342b5b08b8fe32a9173c222136bbd943e8d0519ea00c8cd40c"
+    },
+    {
+      "model": "added5k",
+      "path": "results/added5k/194_yaw+0_CAM_FRONT.png",
+      "sha256": "f8a2f04930789797bac2a1174558b445ec32ffdd9c522b86cbbf8c1c83f8f2e2"
+    },
+    {
+      "model": "hugsim",
+      "path": "results/hugsim/194_yaw+0_CAM_FRONT.png",
+      "sha256": "26fb1cbda22599178e071dd3834a4fced4edf2136326c4756b4c4c294492b5e1"
+    },
+    {
+      "model": "s1",
+      "path": "results/s1/004_yaw+15_CAM_FRONT_delete_a9.png",
+      "sha256": "4f3ccd84ab7eafb2cc1cc30a6f5d83d197baaa28bcf9bd95a54e408f9bccfb04"
+    },
+    {
+      "model": "added5k",
+      "path": "results/added5k/004_yaw+15_CAM_FRONT_delete_a9.png",
+      "sha256": "ee03f666d2cddedfd39755976e03eb0d8ab7c7bf4bbc9634a9c47f5c81842848"
+    },
+    {
+      "model": "hugsim",
+      "path": "results/hugsim/004_yaw+15_CAM_FRONT_delete_a9.png",
+      "sha256": "00459865c531afdb3b28487a60a2509db2517d0249c52ccfe6803825a03a02a2"
+    },
+    {
+      "model": "s1",
+      "path": "results/s1/039_yaw+15_CAM_FRONT_delete_a9.png",
+      "sha256": "6cd09ff8f2ae1416c1be0f854095a57997c545dba9e584aa39204b2a2441e454"
+    },
+    {
+      "model": "added5k",
+      "path": "results/added5k/039_yaw+15_CAM_FRONT_delete_a9.png",
+      "sha256": "2984286f3ed9d2d31b45e940ba1c1c5748c061dd00cc43ddd000b1c845f85d77"
+    },
+    {
+      "model": "hugsim",
+      "path": "results/hugsim/039_yaw+15_CAM_FRONT_delete_a9.png",
+      "sha256": "453eb1f43b38413f9a8cc58520d514d27260ff7383331811cebe30fa267af616"
+    },
+    {
+      "model": "s1",
+      "path": "results/s1/119_yaw+15_CAM_FRONT_delete_a9.png",
+      "sha256": "cb6e68bf16e1568aa98d51f6fb27b284415f76e9cfa6c23dcf0bf7ed24eb3469"
+    },
+    {
+      "model": "added5k",
+      "path": "results/added5k/119_yaw+15_CAM_FRONT_delete_a9.png",
+      "sha256": "844573080441b5abff1910fa24258218b6fa75631f885db73032e08ae4c3920a"
+    },
+    {
+      "model": "hugsim",
+      "path": "results/hugsim/119_yaw+15_CAM_FRONT_delete_a9.png",
+      "sha256": "fb3876a0e7c1732b98c0677eb3a5d4c7c36dc5f120b3608a1e679b54a1affc24"
+    },
+    {
+      "model": "s1",
+      "path": "results/s1/134_yaw+15_CAM_FRONT_delete_a9.png",
+      "sha256": "5640c3dfd8115501a103c312425352c93375180cd55ab7cca00b15a49e0afdb0"
+    },
+    {
+      "model": "added5k",
+      "path": "results/added5k/134_yaw+15_CAM_FRONT_delete_a9.png",
+      "sha256": "84dc95d283e578895b89780b397a8db3c00bf26f3dca623d50547abacf6d1b1b"
+    },
+    {
+      "model": "hugsim",
+      "path": "results/hugsim/134_yaw+15_CAM_FRONT_delete_a9.png",
+      "sha256": "5cee82fd808e6e3e1a220e88dcd59a46698f5ea8dccf1f64b04ec0abaaa16e79"
+    },
+    {
+      "model": "s1",
+      "path": "results/s1/170_yaw+15_CAM_FRONT_delete_a9.png",
+      "sha256": "ed7ffa3db407b4a034909a9390fd6da64c1a2d7d99df8b50caddeb332da51283"
+    },
+    {
+      "model": "added5k",
+      "path": "results/added5k/170_yaw+15_CAM_FRONT_delete_a9.png",
+      "sha256": "e6c8e918372c2ec47dc54af8c6fe75a654f8196c197098aab8e41ad50e1a474c"
+    },
+    {
+      "model": "hugsim",
+      "path": "results/hugsim/170_yaw+15_CAM_FRONT_delete_a9.png",
+      "sha256": "18faafb3f89819750c1a7e70e1ae5fd513dd85d20d14f7e459c9c3a37002ce13"
+    },
+    {
+      "model": "s1",
+      "path": "results/s1/194_yaw+15_CAM_FRONT_delete_a9.png",
+      "sha256": "262841be3b46d939081a7ff1c102fe7401f4a24bed21c58a70bc4c3a696c9471"
+    },
+    {
+      "model": "added5k",
+      "path": "results/added5k/194_yaw+15_CAM_FRONT_delete_a9.png",
+      "sha256": "fee9d52481146c918c0a64cdfbb49d085735099445c3211a68731daa36e73098"
+    },
+    {
+      "model": "hugsim",
+      "path": "results/hugsim/194_yaw+15_CAM_FRONT_delete_a9.png",
+      "sha256": "800562655f45d44e4068e5fbf35cfa379113383110d3d454c836ffaf8a574bee"
+    }
+  ],
+  "review_scope": "30 fixed views per backend; 90 images total; counterexample-based rejection",
+  "counterexamples": {
+    "sky_continuous": [
+      "119_yaw+15_CAM_FRONT_delete_a9.png",
+      "039_yaw+0_CAM_FRONT.png"
+    ],
+    "trees_poles_stable": [
+      "119_lat+1_CAM_FRONT.png",
+      "119_lat+2_CAM_FRONT_delete_a9.png"
+    ],
+    "road_stable": [
+      "039_lat+2_CAM_FRONT_delete_a9.png"
+    ],
+    "observed_vehicle_surfaces_stable": [
+      "119_lat+1_CAM_FRONT.png",
+      "039_yaw+0_CAM_FRONT.png"
+    ]
+  }
+}

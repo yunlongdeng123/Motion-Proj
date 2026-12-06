@@ -16,10 +16,10 @@ sys.path.insert(0, str(ROOT/'ops'))
 from fs_common import load, write, sha, PARENT_SHA
 
 
-def export(out):
+def export(out, runtime=None):
     import torch
     from native_runtime import Runtime, SOURCE
-    r = Runtime(out/'native_pose_runtime')
+    r = runtime if runtime is not None else Runtime(out/'native_pose_runtime')
     from components import rotation
     M = np.loadtxt(SOURCE/'inputs/transform_matrix.txt')
     inv = np.linalg.inv(M); basis = M[:3, :3]/r.scale
@@ -66,14 +66,20 @@ def render(out):
     queue = load(ALIGN/'queue/state.json')
     assert sha(worker) == queue['source_sha256']['renderer_worker.py']
     (out/'raw_npz').mkdir(exist_ok=True); (out/'images').mkdir(exist_ok=True)
-    err = (out/'renderer.log').open('w')
+    attempt = len(list(out.glob('worker_runtime*')))+1
+    err = (out/f'renderer_r{attempt}.log').open('w')
     env = dict(os.environ, OMP_NUM_THREADS='2', OPENBLAS_NUM_THREADS='2', PYTHONUNBUFFERED='1',
                ALIGN_ROOT=str(ALIGN), ALIGN_HUGSIM_MODEL=str(ALIGN/'hugsim/formal_scene'))
-    process = subprocess.Popen(['/root/autodl-tmp/envs/drivingeditor/bin/python', '-u', str(worker), 'hugsim', str(out/'worker_runtime')],
+    # The Python symlink still needs the original venv prefix (pyvenv.cfg) to
+    # locate tinycudann and the HUGSIM raster extensions.
+    worker_python = '/root/autodl-tmp/_wsjob/closed_loop_hugsim_20261203/hugsim_env/bin/python'
+    process = subprocess.Popen([worker_python, '-u', str(worker), 'hugsim', str(out/f'worker_runtime_r{attempt}')],
         stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=err, text=True, bufsize=1, env=env, cwd=ALIGN)
     receipt = []
     try:
-        first = json.loads(process.stdout.readline()); assert first.get('ready') is True, first
+        line = process.stdout.readline()
+        if not line: raise RuntimeError(f'HUGSIM worker failed; inspect renderer_r{attempt}.log')
+        first = json.loads(line); assert first.get('ready') is True, first
         for request in requests:
             process.stdin.write(json.dumps(request)+'\n'); process.stdin.flush()
             result = json.loads(process.stdout.readline())

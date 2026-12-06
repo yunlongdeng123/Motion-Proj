@@ -1,0 +1,43 @@
+{
+  "status": "GPU_WORK_COMPLETE_NUMERICAL_GATE_FAILED",
+  "formal_updates": 5000,
+  "added10k_started": false,
+  "numerical_checks": {
+    "front_psnr_drop_db": false,
+    "front_background_psnr_drop_db": false,
+    "front_lpips_increase": false,
+    "left_psnr_gain_db": true,
+    "right_psnr_gain_db": true,
+    "left_lpips_ratio": true,
+    "right_lpips_ratio": true,
+    "sky_gray_fraction_supported": true,
+    "sky_seam_jump_gray": false,
+    "yaw_overlap_mae_gray": true,
+    "novel_supported_depth_p90_m": false,
+    "road_depth_median_m": true,
+    "road_depth_p90_m": false,
+    "correct_road_mass": false,
+    "wrong_road_mass": false,
+    "road_alpha_coverage": false
+  },
+  "failed_numerical_checks": [
+    "front_psnr_drop_db",
+    "front_background_psnr_drop_db",
+    "front_lpips_increase",
+    "sky_seam_jump_gray",
+    "novel_supported_depth_p90_m",
+    "road_depth_p90_m",
+    "correct_road_mass",
+    "wrong_road_mass",
+    "road_alpha_coverage"
+  ],
+  "visual_review_pending": false,
+  "inference_parity_rows": 24,
+  "hugsim_renders": 396,
+  "scene_training_updates_after5k": 0,
+  "remaining_work": "CPU image review, metric replay, weights retrieval, final report and Git verification",
+  "other_task": "GPU_SMOKE",
+  "shutdown_allowed": false,
+  "updated_unix": 1796569719.511863,
+  "gate_status": "BLOCKED"
+}

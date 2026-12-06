@@ -2,8 +2,8 @@
 
 2026-12-06 · 最佳 S1 三前视完整场景重训。
 
-当前队列状态：`RUNNING`，当前阶段：`formal_added5k`。
+当前队列状态：`RESULTS_VERIFIED_WITH_SCIENTIFIC_FAILURES`，当前阶段：`GIT_SYNC`。
 
-从原S1 f2473563…82c428初始化；新增5K检查，数值与绑定图像证据的Codex审查通过后才接续新增10K。真实GPU smoke、恢复重放与正式更新分别记录。无新增扩散/二维教师，不恢复旧控制器。
+正式新增5K完成，继续门限7/20通过，10K未启动。侧向真实相机改善、支持天空灰区降至0；前视背景退化，天空接缝、道路可见贡献和横移几何未达标。原S1仍为当前最佳基线。真实GPU smoke及恢复共1650工程更新单列，正式5000；新增扩散/策略前向0。
 
-[唯一队列状态](autoresearch/s1_full_scene_retrain_20261206/queue_state.json)，[方法与源码](../research/s1_full_scene_retrain_20261206/README.md)。权重、原始字段和恢复状态保留在独立任务目录；全部CPU验收、报告、SHA取回及Git验证完成后，检查其他任务再作电源决定。
+[唯一队列状态](autoresearch/s1_full_scene_retrain_20261206/queue_state.json)，[方法与源码](../research/s1_full_scene_retrain_20261206/README.md)，[失败边界](research_failures/entries/S1-FULL-F01.md)。完整恢复与推理权重已双端核验，原生字段和输入保留；交互报告包含原S1、新5K、HUGSIM同位姿396图及实际相机光心。其他独立驾驶任务运行期间保持AutoDL开机，不干预其控制器。

@@ -1,5 +1,5 @@
 {
-  "status": "RUNNING",
+  "status": "RESULTS_VERIFIED_WITH_SCIENTIFIC_FAILURES",
   "pid": 2707,
   "stages": {
     "remote_cpu": {
@@ -77,7 +77,7 @@
       "finished_unix": 1796563606.8879113
     },
     "formal_added5k": {
-      "status": "RUNNING",
+      "status": "COMPLETE",
       "started_unix": 1796563606.946105,
       "argv": [
         "/root/autodl-tmp/envs/drivingeditor/bin/python",
@@ -95,11 +95,32 @@
         "--output",
         "/root/autodl-tmp/_wsjob/S1_full_scene_retrain_20261206/formal_added5k"
       ],
-      "pid": 4115
+      "pid": 4115,
+      "returncode": 0,
+      "finished_unix": 1796565647.4666498
     }
   },
   "started_unix": 1796562680.4284132,
   "formal_budget": 5000,
   "conditional_total": 10000,
-  "current": "formal_added5k"
+  "current": "GIT_SYNC",
+  "updated_unix": 1796570158.1171398,
+  "formal_added_updates": 5000,
+  "engineering_updates": 1650,
+  "added10k_started": false,
+  "failed_checks": [
+    "front_psnr_drop_db",
+    "front_background_psnr_drop_db",
+    "front_lpips_increase",
+    "sky_seam_jump_gray",
+    "novel_supported_depth_p90_m",
+    "road_depth_p90_m",
+    "correct_road_mass",
+    "wrong_road_mass",
+    "road_alpha_coverage",
+    "visual_sky_continuous",
+    "visual_trees_poles_stable",
+    "visual_road_stable",
+    "visual_observed_vehicle_surfaces_stable"
+  ]
 }

@@ -4,6 +4,7 @@
 
 | ID | 证据主题 |
 |---|---|
+| [S1-FULL-F01](entries/S1-FULL-F01.md) | 三前视完整联合优化补齐侧向颜色，但未获得稳定的新视角几何 |
 | [V74-F01](entries/V74-F01.md) | 新的 nuScenes FINAL 身份缺口 |
 | [V74-F02](entries/V74-F02.md) | H1 P0 无卡资源与后续恢复 |
 | [V74-F03](entries/V74-F03.md) | WEX 自由约束关联缺失 |
