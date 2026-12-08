@@ -1,0 +1,147 @@
+{
+  "name": "OmniRe-noSMPL / official extended-camera training configuration / scene-065 / 40K",
+  "native_commit": "e59bda4fa681f829dbb1d65f0de582b0f633c450",
+  "vendor_status": "",
+  "official_config": "configs/omnire_extended_cam.yaml",
+  "official_config_sha256": "1ec33279ab704e760a62c8442f68759cc041e20dbc4806f6fc301d0ddaec02fb",
+  "actual_config_sha256": "c141bb7506132e2df51b1df86c876f0b535c9dce06382692724c222c83fef19c",
+  "trainer_exactly_equal": true,
+  "remaining_model_configuration_exactly_equal": true,
+  "differences": [
+    {
+      "path": ".data.data_root",
+      "official": "data/waymo/processed/training",
+      "actual": "/root/autodl-tmp/_wsjob/OmniRe_scene065_pre_gpu_20261208/data/processed/validation"
+    },
+    {
+      "path": ".data.pixel_source.load_smpl",
+      "official": true,
+      "actual": false
+    },
+    {
+      "path": ".data.preload_device",
+      "official": "cuda",
+      "actual": "cpu"
+    },
+    {
+      "path": ".data.scene_idx",
+      "official": 0,
+      "actual": 65
+    },
+    {
+      "path": ".logging.saveckpt_freq",
+      "official": 20000,
+      "actual": 5000
+    },
+    {
+      "path": ".model.SMPLNodes",
+      "official": {
+        "type": "models.nodes.SMPLNodes",
+        "init": {
+          "only_moving": true,
+          "traj_length_thres": 0.5
+        },
+        "reg": {
+          "sharp_shape_reg": {
+            "w": 1.0,
+            "step_interval": 10,
+            "max_gauss_ratio": 10.0
+          },
+          "temporal_smooth_reg": {
+            "trans": {
+              "w": 0.01,
+              "smooth_range": 5
+            }
+          },
+          "knn_reg": {
+            "lambda_std_q": 0.001,
+            "lambda_std_s": 0.001,
+            "lambda_std_o": 0.001,
+            "lambda_std_shs_dc": 0.001,
+            "lambda_std_shs_rest": 0.001
+          },
+          "max_s_square_reg": {
+            "w": 0.05
+          },
+          "x_offset": {
+            "w": 0.2
+          },
+          "voxel_deformer_reg": {
+            "lambda_std_w": 0.6,
+            "lambda_std_w_rest": 0.5,
+            "lambda_w_norm": 0.6,
+            "lambda_w_rest_norm": 0.3
+          }
+        },
+        "optim": {
+          "xyz": {
+            "lr": 0.00016,
+            "lr_final": 1.6e-06,
+            "scale_factor": 3.0
+          },
+          "rotation": {
+            "lr": 0.005
+          },
+          "sh_dc": {
+            "lr": 0.005
+          },
+          "sh_rest": {
+            "lr": 0.00025
+          },
+          "ins_rotation": {
+            "lr": 1e-05,
+            "lr_final": 5e-06
+          },
+          "ins_translation": {
+            "lr": 0.0005,
+            "lr_final": 0.0001
+          },
+          "smpl_rotation": {
+            "lr": 5e-05,
+            "lr_final": 1e-05
+          },
+          "w_dc_vox": {
+            "lr": 0.0001,
+            "lr_final": 1e-05,
+            "opt_after": 10000
+          }
+        },
+        "ctrl": {
+          "sh_degree": 1,
+          "opacity_init_value": 0.99,
+          "ball_gaussians": false,
+          "constrain_xyz_offset": false,
+          "knn_update_interval": 100,
+          "knn_neighbors": 3,
+          "use_voxel_deformer": true,
+          "freeze_x": false,
+          "freeze_o": false,
+          "freeze_q": false,
+          "freeze_s": false,
+          "freeze_shs_dc": false,
+          "freeze_shs_rest": false
+        }
+      },
+      "actual": null
+    }
+  ],
+  "train_resolution": [
+    960,
+    640
+  ],
+  "display_resolution": [
+    480,
+    320
+  ],
+  "fitted_times": 199,
+  "fitted_images": 597,
+  "heldout_images": 0,
+  "scene_training_indices": [
+    0,
+    40000
+  ],
+  "canonical_updates": 40001,
+  "unsaved_suffix_replayed_updates": 4343,
+  "terminology": "Configuration-aligned noSMPL scene reconstruction; not a complete paper benchmark reproduction",
+  "official_extended_url": "https://github.com/ziyc/drivestudio/blob/e59bda4fa681f829dbb1d65f0de582b0f633c450/configs/omnire_extended_cam.yaml"
+}

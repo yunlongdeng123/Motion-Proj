@@ -1,9 +1,9 @@
 # 当前研究状态
 
-2026-12-09 · OmniRe原配置25K恢复至40K，25K横移测试已并行完成。
+2026-12-09 · OmniRe-noSMPL官方扩展40K训练、固定横移与连续路径完成。
 
-任务 `OMNIRE-LATERAL25-20261209`。原配置、学习率和原生采样日历下，25K完整状态从25001继续到40000。最近核验step 36168，主训练PID 22862，恢复控制器PID22854。完整30K检查点已落盘，原进程25K之后至29,343步的4,343次未落盘更新作为重放记账。
+任务`OMNIRE-FINAL40K-20261209`。40K完整检查点及本地无损恢复通过，378测试视图、398连续帧、18拟合图完成。5K至25K改善明显；25K至40K原机位继续提升，但横移收益不一致，raw119正向局部回退保留。两帧道路支撑的11个偏移中8个汇总P90下降，±1米侧缘拖影及±2米碎裂仍明显，未宣布新视角科学验收通过。
 
-198个25K横移图、66份前视浮点场、18张拟合机位图和三路原生入口冷复核完成。散点暗斑减少、车辆原位更清楚，±1m仍见侧缘拖影，±2m分层更明显；按原计划继续40K复核。图像与字段重组66项像素差0，共用道路支撑P90的独立归约差0，Chrome1440/780/375通过。
+同机位198个横移图与5K、25K、历史S1和HUGSIM可交互比较，Chrome三宽和同步视频通过。原位相机与新机位分开，22组稀疏深度CPU复核差0、66组浮点RGB重组差0。官方trainer配置逐字段一致，仅noSMPL与场景/预加载/保存策略差异单列。原S1与固定参考扩散保持原版。
 
-[横移入口与组件图](../research/omnire_lateral25_20261209/README.md) · [并行容量](autoresearch/omnire_lateral25_20261209/parallel_capacity_passed.json) · [恢复记录](autoresearch/omnire_lateral25_20261209/resume_preflight.json)。原始字段已取回，GPU继续开机；根任务40K后的GPU评价队列继续，未执行电源动作。failure_ledger_delta:none；human_verdict:null。
+[执行与组件图](../research/omnire_final40k_20261209/README.md) · [配置差异](autoresearch/omnire_final40k_20261209/configuration_alignment.json) · [CPU验证](autoresearch/omnire_final40k_20261209/cpu_verification.json)。原恢复段的4343次重放单列，不增加正式方法日历。GPU保持开机，电源动作0；不恢复旧控制器、不自动追加训练。failure_ledger_delta:none；human_verdict:null。

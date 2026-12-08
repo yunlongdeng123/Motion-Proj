@@ -86,3 +86,5 @@
 - `S1-GEOMETRY-COMPONENTS-20261207`：[四项补充诊断](../research/s1_geometry_components_20261207/README.md)，[完整数值](autoresearch/s1_geometry_components_20261207/diagnosis.json)。
 
 - `OMNIRE-LATERAL25-20261209` [25K同机位横移与40K恢复](../research/omnire_lateral25_20261209/README.md)。
+
+- `OMNIRE-FINAL40K-20261209` [官方扩展40K最终横移与连续路径](../research/omnire_final40k_20261209/README.md)。

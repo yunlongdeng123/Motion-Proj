@@ -1,0 +1,34 @@
+{
+  "checkpoint_step": 40000,
+  "checkpoint_sha256": "a2b4bb7b169c342ae398e933254573a844e1ac16e195b5897738757e32226911",
+  "reviewer": "Codex",
+  "human_verdict": null,
+  "raw": [
+    119,
+    194
+  ],
+  "camera": "CAM_FRONT",
+  "lateral_m": [
+    -2,
+    -1,
+    -0.5,
+    -0.25,
+    0,
+    0.25,
+    0.5,
+    1,
+    2
+  ],
+  "headline": "5K→25K 的黑斑清理和车辆清晰度提升明显；25K→40K 原机位继续改善，横移收益因方向和时刻而异。±1m 仍有近车侧缘拖影，±2m 仍有车体碎裂；raw119 正向横移局部比25K更差，天空带状暗区仍在。共同道路支撑的11个偏移中，40K有8个偏移的两帧汇总P90低于25K。",
+  "evidence": [
+    "lateral_119_positive.png",
+    "lateral_119_negative.png",
+    "lateral_194_positive.png",
+    "lateral_194_negative.png"
+  ],
+  "findings": [
+    "原生前视拟合图PSNR：5K 24.27、25K 30.35、40K 31.84dB。",
+    "共同道路支撑上，25K至40K的−1m汇总P90为1.632→1.431m，+1m为1.171→1.512m；正向局部回退保留。",
+    "40K为本轮完整训练基线；后续优先定位近车侧面、道路几何和遮挡贡献。"
+  ]
+}
