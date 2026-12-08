@@ -84,3 +84,5 @@
 - `S1-NOVEL-VIEW-20261207`：[原生新机位诊断与5K方案](../research/s1_novel_view_diagnosis_20261207/README.md)，[数值/合同](autoresearch/s1_novel_view_diagnosis_20261207/diagnosis.json)。
 
 - `S1-GEOMETRY-COMPONENTS-20261207`：[四项补充诊断](../research/s1_geometry_components_20261207/README.md)，[完整数值](autoresearch/s1_geometry_components_20261207/diagnosis.json)。
+
+- `OMNIRE-LATERAL25-20261209` [25K同机位横移与40K恢复](../research/omnire_lateral25_20261209/README.md)。
