@@ -1,0 +1,65 @@
+{
+  "status": "CLI_READY_NOT_TRAINED",
+  "original_commit": "e59bda4fa681f829dbb1d65f0de582b0f633c450",
+  "candidate_changed_files": [
+    "models/modules.py"
+  ],
+  "commands": [
+    {
+      "name": "original",
+      "cwd": "/root/autodl-tmp/_wsjob/OmniRe_scene065_gpu_20261208/vendor/drivestudio",
+      "argv": [
+        "/root/autodl-tmp/_wsjob/OmniRe_scene065_gpu_20261208/env/bin/python",
+        "/root/autodl-tmp/_wsjob/OmniRe_scene065_gpu_20261208/vendor/drivestudio/tools/train.py",
+        "--config_file",
+        "/root/autodl-tmp/_wsjob/OmniRe_scene065_gpu_20261208/repro_prepared/original.yaml",
+        "--output_root",
+        "/root/autodl-tmp/_wsjob/OmniRe_scene065_gpu_20261208/repro_prepared/outputs",
+        "--project",
+        "scene065_repro",
+        "--run_name",
+        "original_seed0"
+      ],
+      "help_returncode": 0,
+      "started_training": false,
+      "environment": {
+        "PYTHONPATH": "/root/autodl-tmp/_wsjob/OmniRe_scene065_gpu_20261208/vendor/drivestudio:/root/autodl-tmp/_wsjob/OmniRe_scene065_gpu_20261208/stock_cli_deps",
+        "WANDB_MODE": "disabled"
+      }
+    },
+    {
+      "name": "affine_candidate",
+      "cwd": "/root/autodl-tmp/_wsjob/OmniRe_scene065_gpu_20261208/repro_prepared/vendor_affine_candidate",
+      "argv": [
+        "/root/autodl-tmp/_wsjob/OmniRe_scene065_gpu_20261208/env/bin/python",
+        "/root/autodl-tmp/_wsjob/OmniRe_scene065_gpu_20261208/repro_prepared/vendor_affine_candidate/tools/train.py",
+        "--config_file",
+        "/root/autodl-tmp/_wsjob/OmniRe_scene065_gpu_20261208/repro_prepared/affine_candidate.yaml",
+        "--output_root",
+        "/root/autodl-tmp/_wsjob/OmniRe_scene065_gpu_20261208/repro_prepared/outputs",
+        "--project",
+        "scene065_repro",
+        "--run_name",
+        "affine_candidate_seed0"
+      ],
+      "help_returncode": 0,
+      "started_training": false,
+      "environment": {
+        "PYTHONPATH": "/root/autodl-tmp/_wsjob/OmniRe_scene065_gpu_20261208/repro_prepared/vendor_affine_candidate:/root/autodl-tmp/_wsjob/OmniRe_scene065_gpu_20261208/stock_cli_deps",
+        "WANDB_MODE": "disabled"
+      }
+    }
+  ],
+  "environment": {
+    "CUDA_HOME": "/usr/local/cuda-11.8",
+    "TORCH_CUDA_ARCH_LIST": "8.9",
+    "MAX_JOBS": "6",
+    "OMP_NUM_THREADS": "4",
+    "OPENBLAS_NUM_THREADS": "4",
+    "PATH": "/root/autodl-tmp/_wsjob/OmniRe_scene065_gpu_20261208/env/bin:/root/autodl-tmp/envs/drivingeditor/bin:/usr/local/cuda-11.8/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin",
+    "PYTHONPATH": "per-command repository root followed by stock_cli_deps"
+  },
+  "restart_rule": "First complete realGPU smoke and native-camera image/gradient/cold-restore acceptance; do not automatically launch either long command while current job is stopped.",
+  "full_state_rule": "Native default checkpoint is model-only. Existing full_state sidecar must be wired and actually tested before a resumable long run; not claimed as completed by --help.",
+  "isolated_logging_dependency": "wandb==0.17.9 in stock_cli_deps; no enable_wandb flag"
+}

@@ -1,13 +1,15 @@
 # 当前研究状态
 
-2026-12-08 · 正式5K及378同位姿渲染完成，精确接续官方40K中。
+2026-12-09 · OMNIRE-BLACKSPOT-DIAG-20261208完成固定20K黑斑诊断。用户另行安排的原配置25K→40K续训保持运行；本诊断不操作其进程、主训练页面、全局state或资源守护。AutoDL保持开机。
 
-唯一任务 `OMNIRE-SCENE065-GPU-20261208`，用户要求直接进行GPU实验并保持远端开机。实际RTX4080 SUPER UUID `GPU-c53e61af-abd6-af9f-0c48-2bfbe5bd6b10`，SSH可达；原生CUDA KNN/光栅器和真实场景smoke已运行。正式5K得到完整权重、378同位姿查询与18个官方训练原机位图。当前沿官方扩展40K合同接续训练，之后同位姿渲染、分量和连续路径导出均有队列入口。
+119前视原机位的天空暗化超过实拍20灰阶的像素占比由5K的27.7909%降至20K的0.5649%，散状黑斑显著减轻，侧边暗带仍在。原版18张960图评测复核同样现象；119前视与原生分辨率诊断最大像素差1灰阶，平均8.14e-6灰阶。
 
-5K中途图在横移±1m仍可见碎裂和天空暗斑；SH0未消除拖影，背景分量有车辆形状污染。观察作为中途诊断保留，等待40K复核；不修改正式模型及数据。原S1及固定参考扩散未训练或更新。
+精确CPU分量归因定位主要暗化到高斯层：仅替换环境图为实拍天空颜色仍保留黑斑，仅在实拍天空中移除高斯合成后原黑像素不再发黑，但天空偏亮。静态背景解释该天空区域全部可见高斯不透明度，A9贡献为0。5K有效天空高斯期望光学深度中位3.696m，97.23%小于10m；20K同帧有效天空仍为1.867m。已提取1769个近场背景候选及其真实尺度/朝向，提供2D投影与交互3D图。
 
-完整状态逐位加载通过；下一步严格逐位门限失败，固定输入原生重复确认CUDA浮点变化，改用精确状态/RNG/拓扑与实测归一化FP32界限单列工程准入。全部失败尝试与额外计算保留，不计为正式40001更新。
+19500–20500共1001条记录的天空不透明度损失均非零，真实天空/ego掩码复核通过。实际20K曝光模块图像嵌入、隐藏层及末层权重全部为0，仅末层偏置更新，CPU反传确认逐图像梯度为0。隔离候选只零初始化末层，CPU合成机制4次更新与真实场景更新分开，本诊断新增场景训练0。下一步从新初始化验证曝光校正候选，先≥600秒真实GPU smoke与完整恢复，再看固定5K原机位、天空浮点及横移回归；当前原配置续训作为收敛对照保留。
 
-[执行和组件图](../research/omnire_scene065_gpu_20261208/README.md) · [GPU证据](autoresearch/omnire_scene065_gpu_20261208/preflight.json)。本地工作台deliverables/research/OmniRe_scene065_gpu_20261208/index.html。当前阶段保留开机，无电源动作。failure_ledger_refs:S1-FULL-F01；failure_ledger_delta:none；human_verdict:null。
+既有训练暂停时旧日志到step29343、完整状态到25K；随后用户独立从25K续训。5K/25K完整状态已取回D盘，SHA及模型/Adam finite检查通过；本诊断不合并用户后续计算账。原S1和固定参考扩散无更新。
 
-免责声明：当前5K为中途权重，noSMPL和不同拟合划分单列，不据此对完整OmniRe方法或HorizonForge原始三维质量作终局判断。
+[组件与执行](../research/omnire_blackspot_diagnosis_20261208/README.md) · [像素分量](autoresearch/omnire_blackspot_diagnosis_20261208/stage_attribution.json) · [背景几何](autoresearch/omnire_blackspot_diagnosis_20261208/near_sky_geometry.json) · [复现计划](autoresearch/omnire_blackspot_diagnosis_20261208/reproduction_plan.json)。failure_ledger_refs:S1-FULL-F01；failure_ledger_delta:none；human_verdict:null。
+
+免责声明：像素占比来自单个拟合图和明确阈值；实拍天空替换仅作归因，候选中心不等于每个核的真实可见贡献，初始化谱系未追溯。曝光故障与错误几何同时存在，修复后的因果改善仍需GPU对照验证。

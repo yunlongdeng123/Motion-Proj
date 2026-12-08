@@ -1,0 +1,61 @@
+{
+  "source_stage": "5K physical original camera raw119",
+  "candidate_count": 1769,
+  "candidate_depth_p10_p50_p90_m": [
+    2.5139978039928423,
+    3.6026351883606793,
+    6.977460740176099
+  ],
+  "candidate_sigma_major_px_p50_p95": [
+    5.432645558891053,
+    7.34988718967527
+  ],
+  "candidate_sigma_world_m_p50_p95": [
+    0.03768020123243332,
+    0.08036227524280548
+  ],
+  "actual_rendered_layer_statistics": {
+    "background_visible_opacity_fraction": 1.0,
+    "non_background_opacity_max": 4.470348358154297e-07,
+    "a9_opacity_max": 0.0,
+    "supported_true_sky_pixels": 54802,
+    "sky_ED_p10_p50_p90_m": [
+      3.193940806388855,
+      3.6959476470947266,
+      5.176721000671387
+    ],
+    "sky_depth_std_p10_p50_p90_m": [
+      0.1084652841091156,
+      0.3740648627281189,
+      2.644332480430603
+    ],
+    "sky_ED_under10m_fraction": 0.9723185285208569
+  },
+  "twentyK_supported_sky_depth": [
+    {
+      "raw": 119,
+      "opacity_supported_pixels": 57453,
+      "sky_ED_p10_p50_p90_m": [
+        0.8369964838027955,
+        1.8673185110092163,
+        3.656865692138672
+      ],
+      "opacity_mean": 0.14194433391094208
+    },
+    {
+      "raw": 194,
+      "opacity_supported_pixels": 61843,
+      "sky_ED_p10_p50_p90_m": [
+        0.692219626903534,
+        1.4806206226348877,
+        3.1869308471679694
+      ],
+      "opacity_mean": 0.15707214176654816
+    }
+  ],
+  "role": "candidate centers project into eroded measured sky, background class, opacity>0.01, 0.05<cameraZ<10m; ellipse is projected covariance, not exact per-kernel visibility",
+  "provenance": "stored post-training Gaussian arrays do not retain LiDAR-vs-random initialization lineage; not inferred from current positions",
+  "scene_training_updates": 0,
+  "gpu_renders": 0,
+  "user_background_training_untouched": true
+}

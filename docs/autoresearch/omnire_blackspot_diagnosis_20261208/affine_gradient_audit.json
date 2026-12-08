@@ -1,0 +1,77 @@
+{
+  "actual_20k": {
+    "loss": 0.0015734400367364287,
+    "grad_max": {
+      "embedding.weight": 0.0,
+      "decoder.0.weight": 0.0,
+      "decoder.0.bias": 0.0,
+      "decoder.2.weight": 0.0,
+      "decoder.2.bias": 0.02301342599093914
+    },
+    "image_transform_spread": 0.0
+  },
+  "synthetic_cpu_mechanism_checks": {
+    "original_fresh": {
+      "initial_identity_max_error": 0.0,
+      "synthetic_steps": [
+        {
+          "loss": 0.0010999999940395355,
+          "grad_max": {
+            "embedding.weight": 0.0,
+            "decoder.0.weight": 0.0,
+            "decoder.0.bias": 0.0,
+            "decoder.2.weight": 0.0,
+            "decoder.2.bias": 0.011111114174127579
+          },
+          "image_transform_spread": 0.0
+        },
+        {
+          "loss": 0.0010574562475085258,
+          "grad_max": {
+            "embedding.weight": 0.0,
+            "decoder.0.weight": 0.0,
+            "decoder.0.bias": 0.0,
+            "decoder.2.weight": 0.0,
+            "decoder.2.bias": 0.009497756138443947
+          },
+          "image_transform_spread": 0.0
+        }
+      ],
+      "final_transform_spread": 0.0
+    },
+    "last_layer_only_zero_candidate": {
+      "initial_identity_max_error": 0.0,
+      "synthetic_steps": [
+        {
+          "loss": 0.0010999999940395355,
+          "grad_max": {
+            "embedding.weight": 0.0,
+            "decoder.0.weight": 0.0,
+            "decoder.0.bias": 0.0,
+            "decoder.2.weight": 0.005392975173890591,
+            "decoder.2.bias": 0.011111114174127579
+          },
+          "image_transform_spread": 0.0
+        },
+        {
+          "loss": 0.0011148659978061914,
+          "grad_max": {
+            "embedding.weight": 9.78002353804186e-05,
+            "decoder.0.weight": 0.0,
+            "decoder.0.bias": 5.1872913900297135e-05,
+            "decoder.2.weight": 0.005625094287097454,
+            "decoder.2.bias": 0.011589348316192627
+          },
+          "image_transform_spread": 0.0
+        }
+      ],
+      "final_transform_spread": 1.033395528793335e-05
+    }
+  },
+  "scene_training_updates": 0,
+  "cpu_synthetic_affine_updates": 4,
+  "current_vendor_changed": false,
+  "current_checkpoints_changed": false,
+  "candidate_scene_quality": "NOT_TESTED",
+  "primary_source": "https://github.com/ziyc/drivestudio/pull/38"
+}

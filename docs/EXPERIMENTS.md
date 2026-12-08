@@ -4,6 +4,7 @@
 
 | task / run 或阶段 | 记录内容 | 入口 |
 |---|---|---|
+| OMNIRE-BLACKSPOT-DIAG-20261208 | 天空黑斑分量定位、近场静态背景高斯、曝光死梯度及原版960评测；后台原配置续训独立保留 | [组件与源码](../research/omnire_blackspot_diagnosis_20261208/README.md)、[证据](autoresearch/omnire_blackspot_diagnosis_20261208/stage_attribution.json) |
 | OMNIRE-SCENE065-GPU-20261208 | OmniRe-noSMPL原生5K/378同位姿/18训练机位完成，官方40K接续及分量、连续相机路径队列；严格下一步逐位失败与原生FP32重复证据单列 | [执行与组件图](../research/omnire_scene065_gpu_20261208/README.md)、[GPU证据](autoresearch/omnire_scene065_gpu_20261208/preflight.json) |
 | OMNIRE-SCENE065-CPU-20261208 / cpu_prepare | 同日志199帧官方格式、三摄597图、378同位姿查询；CPU格式/实际源加载/射线/小图完整恢复通过，GPU训练渲染0，CUDA与SMPL输入边界单列 | [执行与组件图](../research/omnire_scene065_pre_gpu_20261208/README.md)、[合同](autoresearch/omnire_scene065_pre_gpu_20261208/contract.json) |
 | WS-V75-OMNI-REVIEW-02 / 20260923-proposal-r1至r7-insertion-review | 24例10秒人工先审：r7按第三轮截图仅替换INSERT-02/04/05的原场景和供体，以道路足迹、碰撞和黄绿双框面积筛选；其余21例保留r6。原始参考有视频，生成与评分留空，0新模型调用，待用户确认 | [r7提案与architecture](autoresearch/worldsim_v75/downstream_bench/review-20260923/insertion-review-r7.md)、[r6历史提案](autoresearch/worldsim_v75/downstream_bench/review-20260923/human-feedback-r6.md)、[r5详细修订](autoresearch/worldsim_v75/downstream_bench/review-20260923/human-feedback-r5.md) |
