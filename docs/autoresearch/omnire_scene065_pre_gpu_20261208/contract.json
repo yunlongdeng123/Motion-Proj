@@ -1,0 +1,101 @@
+{
+  "task_id": "OMNIRE-SCENE065-CPU-20261208",
+  "status": "CPU_PREPARATION_GPU_NOT_EXECUTED",
+  "official_repo": "https://github.com/ziyc/drivestudio",
+  "official_commit": "e59bda4fa681f829dbb1d65f0de582b0f633c450",
+  "main_config": "omnire_extended_cam.yaml",
+  "reason": "597 images; author recommends extended config for 450+ images",
+  "variants": {
+    "no_smpl": "available-data background/vehicle control; pedestrians use official DeformableNodes",
+    "full_smpl": "original full model; requires actual fitted humanpose/smpl.pkl and licensed body template"
+  },
+  "planned_steps": {
+    "last_native_step_index": 40000,
+    "actual_native_optimizer_updates": 40001,
+    "seed": 0,
+    "native_loop": "inclusive indices 0..40000, faithfully preserving official implementation",
+    "snapshots": [
+      5000,
+      10000,
+      20000,
+      40000
+    ],
+    "early_snapshot": "5K is diagnostic only; final native baseline uses full official schedule"
+  },
+  "data": {
+    "context_id": "15021599536622641101_556_150_576_150",
+    "split": "validation",
+    "frames": 199,
+    "cameras": [
+      0,
+      1,
+      2
+    ],
+    "images": 597,
+    "train_resolution": [
+      960,
+      640
+    ],
+    "train_times": "all 199; factual RGB is in-sample",
+    "query_resolution": [
+      480,
+      320
+    ],
+    "original_s1_sha256": "f2473563ab4110b77e722c85d05610e768b5b76a604d54f6aa6b74851f82c428"
+  },
+  "query": {
+    "raw": [
+      4,
+      39,
+      119,
+      134,
+      170,
+      194
+    ],
+    "views": 378,
+    "poses": "same 21 poses per timestamp as previous S1/HUGSIM diagnosis",
+    "supplemental_qualitative_raw": [
+      0,
+      40,
+      80
+    ],
+    "factual_native_refined_views": 18,
+    "factual_native_role": "training loader camera and native CamPose enabled; separate from same-physical-pose queries",
+    "sh0": true,
+    "independent_background": true,
+    "independent_a9": true,
+    "outputs": [
+      "RGB",
+      "raw RGB",
+      "alpha",
+      "expected optical-z",
+      "optical-z second moment",
+      "native covariance",
+      "instance alphaT"
+    ]
+  },
+  "smoke": {
+    "minimum_actual_cuda_seconds": 600,
+    "compressed_engineering_calendar": true,
+    "cover": [
+      "forward/backward/finite loss/data/memory",
+      "densify/cull/opacity reset",
+      "error-cache refresh",
+      "complete Adam/RNG/statistics/sampler save",
+      "independent cold load and identical next update",
+      "full RGB/alpha/depth and next-stage novel camera renderer"
+    ],
+    "formal_method_calendar_unchanged": true,
+    "formal_requires_passed_bound_receipt": true
+  },
+  "current_counts": {
+    "gpu_renders": 0,
+    "scene_training_updates": 0,
+    "diffusion_calls": 0
+  },
+  "failure_ledger_refs": [
+    "S1-FULL-F01"
+  ],
+  "failure_ledger_delta": "none",
+  "human_verdict": null
+}

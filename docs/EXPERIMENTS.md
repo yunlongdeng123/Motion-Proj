@@ -4,6 +4,7 @@
 
 | task / run 或阶段 | 记录内容 | 入口 |
 |---|---|---|
+| OMNIRE-SCENE065-CPU-20261208 / cpu_prepare | 同日志199帧官方格式、三摄597图、378同位姿查询；CPU格式/实际源加载/射线/小图完整恢复通过，GPU训练渲染0，CUDA与SMPL输入边界单列 | [执行与组件图](../research/omnire_scene065_pre_gpu_20261208/README.md)、[合同](autoresearch/omnire_scene065_pre_gpu_20261208/contract.json) |
 | WS-V75-OMNI-REVIEW-02 / 20260923-proposal-r1至r7-insertion-review | 24例10秒人工先审：r7按第三轮截图仅替换INSERT-02/04/05的原场景和供体，以道路足迹、碰撞和黄绿双框面积筛选；其余21例保留r6。原始参考有视频，生成与评分留空，0新模型调用，待用户确认 | [r7提案与architecture](autoresearch/worldsim_v75/downstream_bench/review-20260923/insertion-review-r7.md)、[r6历史提案](autoresearch/worldsim_v75/downstream_bench/review-20260923/human-feedback-r6.md)、[r5详细修订](autoresearch/worldsim_v75/downstream_bench/review-20260923/human-feedback-r5.md) |
 | WS-V75-DOWNSTREAM-FULL-01 / 20260923-r1 | 我们固定24case：OmniDreams 24对/48段3696帧，原始参考24段、自动读出与固定五帧AI初评；ReSim单卡chunk17+offload真实ego队列；三个pilot高斯重建输入准备。静帧诊断非闭环评测，人工null、六维无总分 | [记录与architecture](autoresearch/worldsim_v75/downstream_bench/full-20260923/README.md)、[轻量证据](autoresearch/worldsim_v75/downstream_bench/full-20260923/summary.json) |
 | WS-V75-DOWNSTREAM-GPU-SMOKE-01 / 20260923-r1 | 单 RTX3090：OmniDreams ego 减速2×61帧，GaussianDWM QA兼容版1条合成回答，HUGSIM移除2×9帧×6相机；ReSim VAE OOM停止，StreetGS checkpoint缺失；工程 smoke，正式bench 0 case | [报告与architecture](autoresearch/worldsim_v75/downstream_bench/gpu-smoke-20260923/README.md)、[日志/结果](autoresearch/worldsim_v75/downstream_bench/gpu-smoke-20260923/summary.json) |
