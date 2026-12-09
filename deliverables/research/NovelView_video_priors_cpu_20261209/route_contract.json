@@ -1,0 +1,84 @@
+{
+  "version": 1,
+  "status": "CPU_PREPARATION_ONLY_GPU_NOT_AUTHORIZED_THIS_TURN",
+  "scene": "scene-065",
+  "baseline": "OmniRe-noSMPL / official extended configuration / 40K",
+  "baseline_sha256": "a2b4bb7b169c342ae398e933254573a844e1ac16e195b5897738757e32226911",
+  "evaluate_raw": [104, 143],
+  "evaluation_frames": 40,
+  "fps": 10,
+  "offsets_right_m": [-1, 1, -2, 2],
+  "target_dataset_instance": 3,
+  "target_uuid": "NTjq-OhZ_97OMJ4xwJAxXg",
+  "no_new_scene_training": true,
+  "no_new_video_model_training": true,
+  "methods": {
+    "ReCamDriving": {
+      "priority": 1,
+      "context_raw": [64, 184],
+      "native_context_frames": 121,
+      "canvas_wh": [832, 480],
+      "steps": 50,
+      "seed": 0,
+      "controls": ["real front-view source video", "OmniRe40K target-camera RGB", "signed lateral displacement"],
+      "formal_clip_budget": 4,
+      "export_keyframes_only": true,
+      "default_export_fps_override": [24, 10],
+      "trajectory_family": "constant lateral offset; camera orientation unchanged",
+      "gpu_fit": "pending measurement; no confirmed minimum VRAM for this instance"
+    },
+    "StreetCrafter": {
+      "priority": 2,
+      "context_raw": [[104, 128], [119, 143]],
+      "native_context_frames": 25,
+      "canvas_wh": [1024, 576],
+      "overlap_frames": 10,
+      "controls": ["motion-compensated colored measured LiDAR", "real source reference"],
+      "conditioning_indices": [],
+      "training_free_guidance": false,
+      "sample_guidance_render_latents": false,
+      "source_reference_frame_pinned_in_target_view": false,
+      "status": "SOURCE_AUDITED_ADAPTER_AND_LOW_VRAM_SMOKE_PENDING"
+    },
+    "PRG-Fusion": {
+      "priority": 3,
+      "context_raw": [78, 170],
+      "native_context_frames": 93,
+      "canvas_wh": [960, 640],
+      "controls": ["OmniRe40K target RGB", "colored measured LiDAR", "lossless preserve-repair-generate labels"],
+      "labels": {"preserve": 0, "repair": 1, "generate": 2},
+      "released_demo_branch_weights": [[1, 0.5, 0.25], [0.25, 1, 0]],
+      "paper_branch_weights": [[1, 0, 0.5], [0.5, 0.25, 0]],
+      "official_vram_gb_approx": 70,
+      "status": "DEFER_FULL_RUNTIME_NEEDS_80GB_CLASS_GPU_AND_RELIABILITY_EXTRACTION"
+    }
+  },
+  "route_decisions": [
+    {"observation": "ReCam improves identity, shape and lane alignment together at both 1m offsets", "next": "use video prior as offline teacher; add multiview consistency before distilling repaired 3D"},
+    {"observation": "ReCam improves appearance but vehicle position or lanes drift", "next": "retain measured geometry as hard evidence; prioritize StreetCrafter geometry-conditioned test"},
+    {"observation": "LiDAR guidance improves position and road structure but identity remains unstable", "next": "combine real-video appearance with geometry and regional reliability; prototype fusion before PRG-scale training"},
+    {"observation": "both approaches fail near 1m even in observed regions", "next": "audit calibration, timing, LiDAR registration and occlusion coverage before spending on fine-tuning"}
+  ],
+  "evaluation": {
+    "common_canvas_wh": [832, 468],
+    "align_by": ["absolute raw id", "physical exposure pose", "intrinsics after crop", "10Hz sensor timeline"],
+    "identity": "same white SUV across all keyframes; review real-reference retrieval including nearby distractors",
+    "shape": "fragmentation, duplicate bodies and motion-normalized contour jitter; visible areas only",
+    "position": "distance to independently projected Waymo 3D envelope and LiDAR support; visibility annotated separately",
+    "road": "projected measured lane/road support, edge position and temporal jitter",
+    "review": "paired synchronized video; keyframes 104, 119, 134, 143; inspect every frame for identity switches",
+    "no_target_rgb_ground_truth": true,
+    "no_perceptual_score_as_geometric_truth": true,
+    "not_input_only_causal_ablation": "backbones and training corpora differ; compare practical route feasibility"
+  },
+  "gpu_phase": {
+    "not_started": true,
+    "real_gpu_smoke_minimum_seconds": 600,
+    "must_cover": ["GPU-mode host RAM and complete native121 tensor reader", "native121 encoding and decoding", "all50 sampling steps", "finite outputs", "peak VRAM and timing", "output save and decode", "model reload and complete fixed-seed cold replay", "next offset entry"],
+    "formal_requires": "checks/gpu_smoke_passed.json bound to source and model SHA",
+    "resume": "completed clips reused only after SHA checks; interrupted clip replays in a new attempt directory",
+    "engineering_budget_separate": true
+  },
+  "interpretation": "Offline video priors read future source frames; successful repair is not yet a causal closed-loop world simulator.",
+  "retrieval": "weights, environments, full runs and raw arrays stay remote; only selected media, metrics and light receipts may return"
+}
