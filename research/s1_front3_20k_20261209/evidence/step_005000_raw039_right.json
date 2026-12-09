@@ -1,0 +1,1136 @@
+{
+  "raw": 39,
+  "camera": "CAM_FRONT_RIGHT",
+  "input_review_sha256": "be0221345140ac44545e02dd19fcd474a5509391e9508f426e981436e718bd9b",
+  "max_8bit_replay_error": 0,
+  "component_sum_max_error": 8.344650268554688e-07,
+  "boxes_xyxy": {
+    "central": [
+      140,
+      90,
+      278,
+      183
+    ],
+    "road": [
+      150,
+      205,
+      300,
+      245
+    ],
+    "sky": [
+      25,
+      0,
+      125,
+      40
+    ]
+  },
+  "checks": {
+    "maximum_native_color_error": 0.0,
+    "maximum_roi_alpha_mass_error": 8.762516756632976e-08
+  },
+  "regions": {
+    "central": {
+      "pixels": 12834,
+      "gaussian_alpha": 0.8471490144729614,
+      "environment_transmittance": 0.15285103023052216,
+      "visible_static_mass": 0.8471490269887143,
+      "visible_actor_mass": 0.0,
+      "rendered_depth_m": {
+        "p10": 8.837121391296387,
+        "median": 23.181705474853516,
+        "p90": 37.862840270996095
+      },
+      "sparse_static_lidar_depth_m": {
+        "p10": 22.297289657592774,
+        "median": 26.143896102905273,
+        "p90": 51.489949035644536
+      },
+      "sparse_static_lidar_pixels": 3133,
+      "base_rgb_mae_gray": 20.92984780011428
+    },
+    "road": {
+      "pixels": 6000,
+      "gaussian_alpha": 0.655423641204834,
+      "environment_transmittance": 0.34457632899284363,
+      "visible_static_mass": 0.655423663652428,
+      "visible_actor_mass": 0.0,
+      "rendered_depth_m": {
+        "p10": 14.096984577178954,
+        "median": 17.758926391601562,
+        "p90": 21.42243480682373
+      },
+      "sparse_static_lidar_depth_m": {
+        "p10": 14.842711925506592,
+        "median": 18.572010040283203,
+        "p90": 22.3145694732666
+      },
+      "sparse_static_lidar_pixels": 1426,
+      "base_rgb_mae_gray": 8.621722222222223
+    },
+    "sky": {
+      "pixels": 4000,
+      "gaussian_alpha": 0.8744107484817505,
+      "environment_transmittance": 0.1255892664194107,
+      "visible_static_mass": 0.8744106905965765,
+      "visible_actor_mass": 0.0,
+      "rendered_depth_m": {
+        "p10": 0.8865610778331756,
+        "median": 2.2955331802368164,
+        "p90": 3.5610799789428706
+      },
+      "sparse_static_lidar_depth_m": null,
+      "sparse_static_lidar_pixels": 0,
+      "base_rgb_mae_gray": 27.791333333333334
+    },
+    "central_semantic_sky": {
+      "pixels": 3285,
+      "gaussian_alpha": 0.8121969699859619,
+      "environment_transmittance": 0.1878030002117157,
+      "visible_static_mass": 0.8121970576111295,
+      "visible_actor_mass": 0.0,
+      "rendered_depth_m": {
+        "p10": 4.622825813293457,
+        "median": 12.42347240447998,
+        "p90": 20.84366455078125
+      },
+      "sparse_static_lidar_depth_m": null,
+      "sparse_static_lidar_pixels": 0,
+      "base_rgb_mae_gray": 37.291121258244544
+    },
+    "central_semantic_nonsky": {
+      "pixels": 9549,
+      "gaussian_alpha": 0.8591729998588562,
+      "environment_transmittance": 0.140827015042305,
+      "visible_static_mass": 0.8591729889821096,
+      "visible_actor_mass": 0.0,
+      "rendered_depth_m": {
+        "p10": 18.79859619140625,
+        "median": 25.206499099731445,
+        "p90": 39.21817245483398
+      },
+      "sparse_static_lidar_depth_m": {
+        "p10": 22.297289657592774,
+        "median": 26.143896102905273,
+        "p90": 51.489949035644536
+      },
+      "sparse_static_lidar_pixels": 3133,
+      "base_rgb_mae_gray": 15.301323000663245
+    }
+  },
+  "suppression": {
+    "top_8": {
+      "considered_rows": 8,
+      "active_rows": 8,
+      "central_visible_mass_removed": 0.0363972547929734,
+      "regions": {
+        "central": {
+          "rgb_change_mae_gray": 1.546750783920288,
+          "mae_to_gt_gray": 20.66266632080078,
+          "mae_to_gt_delta_gray": -0.267181396484375
+        },
+        "road": {
+          "rgb_change_mae_gray": 0.39133334159851074,
+          "mae_to_gt_gray": 8.579166412353516,
+          "mae_to_gt_delta_gray": -0.042555809020996094
+        },
+        "sky": {
+          "rgb_change_mae_gray": 0.40183332562446594,
+          "mae_to_gt_gray": 27.390832901000977,
+          "mae_to_gt_delta_gray": -0.4005012512207031
+        },
+        "central_semantic_sky": {
+          "rgb_change_mae_gray": 0.8738711476325989,
+          "mae_to_gt_gray": 36.510807037353516,
+          "mae_to_gt_delta_gray": -0.7803153991699219
+        },
+        "central_semantic_nonsky": {
+          "rgb_change_mae_gray": 1.7782316207885742,
+          "mae_to_gt_gray": 15.210667610168457,
+          "mae_to_gt_delta_gray": -0.09065532684326172
+        }
+      }
+    },
+    "top_32": {
+      "considered_rows": 32,
+      "active_rows": 32,
+      "central_visible_mass_removed": 0.11033420218154788,
+      "regions": {
+        "central": {
+          "rgb_change_mae_gray": 4.360111236572266,
+          "mae_to_gt_gray": 20.177757263183594,
+          "mae_to_gt_delta_gray": -0.7520904541015625
+        },
+        "road": {
+          "rgb_change_mae_gray": 0.9012222290039062,
+          "mae_to_gt_gray": 8.626055717468262,
+          "mae_to_gt_delta_gray": 0.00433349609375
+        },
+        "sky": {
+          "rgb_change_mae_gray": 2.065999984741211,
+          "mae_to_gt_gray": 25.725666046142578,
+          "mae_to_gt_delta_gray": -2.0656681060791016
+        },
+        "central_semantic_sky": {
+          "rgb_change_mae_gray": 4.891222953796387,
+          "mae_to_gt_gray": 32.744293212890625,
+          "mae_to_gt_delta_gray": -4.5468292236328125
+        },
+        "central_semantic_nonsky": {
+          "rgb_change_mae_gray": 4.177400588989258,
+          "mae_to_gt_gray": 15.854679107666016,
+          "mae_to_gt_delta_gray": 0.5533561706542969
+        }
+      }
+    },
+    "all_dynamic": {
+      "considered_rows": 997952,
+      "active_rows": 915891,
+      "central_visible_mass_removed": 0.0,
+      "regions": {
+        "central": {
+          "rgb_change_mae_gray": 0.0,
+          "mae_to_gt_gray": 20.929847717285156,
+          "mae_to_gt_delta_gray": 0.0
+        },
+        "road": {
+          "rgb_change_mae_gray": 0.0,
+          "mae_to_gt_gray": 8.621722221374512,
+          "mae_to_gt_delta_gray": 0.0
+        },
+        "sky": {
+          "rgb_change_mae_gray": 0.0,
+          "mae_to_gt_gray": 27.79133415222168,
+          "mae_to_gt_delta_gray": 0.0
+        },
+        "central_semantic_sky": {
+          "rgb_change_mae_gray": 0.0,
+          "mae_to_gt_gray": 37.29112243652344,
+          "mae_to_gt_delta_gray": 0.0
+        },
+        "central_semantic_nonsky": {
+          "rgb_change_mae_gray": 0.0,
+          "mae_to_gt_gray": 15.301322937011719,
+          "mae_to_gt_delta_gray": 0.0
+        }
+      }
+    }
+  },
+  "central_visible_mass_by_actor_or_static": {
+    "0": 0.8471490269887143,
+    "2": 0.0,
+    "3": 0.0,
+    "4": 0.0,
+    "8": 0.0,
+    "10": 0.0,
+    "11": 0.0,
+    "12": 0.0,
+    "13": 0.0,
+    "14": 0.0,
+    "18": 0.0,
+    "19": 0.0,
+    "20": 0.0,
+    "21": 0.0,
+    "23": 0.0,
+    "24": 0.0,
+    "26": 0.0
+  },
+  "positive_rows": 24244,
+  "top_32": [
+    {
+      "rank": 1,
+      "merged_row": 971635,
+      "model_row": 971635,
+      "research_uid": 1383037,
+      "birth_step": 5000,
+      "lineage": 206060,
+      "owner": 0,
+      "mean_alpha_t": 0.006577112711966038,
+      "camera_depth_m": 38.18648910522461,
+      "sigma_max_m": 1.4210288524627686,
+      "opacity": 0.1721939742565155,
+      "receives_shadow": false,
+      "source_world_xyz_m": [
+        2312.1976273677483,
+        1342.094346628298,
+        -16.76847761161514
+      ],
+      "pixel_xy": [
+        191.97080526441684,
+        137.69093521082638
+      ],
+      "native_sh_rgb": [
+        0.43951043486595154,
+        0.6680712699890137,
+        0.9799640774726868
+      ]
+    },
+    {
+      "rank": 2,
+      "merged_row": 741846,
+      "model_row": 741846,
+      "research_uid": 956006,
+      "birth_step": 3000,
+      "lineage": 206060,
+      "owner": 0,
+      "mean_alpha_t": 0.004675999749451876,
+      "camera_depth_m": 36.85394287109375,
+      "sigma_max_m": 3.3988499641418457,
+      "opacity": 0.061867352575063705,
+      "receives_shadow": false,
+      "source_world_xyz_m": [
+        2311.6785023622188,
+        1343.4706987975655,
+        -14.954493556044016
+      ],
+      "pixel_xy": [
+        181.5139293052319,
+        111.28833838179867
+      ],
+      "native_sh_rgb": [
+        0.538295328617096,
+        0.6681725382804871,
+        0.896503210067749
+      ]
+    },
+    {
+      "rank": 3,
+      "merged_row": 872000,
+      "model_row": 872000,
+      "research_uid": 1233570,
+      "birth_step": 4400,
+      "lineage": 115449,
+      "owner": 0,
+      "mean_alpha_t": 0.004496221896260977,
+      "camera_depth_m": 0.6574315428733826,
+      "sigma_max_m": 0.2874062657356262,
+      "opacity": 0.00926235318183899,
+      "receives_shadow": false,
+      "source_world_xyz_m": [
+        2283.3076029183712,
+        1366.2122537513094,
+        -18.293256100310682
+      ],
+      "pixel_xy": [
+        148.28194185135584,
+        -25.487981449736267
+      ],
+      "native_sh_rgb": [
+        0.4538576900959015,
+        0.5009656548500061,
+        0.6083807349205017
+      ]
+    },
+    {
+      "rank": 4,
+      "merged_row": 964399,
+      "model_row": 964399,
+      "research_uid": 1375401,
+      "birth_step": 5000,
+      "lineage": 115449,
+      "owner": 0,
+      "mean_alpha_t": 0.004471671301871538,
+      "camera_depth_m": 0.6574315428733826,
+      "sigma_max_m": 0.2874062657356262,
+      "opacity": 0.00926235318183899,
+      "receives_shadow": false,
+      "source_world_xyz_m": [
+        2283.3076029183712,
+        1366.2122537513094,
+        -18.293256100310682
+      ],
+      "pixel_xy": [
+        148.28194185135584,
+        -25.487981449736267
+      ],
+      "native_sh_rgb": [
+        0.4538576900959015,
+        0.5009656548500061,
+        0.6083807349205017
+      ]
+    },
+    {
+      "rank": 5,
+      "merged_row": 935754,
+      "model_row": 935754,
+      "research_uid": 1334591,
+      "birth_step": 4800,
+      "lineage": 115449,
+      "owner": 0,
+      "mean_alpha_t": 0.004300577566027641,
+      "camera_depth_m": 0.6080851554870605,
+      "sigma_max_m": 0.2984966039657593,
+      "opacity": 0.007333341054618359,
+      "receives_shadow": false,
+      "source_world_xyz_m": [
+        2283.272470423104,
+        1366.2469723077716,
+        -18.334621581281525
+      ],
+      "pixel_xy": [
+        141.3592066293795,
+        -5.264890238809514
+      ],
+      "native_sh_rgb": [
+        0.44860491156578064,
+        0.42991071939468384,
+        0.5467904210090637
+      ]
+    },
+    {
+      "rank": 6,
+      "merged_row": 782088,
+      "model_row": 782088,
+      "research_uid": 1050319,
+      "birth_step": 3500,
+      "lineage": 115449,
+      "owner": 0,
+      "mean_alpha_t": 0.004199380520731211,
+      "camera_depth_m": 0.6288148760795593,
+      "sigma_max_m": 0.2999683916568756,
+      "opacity": 0.008734197355806828,
+      "receives_shadow": false,
+      "source_world_xyz_m": [
+        2283.3004500108946,
+        1366.245990003737,
+        -18.290826942293037
+      ],
+      "pixel_xy": [
+        128.55694020701355,
+        -35.894185616056966
+      ],
+      "native_sh_rgb": [
+        0.3186485767364502,
+        0.42173469066619873,
+        0.5709981918334961
+      ]
+    },
+    {
+      "rank": 7,
+      "merged_row": 932424,
+      "model_row": 932424,
+      "research_uid": 1329558,
+      "birth_step": 4800,
+      "lineage": 189707,
+      "owner": 0,
+      "mean_alpha_t": 0.003882302436977625,
+      "camera_depth_m": 0.63869708776474,
+      "sigma_max_m": 0.2083899974822998,
+      "opacity": 0.005836584139615297,
+      "receives_shadow": false,
+      "source_world_xyz_m": [
+        2283.2009138526496,
+        1366.1294908937457,
+        -18.563604328227786
+      ],
+      "pixel_xy": [
+        256.2341369463001,
+        188.4786066424655
+      ],
+      "native_sh_rgb": [
+        0.697996973991394,
+        0.751558780670166,
+        0.6889911890029907
+      ]
+    },
+    {
+      "rank": 8,
+      "merged_row": 772184,
+      "model_row": 772184,
+      "research_uid": 1018143,
+      "birth_step": 3300,
+      "lineage": 189707,
+      "owner": 0,
+      "mean_alpha_t": 0.003793988609686494,
+      "camera_depth_m": 0.6517184972763062,
+      "sigma_max_m": 0.21333761513233185,
+      "opacity": 0.009386238642036915,
+      "receives_shadow": false,
+      "source_world_xyz_m": [
+        2283.335373015056,
+        1366.2492492178885,
+        -18.377203305845587
+      ],
+      "pixel_xy": [
+        111.38003491746981,
+        40.133324724895644
+      ],
+      "native_sh_rgb": [
+        0.28605711460113525,
+        0.5948045253753662,
+        0.6978060007095337
+      ]
+    },
+    {
+      "rank": 9,
+      "merged_row": 897880,
+      "model_row": 897880,
+      "research_uid": 1275574,
+      "birth_step": 4600,
+      "lineage": 115449,
+      "owner": 0,
+      "mean_alpha_t": 0.003701200010254979,
+      "camera_depth_m": 0.6876735091209412,
+      "sigma_max_m": 0.2855461537837982,
+      "opacity": 0.008817294612526894,
+      "receives_shadow": false,
+      "source_world_xyz_m": [
+        2283.3514708888383,
+        1366.2140637463667,
+        -18.291316622817316
+      ],
+      "pixel_xy": [
+        127.85367191415676,
+        -18.57023092805803
+      ],
+      "native_sh_rgb": [
+        0.4290526509284973,
+        0.5156930685043335,
+        0.6052629351615906
+      ]
+    },
+    {
+      "rank": 10,
+      "merged_row": 859116,
+      "model_row": 859116,
+      "research_uid": 1212252,
+      "birth_step": 4300,
+      "lineage": 115449,
+      "owner": 0,
+      "mean_alpha_t": 0.0035990141332149506,
+      "camera_depth_m": 1.022712230682373,
+      "sigma_max_m": 0.26966625452041626,
+      "opacity": 0.008285448886454105,
+      "receives_shadow": false,
+      "source_world_xyz_m": [
+        2283.5685413142783,
+        1365.9567038653465,
+        -18.34354682634037
+      ],
+      "pixel_xy": [
+        179.15653099935625,
+        66.8440275427701
+      ],
+      "native_sh_rgb": [
+        0.4096413850784302,
+        0.4887513518333435,
+        0.5935308337211609
+      ]
+    },
+    {
+      "rank": 11,
+      "merged_row": 963781,
+      "model_row": 963781,
+      "research_uid": 1374711,
+      "birth_step": 5000,
+      "lineage": 115449,
+      "owner": 0,
+      "mean_alpha_t": 0.0035781541373580694,
+      "camera_depth_m": 1.022712230682373,
+      "sigma_max_m": 0.26966625452041626,
+      "opacity": 0.008285448886454105,
+      "receives_shadow": false,
+      "source_world_xyz_m": [
+        2283.5685413142783,
+        1365.9567038653465,
+        -18.34354682634037
+      ],
+      "pixel_xy": [
+        179.15653099935625,
+        66.8440275427701
+      ],
+      "native_sh_rgb": [
+        0.4096413850784302,
+        0.4887513518333435,
+        0.5935308337211609
+      ]
+    },
+    {
+      "rank": 12,
+      "merged_row": 936337,
+      "model_row": 936337,
+      "research_uid": 1335283,
+      "birth_step": 4800,
+      "lineage": 115449,
+      "owner": 0,
+      "mean_alpha_t": 0.0035568508319556713,
+      "camera_depth_m": 0.6775082349777222,
+      "sigma_max_m": 0.28889551758766174,
+      "opacity": 0.008897230960428715,
+      "receives_shadow": false,
+      "source_world_xyz_m": [
+        2283.3983082847053,
+        1366.2770510035639,
+        -18.321195405804104
+      ],
+      "pixel_xy": [
+        66.69781009158034,
+        2.0814572880176634
+      ],
+      "native_sh_rgb": [
+        0.48766443133354187,
+        0.49338498711586,
+        0.5412202477455139
+      ]
+    },
+    {
+      "rank": 13,
+      "merged_row": 872008,
+      "model_row": 872008,
+      "research_uid": 1233579,
+      "birth_step": 4400,
+      "lineage": 115449,
+      "owner": 0,
+      "mean_alpha_t": 0.003404502524062991,
+      "camera_depth_m": 0.6936070919036865,
+      "sigma_max_m": 0.28178054094314575,
+      "opacity": 0.009273303672671318,
+      "receives_shadow": false,
+      "source_world_xyz_m": [
+        2283.328233942995,
+        1366.181540715592,
+        -18.2802909595446
+      ],
+      "pixel_xy": [
+        158.32880541502493,
+        -25.503380695929565
+      ],
+      "native_sh_rgb": [
+        0.3414832055568695,
+        0.4514865279197693,
+        0.5910276174545288
+      ]
+    },
+    {
+      "rank": 14,
+      "merged_row": 964401,
+      "model_row": 964401,
+      "research_uid": 1375403,
+      "birth_step": 5000,
+      "lineage": 115449,
+      "owner": 0,
+      "mean_alpha_t": 0.003386584110558033,
+      "camera_depth_m": 0.6936070919036865,
+      "sigma_max_m": 0.28178054094314575,
+      "opacity": 0.009273303672671318,
+      "receives_shadow": false,
+      "source_world_xyz_m": [
+        2283.328233942995,
+        1366.181540715592,
+        -18.2802909595446
+      ],
+      "pixel_xy": [
+        158.32880541502493,
+        -25.503380695929565
+      ],
+      "native_sh_rgb": [
+        0.3414832055568695,
+        0.4514865279197693,
+        0.5910276174545288
+      ]
+    },
+    {
+      "rank": 15,
+      "merged_row": 859258,
+      "model_row": 859258,
+      "research_uid": 1212412,
+      "birth_step": 4300,
+      "lineage": 115449,
+      "owner": 0,
+      "mean_alpha_t": 0.0033569103106856346,
+      "camera_depth_m": 0.6909849643707275,
+      "sigma_max_m": 0.400757372379303,
+      "opacity": 0.010611802339553833,
+      "receives_shadow": false,
+      "source_world_xyz_m": [
+        2283.4823685211604,
+        1366.3443463745302,
+        -18.264855611178536
+      ],
+      "pixel_xy": [
+        -10.803436135338409,
+        -36.674772606912384
+      ],
+      "native_sh_rgb": [
+        0.29100674390792847,
+        0.45261475443840027,
+        0.5170374512672424
+      ]
+    },
+    {
+      "rank": 16,
+      "merged_row": 897872,
+      "model_row": 897872,
+      "research_uid": 1275566,
+      "birth_step": 4600,
+      "lineage": 115449,
+      "owner": 0,
+      "mean_alpha_t": 0.0033185440115630627,
+      "camera_depth_m": 0.6001721024513245,
+      "sigma_max_m": 0.3037588596343994,
+      "opacity": 0.007135025225579739,
+      "receives_shadow": false,
+      "source_world_xyz_m": [
+        2283.237665287953,
+        1366.2223936165215,
+        -18.31376204176021
+      ],
+      "pixel_xy": [
+        176.340242052918,
+        -25.792229910776243
+      ],
+      "native_sh_rgb": [
+        0.4425877034664154,
+        0.4601205885410309,
+        0.5558760762214661
+      ]
+    },
+    {
+      "rank": 17,
+      "merged_row": 896961,
+      "model_row": 896961,
+      "research_uid": 1274522,
+      "birth_step": 4600,
+      "lineage": 115449,
+      "owner": 0,
+      "mean_alpha_t": 0.00326212658546865,
+      "camera_depth_m": 0.6767628192901611,
+      "sigma_max_m": 0.30700477957725525,
+      "opacity": 0.007207074668258429,
+      "receives_shadow": false,
+      "source_world_xyz_m": [
+        2283.318280120192,
+        1366.1955305901427,
+        -18.317463662628274
+      ],
+      "pixel_xy": [
+        154.3061422492032,
+        -1.5653834499258608
+      ],
+      "native_sh_rgb": [
+        0.4403601288795471,
+        0.47055190801620483,
+        0.5700500011444092
+      ]
+    },
+    {
+      "rank": 18,
+      "merged_row": 742896,
+      "model_row": 742896,
+      "research_uid": 957309,
+      "birth_step": 3000,
+      "lineage": 206060,
+      "owner": 0,
+      "mean_alpha_t": 0.0031874272972345352,
+      "camera_depth_m": 36.91071319580078,
+      "sigma_max_m": 3.0226049423217773,
+      "opacity": 0.05849913880228996,
+      "receives_shadow": false,
+      "source_world_xyz_m": [
+        2311.7128206183766,
+        1343.424493697824,
+        -14.925216492972199
+      ],
+      "pixel_xy": [
+        181.71901049541336,
+        110.95191515259064
+      ],
+      "native_sh_rgb": [
+        0.4982062876224518,
+        0.6617900729179382,
+        0.931072473526001
+      ]
+    },
+    {
+      "rank": 19,
+      "merged_row": 897884,
+      "model_row": 897884,
+      "research_uid": 1275578,
+      "birth_step": 4600,
+      "lineage": 115449,
+      "owner": 0,
+      "mean_alpha_t": 0.0031836507841944695,
+      "camera_depth_m": 0.6992987990379333,
+      "sigma_max_m": 0.27576541900634766,
+      "opacity": 0.008816512301564217,
+      "receives_shadow": false,
+      "source_world_xyz_m": [
+        2283.3592256466627,
+        1366.2053582758697,
+        -18.290221007932338
+      ],
+      "pixel_xy": [
+        130.2070637545058,
+        -16.397262666119794
+      ],
+      "native_sh_rgb": [
+        0.31888678669929504,
+        0.46205344796180725,
+        0.5873493552207947
+      ]
+    },
+    {
+      "rank": 20,
+      "merged_row": 746744,
+      "model_row": 746744,
+      "research_uid": 961958,
+      "birth_step": 3000,
+      "lineage": 311460,
+      "owner": 0,
+      "mean_alpha_t": 0.0031703070271760225,
+      "camera_depth_m": 37.19792556762695,
+      "sigma_max_m": 2.1997385025024414,
+      "opacity": 0.05615164712071419,
+      "receives_shadow": false,
+      "source_world_xyz_m": [
+        2312.6843156124264,
+        1344.013786719673,
+        -14.575826806142288
+      ],
+      "pixel_xy": [
+        166.6965730846102,
+        106.56088843746478
+      ],
+      "native_sh_rgb": [
+        0.43623244762420654,
+        0.6120095252990723,
+        0.8863805532455444
+      ]
+    },
+    {
+      "rank": 21,
+      "merged_row": 947546,
+      "model_row": 947546,
+      "research_uid": 1351780,
+      "birth_step": 4900,
+      "lineage": 189707,
+      "owner": 0,
+      "mean_alpha_t": 0.003142446745187044,
+      "camera_depth_m": 0.5520700216293335,
+      "sigma_max_m": 0.20370447635650635,
+      "opacity": 0.005806390196084976,
+      "receives_shadow": false,
+      "source_world_xyz_m": [
+        2283.1999060791045,
+        1366.2529344786897,
+        -18.56387561202085
+      ],
+      "pixel_xy": [
+        177.24691999079457,
+        193.5488218258325
+      ],
+      "native_sh_rgb": [
+        0.7147735357284546,
+        0.7763044834136963,
+        0.7084184288978577
+      ]
+    },
+    {
+      "rank": 22,
+      "merged_row": 752299,
+      "model_row": 752299,
+      "research_uid": 969091,
+      "birth_step": 3000,
+      "lineage": 89541,
+      "owner": 0,
+      "mean_alpha_t": 0.0029185342136770487,
+      "camera_depth_m": 24.476070404052734,
+      "sigma_max_m": 2.1759872436523438,
+      "opacity": 0.03913737088441849,
+      "receives_shadow": false,
+      "source_world_xyz_m": [
+        2300.5521126213857,
+        1349.7815495220225,
+        -18.829702323556194
+      ],
+      "pixel_xy": [
+        225.05274727198773,
+        167.8309762912387
+      ],
+      "native_sh_rgb": [
+        0.6574417352676392,
+        0.6273028254508972,
+        0.5270766019821167
+      ]
+    },
+    {
+      "rank": 23,
+      "merged_row": 747086,
+      "model_row": 747086,
+      "research_uid": 962345,
+      "birth_step": 3000,
+      "lineage": 311460,
+      "owner": 0,
+      "mean_alpha_t": 0.0029005638789385557,
+      "camera_depth_m": 37.23268127441406,
+      "sigma_max_m": 2.1310136318206787,
+      "opacity": 0.05028023198246956,
+      "receives_shadow": false,
+      "source_world_xyz_m": [
+        2312.8097635491245,
+        1344.0933863017103,
+        -14.632730575384066
+      ],
+      "pixel_xy": [
+        164.74408128497228,
+        107.42101117082578
+      ],
+      "native_sh_rgb": [
+        0.3876241147518158,
+        0.6341351270675659,
+        0.8548111915588379
+      ]
+    },
+    {
+      "rank": 24,
+      "merged_row": 900006,
+      "model_row": 900006,
+      "research_uid": 1278025,
+      "birth_step": 4600,
+      "lineage": 115449,
+      "owner": 0,
+      "mean_alpha_t": 0.0028527118265628815,
+      "camera_depth_m": 0.8305307626724243,
+      "sigma_max_m": 0.28192606568336487,
+      "opacity": 0.008974950760602951,
+      "receives_shadow": false,
+      "source_world_xyz_m": [
+        2283.5072276884466,
+        1366.169551436483,
+        -18.31614257447813
+      ],
+      "pixel_xy": [
+        97.91515061887041,
+        28.2682187263343
+      ],
+      "native_sh_rgb": [
+        0.32911112904548645,
+        0.3808698058128357,
+        0.527626097202301
+      ]
+    },
+    {
+      "rank": 25,
+      "merged_row": 972461,
+      "model_row": 972461,
+      "research_uid": 1383908,
+      "birth_step": 5000,
+      "lineage": 206060,
+      "owner": 0,
+      "mean_alpha_t": 0.002845902694389224,
+      "camera_depth_m": 36.92241287231445,
+      "sigma_max_m": 1.4210288524627686,
+      "opacity": 0.1721939742565155,
+      "receives_shadow": false,
+      "source_world_xyz_m": [
+        2311.01964921916,
+        1342.691915112724,
+        -14.645845140170152
+      ],
+      "pixel_xy": [
+        195.91646807528616,
+        106.93422603555524
+      ],
+      "native_sh_rgb": [
+        0.43991348147392273,
+        0.6669282913208008,
+        0.9767032861709595
+      ]
+    },
+    {
+      "rank": 26,
+      "merged_row": 880566,
+      "model_row": 880566,
+      "research_uid": 1248686,
+      "birth_step": 4500,
+      "lineage": 115449,
+      "owner": 0,
+      "mean_alpha_t": 0.002816912718117237,
+      "camera_depth_m": 0.8071006536483765,
+      "sigma_max_m": 0.2847493588924408,
+      "opacity": 0.00907996017485857,
+      "receives_shadow": false,
+      "source_world_xyz_m": [
+        2283.5007842321024,
+        1366.1965899846716,
+        -18.32810839343615
+      ],
+      "pixel_xy": [
+        84.46537855867406,
+        32.18132925956298
+      ],
+      "native_sh_rgb": [
+        0.32896122336387634,
+        0.3756412863731384,
+        0.5303221344947815
+      ]
+    },
+    {
+      "rank": 27,
+      "merged_row": 872051,
+      "model_row": 872051,
+      "research_uid": 1233628,
+      "birth_step": 4400,
+      "lineage": 115449,
+      "owner": 0,
+      "mean_alpha_t": 0.0027202037163078785,
+      "camera_depth_m": 1.026450514793396,
+      "sigma_max_m": 0.23166312277317047,
+      "opacity": 0.00781884416937828,
+      "receives_shadow": false,
+      "source_world_xyz_m": [
+        2283.5675266304406,
+        1365.950306106851,
+        -18.357610498346496
+      ],
+      "pixel_xy": [
+        182.08240509676705,
+        74.2976355919098
+      ],
+      "native_sh_rgb": [
+        0.42967236042022705,
+        0.4574006497859955,
+        0.5703493356704712
+      ]
+    },
+    {
+      "rank": 28,
+      "merged_row": 881922,
+      "model_row": 881922,
+      "research_uid": 1250272,
+      "birth_step": 4500,
+      "lineage": 115449,
+      "owner": 0,
+      "mean_alpha_t": 0.002710364293307066,
+      "camera_depth_m": 1.0039153099060059,
+      "sigma_max_m": 0.2510196268558502,
+      "opacity": 0.007692122831940651,
+      "receives_shadow": false,
+      "source_world_xyz_m": [
+        2283.5747843446225,
+        1365.9901784695433,
+        -18.35702373590229
+      ],
+      "pixel_xy": [
+        163.51667493929926,
+        72.15768352526018
+      ],
+      "native_sh_rgb": [
+        0.4042302370071411,
+        0.4931887090206146,
+        0.6133002042770386
+      ]
+    },
+    {
+      "rank": 29,
+      "merged_row": 857513,
+      "model_row": 857513,
+      "research_uid": 1210363,
+      "birth_step": 4300,
+      "lineage": 115449,
+      "owner": 0,
+      "mean_alpha_t": 0.002640342339873314,
+      "camera_depth_m": 1.0065611600875854,
+      "sigma_max_m": 0.298806369304657,
+      "opacity": 0.009240076877176762,
+      "receives_shadow": false,
+      "source_world_xyz_m": [
+        2283.6517852023553,
+        1366.0658013485406,
+        -18.332458341462118
+      ],
+      "pixel_xy": [
+        107.846889337439,
+        60.079080094109955
+      ],
+      "native_sh_rgb": [
+        0.3818591237068176,
+        0.5437018871307373,
+        0.6566164493560791
+      ]
+    },
+    {
+      "rank": 30,
+      "merged_row": 963662,
+      "model_row": 963662,
+      "research_uid": 1374588,
+      "birth_step": 5000,
+      "lineage": 115449,
+      "owner": 0,
+      "mean_alpha_t": 0.0026247191708534956,
+      "camera_depth_m": 1.0065611600875854,
+      "sigma_max_m": 0.298806369304657,
+      "opacity": 0.009240076877176762,
+      "receives_shadow": false,
+      "source_world_xyz_m": [
+        2283.6517852023553,
+        1366.0658013485406,
+        -18.332458341462118
+      ],
+      "pixel_xy": [
+        107.846889337439,
+        60.079080094109955
+      ],
+      "native_sh_rgb": [
+        0.3818591237068176,
+        0.5437018871307373,
+        0.6566164493560791
+      ]
+    },
+    {
+      "rank": 31,
+      "merged_row": 900362,
+      "model_row": 900362,
+      "research_uid": 1278410,
+      "birth_step": 4600,
+      "lineage": 115449,
+      "owner": 0,
+      "mean_alpha_t": 0.002552672289311886,
+      "camera_depth_m": 1.0004465579986572,
+      "sigma_max_m": 0.2494378685951233,
+      "opacity": 0.0076419576071202755,
+      "receives_shadow": false,
+      "source_world_xyz_m": [
+        2283.5634197695354,
+        1365.9834285414697,
+        -18.35317030271155
+      ],
+      "pixel_xy": [
+        169.90018096946514,
+        69.79899755814375
+      ],
+      "native_sh_rgb": [
+        0.4043501019477844,
+        0.49348804354667664,
+        0.6132770776748657
+      ]
+    },
+    {
+      "rank": 32,
+      "merged_row": 814138,
+      "model_row": 814138,
+      "research_uid": 1124511,
+      "birth_step": 3900,
+      "lineage": 115449,
+      "owner": 0,
+      "mean_alpha_t": 0.002506301738321781,
+      "camera_depth_m": 0.9872876405715942,
+      "sigma_max_m": 0.3201839327812195,
+      "opacity": 0.009347306564450264,
+      "receives_shadow": false,
+      "source_world_xyz_m": [
+        2283.5134872564454,
+        1365.9506417675827,
+        -18.24442164814489
+      ],
+      "pixel_xy": [
+        199.40162174831778,
+        11.066098734256656
+      ],
+      "native_sh_rgb": [
+        0.36482229828834534,
+        0.4734226167201996,
+        0.6318227052688599
+      ]
+    }
+  ]
+}
