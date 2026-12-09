@@ -1,0 +1,100 @@
+{
+  "status": "CAPTURE_FOCUS_EVALUATED",
+  "step": 10000,
+  "checkpoint_sha256": "3930e56d4d52d2cc3ae12d2ef72e804fa31522b715f95ea90c94bc4c7e742cd6",
+  "main_review_metrics_sha256": "329be8aa168f1c6647e66e421358109d67471c5cb174ab4ca8534245769ffc13",
+  "main_queries_sha256": "6983fa2aa2aa1b49786aa87d93de2bddbfc6c2afb4f53bc49ec5385684272a89",
+  "focus_queries_sha256": "8af872e67899f812e2537964e827fd4dc9f6e2a0191e2c939e8713d0f85b6bfb",
+  "scoring_region_spec_sha256": "f4b275c012d471a4fea0eec116ef87f943469c87183cff339d81f9f5190de491",
+  "strong_magenta_threshold_gray": 15,
+  "optimizer_updates_added": 0,
+  "rows": [
+    {
+      "id": "vehicle_haze_044",
+      "raw": 44,
+      "camera": "CAM_FRONT",
+      "cohort": "holdout",
+      "image": "044_CAM_FRONT.png",
+      "sha256": "bf396524c24c6950d46a9d4361d5ee8d9e73a6ad092c0bfebb523d7d42bdc6da",
+      "observed_png_sha256": "1f78c66e0a72710f69be413d7f59005e74371d1328e7070365c4d93aa474f755",
+      "physical_camera_errors": {
+        "centre_error_m": 1.5236481980757496e-07,
+        "model_pose_error": 3.480179056047916e-08,
+        "intrinsics_error_px": 0.0,
+        "model_timestamp_error": 0.0
+      },
+      "region": {
+        "mask": "ellipse",
+        "ellipse_cxcy_rxry": [
+          377,
+          241,
+          20,
+          14
+        ],
+        "pixels": 877
+      },
+      "legacy_front_difference": {
+        "camera_centre_difference_m": 0.07418075220344515,
+        "rotation_difference_deg": 0.013313423568376392,
+        "intrinsics_max_px": 9.686118573881686e-11,
+        "model_timestamp_difference": 0.011093778610229643
+      },
+      "rgb": {
+        "psnr_db": 22.322281749395373,
+        "whole_mae_gray": 9.804672309027778,
+        "region_mae_gray": 12.058532877232992,
+        "region_luma_bias_gray": 5.088782896237173,
+        "region_pixels": 877,
+        "strong_magenta_pixels": 0,
+        "observed_strong_magenta_pixels": 0
+      }
+    },
+    {
+      "id": "purple_cloud_049",
+      "raw": 49,
+      "camera": "CAM_FRONT",
+      "cohort": "holdout",
+      "image": "049_CAM_FRONT.png",
+      "sha256": "009d2e9aea35b461e957f799e1cf06f4ef954324ab322f595e24d0d958613490",
+      "observed_png_sha256": "b962fde757d2f3d141b9ea14a695c7cbc537bd4e305eba4c006d0eea715ebcce",
+      "physical_camera_errors": {
+        "centre_error_m": 7.104129701596607e-08,
+        "model_pose_error": 4.6948780085820374e-08,
+        "intrinsics_error_px": 0.0,
+        "model_timestamp_error": 0.0
+      },
+      "region": {
+        "mask": "box",
+        "box_xyxy": [
+          323,
+          152,
+          369,
+          178
+        ],
+        "pixels": 1196
+      },
+      "legacy_front_difference": {
+        "camera_centre_difference_m": 0.06860626254562856,
+        "rotation_difference_deg": 0.021831673271638905,
+        "intrinsics_max_px": 9.686118573881686e-11,
+        "model_timestamp_difference": 0.011090822219848695
+      },
+      "rgb": {
+        "psnr_db": 22.041192753440516,
+        "whole_mae_gray": 10.796890190972222,
+        "region_mae_gray": 27.525919732441473,
+        "region_luma_bias_gray": 18.007808361204013,
+        "region_pixels": 1196,
+        "strong_magenta_pixels": 0,
+        "observed_strong_magenta_pixels": 1
+      }
+    }
+  ],
+  "restore_origin": {
+    "mode": "shared_exact_from_scratch_0_to_2K",
+    "source": "/root/autodl-tmp/_wsjob/S1_front3_hugsim_screen_20261210/runs/r1/formal_0_to_2k/complete_002000.pt",
+    "sha256": "672b66c640db6248c3bbec54b59abf3a680413e02c6f31b92167141bb84cddc0",
+    "shared_updates": 2000,
+    "pretrained_C_parameters_used": false
+  }
+}

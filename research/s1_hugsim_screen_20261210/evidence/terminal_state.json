@@ -1,0 +1,149 @@
+{
+  "pid": 66121,
+  "attempt": "/root/autodl-tmp/_wsjob/S1_front3_hugsim_screen_20261210/runs/r1",
+  "target_step": 10000,
+  "review_steps": [
+    5000,
+    10000
+  ],
+  "gpu": "NVIDIA GeForce RTX 4080 SUPER, GPU-c1da28c5-62c7-07dc-c309-287a47c5dc3f, 32760 MiB",
+  "boot_id": "81f72984-0729-4646-82aa-ae9f1494dd76",
+  "stages": {
+    "smoke": {
+      "run": "/root/autodl-tmp/_wsjob/S1_front3_hugsim_screen_20261210/runs/r1/smoke",
+      "completed_step": 1420,
+      "checkpoint": "/root/autodl-tmp/_wsjob/S1_front3_hugsim_screen_20261210/runs/r1/smoke/complete_001420.pt",
+      "wall_seconds": 653.5453536510468
+    },
+    "smoke_replay": {
+      "run": "/root/autodl-tmp/_wsjob/S1_front3_hugsim_screen_20261210/runs/r1/smoke_replay",
+      "completed_step": 611,
+      "checkpoint": "/root/autodl-tmp/_wsjob/S1_front3_hugsim_screen_20261210/runs/r1/smoke_replay/complete_000611.pt",
+      "wall_seconds": 13.77784252166748
+    },
+    "smoke_review": {
+      "step": 1420,
+      "delivery": "/root/autodl-tmp/_wsjob/S1_front3_hugsim_screen_20261210/runs/r1/smoke/review/step_001420/delivery.json"
+    },
+    "formal_0_to_2k": {
+      "run": "/root/autodl-tmp/_wsjob/S1_front3_hugsim_screen_20261210/runs/r1/formal_0_to_2k",
+      "completed_step": 2000,
+      "checkpoint": "/root/autodl-tmp/_wsjob/S1_front3_hugsim_screen_20261210/runs/r1/formal_0_to_2k/complete_002000.pt",
+      "wall_seconds": 878.0019795894623
+    },
+    "formal_2k_to_5k": {
+      "run": "/root/autodl-tmp/_wsjob/S1_front3_hugsim_screen_20261210/runs/r1/formal_2k_to_5k",
+      "completed_step": 5000,
+      "checkpoint": "/root/autodl-tmp/_wsjob/S1_front3_hugsim_screen_20261210/runs/r1/formal_2k_to_5k/complete_005000.pt",
+      "wall_seconds": 1878.1277978420258
+    },
+    "formal_5k_review": {
+      "step": 5000,
+      "delivery": "/root/autodl-tmp/_wsjob/S1_front3_hugsim_screen_20261210/runs/r1/formal_2k_to_5k/review/step_005000/delivery.json"
+    },
+    "formal_5k_to_10k": {
+      "run": "/root/autodl-tmp/_wsjob/S1_front3_hugsim_screen_20261210/runs/r1/formal_5k_to_10k",
+      "completed_step": 10000,
+      "checkpoint": "/root/autodl-tmp/_wsjob/S1_front3_hugsim_screen_20261210/runs/r1/formal_5k_to_10k/complete_010000.pt",
+      "wall_seconds": 4313.909985542297
+    },
+    "formal_10k_review": {
+      "step": 10000,
+      "delivery": "/root/autodl-tmp/_wsjob/S1_front3_hugsim_screen_20261210/runs/r1/formal_5k_to_10k/review/step_010000/delivery.json"
+    }
+  },
+  "power_actions": 0,
+  "contract_sha256": "85b5c0bfce7a7194daca284a105cf312160d00864598e91201e74097ae600c9b",
+  "status": "remote_train_and_review_complete",
+  "updated_unix": 1796853944.0463486,
+  "worker_pid": null,
+  "active_run": null,
+  "active_log": "/root/autodl-tmp/_wsjob/S1_front3_hugsim_screen_20261210/logs/r1_formal_10k_review_capture_focus_control.log",
+  "initial_screens": {
+    "smoke": {
+      "path": "/root/autodl-tmp/_wsjob/S1_front3_hugsim_screen_20261210/runs/r1/smoke/initial_static_screen.json",
+      "sha256": "075f0c79066bcdadc2d26f8c9ff50fa1a05d057530dcf04711bb9c98d78e0c04",
+      "counts": {
+        "before": 122279,
+        "after": 122279,
+        "removed": 0,
+        "size_only": 0,
+        "opacity_only": 0,
+        "size_and_opacity": 0
+      },
+      "vetted_native": {
+        "path": "/root/autodl-tmp/_wsjob/S1_front3_hugsim_screen_20261210/runs/r1/smoke/vetted_static_bootstrap.json",
+        "sha256": "149f7302a99148621d69c222c56200e88dc323caad696c2e6be76a3038f40760"
+      }
+    },
+    "formal_0_to_2k": {
+      "path": "/root/autodl-tmp/_wsjob/S1_front3_hugsim_screen_20261210/runs/r1/formal_0_to_2k/initial_static_screen.json",
+      "sha256": "075f0c79066bcdadc2d26f8c9ff50fa1a05d057530dcf04711bb9c98d78e0c04",
+      "counts": {
+        "before": 122279,
+        "after": 122279,
+        "removed": 0,
+        "size_only": 0,
+        "opacity_only": 0,
+        "size_and_opacity": 0
+      },
+      "vetted_native": {
+        "path": "/root/autodl-tmp/_wsjob/S1_front3_hugsim_screen_20261210/runs/r1/formal_0_to_2k/vetted_static_bootstrap.json",
+        "sha256": "149f7302a99148621d69c222c56200e88dc323caad696c2e6be76a3038f40760"
+      }
+    }
+  },
+  "smoke_receipt": "/root/autodl-tmp/_wsjob/S1_front3_hugsim_screen_20261210/runs/r1/smoke_passed.json",
+  "screen_diagnostics": {
+    "5000": {
+      "screened": {
+        "path": "/root/autodl-tmp/_wsjob/S1_front3_hugsim_screen_20261210/runs/r1/formal_2k_to_5k/review/step_005000/geometry_screened.json",
+        "sha256": "7a768ff1a005df75e1c80f91ecc4b1e4f34606ec36b10f48c9a993a381c36641"
+      },
+      "control": {
+        "path": "/root/autodl-tmp/_wsjob/S1_front3_hugsim_screen_20261210/runs/r1/formal_2k_to_5k/review/step_005000/geometry_control.json",
+        "sha256": "831a8747f2d943c12d694117136077c56e049f39183d798069bdbfa9bb17bfad"
+      }
+    },
+    "10000": {
+      "screened": {
+        "path": "/root/autodl-tmp/_wsjob/S1_front3_hugsim_screen_20261210/runs/r1/formal_5k_to_10k/review/step_010000/geometry_screened.json",
+        "sha256": "1d02de609c079656d4e26c962056c8c171fb7bdfe0f6de04395ed9050bc20ed3"
+      },
+      "control": {
+        "path": "/root/autodl-tmp/_wsjob/S1_front3_hugsim_screen_20261210/runs/r1/formal_5k_to_10k/review/step_010000/geometry_control.json",
+        "sha256": "a9774611909cbcecd647e1253d58da3f1d2d51d51a0d765495a864cebf369a16"
+      }
+    }
+  },
+  "capture_diagnostics": {
+    "5000": {
+      "screened": {
+        "path": "/root/autodl-tmp/_wsjob/S1_front3_hugsim_screen_20261210/runs/r1/formal_2k_to_5k/review/step_005000/capture_focus_screened/manifest.json",
+        "sha256": "72ce991f27dccc7207fe6373c1053bb55e0dc1e43dbfe38c12556e50a2edbbc8"
+      },
+      "control": {
+        "path": "/root/autodl-tmp/_wsjob/S1_front3_hugsim_screen_20261210/runs/r1/formal_2k_to_5k/review/step_005000/capture_focus_control/manifest.json",
+        "sha256": "248659f430caad3b04c1fa1ddb61baa93678bb687127ea46a62beb9b285b86fb"
+      }
+    },
+    "10000": {
+      "screened": {
+        "path": "/root/autodl-tmp/_wsjob/S1_front3_hugsim_screen_20261210/runs/r1/formal_5k_to_10k/review/step_010000/capture_focus_screened/manifest.json",
+        "sha256": "7ee64ad2a21b3f6fd6556505f1edcfbba02db8fa0e9bdef525ecae2c360b617e"
+      },
+      "control": {
+        "path": "/root/autodl-tmp/_wsjob/S1_front3_hugsim_screen_20261210/runs/r1/formal_5k_to_10k/review/step_010000/capture_focus_control/manifest.json",
+        "sha256": "f273ba77ac2f18ec9a56ef936eb0693ea8f14ddfa02539e04b16f776388d2de9"
+      }
+    }
+  },
+  "formal_optimizer_updates": 10000,
+  "formal_camera_counts": {
+    "CAM_FRONT_LEFT": 3335,
+    "CAM_FRONT_RIGHT": 3335,
+    "CAM_FRONT": 3330
+  },
+  "peak_allocated_mib": 12561.2431640625,
+  "peak_reserved_mib": 14418.0
+}
