@@ -1,0 +1,71 @@
+{
+  "pid": 61410,
+  "attempt": "/root/autodl-tmp/_wsjob/S1_front3_10k_20261209/runs/r1",
+  "target_step": 10000,
+  "review_steps": [
+    5000,
+    10000
+  ],
+  "gpu": "NVIDIA GeForce RTX 4080 SUPER, GPU-96967914-dda1-1bc0-1622-d8628f058ced, 32760 MiB",
+  "boot_id": "81f72984-0729-4646-82aa-ae9f1494dd76",
+  "stages": {
+    "smoke": {
+      "run": "/root/autodl-tmp/_wsjob/S1_front3_10k_20261209/runs/r1/smoke",
+      "completed_step": 1234,
+      "checkpoint": "/root/autodl-tmp/_wsjob/S1_front3_10k_20261209/runs/r1/smoke/complete_001234.pt",
+      "wall_seconds": 680.7759003639221
+    },
+    "smoke_replay": {
+      "run": "/root/autodl-tmp/_wsjob/S1_front3_10k_20261209/runs/r1/smoke_replay",
+      "completed_step": 611,
+      "checkpoint": "/root/autodl-tmp/_wsjob/S1_front3_10k_20261209/runs/r1/smoke_replay/complete_000611.pt",
+      "wall_seconds": 16.82111930847168
+    },
+    "smoke_review": {
+      "step": 1234,
+      "delivery": "/root/autodl-tmp/_wsjob/S1_front3_10k_20261209/runs/r1/smoke/review/step_001234/delivery.json"
+    },
+    "formal_0_to_2k": {
+      "run": "/root/autodl-tmp/_wsjob/S1_front3_10k_20261209/runs/r1/formal_0_to_2k",
+      "completed_step": 2000,
+      "checkpoint": "/root/autodl-tmp/_wsjob/S1_front3_10k_20261209/runs/r1/formal_0_to_2k/complete_002000.pt",
+      "wall_seconds": 998.2476756572723
+    },
+    "formal_2k_to_5k": {
+      "run": "/root/autodl-tmp/_wsjob/S1_front3_10k_20261209/runs/r1/formal_2k_to_5k",
+      "completed_step": 5000,
+      "checkpoint": "/root/autodl-tmp/_wsjob/S1_front3_10k_20261209/runs/r1/formal_2k_to_5k/complete_005000.pt",
+      "wall_seconds": 2149.143368959427
+    },
+    "formal_5k_review": {
+      "step": 5000,
+      "delivery": "/root/autodl-tmp/_wsjob/S1_front3_10k_20261209/runs/r1/formal_2k_to_5k/review/step_005000/delivery.json"
+    },
+    "formal_5k_to_10k": {
+      "run": "/root/autodl-tmp/_wsjob/S1_front3_10k_20261209/runs/r1/formal_5k_to_10k",
+      "completed_step": 10000,
+      "checkpoint": "/root/autodl-tmp/_wsjob/S1_front3_10k_20261209/runs/r1/formal_5k_to_10k/complete_010000.pt",
+      "wall_seconds": 6881.085496902466
+    },
+    "formal_10k_review": {
+      "step": 10000,
+      "delivery": "/root/autodl-tmp/_wsjob/S1_front3_10k_20261209/runs/r1/formal_5k_to_10k/review/step_010000/delivery.json"
+    }
+  },
+  "power_actions": 0,
+  "contract_sha256": "b57dece4558b70bd88785a638c9234df40fa6330d34f791f8ab0decef569f39b",
+  "status": "remote_train_and_review_complete",
+  "updated_unix": 1796826629.4838784,
+  "worker_pid": null,
+  "active_run": null,
+  "active_log": "/root/autodl-tmp/_wsjob/S1_front3_10k_20261209/logs/r1_formal_10k_review.log",
+  "smoke_receipt": "/root/autodl-tmp/_wsjob/S1_front3_10k_20261209/runs/r1/smoke_passed.json",
+  "formal_optimizer_updates": 10000,
+  "formal_camera_counts": {
+    "CAM_FRONT_LEFT": 3335,
+    "CAM_FRONT_RIGHT": 3335,
+    "CAM_FRONT": 3330
+  },
+  "peak_allocated_mib": 14157.302734375,
+  "peak_reserved_mib": 15424.0
+}
