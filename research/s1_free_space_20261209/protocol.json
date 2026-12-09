@@ -1,0 +1,145 @@
+{
+  "schema": "actor_shadow_takeover.v1",
+  "status": "CPU_PREPARATION_ONLY_PENDING_REAL_GPU_SMOKE",
+  "scope": "Correct target-linked illumination ownership on the D road-prior representation; no diffusion or video completion.",
+  "data": {
+    "scene": "scene-065",
+    "train": 160,
+    "validation": 39,
+    "frames": 199,
+    "resolution": [
+      480,
+      320
+    ],
+    "validation_RGB_in_priors": false,
+    "native_initialization": true,
+    "seed": 0
+  },
+  "budget": {
+    "formal_target": 10000,
+    "automatic20K": false,
+    "LR_horizon": 30000,
+    "maximum_resident_workers": 2,
+    "stagger_seconds": 180,
+    "static_cap": 3000000,
+    "vehicle_cap": 1000000,
+    "shared_prefix": 2000,
+    "engineering_smoke_excluded": true
+  },
+  "arms": {
+    "S1": {
+      "variant": "domain",
+      "geometry": "R",
+      "initialization": "from0; shared exact D0-to2K",
+      "changes": "Measured receiver geometry gate + common train-only light initialization + target-shadow-aware RGB retention"
+    },
+    "S2": {
+      "variant": "handoff",
+      "geometry": "R",
+      "initialization": "same shared exact D0-to2K",
+      "changes": "S1 + confidence-weighted unlit road material and actor-balanced illumination supervision"
+    }
+  },
+  "historical_comparisons": {
+    "R10": "D road baseline",
+    "DSH10": "old shadow objective; delivered and frozen",
+    "DSH20": "cancelled; historical14K state retained"
+  },
+  "common_conditions": {
+    "shadow_enable_step": 4000,
+    "smoke_shadow_enable_step": 400,
+    "material_ramp_steps": 1000,
+    "evidence_interval": 4,
+    "evidence_interval_scale": 4,
+    "illumination_loss_weight": 0.1,
+    "material_loss_weight": 0.1,
+    "static_and_vehicles_jointly_optimized": true,
+    "native_camera_sampler_and_30K_LR_unchanged": true,
+    "receiver_gate": {
+      "surface_distance_m": 0.4,
+      "normal_distance_m": 0.15,
+      "two_sigma_normal_max_m": 0.3
+    },
+    "shadow_domain": "Fixed road and target-hidden-road envelope narrowed by current geometry-only caster support; no learned-strength threshold; witness RGB releases target shadow too",
+    "retained_vehicles": "All non-target vehicle-labelled pixels remain protected",
+    "depth_retention": "Original geometry/depth safe mask unchanged; only color protection can release target-linked road shadow",
+    "light_initialization": "CPU grid fit from training road/material evidence, a heuristic shared by S1/S2, not measured sunlight"
+  },
+  "material_evidence": {
+    "temporal": "Same world-cell >=2 geometrically clear real train observations spanning >=5raw frames; robust color median",
+    "spatial": "0.2-to1.5m neighbouring neutral measured road; >=3 bright-half samples; max confidence0.25",
+    "spatial_is_same_point_truth": false,
+    "stationary_target_gap": "No strict temporal dark positives for A9/A20 in current sequence",
+    "loss_balance": "Average over each caster dark group, plus0.25 lit negatives; confidence magnitude retained",
+    "unknowns": "No generated or hidden-road RGB truth; unqualified areas use reconstruction and geometry only"
+  },
+  "outputs": [
+    "native jointly sorted RGB/alpha/depth",
+    "independent static RGB/alpha/depth",
+    "each vehicle RGB/alpha/depth",
+    "all-caster and per-target shadow-on/off float32 deltas",
+    "delete target body+own factor with retained-caster recomputation",
+    "target-shadow edit-domain and unchanged-depth diagnostics",
+    "per-reference-type and per-actor evidence/strength/gradient statistics"
+  ],
+  "GPU_acceptance_before_formal": {
+    "each_path_minimum_smoke_seconds": 600,
+    "each_path_minimum_smoke_updates": 1200,
+    "zero_effect_native_RGB_tolerance": 1e-05,
+    "save_restore_step": 600,
+    "replay_to_step": 611,
+    "restore": "Every model, Adam, geometry cache, sampler, RNG and shadow-contract field exact at restore",
+    "replay_render_MAE_max": 0.002,
+    "replay_render_PSNR_min": 40,
+    "contract": "39-frame validation +199-frame independent/export + original25 consumption + shadow-aware edits",
+    "capacity": "Full4M Gaussians, two resident contexts, Adam/backward/save/evaluation peaks; if not feasible schedule serially",
+    "scientific_go": ">=3 heldout frames per target have native factor delta>2/255 over>=3 pixels; factor-on visible-background MSE minus factor-off<=1e-5; shade-only alpha/depth exact; own delete/move recomputes factor. Image-fit gate, not shadow-label accuracy."
+  },
+  "formal_checkpoints": [
+    2000,
+    5000,
+    10000
+  ],
+  "scientific_acceptance": {
+    "joint": "Report PSNR/SSIM/LPIPS against both D10 and oldDSH10; strict non-regression is target, no claim from strength alone",
+    "10K_redline_vs_D10": {
+      "PSNR_drop_dB": 1.0,
+      "SSIM_drop": 0.02,
+      "LPIPS_increase": 0.04
+    },
+    "edit": "A20 fixed26009 previously visible core; report old original25 unchanged plus separate shadow-aware road-color domain",
+    "static": "Inspect whole car-shaped gray remnants separately from illumination; do not classify all remnants as shadow",
+    "unobserved": "No GT shadow accuracy claim without labels or real paired clear surfaces",
+    "generalization": "One sequence/one seed pilot; no20K or broader retraining automatically"
+  },
+  "power": "Current CPU-only boot remains on; no GPU polling, controller auto-start, or shutdown armed by this preparation.",
+  "free_space_experiment": {
+    "name": "S1 static free-space constraint",
+    "scene": "Waymo scene-065",
+    "camera": "native CAM_FRONT",
+    "training_frames": 160,
+    "heldout_frames": 39,
+    "seed": 0,
+    "formal_updates": 10000,
+    "review_steps": [
+      5000,
+      10000
+    ],
+    "shadow_start": 4000,
+    "review_at_5000": "Review and continue, without a scientific stopping gate.",
+    "geometry_evidence": "Calibrated Waymo TOP first-return rays, per-pixel emitter poses, at least two distinct TRAIN times, measured hit voxel veto and padded dynamic boxes",
+    "free_space": {
+      "strength": 0.02,
+      "every": 4,
+      "ramp_steps": 400,
+      "max_queries": 2048,
+      "min_support": 2,
+      "cell_m": 0.35,
+      "ring": 1,
+      "max_rows": 131072
+    },
+    "engineering_smoke_minimum_seconds": 600,
+    "power_policy": "KEEP_ON",
+    "download_policy": "Selected PNGs and lightweight metrics and receipts only"
+  }
+}

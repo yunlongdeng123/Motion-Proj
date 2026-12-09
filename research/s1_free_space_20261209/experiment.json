@@ -1,0 +1,26 @@
+{
+  "name": "S1 static free-space constraint",
+  "scene": "Waymo scene-065",
+  "camera": "native CAM_FRONT",
+  "training_frames": 160,
+  "heldout_frames": 39,
+  "seed": 0,
+  "formal_updates": 10000,
+  "review_steps": [5000, 10000],
+  "shadow_start": 4000,
+  "review_at_5000": "Review and continue, without a scientific stopping gate.",
+  "geometry_evidence": "Calibrated Waymo TOP first-return rays, per-pixel emitter poses, at least two distinct TRAIN times, measured hit voxel veto and padded dynamic boxes",
+  "free_space": {
+    "strength": 0.02,
+    "every": 4,
+    "ramp_steps": 400,
+    "max_queries": 2048,
+    "min_support": 2,
+    "cell_m": 0.35,
+    "ring": 1,
+    "max_rows": 131072
+  },
+  "engineering_smoke_minimum_seconds": 600,
+  "power_policy": "KEEP_ON",
+  "download_policy": "Selected PNGs and lightweight metrics and receipts only"
+}
