@@ -1,0 +1,650 @@
+{
+  "status": "FORMAL_KEY40_MEDIA_VERIFIED_SCIENTIFIC_REVIEW_PENDING",
+  "scene": "scene-065",
+  "generated_method": "ReCamDriving",
+  "baseline": "OmniRe-noSMPL 40K",
+  "evaluation_raw": [
+    104,
+    143
+  ],
+  "evaluation_frames_per_case": 40,
+  "total_evaluation_frames": 160,
+  "source_context_raw": [
+    64,
+    184
+  ],
+  "source_context_frames": 121,
+  "native_canvas_wh": [
+    832,
+    480
+  ],
+  "common_canvas_wh": [
+    832,
+    468
+  ],
+  "native_to_common_crop_xywh": [
+    0,
+    6,
+    832,
+    468
+  ],
+  "fps": 10,
+  "cases": [
+    {
+      "case": "right-1",
+      "offset_right_m": -1,
+      "slug": "right_m1",
+      "label_zh": "左移1m",
+      "formal_run": "formal_right-1",
+      "generation_status": "KEYCLIP_GENERATED",
+      "keyframes": [
+        {
+          "raw": 104,
+          "images": {
+            "clean": "cases/right_m1/104_clean.jpg",
+            "envelope": "cases/right_m1/104_envelope.jpg"
+          },
+          "annotation_projection": {
+            "amodal_bbox": [
+              419.30224060724976,
+              298.71714458722045,
+              694.2971347704063,
+              531.3280664193865
+            ],
+            "canvas_bbox": [
+              419.30224060724976,
+              298.71714458722045,
+              694.2971347704063,
+              479.0
+            ],
+            "optical_depth_m": 9.25260287339762,
+            "canvas_fraction": 0.7750403721062491
+          }
+        },
+        {
+          "raw": 119,
+          "images": {
+            "clean": "cases/right_m1/119_clean.jpg",
+            "envelope": "cases/right_m1/119_envelope.jpg"
+          },
+          "annotation_projection": {
+            "amodal_bbox": [
+              419.1575031823101,
+              303.22385157598916,
+              719.1113621357702,
+              560.0839157749924
+            ],
+            "canvas_bbox": [
+              419.1575031823101,
+              303.22385157598916,
+              719.1113621357702,
+              479.0
+            ],
+            "optical_depth_m": 8.681170038978877,
+            "canvas_fraction": 0.6843264988356759
+          }
+        },
+        {
+          "raw": 134,
+          "images": {
+            "clean": "cases/right_m1/134_clean.jpg",
+            "envelope": "cases/right_m1/134_envelope.jpg"
+          },
+          "annotation_projection": {
+            "amodal_bbox": [
+              419.1981475536818,
+              303.3949055437603,
+              728.2715568512014,
+              568.1557403296266
+            ],
+            "canvas_bbox": [
+              419.1981475536818,
+              303.3949055437603,
+              728.2715568512014,
+              479.0
+            ],
+            "optical_depth_m": 8.493411235852754,
+            "canvas_fraction": 0.6632593321374963
+          }
+        },
+        {
+          "raw": 143,
+          "images": {
+            "clean": "cases/right_m1/143_clean.jpg",
+            "envelope": "cases/right_m1/143_envelope.jpg"
+          },
+          "annotation_projection": {
+            "amodal_bbox": [
+              418.98322592106194,
+              303.0482568956826,
+              727.0583498585889,
+              566.7143066525919
+            ],
+            "canvas_bbox": [
+              418.98322592106194,
+              303.0482568956826,
+              727.0583498585889,
+              479.0
+            ],
+            "optical_depth_m": 8.51258654757284,
+            "canvas_fraction": 0.6673280206781975
+          }
+        }
+      ],
+      "video": "cases/right_m1/paired_key40_10hz.mp4",
+      "video_info": {
+        "frames": 40,
+        "fps": 10,
+        "canvas_wh": [
+          1664,
+          504
+        ],
+        "crf": 12,
+        "duration_s": 4.0,
+        "decode_passed": true
+      },
+      "model_sha256": "873c9836f729d242414ad0f2d9dbaa85eff2963cf0879a1c46d03c3d2216c1e6",
+      "source_sha256": "eae1bc0e258de8b48c083f1314ad30bb33c1f947142e426c0d7771317e786d50",
+      "condition_sha256": "f24553e383bb758d73a9b1986e7fe356c6f2ec2598d67a959d38b534fb589de8",
+      "steps": 50,
+      "seed": 0,
+      "context_frames": 121,
+      "evaluation_frames": 40,
+      "finite_model_outputs": 50,
+      "peak_reserved_bytes": 14835253248,
+      "real_gpu_seconds": 1528.04913671875,
+      "pipeline_elapsed_seconds": 1592.9566611107439,
+      "gpu_name": "NVIDIA GeForce RTX 4080 SUPER",
+      "gpu_uuid": "GPU-96967914-dda1-1bc0-1622-d8628f058ced",
+      "runner_sha256": "797bbda0086641a75b000b2d4dd3451cc994e7fe3e4a86c34b700d10b92ee35b",
+      "route_contract_sha256": "8243a15c2e5e883593736b2029391ed8f10f412e39192acd4283a9d4e00cd888",
+      "all_generated_frame_rgb_sha_count": 121,
+      "attention_backend": {
+        "operators": [
+          "aten::scaled_dot_product_attention",
+          "aten::_scaled_dot_product_flash_attention",
+          "aten::_flash_attention_forward",
+          "void pytorch_flash::flash_fwd_kernel<Flash_fwd_kernel_traits<128, 128, 32, 4, false, false, cutlass::bfloat16_t, Flash_kernel_traits<128, 128, 32, 4, cutlass::bfloat16_t> >, false, false, false, false, false, true, false, false>(pytorch_flash::Flash_fwd_params)"
+        ],
+        "input_shape": [
+          1,
+          16,
+          62,
+          60,
+          104
+        ]
+      }
+    },
+    {
+      "case": "right+1",
+      "offset_right_m": 1,
+      "slug": "right_p1",
+      "label_zh": "右移1m",
+      "formal_run": "formal_right+1",
+      "generation_status": "KEYCLIP_GENERATED",
+      "keyframes": [
+        {
+          "raw": 104,
+          "images": {
+            "clean": "cases/right_p1/104_clean.jpg",
+            "envelope": "cases/right_p1/104_envelope.jpg"
+          },
+          "annotation_projection": {
+            "amodal_bbox": [
+              160.2656132228146,
+              298.58847985493236,
+              433.71945395152017,
+              531.1366711681975
+            ],
+            "canvas_bbox": [
+              160.2656132228146,
+              298.58847985493236,
+              433.71945395152017,
+              479.0
+            ],
+            "optical_depth_m": 9.251889191274019,
+            "canvas_fraction": 0.7758027234107174
+          }
+        },
+        {
+          "raw": 119,
+          "images": {
+            "clean": "cases/right_p1/119_clean.jpg",
+            "envelope": "cases/right_p1/119_envelope.jpg"
+          },
+          "annotation_projection": {
+            "amodal_bbox": [
+              137.05381165317178,
+              303.0887949398784,
+              435.0819323698926,
+              559.878545496015
+            ],
+            "canvas_bbox": [
+              137.05381165317178,
+              303.0887949398784,
+              435.0819323698926,
+              479.0
+            ],
+            "optical_depth_m": 8.680456356855668,
+            "canvas_fraction": 0.6850398221858383
+          }
+        },
+        {
+          "raw": 134,
+          "images": {
+            "clean": "cases/right_p1/134_clean.jpg",
+            "envelope": "cases/right_p1/134_envelope.jpg"
+          },
+          "annotation_projection": {
+            "amodal_bbox": [
+              128.48087001791836,
+              303.2575195070286,
+              435.5772026598377,
+              567.9450410413103
+            ],
+            "canvas_bbox": [
+              128.48087001791836,
+              303.2575195070286,
+              435.5772026598377,
+              479.0
+            ],
+            "optical_depth_m": 8.492697553729974,
+            "canvas_fraction": 0.6639620918820295
+          }
+        },
+        {
+          "raw": 143,
+          "images": {
+            "clean": "cases/right_p1/143_clean.jpg",
+            "envelope": "cases/right_p1/143_envelope.jpg"
+          },
+          "annotation_projection": {
+            "amodal_bbox": [
+              129.1281542916713,
+              302.91108843141984,
+              435.2828437990958,
+              566.5041015282047
+            ],
+            "canvas_bbox": [
+              129.1281542916713,
+              302.91108843141984,
+              435.2828437990958,
+              479.0
+            ],
+            "optical_depth_m": 8.511872865449295,
+            "canvas_fraction": 0.6680333044484933
+          }
+        }
+      ],
+      "video": "cases/right_p1/paired_key40_10hz.mp4",
+      "video_info": {
+        "frames": 40,
+        "fps": 10,
+        "canvas_wh": [
+          1664,
+          504
+        ],
+        "crf": 12,
+        "duration_s": 4.0,
+        "decode_passed": true
+      },
+      "model_sha256": "873c9836f729d242414ad0f2d9dbaa85eff2963cf0879a1c46d03c3d2216c1e6",
+      "source_sha256": "eae1bc0e258de8b48c083f1314ad30bb33c1f947142e426c0d7771317e786d50",
+      "condition_sha256": "b7dc416819146e39f6137812bc8e8ed0edeeac0a759456a966ac6a0e3af4a2fd",
+      "steps": 50,
+      "seed": 0,
+      "context_frames": 121,
+      "evaluation_frames": 40,
+      "finite_model_outputs": 50,
+      "peak_reserved_bytes": 14835253248,
+      "real_gpu_seconds": 1527.91605078125,
+      "pipeline_elapsed_seconds": 1592.4534883145243,
+      "gpu_name": "NVIDIA GeForce RTX 4080 SUPER",
+      "gpu_uuid": "GPU-96967914-dda1-1bc0-1622-d8628f058ced",
+      "runner_sha256": "797bbda0086641a75b000b2d4dd3451cc994e7fe3e4a86c34b700d10b92ee35b",
+      "route_contract_sha256": "8243a15c2e5e883593736b2029391ed8f10f412e39192acd4283a9d4e00cd888",
+      "all_generated_frame_rgb_sha_count": 121,
+      "attention_backend": {
+        "operators": [
+          "aten::scaled_dot_product_attention",
+          "aten::_scaled_dot_product_flash_attention",
+          "aten::_flash_attention_forward",
+          "void pytorch_flash::flash_fwd_kernel<Flash_fwd_kernel_traits<128, 128, 32, 4, false, false, cutlass::bfloat16_t, Flash_kernel_traits<128, 128, 32, 4, cutlass::bfloat16_t> >, false, false, false, false, false, true, false, false>(pytorch_flash::Flash_fwd_params)"
+        ],
+        "input_shape": [
+          1,
+          16,
+          62,
+          60,
+          104
+        ]
+      }
+    },
+    {
+      "case": "right-2",
+      "offset_right_m": -2,
+      "slug": "right_m2",
+      "label_zh": "左移2m",
+      "formal_run": "formal_right-2",
+      "generation_status": "KEYCLIP_GENERATED",
+      "keyframes": [
+        {
+          "raw": 104,
+          "images": {
+            "clean": "cases/right_m2/104_clean.jpg",
+            "envelope": "cases/right_m2/104_envelope.jpg"
+          },
+          "annotation_projection": {
+            "amodal_bbox": [
+              497.26961855635534,
+              298.7814710086603,
+              824.6216223088146,
+              531.4237492425987
+            ],
+            "canvas_bbox": [
+              497.26961855635534,
+              298.7814710086603,
+              824.6216223088146,
+              479.0
+            ],
+            "optical_depth_m": 9.252959714458967,
+            "canvas_fraction": 0.7746594056739642
+          }
+        },
+        {
+          "raw": 119,
+          "images": {
+            "clean": "cases/right_m2/119_clean.jpg",
+            "envelope": "cases/right_m2/119_envelope.jpg"
+          },
+          "annotation_projection": {
+            "amodal_bbox": [
+              501.1627639385712,
+              303.29137332988245,
+              861.1493118259873,
+              560.1865836035194
+            ],
+            "canvas_bbox": [
+              501.1627639385712,
+              303.29137332988245,
+              831.0,
+              479.0
+            ],
+            "optical_depth_m": 8.681526880040483,
+            "canvas_fraction": 0.6266867140622309
+          }
+        },
+        {
+          "raw": 134,
+          "images": {
+            "clean": "cases/right_m2/134_clean.jpg",
+            "envelope": "cases/right_m2/134_envelope.jpg"
+          },
+          "annotation_projection": {
+            "amodal_bbox": [
+              502.62434934273426,
+              303.46359176903155,
+              874.6405363283209,
+              568.2610716720002
+            ],
+            "canvas_bbox": [
+              502.62434934273426,
+              303.46359176903155,
+              831.0,
+              479.0
+            ],
+            "optical_depth_m": 8.493768076914598,
+            "canvas_fraction": 0.5851436135586964
+          }
+        },
+        {
+          "raw": 143,
+          "images": {
+            "clean": "cases/right_m2/143_clean.jpg",
+            "envelope": "cases/right_m2/143_envelope.jpg"
+          },
+          "annotation_projection": {
+            "amodal_bbox": [
+              502.2640082578393,
+              303.11683435734665,
+              872.9685647101088,
+              566.819391013207
+            ],
+            "canvas_bbox": [
+              502.2640082578393,
+              303.11683435734665,
+              831.0,
+              479.0
+            ],
+            "optical_depth_m": 8.512943388634156,
+            "canvas_fraction": 0.5914652919823811
+          }
+        }
+      ],
+      "video": "cases/right_m2/paired_key40_10hz.mp4",
+      "video_info": {
+        "frames": 40,
+        "fps": 10,
+        "canvas_wh": [
+          1664,
+          504
+        ],
+        "crf": 12,
+        "duration_s": 4.0,
+        "decode_passed": true
+      },
+      "model_sha256": "873c9836f729d242414ad0f2d9dbaa85eff2963cf0879a1c46d03c3d2216c1e6",
+      "source_sha256": "eae1bc0e258de8b48c083f1314ad30bb33c1f947142e426c0d7771317e786d50",
+      "condition_sha256": "1b293f38a4db73560fe896ffb58dbe37228872642c399246ab679c8c4d0ab0c7",
+      "steps": 50,
+      "seed": 0,
+      "context_frames": 121,
+      "evaluation_frames": 40,
+      "finite_model_outputs": 50,
+      "peak_reserved_bytes": 14835253248,
+      "real_gpu_seconds": 1527.9965234375,
+      "pipeline_elapsed_seconds": 1592.1193084772676,
+      "gpu_name": "NVIDIA GeForce RTX 4080 SUPER",
+      "gpu_uuid": "GPU-96967914-dda1-1bc0-1622-d8628f058ced",
+      "runner_sha256": "797bbda0086641a75b000b2d4dd3451cc994e7fe3e4a86c34b700d10b92ee35b",
+      "route_contract_sha256": "8243a15c2e5e883593736b2029391ed8f10f412e39192acd4283a9d4e00cd888",
+      "all_generated_frame_rgb_sha_count": 121,
+      "attention_backend": {
+        "operators": [
+          "aten::scaled_dot_product_attention",
+          "aten::_scaled_dot_product_flash_attention",
+          "aten::_flash_attention_forward",
+          "void pytorch_flash::flash_fwd_kernel<Flash_fwd_kernel_traits<128, 128, 32, 4, false, false, cutlass::bfloat16_t, Flash_kernel_traits<128, 128, 32, 4, cutlass::bfloat16_t> >, false, false, false, false, false, true, false, false>(pytorch_flash::Flash_fwd_params)"
+        ],
+        "input_shape": [
+          1,
+          16,
+          62,
+          60,
+          104
+        ]
+      }
+    },
+    {
+      "case": "right+2",
+      "offset_right_m": 2,
+      "slug": "right_p2",
+      "label_zh": "右移2m",
+      "formal_run": "formal_right+2",
+      "generation_status": "KEYCLIP_GENERATED",
+      "keyframes": [
+        {
+          "raw": 104,
+          "images": {
+            "clean": "cases/right_p2/104_clean.jpg",
+            "envelope": "cases/right_p2/104_envelope.jpg"
+          },
+          "annotation_projection": {
+            "amodal_bbox": [
+              30.05135408915383,
+              298.52414154334883,
+              349.2142126541885,
+              531.0409587371321
+            ],
+            "canvas_bbox": [
+              30.05135408915383,
+              298.52414154334883,
+              349.2142126541885,
+              479.0
+            ],
+            "optical_depth_m": 9.251532350212674,
+            "canvas_fraction": 0.776184108464893
+          }
+        },
+        {
+          "raw": 119,
+          "images": {
+            "clean": "cases/right_p2/119_clean.jpg",
+            "envelope": "cases/right_p2/119_envelope.jpg"
+          },
+          "annotation_projection": {
+            "amodal_bbox": [
+              -4.877842952654897,
+              303.02126005681004,
+              345.4204784859719,
+              559.7758430416725
+            ],
+            "canvas_bbox": [
+              0.0,
+              303.02126005681004,
+              345.4204784859719,
+              479.0
+            ],
+            "optical_depth_m": 8.680099515794062,
+            "canvas_fraction": 0.6758526554958205
+          }
+        },
+        {
+          "raw": 134,
+          "images": {
+            "clean": "cases/right_p2/134_clean.jpg",
+            "envelope": "cases/right_p2/134_envelope.jpg"
+          },
+          "annotation_projection": {
+            "amodal_bbox": [
+              -17.770901563855407,
+              303.18881969467583,
+              344.18088119418553,
+              567.8396730911727
+            ],
+            "canvas_bbox": [
+              0.0,
+              303.18881969467583,
+              344.18088119418553,
+              479.0
+            ],
+            "optical_depth_m": 8.49234071266813,
+            "canvas_fraction": 0.6316975796884731
+          }
+        },
+        {
+          "raw": 143,
+          "images": {
+            "clean": "cases/right_p2/143_clean.jpg",
+            "envelope": "cases/right_p2/143_envelope.jpg"
+          },
+          "annotation_projection": {
+            "amodal_bbox": [
+              -16.675249339149577,
+              302.8424974279269,
+              344.10042609786194,
+              566.3989807601852
+            ],
+            "canvas_bbox": [
+              0.0,
+              302.8424974279269,
+              344.10042609786194,
+              479.0
+            ],
+            "optical_depth_m": 8.511516024387976,
+            "canvas_fraction": 0.6374929737485743
+          }
+        }
+      ],
+      "video": "cases/right_p2/paired_key40_10hz.mp4",
+      "video_info": {
+        "frames": 40,
+        "fps": 10,
+        "canvas_wh": [
+          1664,
+          504
+        ],
+        "crf": 12,
+        "duration_s": 4.0,
+        "decode_passed": true
+      },
+      "model_sha256": "873c9836f729d242414ad0f2d9dbaa85eff2963cf0879a1c46d03c3d2216c1e6",
+      "source_sha256": "eae1bc0e258de8b48c083f1314ad30bb33c1f947142e426c0d7771317e786d50",
+      "condition_sha256": "a051bff69562d6d3210ca5b299e25a745b748309826c5023695f071c0f814ef4",
+      "steps": 50,
+      "seed": 0,
+      "context_frames": 121,
+      "evaluation_frames": 40,
+      "finite_model_outputs": 50,
+      "peak_reserved_bytes": 14835253248,
+      "real_gpu_seconds": 1527.6753125000002,
+      "pipeline_elapsed_seconds": 1591.948334556073,
+      "gpu_name": "NVIDIA GeForce RTX 4080 SUPER",
+      "gpu_uuid": "GPU-96967914-dda1-1bc0-1622-d8628f058ced",
+      "runner_sha256": "797bbda0086641a75b000b2d4dd3451cc994e7fe3e4a86c34b700d10b92ee35b",
+      "route_contract_sha256": "8243a15c2e5e883593736b2029391ed8f10f412e39192acd4283a9d4e00cd888",
+      "all_generated_frame_rgb_sha_count": 121,
+      "attention_backend": {
+        "operators": [
+          "aten::scaled_dot_product_attention",
+          "aten::_scaled_dot_product_flash_attention",
+          "aten::_flash_attention_forward",
+          "void pytorch_flash::flash_fwd_kernel<Flash_fwd_kernel_traits<128, 128, 32, 4, false, false, cutlass::bfloat16_t, Flash_kernel_traits<128, 128, 32, 4, cutlass::bfloat16_t> >, false, false, false, false, false, true, false, false>(pytorch_flash::Flash_fwd_params)"
+        ],
+        "input_shape": [
+          1,
+          16,
+          62,
+          60,
+          104
+        ]
+      }
+    }
+  ],
+  "target_dataset_instance": 3,
+  "target_uuid": "NTjq-OhZ_97OMJ4xwJAxXg",
+  "time_contract": {
+    "vehicle_sampling": "native raw/198",
+    "camera_pose": "physical exposure pose",
+    "exposure_interpolation_enabled": false
+  },
+  "smoke": {
+    "status": "PASSED",
+    "real_gpu_seconds": 4584.7166015625,
+    "cold_replay_passed": true,
+    "next_case_entry_passed": true,
+    "engineering_cases": [
+      "smoke_a_right+1",
+      "smoke_b_restore_right+1",
+      "smoke_c_next_right-1"
+    ]
+  },
+  "assessment": {
+    "status": "PENDING_VISUAL_REVIEW",
+    "human_verdict": null,
+    "identity": null,
+    "shape": null,
+    "geometry": null,
+    "road_markings": null,
+    "route_recommendation": null
+  },
+  "envelope_semantics": "独立三维标注的投影包络；不作为精确像素轮廓真值",
+  "neural_quality_metrics": null,
+  "raw_pngs_latents_and_weights_exported": false,
+  "paired_video_encoding": {
+    "codec": "libx264",
+    "crf": 12,
+    "fps": 10,
+    "pixel_format": "yuv420p"
+  }
+}

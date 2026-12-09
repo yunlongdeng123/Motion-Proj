@@ -1,25 +1,21 @@
-scene-065 · ReCamDriving GPU 执行源码快照
-========================================
+# ReCamDriving关键40帧对照已完成
 
-本轮固定 OmniRe-noSMPL 40K 重建，评价 raw104–143 共40帧、10Hz，横移 −1、+1、−2、+2米，共40×4帧。ReCamDriving 使用真实 raw64–184 的121帧上下文，保持原生50步采样、seed=0。GPU为32GB级 RTX4080 SUPER，PyTorch FlashAttention 已在真实前向中确认。
+四个偏移−1/+1/−2/+2米均按原生121帧、50步、seed0生成，仅评价raw104–143的40帧。3个工程片段与4个正式片段分账。工程恢复从保存的编码输入冷启动重放全部50步，121帧RGB摘要精确一致。正式160张PNG及发布媒体SHA已核验；实际后端为FlashAttention，峰值reserved13.8164GiB。
 
 ```mermaid
 flowchart LR
-  A[真实121帧视频] --> C[ReCamDriving 原生50步]
-  B[OmniRe40K同机位横移渲染] --> C
-  C --> D[四偏移关键40帧]
-  D --> E[身份 形状 位置 道路一致性评价]
-  E --> F[后续技术路线判断]
+  A[实拍121帧] --> R[ReCamDriving现成权重]
+  B[OmniRe40K目标机位渲染] --> R
+  R --> C[关键40帧乘4偏移]
+  C --> V[同编码视频与独立FFmpeg逐帧解码]
+  V --> E[身份形状位置标线评审]
+  G[独立3D投影包络] --> E
 ```
 
-归档时处于 ENGINEERING 阶段，科学评价为 PENDING。smoke_a 正在原生50步采样；当次观测每步约30.5秒，单次50步约26分钟，工程验收加正式队列预计约3小时。时间为运行估计，不能视为任务已完成。
+最终[报告入口](../../deliverables/research/ReCamDriving_scene065_key40_20261209/index.html)包含4条视频、32张关键帧图和8张时序图。定性图审已记录，几何验收仍待完成，human_verdict=null。原始review_index与媒体manifest保留生成阶段pending字节，科学观察单独保存在scientific_review.json。
 
-OmniRe 条件渲染沿用 native 时间 raw/198，不做曝光时刻插值；不得把保存的曝光时间字段表述成实际启用了曝光插值。
+实际成功解码160帧的脚本为ops/review_temporal_ffmpeg_remote.py；输入归档内未采用的Windows草稿review_temporal_ffmpeg.py未发布。package_final_gpu_report.py记录输入归档的组装方法，当前最终发布清单以published_tree_manifest.json为准；旧source_manifest.json与gpu_execution_manifest.json保留初次执行快照，不改写历史。
 
-源码来自远端当前实际文件，详见 source_manifest.json；render_video_conditions.py 为 f571ce6c01738c2c98db0e6600c963e70cef2d53f7656e331ec2cb72c1ac6868，不包含本机后续恢复草稿。本目录同时保存当时的 gpu_execution_manifest.json 与 KEEP_ON.json。
+场景及采样沿用native raw/198；相机为物理曝光位姿，未启用曝光插值。本次1719/3949与本机34928是历史现场PID，不可照搬。Windowswatch脚本位于ops/watch_gpu_delivery.py。权重、完整runs、原始数组及latents只留远端，用户KEEP_ON持续有效，电源操作0。
 
-本次现场PID：远端队列1719、交付控制器3949；Windows本机watch为34928。PID仅用于追溯本次现场，新启动不可照搬这些PID。watch_gpu_delivery.py 是 Windows 本机脚本，不在远端Linux执行。
-
-远端现场：/root/autodl-tmp/_wsjob/NovelView_video_priors_20261209。用户明确要求 KEEP_ON，远端保持开机。模型权重、完整runs、原始张量及恢复状态均只留远端；本提交仅含代码和轻量元数据。
-
-免责声明：此提交是正在执行的工程现场快照，没有生成效果或闭环能力验收结论；最终效果以正式队列完成后的配对结果为准。
+免责声明：定性外观改善不代表三维几何、占用、因果闭环或实时生成验收通过。精确预算与工程验收见completion_integrity_audit.json。

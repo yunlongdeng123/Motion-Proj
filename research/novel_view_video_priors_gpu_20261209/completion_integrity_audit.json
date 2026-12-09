@@ -1,0 +1,72 @@
+{
+  "status": "COMPLETION_INTEGRITY_PASSED_FINAL_ARCHIVE_ACCEPTED",
+  "checked_utc8": "2026-12-09T13:18:05.537509+08:00",
+  "budgets": {
+    "engineering": {
+      "cases": 3,
+      "denoising_steps": 150,
+      "sampling_cuda_seconds": 4584.7166015625,
+      "worker_elapsed_seconds": 4753.409293167293,
+      "pipeline_gpu_event_seconds": 4711.611124999999,
+      "native_generated_frames": 363
+    },
+    "formal": {
+      "cases": 4,
+      "denoising_steps": 200,
+      "sampling_cuda_seconds": 6111.6370234375,
+      "worker_elapsed_seconds": 6369.477792458609,
+      "pipeline_gpu_event_seconds": 6314.764875,
+      "native_generated_frames": 484
+    },
+    "total": {
+      "cases": 7,
+      "denoising_steps": 350,
+      "sampling_cuda_seconds": 10696.353625,
+      "worker_elapsed_seconds": 11122.887085625902,
+      "pipeline_gpu_event_seconds": 11026.376,
+      "native_generated_frames": 847
+    }
+  },
+  "peak_reserved_bytes": 14835253248,
+  "peak_reserved_gib": 13.81640625,
+  "formal_native_fps": 0.0759873910814244,
+  "complete121_cold_replay_exact": true,
+  "cold_recovery_semantics": "reload native weights and saved encoded inputs; replay all50 from seed0, not mid-step continuation",
+  "all350_cuda_events_recomputed": true,
+  "all7_flash_backend_verified": true,
+  "formal160_png_sha_recomputed": true,
+  "original_selected_media": {
+    "files": 38,
+    "payload_bytes": 20315241,
+    "sha_recomputed": true,
+    "original_pending_manifest_bytes_preserved": true
+  },
+  "temporal_review": {
+    "source": "actual remote FFmpeg decoder",
+    "frames_decoded": 160,
+    "sheets": 8,
+    "provenance_verified": true
+  },
+  "final_archive": {
+    "path": "/root/autodl-tmp/_wsjob/NovelView_video_priors_20261209/reports/final_review_report.zip",
+    "bytes": 30496070,
+    "sha256": "f54866856006972c15367705c44dd0e350cb35eec8aeda2fb3c077a6ec203a6d",
+    "manifest_sha256": "fc7d060c67758db4ec2d3397e1523c250f9c4ad3454b4b6adf5640d6161d22db",
+    "verified_items": 59,
+    "selected_items": 58,
+    "excluded_items": [
+      "research/novel_view_video_priors_gpu_20261209/ops/review_temporal_ffmpeg.py"
+    ],
+    "replacement_actual_source": "research/novel_view_video_priors_gpu_20261209/ops/review_temporal_ffmpeg_remote.py",
+    "replacement_actual_source_sha256": "8cf25c58c98bff604cd79a4a3d1c016f4c021d1fd50c3c3e0b76dde78c62917e"
+  },
+  "scientific_review": {
+    "status": "AGENT_VISUAL_REVIEW_COMPLETED_GEOMETRY_VALIDATION_PENDING",
+    "human_verdict": null,
+    "geometric_validation_passed": false
+  },
+  "weights_arrays_or_full_runs_fetched": false,
+  "keep_on": true,
+  "power_actions": 0,
+  "publication_status": "ARCHIVE_ACCEPTED_AND_PAYLOAD_VERIFIED; Git push status is recorded separately in checks/git_final_report.json"
+}
