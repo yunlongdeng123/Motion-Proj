@@ -1,0 +1,43 @@
+{
+  "status": "PAIR_SCREEN_PRUNE_DEBUG_COMPLETE",
+  "shared_parent_step": 10000,
+  "shared_parent_sha256": "4ac301f54fa082b0f9974b2c96cb700d4a3c564aa7b8b77e90f5e1a9619b247b",
+  "paired_endpoint_step": 10350,
+  "paired_updates_each": 350,
+  "endpoint_rule": "natural endpoint of preexisting unmodified minimum-time engineering smoke, before any image interpretation",
+  "source_patch": {
+    "path": "engine/scene/gaussian_model.py",
+    "original_sha256": "2ed13aaf4879b5520901321fa81ac7b238eef7b6acd3793b9c283996abeb47f6",
+    "patched_sha256": "c62e064fb738ba7a78949833c852638a791a7d67758eb0658c4ec0a223460a54"
+  },
+  "matched_sampler_fields": [
+    "step",
+    "raw",
+    "camera_name",
+    "observation_id",
+    "pose_timestamp",
+    "time_shift"
+  ],
+  "matched_sampler_rows": 350,
+  "anchor_10100": {
+    "control_sha256": "20108c2212273cdd6be5ef602bee849061f4e74f1c44299fdc5a7a1558b5671e",
+    "patched_sha256": "2b501cd7da48a7892f16874ecc86c2041fb40feca021fba3be83269046ac7de4"
+  },
+  "holdout_fitting_excluded": true,
+  "runs": {
+    "control": {
+      "checkpoint_sha256": "46a59aff398b186fded9f8f0eb7ca8a0b3cfc47a872f7214197ab3217eac309d",
+      "run": "/root/autodl-tmp/_wsjob/S1_front3_20k_20261209/runs/r2_after_reconnect/smoke",
+      "review": "/root/autodl-tmp/_wsjob/S1_front3_screen_debug_20261209/runs/pair_r2/review/control",
+      "diagnosis": "/root/autodl-tmp/_wsjob/S1_front3_screen_debug_20261209/runs/pair_r2/diagnosis/control"
+    },
+    "patched": {
+      "checkpoint_sha256": "0a02e5121af91c859eacd389e1355b4ce4d6869e99d7d13033fd066dfa77c5c3",
+      "run": "/root/autodl-tmp/_wsjob/S1_front3_screen_debug_20261209/runs/pair_r2/patched",
+      "review": "/root/autodl-tmp/_wsjob/S1_front3_screen_debug_20261209/runs/pair_r2/review/patched",
+      "diagnosis": "/root/autodl-tmp/_wsjob/S1_front3_screen_debug_20261209/runs/pair_r2/diagnosis/patched"
+    }
+  },
+  "formal_20k_updates": 0,
+  "power_actions": 0
+}

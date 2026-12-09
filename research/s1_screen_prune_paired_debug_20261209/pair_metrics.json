@@ -1,0 +1,557 @@
+{
+  "step": 10350,
+  "pair_receipt": {
+    "status": "PAIR_SCREEN_PRUNE_DEBUG_COMPLETE",
+    "shared_parent_step": 10000,
+    "shared_parent_sha256": "4ac301f54fa082b0f9974b2c96cb700d4a3c564aa7b8b77e90f5e1a9619b247b",
+    "paired_endpoint_step": 10350,
+    "paired_updates_each": 350,
+    "endpoint_rule": "natural endpoint of preexisting unmodified minimum-time engineering smoke, before any image interpretation",
+    "source_patch": {
+      "path": "engine/scene/gaussian_model.py",
+      "original_sha256": "2ed13aaf4879b5520901321fa81ac7b238eef7b6acd3793b9c283996abeb47f6",
+      "patched_sha256": "c62e064fb738ba7a78949833c852638a791a7d67758eb0658c4ec0a223460a54"
+    },
+    "matched_sampler_fields": [
+      "step",
+      "raw",
+      "camera_name",
+      "observation_id",
+      "pose_timestamp",
+      "time_shift"
+    ],
+    "matched_sampler_rows": 350,
+    "anchor_10100": {
+      "control_sha256": "20108c2212273cdd6be5ef602bee849061f4e74f1c44299fdc5a7a1558b5671e",
+      "patched_sha256": "2b501cd7da48a7892f16874ecc86c2041fb40feca021fba3be83269046ac7de4"
+    },
+    "holdout_fitting_excluded": true,
+    "runs": {
+      "control": {
+        "checkpoint_sha256": "46a59aff398b186fded9f8f0eb7ca8a0b3cfc47a872f7214197ab3217eac309d",
+        "run": "/root/autodl-tmp/_wsjob/S1_front3_20k_20261209/runs/r2_after_reconnect/smoke",
+        "review": "/root/autodl-tmp/_wsjob/S1_front3_screen_debug_20261209/runs/pair_r2/review/control",
+        "diagnosis": "/root/autodl-tmp/_wsjob/S1_front3_screen_debug_20261209/runs/pair_r2/diagnosis/control"
+      },
+      "patched": {
+        "checkpoint_sha256": "0a02e5121af91c859eacd389e1355b4ce4d6869e99d7d13033fd066dfa77c5c3",
+        "run": "/root/autodl-tmp/_wsjob/S1_front3_screen_debug_20261209/runs/pair_r2/patched",
+        "review": "/root/autodl-tmp/_wsjob/S1_front3_screen_debug_20261209/runs/pair_r2/review/patched",
+        "diagnosis": "/root/autodl-tmp/_wsjob/S1_front3_screen_debug_20261209/runs/pair_r2/diagnosis/patched"
+      }
+    },
+    "formal_20k_updates": 0,
+    "power_actions": 0
+  },
+  "pair_receipt_sha256": "5a2c25054d9174d29136076add7a842698bb0837df2e9f3b3100dd64d17f0ba1",
+  "boxes_xyxy": {
+    "central": [
+      140,
+      90,
+      278,
+      183
+    ],
+    "road": [
+      150,
+      205,
+      300,
+      245
+    ],
+    "sky": [
+      25,
+      0,
+      125,
+      40
+    ]
+  },
+  "checkpoint_sha256": {
+    "control": "46a59aff398b186fded9f8f0eb7ca8a0b3cfc47a872f7214197ab3217eac309d",
+    "patched": "0a02e5121af91c859eacd389e1355b4ce4d6869e99d7d13033fd066dfa77c5c3"
+  },
+  "endpoint_metrics_sha256": {
+    "control": "1c71e60115d0e8f7d0f42c70b7f0fc692a00f775c0d1967cc1df6ff4b8c23e81",
+    "patched": "3d2e543f04f5779d66718a90b75c5adf379820e8be21c736787284bed32116fb"
+  },
+  "views": [
+    {
+      "raw": 39,
+      "camera": "CAM_FRONT_LEFT",
+      "paths": {
+        "actual": "../OmniRe_lateral_25k_20261208/images/observed/039_CAM_FRONT_LEFT.png",
+        "control": "file:///D:/worldsim_artifacts/S1_front3_screen_debug_20261209/control/039_CAM_FRONT_LEFT.png",
+        "patched": "file:///D:/worldsim_artifacts/S1_front3_screen_debug_20261209/patched/039_CAM_FRONT_LEFT.png"
+      },
+      "sha256": {
+        "actual": "6e6d8d03f7363287d57d497faf9d2de5320d3759678e400d0098fbcf0a8bd07c",
+        "control": "864f3502528d663e48a67747690d675980fde004a86368ff61ff01e93ff20b41",
+        "patched": "dd6ab3103d4154513dbd89beeca30997beed7efb727c5c1a0bbacd1475870fd2"
+      },
+      "metrics": {
+        "control": {
+          "central": {
+            "pixels": 12834,
+            "mae_gray": 22.170666458885254,
+            "psnr_db": 19.20141073106893
+          },
+          "road": {
+            "pixels": 6000,
+            "mae_gray": 7.350666666666666,
+            "psnr_db": 28.631035586603776
+          },
+          "sky": {
+            "pixels": 4000,
+            "mae_gray": 3.4284166666666667,
+            "psnr_db": 34.98523244856419
+          },
+          "whole": {
+            "pixels": 153600,
+            "mae_gray": 12.052894965277778,
+            "psnr_db": 23.32888581500128
+          },
+          "central_sky": {
+            "pixels": 4489,
+            "mae_gray": 23.432464542956858,
+            "psnr_db": 18.496767093888696
+          },
+          "central_nonsky": {
+            "pixels": 7617,
+            "mae_gray": 20.404008577305152,
+            "psnr_db": 20.097213318022607
+          }
+        },
+        "patched": {
+          "central": {
+            "pixels": 12834,
+            "mae_gray": 31.540855020518414,
+            "psnr_db": 14.79635818653759
+          },
+          "road": {
+            "pixels": 6000,
+            "mae_gray": 34.70111111111111,
+            "psnr_db": 16.80171387758724
+          },
+          "sky": {
+            "pixels": 4000,
+            "mae_gray": 4.563666666666666,
+            "psnr_db": 31.995151243442884
+          },
+          "whole": {
+            "pixels": 153600,
+            "mae_gray": 22.83681206597222,
+            "psnr_db": 17.782272197758683
+          },
+          "central_sky": {
+            "pixels": 4489,
+            "mae_gray": 4.944382564788,
+            "psnr_db": 31.860651232072925
+          },
+          "central_nonsky": {
+            "pixels": 7617,
+            "mae_gray": 47.86556387029014,
+            "psnr_db": 12.716168910853355
+          }
+        }
+      }
+    },
+    {
+      "raw": 39,
+      "camera": "CAM_FRONT_RIGHT",
+      "paths": {
+        "actual": "../OmniRe_lateral_25k_20261208/images/observed/039_CAM_FRONT_RIGHT.png",
+        "control": "file:///D:/worldsim_artifacts/S1_front3_screen_debug_20261209/control/039_CAM_FRONT_RIGHT.png",
+        "patched": "file:///D:/worldsim_artifacts/S1_front3_screen_debug_20261209/patched/039_CAM_FRONT_RIGHT.png"
+      },
+      "sha256": {
+        "actual": "eaa10b56ae3caeb271a8d7baa8aa9a6f957c9c719049415e19ae7e1c2ba5ed27",
+        "control": "2d71b224266d612bd0001ea888d2fdf22fc201bf5ea177070763e9d047e21025",
+        "patched": "9f959a498c33db5081357a5e1abb4ff948e0283f06523bf1b40f8f0bf9141271"
+      },
+      "metrics": {
+        "control": {
+          "central": {
+            "pixels": 12834,
+            "mae_gray": 31.971066438107112,
+            "psnr_db": 14.472150073438495
+          },
+          "road": {
+            "pixels": 6000,
+            "mae_gray": 6.527444444444445,
+            "psnr_db": 29.1609510678356
+          },
+          "sky": {
+            "pixels": 4000,
+            "mae_gray": 34.977583333333335,
+            "psnr_db": 15.751084246660401
+          },
+          "whole": {
+            "pixels": 153600,
+            "mae_gray": 20.09005425347222,
+            "psnr_db": 17.40350291773945
+          },
+          "central_sky": {
+            "pixels": 2849,
+            "mae_gray": 78.08225108225108,
+            "psnr_db": 9.487356393233588
+          },
+          "central_nonsky": {
+            "pixels": 9549,
+            "mae_gray": 16.44018570880022,
+            "psnr_db": 19.902242246113218
+          }
+        },
+        "patched": {
+          "central": {
+            "pixels": 12834,
+            "mae_gray": 35.62152615448548,
+            "psnr_db": 13.927530358168509
+          },
+          "road": {
+            "pixels": 6000,
+            "mae_gray": 33.32811111111111,
+            "psnr_db": 15.855946142887184
+          },
+          "sky": {
+            "pixels": 4000,
+            "mae_gray": 14.684416666666667,
+            "psnr_db": 23.23008637642374
+          },
+          "whole": {
+            "pixels": 153600,
+            "mae_gray": 24.208502604166668,
+            "psnr_db": 16.615978746693497
+          },
+          "central_sky": {
+            "pixels": 2849,
+            "mae_gray": 9.86147186147186,
+            "psnr_db": 26.6132551750545
+          },
+          "central_nonsky": {
+            "pixels": 9549,
+            "mae_gray": 44.24822843578734,
+            "psnr_db": 12.727433672031703
+          }
+        }
+      }
+    },
+    {
+      "raw": 119,
+      "camera": "CAM_FRONT_LEFT",
+      "paths": {
+        "actual": "../OmniRe_lateral_25k_20261208/images/observed/119_CAM_FRONT_LEFT.png",
+        "control": "file:///D:/worldsim_artifacts/S1_front3_screen_debug_20261209/control/119_CAM_FRONT_LEFT.png",
+        "patched": "file:///D:/worldsim_artifacts/S1_front3_screen_debug_20261209/patched/119_CAM_FRONT_LEFT.png"
+      },
+      "sha256": {
+        "actual": "72fb062833386eff2456e0e69543463a62aa7b2c5003aa7f679dfaa2b8fba418",
+        "control": "45526223bf3b2e99985e4ebd28a8589861615caac11589cf8601329e4e883e7c",
+        "patched": "472f727270563c99160e9b9b336cc037d51487ef564ea6a9fd8f7f92da023928"
+      },
+      "metrics": {
+        "control": {
+          "central": {
+            "pixels": 12834,
+            "mae_gray": 7.140564126538881,
+            "psnr_db": 25.808922652557463
+          },
+          "road": {
+            "pixels": 6000,
+            "mae_gray": 2.4715555555555557,
+            "psnr_db": 35.19043007051718
+          },
+          "sky": {
+            "pixels": 4000,
+            "mae_gray": 1.9250833333333333,
+            "psnr_db": 39.78294189734052
+          },
+          "whole": {
+            "pixels": 153600,
+            "mae_gray": 3.9483940972222222,
+            "psnr_db": 29.327139323412716
+          },
+          "central_sky": {
+            "pixels": 5226,
+            "mae_gray": 1.9596887358081387,
+            "psnr_db": 38.046312123450214
+          },
+          "central_nonsky": {
+            "pixels": 6567,
+            "mae_gray": 10.712654179990864,
+            "psnr_db": 23.775039382250572
+          }
+        },
+        "patched": {
+          "central": {
+            "pixels": 12834,
+            "mae_gray": 26.915277128460858,
+            "psnr_db": 15.531332914833172
+          },
+          "road": {
+            "pixels": 6000,
+            "mae_gray": 34.156444444444446,
+            "psnr_db": 16.601030952149614
+          },
+          "sky": {
+            "pixels": 4000,
+            "mae_gray": 2.018666666666667,
+            "psnr_db": 38.96494827865561
+          },
+          "whole": {
+            "pixels": 153600,
+            "mae_gray": 22.74451171875,
+            "psnr_db": 17.452575690276607
+          },
+          "central_sky": {
+            "pixels": 5226,
+            "mae_gray": 1.7860696517412935,
+            "psnr_db": 38.72481797581863
+          },
+          "central_nonsky": {
+            "pixels": 6567,
+            "mae_gray": 48.650880665956045,
+            "psnr_db": 12.765756673862798
+          }
+        }
+      }
+    },
+    {
+      "raw": 119,
+      "camera": "CAM_FRONT_RIGHT",
+      "paths": {
+        "actual": "../OmniRe_lateral_25k_20261208/images/observed/119_CAM_FRONT_RIGHT.png",
+        "control": "file:///D:/worldsim_artifacts/S1_front3_screen_debug_20261209/control/119_CAM_FRONT_RIGHT.png",
+        "patched": "file:///D:/worldsim_artifacts/S1_front3_screen_debug_20261209/patched/119_CAM_FRONT_RIGHT.png"
+      },
+      "sha256": {
+        "actual": "8f9d661c991fee8fa16840503a614d93a7cec294688a650df24bc791046266bf",
+        "control": "675909ae50d1e193384bb40670bdb82781734b723e39161eba7c059440b368f9",
+        "patched": "801c3f394e00d9e0bb6b54cb31f49d2a19fd56119ae35674edb6109358056e2a"
+      },
+      "metrics": {
+        "control": {
+          "central": {
+            "pixels": 12834,
+            "mae_gray": 6.887252610254013,
+            "psnr_db": 25.505601802138415
+          },
+          "road": {
+            "pixels": 6000,
+            "mae_gray": 9.964222222222222,
+            "psnr_db": 24.47037175187503
+          },
+          "sky": {
+            "pixels": 4000,
+            "mae_gray": 1.3180833333333333,
+            "psnr_db": 42.153943142322035
+          },
+          "whole": {
+            "pixels": 153600,
+            "mae_gray": 7.110692274305555,
+            "psnr_db": 25.357199179567864
+          },
+          "central_sky": {
+            "pixels": 2672,
+            "mae_gray": 1.526197604790419,
+            "psnr_db": 41.75084594932844
+          },
+          "central_nonsky": {
+            "pixels": 9553,
+            "mae_gray": 8.395477860358003,
+            "psnr_db": 24.396190569339034
+          }
+        },
+        "patched": {
+          "central": {
+            "pixels": 12834,
+            "mae_gray": 34.195236611085136,
+            "psnr_db": 14.174291541716473
+          },
+          "road": {
+            "pixels": 6000,
+            "mae_gray": 42.37983333333333,
+            "psnr_db": 14.496319040979223
+          },
+          "sky": {
+            "pixels": 4000,
+            "mae_gray": 2.4534166666666666,
+            "psnr_db": 37.51693860346345
+          },
+          "whole": {
+            "pixels": 153600,
+            "mae_gray": 29.486534288194445,
+            "psnr_db": 14.876594007247611
+          },
+          "central_sky": {
+            "pixels": 2672,
+            "mae_gray": 5.917040918163672,
+            "psnr_db": 29.235766721396512
+          },
+          "central_nonsky": {
+            "pixels": 9553,
+            "mae_gray": 43.366481733486864,
+            "psnr_db": 12.960218274375661
+          }
+        }
+      }
+    }
+  ],
+  "holdout": {
+    "CAM_FRONT": {
+      "count": 39,
+      "control": 25.489894061066146,
+      "patched": 17.37759840612036,
+      "delta": -8.112295654945786,
+      "improved": 0,
+      "regressed": 39
+    },
+    "CAM_FRONT_LEFT": {
+      "count": 39,
+      "control": 27.00832616974291,
+      "patched": 17.50022051262461,
+      "delta": -9.508105657118294,
+      "improved": 0,
+      "regressed": 39
+    },
+    "CAM_FRONT_RIGHT": {
+      "count": 39,
+      "control": 22.93236242717398,
+      "patched": 14.283317519401066,
+      "delta": -8.649044907772916,
+      "improved": 0,
+      "regressed": 39
+    },
+    "all": {
+      "count": 117,
+      "control": 25.143527552661013,
+      "patched": 16.387045479382014,
+      "delta": -8.756482073279,
+      "improved": 0,
+      "regressed": 117
+    }
+  },
+  "attribution": {
+    "039_CAM_FRONT_LEFT": {
+      "control": {
+        "media": {
+          "evidence.json": "file:///D:/worldsim_artifacts/S1_front3_screen_debug_20261209/diagnosis/control/039_CAM_FRONT_LEFT/evidence.json",
+          "components.png": "file:///D:/worldsim_artifacts/S1_front3_screen_debug_20261209/diagnosis/control/039_CAM_FRONT_LEFT/components.png",
+          "suppression.png": "file:///D:/worldsim_artifacts/S1_front3_screen_debug_20261209/diagnosis/control/039_CAM_FRONT_LEFT/suppression.png"
+        },
+        "sha256": "b55338ad279bdd7a3a6809e0da9f17db133fb6c959a35dcbe77627693342ec85",
+        "gaussian_alpha": 0.954919695854187,
+        "environment_transmittance": 0.045080285519361496,
+        "rendered_depth_m": {
+          "p10": 1.1967045068740845,
+          "median": 3.473522186279297,
+          "p90": 12.954162788391114
+        },
+        "suppression_delta_gray": -10.479974746704102
+      },
+      "patched": {
+        "media": {
+          "evidence.json": "file:///D:/worldsim_artifacts/S1_front3_screen_debug_20261209/diagnosis/patched/039_CAM_FRONT_LEFT/evidence.json",
+          "components.png": "file:///D:/worldsim_artifacts/S1_front3_screen_debug_20261209/diagnosis/patched/039_CAM_FRONT_LEFT/components.png",
+          "suppression.png": "file:///D:/worldsim_artifacts/S1_front3_screen_debug_20261209/diagnosis/patched/039_CAM_FRONT_LEFT/suppression.png"
+        },
+        "sha256": "68bc45d9aaf337720f7154fd7bae3e000da51afd2a3cf7a7812c59e2ffa895b0",
+        "gaussian_alpha": 0.12597286701202393,
+        "environment_transmittance": 0.8740270733833313,
+        "rendered_depth_m": {
+          "p10": 45.39084167480469,
+          "median": 46.20646667480469,
+          "p90": 47.19187774658203
+        },
+        "suppression_delta_gray": 0.0
+      }
+    },
+    "039_CAM_FRONT_RIGHT": {
+      "control": {
+        "media": {
+          "evidence.json": "file:///D:/worldsim_artifacts/S1_front3_screen_debug_20261209/diagnosis/control/039_CAM_FRONT_RIGHT/evidence.json"
+        },
+        "sha256": "e9f4997af0bbfe70ba0e466ba71eefeacefdc0b6cf06098ade117432c17eeb0e",
+        "gaussian_alpha": 0.9375248551368713,
+        "environment_transmittance": 0.06247510761022568,
+        "rendered_depth_m": {
+          "p10": 1.488437831401825,
+          "median": 12.219383239746094,
+          "p90": 24.33934440612793
+        },
+        "suppression_delta_gray": null
+      },
+      "patched": {
+        "media": {
+          "evidence.json": "file:///D:/worldsim_artifacts/S1_front3_screen_debug_20261209/diagnosis/patched/039_CAM_FRONT_RIGHT/evidence.json"
+        },
+        "sha256": "d75e45a187bf6785742b43798322f00b83cb51dbb0a17f7007543d36724a52fa",
+        "gaussian_alpha": 0.3630004823207855,
+        "environment_transmittance": 0.6369995474815369,
+        "rendered_depth_m": {
+          "p10": 30.20190887451172,
+          "median": 40.501163482666016,
+          "p90": 44.678995513916014
+        },
+        "suppression_delta_gray": null
+      }
+    },
+    "119_CAM_FRONT_LEFT": {
+      "control": {
+        "media": {
+          "evidence.json": "file:///D:/worldsim_artifacts/S1_front3_screen_debug_20261209/diagnosis/control/119_CAM_FRONT_LEFT/evidence.json"
+        },
+        "sha256": "386b5f143836fa7802cecb0fbe88cf5ab5c5a20e4a15d34964ebdaceabe69867",
+        "gaussian_alpha": 0.6844204068183899,
+        "environment_transmittance": 0.3155795633792877,
+        "rendered_depth_m": {
+          "p10": 29.079884910583495,
+          "median": 32.27166748046875,
+          "p90": 43.85902290344238
+        },
+        "suppression_delta_gray": null
+      },
+      "patched": {
+        "media": {
+          "evidence.json": "file:///D:/worldsim_artifacts/S1_front3_screen_debug_20261209/diagnosis/patched/119_CAM_FRONT_LEFT/evidence.json"
+        },
+        "sha256": "5181c0dc547d8ae6ec1b834496dd9723276893815ec7b8e42c861f8a09b55705",
+        "gaussian_alpha": 0.4755117893218994,
+        "environment_transmittance": 0.5244882702827454,
+        "rendered_depth_m": {
+          "p10": 32.24681091308594,
+          "median": 35.277076721191406,
+          "p90": 36.593143463134766
+        },
+        "suppression_delta_gray": null
+      }
+    },
+    "119_CAM_FRONT_RIGHT": {
+      "control": {
+        "media": {
+          "evidence.json": "file:///D:/worldsim_artifacts/S1_front3_screen_debug_20261209/diagnosis/control/119_CAM_FRONT_RIGHT/evidence.json"
+        },
+        "sha256": "09aedde2e6a4401067ca637e7646dc117a74c257615ffb5a6e367ecd4d080b18",
+        "gaussian_alpha": 0.7878748774528503,
+        "environment_transmittance": 0.21212516725063324,
+        "rendered_depth_m": {
+          "p10": 22.086919212341307,
+          "median": 24.823650360107422,
+          "p90": 56.60324172973637
+        },
+        "suppression_delta_gray": null
+      },
+      "patched": {
+        "media": {
+          "evidence.json": "file:///D:/worldsim_artifacts/S1_front3_screen_debug_20261209/diagnosis/patched/119_CAM_FRONT_RIGHT/evidence.json"
+        },
+        "sha256": "4a2f51ee64d2909fcf5b18aef4317c09c39f04fada264967196dfce8973ab89a",
+        "gaussian_alpha": 0.47205302119255066,
+        "environment_transmittance": 0.5279470086097717,
+        "rendered_depth_m": {
+          "p10": 20.507051467895508,
+          "median": 21.742328643798828,
+          "p90": 25.428857421875
+        },
+        "suppression_delta_gray": null
+      }
+    }
+  }
+}
