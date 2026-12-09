@@ -1,5 +1,11 @@
 # 实验索引
 
+## scene-065 新视角重建与视频修复（2026-12-09）
+
+- `OmniRe_scene065_gpu_20261208`：OmniRe-noSMPL 官方扩展配置 40K；三摄、同机位 5K／25K／40K 横移与连续路径对照。见 [结果汇总](v9/LATEST_RESULTS.md) 与 [固定提交归档](https://github.com/yunlongdeng123/Motion-Proj/blob/78627c4df7cbe3b766c771dc00a19668ff64acce/research/omnire_final40k_20261209/README.md)。
+- `NovelView_video_priors_20261209 / key40`：现成 ReCamDriving 权重，原视频＋OmniRe 40K，横移 ±1m／±2m，各 40 帧；正式 4 片段、工程 3 片段，模型及场景训练更新 0。见 [结果与代表图](v9/LATEST_RESULTS.md)、[推理与诊断源码](https://github.com/yunlongdeng123/Motion-Proj/tree/fab2c999d55c3aa3d0b25f742dd2ab3a8623ad20/research/novel_view_video_priors_gpu_20261209)。human_verdict=null；failure_ledger_delta=none。
+
+
 ## 固定外观参考108帧补齐（2026-12-05）
 
 - `WS-V9-FIXED-REFERENCE-108-COMPLETE-20261205`：[同一108帧范围的精确续作与验收](v9/FIXED_REFERENCE_108_COMPLETE.md)、[资产与阶段](v9/FIXED_REFERENCE_108_COMPLETE_ASSETS.json)。复用96次预测，补59帧、117次编辑；原范围外23帧保留，完成后累计131帧。failure_ledger_refs=[V82-F01,V82-F06]；failure_ledger_delta=updated:V82-F06。

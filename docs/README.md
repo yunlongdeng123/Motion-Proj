@@ -6,6 +6,7 @@
 | task/run 与结果位置 | [EXPERIMENTS](EXPERIMENTS.md) | 每项实验一条索引 |
 | 跨版本失败和证据边界 | [RESEARCH_FAILURES](RESEARCH_FAILURES.md) | ID 卡与生成目录 |
 | 协作规则 | [AGENTS](../AGENTS.md) | 规则变化时更新 |
+| S1 基线与新视角结果 | [轻量汇总](v9/LATEST_RESULTS.md) | 结果、代表图与固定提交链接 |
 | v9 分层编辑与时序 probe | [v9 导航](v9/README.md) | 方法、冻结结果、代码与复现合同 |
 | 研究规划原则 | [Scaling law](../auto-research_scaling_law.md) | 遵循用户修订 |
 | V7.7 问题、协议与证据 | [P0协议](v77/P0_PROTOCOL.md)、[24对象与三时刻结果](v77/P0_RESULTS.md)、[连续视频人工复核](v77/VIDEO_REVIEW.md)、[权重记录](v77/checkpoint_manifest.json) | 方法与证据；当前状态见RESEARCH_STATUS |

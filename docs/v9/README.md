@@ -4,6 +4,7 @@
 
 | 内容 | 入口 |
 |---|---|
+| S1 最佳基线与最新新视角结果 | [LATEST_RESULTS](LATEST_RESULTS.md) · [结构化结果](LATEST_RESULTS.json) |
 | 组件、保护区域与合成公式 | [METHOD](METHOD.md) |
 | 冻结 57 帧结果与失败对照 | [RESULTS](RESULTS.md) |
 | CPU 命令、Qwen 环境与发布验证 | [REPRODUCE](REPRODUCE.md) |
