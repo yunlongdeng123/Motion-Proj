@@ -18,9 +18,9 @@
 </div>
 <div class="tri-timeline"><button id="tri-prev" type="button" aria-label="上一帧">上一帧</button><button id="tri-play" type="button">播放</button><input id="tri-seek" aria-label="三路相机同步时间轴" type="range" min="0" max="0" value="0" step="1"><button id="tri-next" type="button">下一帧</button></div>
 <p class="tri-info"><output id="tri-clock" aria-live="off"></output><span id="tri-status" role="status"></span></p>
-<div id="tri-metrics" class="scroll"></div><div class="tri-flow" role="group" aria-label="后续视频生成流程"><b>选定 S1 权重</b><span>→</span><div>完整场景三视 <span>→</span> ReCamDriving<br>逐帧实例编辑 <span>→</span> Qwen 编辑参考与条件 <span>→</span> ReCamDriving</div></div>
+<div id="tri-metrics" class="scroll"></div><p class="muted" id="tri-training"></p><div class="tri-flow" role="group" aria-label="后续视频生成流程"><b>选定 S1 权重</b><span>→</span><div>完整场景三视 <span>→</span> ReCamDriving<br>逐帧实例编辑 <span>→</span> Qwen 编辑参考与条件 <span>→</span> ReCamDriving</div></div>
 </section>
-<link rel="stylesheet" href="s1_three_view.css"><script defer src="s1_three_view_data.js"></script><script defer src="s1_three_view.js"></script>
+<link rel="stylesheet" href="s1_three_view.css"><script defer src="s1_three_view_data.js"></script><script defer src="s1_three_view_status.js"></script><script defer src="s1_three_view.js"></script>
 
 <section><h3>A/B/C原10K训练结构</h3><figure><a href="architecture.svg"><img src="architecture.svg" alt="共同输入、对象化表示、A/B/C训练组件和最终接口评价"></a></figure><p>同初始化、seed 0、480×320、160训练帧／39验证帧、每组10K、30K基础学习率前缀、静态≤3M／车辆合计≤1M、SH3。验证帧为 raw % 5 = 4。空间置信度仅来自训练帧。</p><p>A从有效G1结构增加核包络、静态实测深度与投影约束；B增加空间置信度；C增加出生时间／局部误差调度，并改变外观步长。B/C的逐核有效步长属于方法变量。</p></section>
 

@@ -7,6 +7,26 @@
   if (!data || !data.series.length) { el('status').textContent = '三摄媒体索引未载入'; return; }
   let series, times = [], position = 0, drawId = 0, playing = false, timer = 0;
   const cache = new Map();
+  let video, loaded, seekQueue = Promise.resolve();
+  function movieFrame(raw, token) {
+    const current = video, ready = loaded;
+    seekQueue = seekQueue.catch(() => {}).then(async () => {
+      await ready;
+      if (token !== drawId) return current;
+      const at=(raw+0.25)/10;
+      if (Math.abs(current.currentTime-at)>.001) {
+        await new Promise((ok,fail) => {
+          const done = () => {current.removeEventListener('error',failed);ok();};
+          const failed = () => {current.removeEventListener('seeked',done);fail(Error('视频读取失败'));};
+          current.addEventListener('seeked',done,{once:true});
+          current.addEventListener('error',failed,{once:true});
+          current.currentTime=at;
+        });
+      }
+      return current;
+    });
+    return seekQueue;
+  }
   const pad = n => String(n).padStart(3,'0');
   function fetchFrame(i) {
     const url = series.folder + '/raw' + pad(times[i]) + '.png';
@@ -31,9 +51,9 @@
     el('prev').disabled = position === 0;
     el('next').disabled = position === times.length-1;
     try {
-      const image = await fetchFrame(position);
+      const image = series.videoOnly ? await movieFrame(times[position], id) : await fetchFrame(position);
       if (id !== drawId) return false;
-      if (image.width !== 1440 || image.height !== 320) throw Error('三视图幅异常');
+      if ((image.videoWidth || image.width) !== 1440 || (image.videoHeight || image.height) !== 320) throw Error('三视图幅异常');
       ctx.forEach((c,i) => c.drawImage(image, i*480,0,480,320,0,0,480,320));
       const raw = times[position];
       el('views').dataset.raw = String(raw);
@@ -41,7 +61,7 @@
       el('clock').textContent = 'raw' + pad(raw) + '　·　' + (raw/10).toFixed(1) + ' 秒　·　' +
         (raw % 5 === 4 ? '留出时刻' : '拟合时刻');
       el('status').textContent = times.length + ' 个同步时刻';
-      if (position < times.length-1) fetchFrame(position+1).catch(() => {});
+      if (!series.videoOnly && position < times.length-1) fetchFrame(position+1).catch(() => {});
       return true;
     } catch (err) {
       if (id === drawId) {
@@ -58,6 +78,12 @@
     const old = times[position] ?? 39;
     stop();
     series = data.series.find(s => s.key === method.value);
+    if (series.videoOnly) {
+      video=document.createElement('video');video.muted=true;video.preload='auto';video.playsInline=true;
+      loaded=new Promise((ok,fail)=>{video.onloadeddata=ok;video.onerror=fail;});
+      video.src=series.video;
+      seekQueue=Promise.resolve();
+    }
     times = series.raw.filter(r => subset.value === 'all' || r % 5 === 4);
     seek.max = String(times.length-1);
     const nearest = times.reduce((best,r,i) => Math.abs(r-old)<Math.abs(times[best]-old) ? i : best,0);
@@ -84,6 +110,14 @@
   method.onchange = subset.onchange = select;
   for (const row of data.series) method.add(new Option(row.label,row.key));
   method.value=data.preferred;
+  const live=window.S1ThreeViewStatus;
+  if (live) {
+    const n=/^formal_(\d+)$/.exec(live.phase);
+    el('training').textContent=n ? '正式续训至 '+Number(n[1]).toLocaleString()+' 步'+
+      (live.step?'，最近记录 '+live.step.toLocaleString()+' 步':'')+'。每 5K 复核三摄画质。' :
+      (live.phase==='training_and_native_render_complete'?'本轮训练已结束，最近评估 '+live.latest.toLocaleString()+' 步。':
+      '每 5K 复核有效像素 PSNR、SSIM 与关键伪影。');
+  }
   if (data.metrics.length) {
     const table=document.createElement('table');
     table.createCaption().textContent='39 个留出时刻 × 三摄 · 有效像素 PSNR（dB）';

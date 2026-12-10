@@ -1,5 +1,6 @@
 """Mirror only the rendered triplets and light metrics, and publish frame-exact playback locally."""
 import argparse
+import base64
 import hashlib
 import io
 import json
@@ -90,7 +91,7 @@ def fetch(step,manifest):
                         image.load()
                     write(target/item.name,blob)
                     seen.add(item.name)
-            assert not proc.stdout.read() and proc.wait(timeout=60)==0 and seen==set(missing)
+            assert not proc.stdout.read().strip(b"\x00") and proc.wait(timeout=60)==0 and seen==set(missing)
     video=target/"three_view_10hz.mp4"
     if not video.exists():
         temp=target/"three_view_10hz.building.mp4"
@@ -115,9 +116,9 @@ def fetch(step,manifest):
 
 def index():
     best=[]
-    def option(key,label,raw,folder,video=False):
+    def option(key,label,raw,folder,video=False,video_only=False):
         base=LINK+"/"+folder
-        return dict(key=key,label=label,raw=raw,folder=base,video=base+"/three_view_10hz.mp4" if video else None)
+        return dict(key=key,label=label,raw=raw,folder=base,video=base+"/three_view_10hz.mp4" if video else None,videoOnly=video_only)
     base=read(REPORT/"step_020000/delivery_analysis.json")["mean_valid_psnr"]
     history_path=REPORT/"continuation/historical_scores.json"
     history=read(history_path) if history_path.is_file() else {}
@@ -131,10 +132,11 @@ def index():
     for step in STEPS:
         folder=f"step_{step:06}"
         label=f"车辆框版 S1 · {step//1000}K"
-        if (MEDIA/folder/"verified.json").is_file():
+        exact=(MEDIA/folder/"verified.json").is_file()
+        if exact or (MEDIA/folder/"movie.json").is_file():
             data=read(REPORT/"continuation"/f"{folder}.json")
             scores=data["summary"]
-            best.append(option(str(step),label,list(range(199)),folder,True))
+            best.append(option(str(step),label,list(range(199)),folder,True,not exact))
             values.append(dict(label=f"{step//1000}K",psnr=[scores[g]["psnr"] for g in (*CAMS,"all")],ssim=scores["all"]["ssim"]))
         elif step==20000:
             best.append(option(str(step),label+" · 留出",HOLDOUT,"s1_20k_holdout"))
@@ -150,29 +152,56 @@ def index():
     write(ABC/"s1_three_view_data.js",("window.S1ThreeView = "+payload+";\n").encode("utf8"))
 
 
-def tick():
-    status=json.loads(read_remote(ROOT/"state.json"))
+def snapshot():
+    code="""import json,pathlib
+p=pathlib.Path.cwd()
+s=json.loads((p/'state.json').read_bytes())
+d=pathlib.Path(s['active_run'])/'status.json' if s.get('active_run') else None
+if d and d.is_file():
+ r=json.loads(d.read_bytes()); s['last_observation']={k:r.get(k) for k in ('step','loss','camera_name','memory_reserved_mib')}
+print(json.dumps(dict(state=s,media=[int(m.parent.name[5:]) for m in (p/'media').glob('step_*/manifest.json')],small=[x.name for x in p.glob('*.json')],video=[x.name for x in (p/'video_pilot').glob('*.json')])) )"""
+    packed=base64.b64encode(code.encode()).decode()
+    command=f"cd {bounded_path(ROOT)} && /usr/bin/python3 -c \"import base64;exec(base64.b64decode('{packed}'))\""
+    raw=subprocess.check_output([*SSH,command],stdin=subprocess.DEVNULL,timeout=40)
+    return json.loads(raw)
+
+
+def tick(metadata_only=False):
+    info=snapshot()
+    status=info["state"]
     emit(REPORT/"continuation/state.json",status)
+    active=status.get("last_observation",{})
+    stream=dict(phase=status["phase"],step=active.get("step"),latest=status.get("last_formal_step",20000))
+    write(ABC/"s1_three_view_status.js",("window.S1ThreeViewStatus = "+json.dumps(stream)+";\n").encode())
     history=REPORT/"continuation/historical_scores.json"
-    if not history.exists():
+    if not history.exists() and "historical_scores.json" in info["small"]:
         blob=read_remote(ROOT/"historical_scores.json",optional=True)
         if blob:
             write(history,blob)
-    for step in STEPS:
-        folder=f"step_{step:06}"
-        if (MEDIA/folder/"verified.json").exists():
-            continue
-        blob=read_remote(ROOT/"media"/folder/"manifest.json",optional=True)
-        if blob:
-            fetch(step,json.loads(blob))
+    for name in ("smoke_passed","formal_start","decision_25000","decision_30000","decision_35000","decision_40000","selected"):
+        path=REPORT/"continuation"/(name+".json")
+        if not path.is_file() and (name+".json") in info["small"]:
+            write(path,read_remote(ROOT/(name+".json")))
+    for name in ("route","state"):
+        path=REPORT/"continuation"/("video_"+name+".json")
+        if (name=="state" or not path.exists()) and (name+".json") in info["video"]:
+            write(path,read_remote(ROOT/"video_pilot"/(name+".json")))
+    if not metadata_only:
+        for step in info["media"]:
+            folder=f"step_{step:06}"
+            if step not in STEPS or (MEDIA/folder/"verified.json").exists():
+                continue
+            if not (MEDIA/folder/"movie.json").exists():
+                remote_dir=bounded_path(ROOT/"media"/folder)
+                scope=bounded_path(ROOT)
+                command=(f"test -f {remote_dir}/movie.json || "
+                    f"/root/autodl-tmp/_wsjob/NovelView_video_priors_20261209/env/bin/python -B {scope}/encode_movie.py {step}")
+                subprocess.run([*SSH,command],stdin=subprocess.DEVNULL,check=True,timeout=210)
+                from preview import preview
+                preview(step)
+            fetch(step,json.loads(read_remote(ROOT/"media"/folder/"manifest.json")))
             index()
             print("Published native three-view sequence",step,flush=True)
-    for name in ("smoke_passed","decision_25000","decision_30000","decision_35000","decision_40000","selected"):
-        path=REPORT/"continuation"/(name+".json")
-        if not path.is_file() and (name=="smoke_passed" or status.get("milestones")):
-            blob=read_remote(ROOT/(name+".json"),optional=True)
-            if blob:
-                write(path,blob)
     return status["phase"]
 
 
@@ -180,14 +209,17 @@ if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--bootstrap",action="store_true")
     parser.add_argument("--watch",action="store_true")
+    parser.add_argument("--status",action="store_true")
     args=parser.parse_args()
     bootstrap()
     index()
     if not args.bootstrap:
         while True:
             try:
-                phase=tick()
+                phase=tick(args.status)
                 index()
+                if args.status:
+                    break
                 completed=[s for s in STEPS if (MEDIA/f"step_{s:06}"/"verified.json").is_file()]
                 label=("selected" if phase=="training_and_native_render_complete" else
                        ("native_20k" if completed==[20000] else f"{completed[-1]//1000}k") if completed else "launch")

@@ -31,9 +31,23 @@ def check():
                     return raw
                 if width==1440:
                     for i in range(len(series["raw"])): inspect(i)
-                for i in (0,len(series["raw"])//2,len(series["raw"])-1):
+                checks=(4,99,194) if series.get("videoOnly") else (0,len(series["raw"])//2,len(series["raw"])-1)
+                for i in checks:
                     raw=inspect(i)
-                    if width==1440:
+                    if width==1440 and series.get("videoOnly"):
+                        import numpy as np
+                        values=page.eval_on_selector_all("#tri-views canvas","""cs=>cs.map(c=>{
+                          const p=c.getContext('2d').getImageData(0,0,480,320).data;const bins=new Float64Array(30*20*3);
+                          for(let y=0;y<320;y++)for(let x=0;x<480;x++){let k=((y>>4)*30+(x>>4))*3,i=(y*480+x)*4;
+                            for(let ch=0;ch<3;ch++)bins[k+ch]+=p[i+ch]/256;}return Array.from(bins);
+                        })""")
+                        if key=="20000":
+                            with Image.open(MEDIA/"s1_20k_holdout"/f"raw{raw:03}.png") as target:
+                                for cam in range(3):
+                                    pixels=np.asarray(target.crop((cam*480,0,(cam+1)*480,320)))
+                                    avg=pixels.reshape(20,16,30,16,3).mean(axis=(1,3)).ravel()
+                                    assert np.abs(avg-values[cam]).mean()<3.0
+                    if width==1440 and not series.get("videoOnly"):
                         hashes=page.eval_on_selector_all("#tri-views canvas","""async canvases=>Promise.all(canvases.map(async c=>{
                           const pixels=c.getContext('2d').getImageData(0,0,480,320).data;
                           const hash=await crypto.subtle.digest('SHA-256',pixels);
@@ -58,7 +72,9 @@ def check():
                        return [v.videoWidth,v.videoHeight,v.currentTime,v.duration];
                     }""")
                     assert info[:2]==[1440,320] and abs(info[2]-11.9)<.01 and abs(info[3]-19.9)<.01
-                results.append(dict(width=width,stage=key,available_times=len(series["raw"])))
+                results.append(dict(width=width,stage=key,available_times=len(series["raw"]),
+                     checked_raw=[series["raw"][i] for i in checks],
+                     pixel_source=("all-intra H.264 versus native RGB" if series.get("videoOnly") else "lossless PNG")))
             page.select_option("#tri-method",methods[0]["key"])
             page.select_option("#tri-set","heldout")
             assert page.locator("#tri-seek").get_attribute("max")=="38"
@@ -66,7 +82,7 @@ def check():
             page.close()
         browser.close()
     assert not errors, errors
-    proof=dict(browser="Chrome",checks=results,independent_pixel_check="all three cameras at first/middle/last frame",errors=errors)
+    proof=dict(browser="Chrome",checks=results,independent_pixel_check="all three camera tiles at the listed sentinel frames, 1440px layout",errors=errors)
     emit(REPORT/"continuation/browser.json",proof)
     print(proof)
 

@@ -14,13 +14,13 @@ PARENT="abc3f9773c426f2cf6ae344d4feca4ac4085c979"
 
 def publish(label):
     assert label in {"launch","native_20k","25k","30k","35k","40k","selected","downstream"}
-    paths=[*sorted(HERE.glob("*.py")),REPORT/"index.html",ABC/"index.html",ABC/"s1_three_view.css",ABC/"s1_three_view.js",ABC/"s1_three_view_data.js"]
+    paths=[*sorted(HERE.glob("*.py")),REPORT/"index.html",ABC/"index.html",ABC/"s1_three_view.css",ABC/"s1_three_view.js",ABC/"s1_three_view_data.js",ABC/"s1_three_view_status.js"]
     paths.extend(p for p in sorted((REPORT/"continuation").glob("*.json")) if not p.name.startswith("git_"))
     contents={p.relative_to(WORK).as_posix():p.read_bytes() for p in paths}
     assert all(0<len(v)<2000000 for v in contents.values())
     with tempfile.TemporaryDirectory(dir=D) as tmp:
         def git(*args,body=None):
-            r=subprocess.run(["git","-C",str(DB),*args],input=body,capture_output=True,
+            r=subprocess.run(["git","-c","http.version=HTTP/1.1","-C",str(DB),*args],input=body,capture_output=True,
                              env={**os.environ,"GIT_INDEX_FILE":str(Path(tmp)/"index"),"GIT_NO_LAZY_FETCH":"1"},timeout=150)
             if r.returncode:
                 raise RuntimeError(r.stderr.decode(errors="replace")[-800:])
@@ -44,7 +44,8 @@ def publish(label):
         git("push","origin",commit+":"+BRANCH)
         assert git("ls-remote","--heads","origin",BRANCH).split()[0].decode()==commit
     emit(REPORT/"continuation"/("git_"+label+".json"),dict(commit=commit,branch=BRANCH,parent=previous,
-         verified_blobs=len(contents),index_sha256=hashlib.sha256("".join(sorted(contents)).encode()).hexdigest()))
+         verified_blobs=len(contents),manifest_sha256=hashlib.sha256("\n".join(
+             name+":"+hashlib.sha256(contents[name]).hexdigest() for name in sorted(contents)).encode()).hexdigest()))
     print(commit,flush=True)
 
 
