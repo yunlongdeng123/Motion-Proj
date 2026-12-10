@@ -1,1 +1,1 @@
-window.s1Progress = {"phase": "GPU 短程验证 · 训练至 2K", "detail": "最近核验 12-10 17:05（UTC+8）。 当前阶段已落盘到第 1,400 步。", "delivered": [], "refresh": true};
+window.s1Progress = {"phase": "正式训练 · 0 至 2K", "detail": "最近核验 12-10 17:32（UTC+8）。 当前阶段已落盘到第 1,725 步。", "delivered": [], "refresh": true};

@@ -1,4 +1,4 @@
-"""Mirror verified 5K/10K images to D: and publish the current state in the local report."""
+"""Mirror verified 5K, 10K and 20K images to D: and update the local report."""
 import argparse
 from datetime import datetime
 from hashlib import sha256
@@ -33,6 +33,10 @@ STATES = {
     "smoke_passed": "GPU 短程验证通过",
     "formal_0_to_2k": "正式训练 · 0 至 2K", "formal_2k_to_5k": "正式训练 · 2K 至 5K",
     "formal_5k_to_10k": "正式训练 · 5K 至 10K",
+    "waiting_for_filtered_10k": "等待本次车辆框版 10K 检查点",
+    "starting_20k_from_filtered_10k": "接续本次 10K 完整状态",
+    "formal_10k_to_20k": "正式续训 · 10K 至 20K",
+    "remote_20k_training_and_review_complete": "20K 训练与逐帧渲染完成",
     "remote_train_and_review_complete": "正式训练与逐帧渲染完成",
     "requires_recovery": "本次运行中断",
 }
@@ -157,12 +161,16 @@ def deliver(step, remote_file):
     scores = json.loads(raw)
     assert scores["step"] == step and len(scores["rows"]) == len(VIEWS)
     assert set((r["raw"], r["camera"]) for r in scores["rows"]) == VIEWS
+    if step == 20000:
+        ten = json.loads((REPORT / "step_010000/paired_scores.json").read_bytes())
+        assert scores["reference_step"] == 10000 and scores["training_checkpoint"]["control"] == ten["training_checkpoint"]["trial"]
     files = {}
     manifests = {}
     for arm in ("control", "trial"):
         manifest = json.loads(read_remote(remote / arm / "manifest.json"))
         assert manifest["binding"]["source_checkpoint_sha256"] == scores["training_checkpoint"][arm]
-        assert manifest["binding"]["step"] == step and manifest["optimizer_updates_added"] == 0
+        expected_step = scores.get("reference_step", step) if arm == "control" else step
+        assert manifest["binding"]["step"] == expected_step and manifest["optimizer_updates_added"] == 0
         indexed = {(r["raw"], r["camera"]): r for r in manifest["rows"]}
         assert set(indexed) == VIEWS and len(manifest["rows"]) == len(VIEWS)
         manifests[arm] = indexed
@@ -181,6 +189,15 @@ def deliver(step, remote_file):
         assert r["actual"] == "trial/" + b["actual"] and r["control"] == "control/" + a["image"] and r["trial"] == "trial/" + b["image"]
     assert len(files) == 351
     dest = MEDIA / name
+    if step == 20000:
+        for n, digest_value in files.items():
+            if not (n.startswith("control/") or n.endswith("_gt.png")):
+                continue
+            source = MEDIA / "step_010000/trial" / Path(n).name
+            target = dest / n
+            if source.is_file() and not target.exists() and digest(source.read_bytes()) == digest_value:
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.hardlink_to(source)
     get_pictures(remote, dest, files)
     for arm in ("control", "trial"):
         link_directory(dest / arm, folder / arm)
@@ -199,6 +216,10 @@ def deliver(step, remote_file):
 def stage_label(stage):
     if stage in STATES:
         return STATES[stage]
+    if stage.startswith("extension_smoke"):
+        return "从 10K 冷恢复 · 续训短程验证"
+    if stage.startswith("formal_20k") or "20000" in stage:
+        return "20K 原机位渲染与逐帧评估"
     if stage.startswith(("smoke_", "replay_")):
         return "GPU 短程验证 · 恢复与渲染检查"
     if "5000" in stage or "5k_review" in stage or "paired_5000" in stage:
@@ -213,20 +234,32 @@ def once():
     state = json.loads(state_raw)
     assert state["contract_sha256"] == digest((REPORT / "front3_contract.json").read_bytes())
     write(REPORT / "remote_state.json", state_raw)
+    extra_raw = read_remote(ROOT / "extension20/state.json")
+    extra = json.loads(extra_raw)
+    assert extra["target_step"] == 20000 and extra["power_policy"] == "KEEP_ON"
+    assert extra["contract_sha256"] == state["contract_sha256"]
+    write(REPORT / "extension_state.json", extra_raw)
+    prefix_complete = state["status"] == "remote_train_and_review_complete"
+    active = extra if prefix_complete else state
     current = {}
-    run = state.get("active_run")
+    run = active.get("active_run")
     if run:
         blob = read_remote(PurePosixPath(run) / "status.json", optional=True)
         if blob:
             current = json.loads(blob)
     if state.get("smoke_receipt") and not (REPORT / "smoke_passed.json").exists():
         write(REPORT / "smoke_passed.json", read_remote(state["smoke_receipt"]))
-    for step in (5000, 10000):
-        remote = state.get("paired_reports", {}).get(str(step))
+    if extra.get("smoke_receipt") and not (REPORT / "extension_smoke.json").exists():
+        write(REPORT / "extension_smoke.json", read_remote(extra["smoke_receipt"]))
+    for step in (5000, 10000, 20000):
+        origin = extra if step == 20000 else state
+        remote = origin.get("paired_reports", {}).get(str(step))
         if remote:
             deliver(step, remote)
-    saved = [s for s in (5000, 10000) if (REPORT / f"step_{s:06d}/browser_validation.json").is_file()]
-    status = state["status"]
+    saved = [s for s in (5000, 10000, 20000) if (REPORT / f"step_{s:06d}/browser_validation.json").is_file()]
+    status = active["status"]
+    if active is extra and status.startswith("smoke"):
+        status = "extension_" + status
     try:
         tz = ZoneInfo("Asia/Singapore")
     except ZoneInfoNotFoundError:
@@ -236,14 +269,16 @@ def once():
     detail = f"最近核验 {now}（UTC+8）。"
     if step:
         detail += f" 当前阶段已落盘到第 {step:,} 步。"
-    if status == "remote_train_and_review_complete":
-        detail = f"已完成 {state['formal_optimizer_updates']:,} 次正式更新，5K 与 10K 各核验 117 张留出整帧。"
+    if status == "remote_20k_training_and_review_complete":
+        detail = f"累计完成 {extra['formal_optimizer_updates']:,} 次正式更新，5K、10K、20K 各核验 117 张留出整帧。GPU 保持开机。"
     elif status == "requires_recovery":
         detail += " 中断原因已记录，正在等待恢复。"
     progress = {"phase": stage_label(status), "detail": detail, "delivered": saved,
-                "refresh": status != "remote_train_and_review_complete"}
+                "refresh": status != "remote_20k_training_and_review_complete"}
     write(REPORT / "progress.js", ("window.s1Progress = " + json.dumps(progress, ensure_ascii=False) + ";\n").encode())
-    if 10000 in saved and status == "remote_train_and_review_complete":
+    if 20000 in saved and status == "remote_20k_training_and_review_complete":
+        publication = "20k"
+    elif 10000 in saved and prefix_complete:
         publication = "10k"
     elif saved == [5000]:
         publication = "5k"
@@ -266,7 +301,7 @@ if __name__ == "__main__":
             if (status, step, saved) != previous:
                 print(status, step, saved, flush=True)
                 previous = status, step, saved
-            if not args.watch or (status == "remote_train_and_review_complete" and len(saved) == 2):
+            if not args.watch or (status == "remote_20k_training_and_review_complete" and len(saved) == 3):
                 break
         except Exception as error:
             if not args.watch:

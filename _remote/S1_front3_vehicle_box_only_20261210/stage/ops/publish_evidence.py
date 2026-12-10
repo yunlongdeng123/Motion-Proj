@@ -15,12 +15,13 @@ DB = Path("D:/worldsim_artifacts/S1_front3_hugsim_screen_20261210/git_publicatio
 BASE = "9823691e0653c43efbb8e5ea39931b45c8c07ac5"
 BRANCH = "refs/heads/research/s1-front3-vehicle-box-only-20261210"
 DOCS = ("index.html", "capture_boxes.json", "native_selection.json", "cpu_prune.json", "depth_support.json",
-        "front3_contract.json", "cpu_entrypoints.json", "gpu_launch.json", "browser_preflight.json")
+        "front3_contract.json", "cpu_entrypoints.json", "gpu_launch.json", "browser_preflight.json",
+        "extension_contract.json", "extension20_cpu.json", "power_policy.json", "formal_start.json")
 
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--stage", choices=("launch", "5k", "10k"), required=True)
+    parser.add_argument("--stage", choices=("launch", "queued20", "5k", "10k", "20k"), required=True)
     args = parser.parse_args()
     stage = args.stage
     files = {}
@@ -33,16 +34,19 @@ def main():
         add(REPORT / name)
     if stage != "launch":
         add(REPORT / "smoke_passed.json")
-    endings = {"launch": (), "5k": (5000,), "10k": (5000, 10000)}
+    endings = {"launch": (), "queued20": (), "5k": (5000,), "10k": (5000, 10000), "20k": (5000, 10000, 20000)}
     for step in endings[stage]:
         folder = REPORT / f"step_{step:06d}"
         for name in ("index.html", "paired_scores.json", "browser_validation.json", "geometry_control.json", "geometry_trial.json", "delivery_analysis.json"):
             add(folder / name)
     # Git stores a timestamped snapshot. The local working page continues to update.
-    for name in ("progress.js", "remote_state.json"):
+    for name in ("progress.js", "remote_state.json", "extension_state.json"):
         add(REPORT / name)
-    if stage == "10k":
+    if stage in ("10k", "20k"):
         assert json.loads(files[(REPORT / "remote_state.json").relative_to(WORK).as_posix()])["formal_optimizer_updates"] == 10000
+    if stage == "20k":
+        assert json.loads((REPORT / "extension_state.json").read_bytes())["formal_optimizer_updates"] == 20000
+        add(REPORT / "extension_smoke.json")
     assert all(0 < len(v) <= 4194304 for v in files.values())
     with tempfile.TemporaryDirectory(prefix="isolated-index-", dir=Path("D:/worldsim_artifacts") / NAME) as scratch:
         env = {**os.environ, "GIT_INDEX_FILE": str(Path(scratch) / "index"), "GIT_NO_LAZY_FETCH": "1"}

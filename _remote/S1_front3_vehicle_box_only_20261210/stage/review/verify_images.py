@@ -34,7 +34,8 @@ def inspect(folder, data, manifests):
     assert peak_error < 1e-7
     assert len(focal) == 4 and sum(len(v) for v in grouped.values()) == 117
     return {"step": data["step"], "verified_full_frame_scores": 234, "cpu_max_full_psnr_difference_db": peak_error,
-            "same_step_checkpoints": data["training_checkpoint"], "mean_valid_psnr": data["summary"],
+            "checkpoint_sha256": data["training_checkpoint"], "control_step": data.get("reference_step", data["step"]),
+            "trial_step": data["step"], "mean_valid_psnr": data["summary"],
             "median_paired_delta_db": {**{k: median(v) for k, v in grouped.items()}, "all": median([d for v in grouped.values() for d in v])},
             "raw039_left": {arm: {"near_5m_static_weight": g["static_nearer_than_5m_alpha_t"], "rendered_depth": g["rendered_depth_m"],
                                    "sparse_lidar_depth": g["sparse_static_lidar_depth_m"], "region_mae": g["base_rgb_mae_gray"]}

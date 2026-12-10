@@ -3,7 +3,7 @@ from hashlib import sha256
 import json
 import sys
 from tempfile import TemporaryDirectory
-from fetch_paired import MEDIA, REPORT, ROOT, STAGE, VIEWS, emit, get_pictures, local_html_check
+from fetch_paired import MEDIA, REPORT, ROOT, STAGE, VIEWS, emit, get_pictures, local_html_check, read_remote
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
@@ -49,9 +49,19 @@ def main():
             emit(root / ("geometry_" + arm + ".json"), {"regions": {"central": {"static_nearer_than_5m_alpha_t": 0.}}})
         build(root)
         record = local_html_check(root, json.loads((root / "paired_scores.json").read_bytes()))
+        extension = None
+        if (REPORT / "extension_contract.json").is_file():
+            remote_fixture = ROOT / "tmp/extension20_browser_fixture"
+            for name in ("index.html", "paired_scores.json"):
+                (root / name).write_bytes(read_remote(remote_fixture / name))
+            evidence = json.loads((REPORT / "extension20_cpu.json").read_bytes())
+            assert sha256((root / "index.html").read_bytes()).hexdigest() == evidence["test_viewer_sha256"]
+            data = json.loads((root / "paired_scores.json").read_bytes())
+            assert data["step"] == 20000 and data["reference_step"] == 10000
+            extension = local_html_check(root, data)
     emit(REPORT / "browser_preflight.json", {"landing": "real launch page; all links resolved at three widths", "fixture_browser": record,
              "review_transfer_test": "one existing 10K control image transferred to a temporary directory on D: and decoded",
-             "test_control_png_sha256": digest, "fixture_used_for_quality_assessment": False,
+             "test_control_png_sha256": digest, "extension_fixture_browser": extension, "fixture_used_for_quality_assessment": False,
              "landing_html_sha256": sha256((REPORT / "index.html").read_bytes()).hexdigest()})
     print("PASS_LOCAL_REVIEW_PREFLIGHT")
 
