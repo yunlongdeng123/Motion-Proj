@@ -22,7 +22,8 @@ NAME = STAGE.parent.name
 REPORT = STAGE.parents[2] / "deliverables/research" / NAME
 MEDIA = Path("D:/worldsim_artifacts") / NAME
 ROOT = PurePosixPath("/root/autodl-tmp/_wsjob") / NAME
-SSH = ["ssh", "-T", "-o", "BatchMode=yes", "-o", "ConnectTimeout=8", "wm-vgpu-1011"]
+SSH = ["ssh", "-T", "-o", "BatchMode=yes", "-o", "ConnectTimeout=8",
+       "-o", "ServerAliveInterval=15", "-o", "ServerAliveCountMax=3", "wm-vgpu-1011"]
 CAMERAS = ("CAM_FRONT", "CAM_FRONT_LEFT", "CAM_FRONT_RIGHT")
 VIEWS = {(r, c) for r in range(4, 199, 5) for c in CAMERAS}
 STATES = {
@@ -243,7 +244,8 @@ def once():
     active = extra if prefix_complete else state
     current = {}
     run = active.get("active_run")
-    if run:
+    # The control renderer reads the archived baseline run; its last training step is not current progress.
+    if run and PurePosixPath(run).is_relative_to(ROOT / "runs"):
         blob = read_remote(PurePosixPath(run) / "status.json", optional=True)
         if blob:
             current = json.loads(blob)
