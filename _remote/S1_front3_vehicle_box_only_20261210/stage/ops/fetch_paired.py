@@ -243,6 +243,15 @@ def once():
     progress = {"phase": stage_label(status), "detail": detail, "delivered": saved,
                 "refresh": status != "remote_train_and_review_complete"}
     write(REPORT / "progress.js", ("window.s1Progress = " + json.dumps(progress, ensure_ascii=False) + ";\n").encode())
+    if 10000 in saved and status == "remote_train_and_review_complete":
+        publication = "10k"
+    elif saved == [5000]:
+        publication = "5k"
+    else:
+        publication = None
+    if publication and not (REPORT / ("git_" + publication + ".json")).exists():
+        subprocess.run([sys.executable, "-B", str(STAGE / "ops/publish_evidence.py"), "--stage", publication],
+                       check=True, timeout=240)
     return status, step, saved
 
 
