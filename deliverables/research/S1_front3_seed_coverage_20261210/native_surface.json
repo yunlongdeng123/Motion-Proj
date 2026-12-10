@@ -1,0 +1,69 @@
+{
+  "raw": 119,
+  "camera": "CAM_FRONT_LEFT",
+  "roi_xyxy_half_open": [
+    262,
+    146,
+    407,
+    183
+  ],
+  "seed_count": {
+    "s1": 458898,
+    "hugsim_screened_s1": 122279
+  },
+  "stats": {
+    "full_patch": {
+      "pixels": 5365,
+      "rgb_mae_8bit": {
+        "s1": 9.268654861758309,
+        "screened": 11.903075489282386
+      }
+    },
+    "all_measured": {
+      "pixels": 874,
+      "rgb_mae_8bit": {
+        "s1": 6.450038138825325,
+        "screened": 10.953852021357743
+      }
+    },
+    "both": {
+      "pixels": 0,
+      "rgb_mae_8bit": {
+        "s1": null,
+        "screened": null
+      }
+    },
+    "old_only": {
+      "pixels": 291,
+      "rgb_mae_8bit": {
+        "s1": 5.802978235967927,
+        "screened": 10.167239404352808
+      }
+    },
+    "new_only": {
+      "pixels": 0,
+      "rgb_mae_8bit": {
+        "s1": null,
+        "screened": null
+      }
+    },
+    "old_only_two_fit_times": {
+      "seeds": 406,
+      "pixels": 291,
+      "pixels_with_better_s1_rgb": 219,
+      "rgb_mae_8bit": {
+        "s1": 5.802978235967927,
+        "screened": 10.167239404352808
+      }
+    }
+  },
+  "scope": "Post-hoc patch to the right of the traffic-light pole. Initial seed center in same sparse LiDAR pixel with |delta z|<0.30 m. Patch chosen from the observed and two rendered whole images. Baseline centers required for the last group also agree at two distinct fit times.",
+  "by_arm_rgb_sha256": {
+    "observed": "eaaed28066dda7bb513110ee51bab5bc1d662fc9e99bcda4a2d84d1eb0ca3a74",
+    "s1": "063b436e36b91541958c6c41ae26d457d68fcfe5fa9b444a9882744c0a91962e",
+    "screened": "54e80e9a94ae079a0545da80f2ab4ac81abbc94517b2b12dd92401136d0f0b6c"
+  },
+  "native_lookup_sha256": "ed365c96a0800f3468efe6c8a7b1afdbab192cca133f11ffe0915e611c749285",
+  "audit_sha256": "4be2a877f698e38ac16ebebf6781f988b39a1db0eeb4591dc04a313486062860",
+  "optimizer_updates": 0
+}
