@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>raw039 左前视 · S1 遮挡与 RGB 监督</title>
+<style>
+:root{color-scheme:dark;--bg:#0b141d;--surface:#142331;--line:#304352;--text:#edf3f6;--muted:#b0c3d0;--accent:#75d8c3;--hot:#f1bf75}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 "Segoe UI","Microsoft YaHei UI",sans-serif}main{width:min(1160px,100%);padding:36px 24px 52px;margin:auto}h1,h2,h3,p{margin:0}h1{font-size:clamp(26px,4vw,42px);line-height:1.27;letter-spacing:-.04em}h2{font-size:clamp(21px,3vw,28px);margin:36px 0 12px;line-height:1.4}h3{font-size:17px;margin:20px 0 6px}p+p{margin-top:9px}a{color:#84dbd0;text-underline-offset:.22em}a:focus-visible,button:focus-visible,select:focus-visible{outline:2px solid var(--hot);outline-offset:3px}.lede{font-size:18px;max-width:960px;margin:12px 0 16px}.flow{display:flex;gap:10px;align-items:stretch;list-style:none;padding:0;margin:19px 0}.flow li{display:flex;flex:1;align-items:center;gap:9px}.flow li:not(:last-child)::after{content:"→";font-size:23px;color:var(--accent)}.flow .box{flex:1;background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:9px 14px}.flow small,figcaption,.note{color:var(--muted);font-size:14px}.flow small{display:block}.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:15px}.viewer{display:grid;grid-template-columns:1fr 1fr;gap:16px}.viewer figure{min-width:0;margin:0}.selectrow{display:flex;align-items:center;gap:8px;margin-bottom:10px}select,button{font:inherit;color:var(--text);background:#203546;border:1px solid #526b7c;border-radius:6px;padding:5px 9px;cursor:pointer}select{min-width:0;max-width:100%}.viewer img{display:block;width:100%;aspect-ratio:3/2;object-fit:contain;border:1px solid var(--line);border-radius:6px;background:#0b1720}.viewer figcaption{margin-top:5px}.presets{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 13px}.tablewrap{width:100%;overflow-x:auto;border:1px solid var(--line);border-radius:9px;margin:10px 0}table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}caption{caption-side:bottom;text-align:left}th,td{padding:9px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}thead th{background:#1a2c39;color:#d2e7eb}tbody th{font-weight:600}tbody tr:last-child>*{border-bottom:0}.num{white-space:nowrap}.mobilewide{min-width:720px}.numeric{min-width:495px}code{font-family:Consolas,monospace;font-size:.92em}.emph{color:var(--accent)}.refs{display:flex;flex-wrap:wrap;gap:5px 16px;font-size:14px;margin:10px 0}.note{margin:8px 0}.binding{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:12px 0}.binding article{border-left:3px solid var(--accent);background:var(--surface);padding:13px 16px}.binding article:last-child{border-color:var(--hot)}.binding strong{display:block;margin-bottom:4px}.minor{color:var(--muted)}@media(max-width:760px){main{padding:20px 14px 34px}.flow{display:grid;grid-template-columns:1fr 1fr;gap:8px}.flow li{display:block}.flow li:not(:last-child)::after{display:none}.flow .box{height:100%}.viewer,.binding{grid-template-columns:1fr}.lede{font-size:16px}.panel{padding:10px}.viewer{gap:15px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+</head>
+<body><main>
+<header><h1>raw039 左前视的遮挡来自哪里</h1>
+<p class="lede">原单摄 S1 的大面积灰天与左前方向缺少 RGB 监督吻合。三摄 10K 已学到该方向的天空，中央灰团来自 <strong>raw147 一条车辆回波的静态高斯后代</strong>。固定权重关闭 5 米内静态点，中央 RGB 误差由 22.60 降至 12.47。</p>
+<div class="refs"><a href="../S1_front3_seed_coverage_20261210/per_frame_10k.html">117 张逐帧对比</a><a href="../S1_front3_10k_20261209/step_010000/index.html">三摄基线 10K 原报告</a><a href="../S1_front3_hugsim_screen_20261210/step_010000/index.html">采集帧筛选版 10K 原报告</a></div>
+</header>
+<ol class="flow" aria-label="诊断数据流"><li><div class="box"><b>回波与实拍</b><small>采集帧车辆框、三摄 RGB 与稀疏深度</small></div></li><li><div class="box"><b>种子与后代</b><small>初始点索引、增密谱系、最终权重</small></div></li><li><div class="box"><b>原机位复渲</b><small>近点权重、关闭近点、天空贴图</small></div></li><li><div class="box"><b>同帧核验</b><small>对齐实拍、RGB 误差、深度</small></div></li></ol>
+
+<section><h2>同一物理机位的完整画面</h2>
+<div class="panel">
+<div class="presets" aria-label="对照组"><button data-pair="three10,near_off">开关近点</button><button data-pair="single10,three10">图二与图一</button><button data-pair="observed,three10">实拍与图一</button><button data-pair="three10,screen10">两种三摄初始化</button><button data-pair="hugsim,omni40">HUGSIM 与 OmniRe</button></div>
+<div class="viewer"><figure><div class="selectrow"><label for="left">左侧</label><select id="left"></select></div><a id="open-left" href="media/three10.png"><img id="image-left" src="media/three10.png" alt="三摄 S1 10K"></a><figcaption id="caption-left"></figcaption></figure>
+<figure><div class="selectrow"><label for="right">右侧</label><select id="right"></select></div><a id="open-right" href="media/near_off.png"><img id="image-right" src="media/near_off.png" alt="同权重关闭近点"></a><figcaption id="caption-right"></figcaption></figure></div></div>
+<p class="note">raw039 · CAM_FRONT_LEFT · 横移 0 m · 480 × 320。两张来图均逐像素匹配归档渲染。关闭近点的图保留原生诊断框，链接可打开原尺寸图。</p></section>
+
+<section><h2>两张图相似，遮挡机制不同</h2>
+<div class="binding"><article><strong>图二 · 原单摄 S1 10K</strong>左前视天空有 53,341 / 59,451 条射线的四个纹理采样点均为初始灰度 0.5，且 Adam 二阶矩为零。画面左侧 400 列的有效天空全部符合，最右 40 列为零。中央 5 米内静态高斯单独合成的平均权重仅 0.83%。</article><article><strong>图一 · 三摄 S1 10K</strong>同一组有效天空射线中只剩 20 条仍读到四个未更新的灰色纹理采样点。中央 5 米内静态高斯的平均可见权重为 87.16%。该距离段在中央产生有效贡献的高斯全部来自种子 189707。</article></div>
+<p>以左前天空的标注为准，59,515 条有效方向中，53,619 条落在原单摄全部 160 个训练机位的视锥之外。纹理统计再排除 64 条跨立方体面接缝的方向。近点的独立 CPU 合成与三摄原生 GPU 归因相差 0.00000085。单摄数值是单独合成近处静态层所得的遮挡上界。</p>
+<div class="tablewrap"><table class="numeric"><thead><tr><th>中央区域</th><th>5 m 内静态可见权重 ↑ 表示遮挡更强</th><th>渲染深度中位数</th><th>RGB MAE ↓</th></tr></thead><tbody>
+<tr><th>原单摄 S1 10K</th><td>≤ 0.83%</td><td>未测</td><td>39.26</td></tr>
+<tr><th>三摄 S1 5K</th><td>35.37%</td><td>30.73 m</td><td>16.04</td></tr>
+<tr><th>三摄 S1 10K</th><td>87.16%</td><td>3.25 m</td><td>22.60</td></tr>
+<tr><th>同一 10K 权重关闭近点</th><td>0%（诊断干预）</td><td>未测</td><td>12.47</td></tr>
+<tr><th>HUGSIM 规则筛种子的 S1 10K</th><td>0%</td><td>48.40 m</td><td>12.84</td></tr>
+</tbody></table></div>
+<p class="note">区域为 x∈[140,278)、y∈[90,183)，共 12,834 像素。RGB MAE 为 0–255 灰阶上的三通道平均绝对误差。深度为高斯累积不透明度 &gt; 0.25 处的渲染深度中位数，同区 1,988 个稀疏 LiDAR 像素的实测中位数为 69.14 m。三摄基线 10K 分别关闭车辆层和阴影，中央 RGB 均无变化。</p>
+<div class="refs"><a href="checkpoint_probe.json">两版权重的天空与近点统计</a><a href="../S1_front3_20k_20261209/index.html">原生 5K / 10K 逐高斯关闭实验</a><a href="comparison.json">同实拍误差与独立复核</a></div></section>
+
+<section><h2>左前相机有训练，远背景和错误近点得到的约束不同</h2>
+<p>完整 10,000 步日志中，正前、左前、右前分别抽到 <strong>3,330 / 3,335 / 3,335</strong> 次，每摄 160 张拟合图。raw039 用于 RGB 训练的次数为零。将目标帧中央带实测深度的 1,715 个静态非天空像素反投影到邻帧，全部至少落入一张左前拟合图的有效静态 RGB 区，1,396 个还在至少一张邻帧的同一像素与实测深度相差小于 0.30 m。</p>
+<div class="tablewrap"><table class="numeric"><thead><tr><th>左前训练帧</th><th>10K 累计抽取</th><th>中央区有效 L1 像素</th><th>有效 SSIM 窗中心</th><th>投进有效静态区的主要后代中心 / 32</th></tr></thead><tbody>
+<tr><th>raw037</th><td>21</td><td>91.37%</td><td>81.63%</td><td>0</td></tr><tr><th>raw038</th><td>21</td><td>91.02%</td><td>80.84%</td><td>27</td></tr><tr><th>raw040</th><td>20</td><td>89.86%</td><td>79.98%</td><td>0</td></tr><tr><th>raw041</th><td>21</td><td>91.44%</td><td>81.19%</td><td>0</td></tr></tbody></table></div>
+<p>中央贡献最大的 32 个后代，以 <strong>10K 最终中心</strong> 回投全部 160 张左前拟合图，每个只进入 0 或 1 张有效静态区，均无同像素 LiDAR 深度吻合。RGB 约束合成颜色，同一像素上的近景半透明点与远背景可以给出相近颜色。中心回投衡量位置约束，高斯椭圆覆盖的其他像素仍可能提供梯度。</p>
+<div class="refs"><a href="rgb_support.json">按相机与邻帧的实测监督</a><a href="../../../_remote/S1_front3_10k_20261209/stage/base_code/front3_data.py">三摄加载与有效像素</a><a href="../../../_remote/S1_front3_10k_20261209/stage/base_code/pair_losses.py">加权 RGB 与 11×11 SSIM</a><a href="../../../_remote/S1_front3_10k_20261209/stage/code/train.py">静态与天空梯度路由</a></div></section>
+
+<section><h2>同一条 raw147 回波在三套代码里的去向</h2>
+<p>种子 189707 对应原始点云行索引 206775，匹配采集帧 raw147 的首回波索引 43278，位置差 0.123 mm。该位置在采集时的车辆标注框内，距最近框面仍有 0.282 m。跨帧沿用它的世界坐标作静态种子，才可能在更早的 raw039 左前机位遮住背景。</p>
+<div class="tablewrap"><table class="mobilewide"><thead><tr><th>实际运行</th><th>回波与静态初始化</th><th>RGB 训练和 raw039 身份</th><th>raw039 中央 MAE ↓</th></tr></thead><tbody>
+<tr><th>原单摄 S1 10K</th><td>静态与车辆分层。左前方向的大面积天空贴图保留初始灰。</td><td>正前 160 张，左前与右前各 0 张。左前整摄未参与 RGB。</td><td>39.26</td></tr>
+<tr><th>三摄 S1 10K</th><td>该点距 S1 动态输入最近 3.008 m，通过 0.10 m 近邻排除和 S1 的保守车体检查，黑色初始化后进入静态层，训练中增密。</td><td>三摄各 160 张。静态只接收归属静态背景的置信度加权 RGB，SSIM 需要完整邻域。raw039 留出。</td><td>22.60</td></tr>
+<tr><th>HUGSIM 规则筛种子的 S1 10K</th><td>按采集帧车辆框剔除该回波，保留的静态种子经训练图深度核验并由 RGB 赋色。</td><td>沿用三摄 S1 的 480 张拟合图、损失和训练日程。raw039 留出，曾用于筛选方案诊断。</td><td>12.84</td></tr>
+<tr><th>原生 HUGSIM</th><td>先按当帧车辆框排除，再要求至少一张训练图有 &lt; 0.30 m 的 LiDAR 深度吻合。实际冻结初始点集距该回波最近 1.087 m。</td><td>三摄各 160 张，raw039 同样留出。地面 30K 后场景 30K，场景使用整图 0.8 L1 + 0.2 SSIM，并启用语义和仿射颜色。</td><td>8.02</td></tr>
+<tr><th>OmniRe-noSMPL</th><td>从实际预处理扫描重新匹配，误差 0.134 mm。回波在采集时自车前向 x = −25.867 m，加载下限 −2 m，初始化前即被删除。</td><td>三摄各 199 张，raw039 参加拟合。有效图像上用 0.8 L1 + 0.2 SSIM，另有天空不透明度、LiDAR 深度和逐图仿射颜色。训练最高 960×640。</td><td>5K　7.14<br>40K　7.07</td></tr>
+</tbody></table></div>
+<div class="refs"><a href="lineage.json">原始种子溯源</a><a href="reference_return.json">两套参照方法的实际输入</a><a href="../hugsim_alignment_20261206/source/prepare_physics.py">HUGSIM 采集帧车辆框</a><a href="../hugsim_alignment_20261206/source/prepare_hugsim.py">深度核验与赋色</a><a href="../hugsim_alignment_20261206/hugsim/formal_scene/protocol.json">HUGSIM 训练配置</a><a href="../OmniRe_lateral_40k_20261209/records/config.yaml">OmniRe 冻结配置</a><a href="../../../_remote/OmniRe_scene065_pre_gpu_20261208/vendor/drivestudio/datasets/waymo/waymo_sourceloader.py">OmniRe LiDAR 加载</a></div></section>
+
+<section><h2>当前版本如何选</h2>
+<div class="tablewrap"><table class="numeric"><thead><tr><th>10K 有效像素 PSNR ↑</th><th>正前 39 张</th><th>左前 39 张</th><th>右前 39 张</th><th>全部 117 张</th><th>raw039 左前</th></tr></thead><tbody>
+<tr><th>三摄 S1 基线</th><td>25.36</td><td>26.95</td><td>22.85</td><td>25.05</td><td>23.10</td></tr>
+<tr><th>HUGSIM 规则筛种子的 S1</th><td>25.19</td><td>26.70</td><td>23.55</td><td>25.15</td><td>25.42</td></tr></tbody></table></div>
+<p>保留三摄 S1 10K 作为正前与左前细节的基线，raw039 的遮挡修复以筛选版为参照。筛选版在 55 / 117 张上升，62 张下降。中央局部、单摄平均、全场平均对应不同的选择。</p>
+<p>建议继续暂缓原样续训至 20K。下一次对照优先在相同三摄与训练日程下，保留采集帧车辆框过滤，用沿训练轨迹且有跨帧实测深度和实拍颜色支持的背景点补齐远景。先看 raw039 的近点可见权重、raw119 的远景和 117 张逐图变化。若要量化去掉遮挡后仍剩多少外观欠拟合，再从同一几何冻结位置、尺度、旋转、不透明度与拓扑，仅优化颜色，对比留出图的变化。</p>
+<div class="refs"><a href="../S1_front3_seed_coverage_20261210/per_frame_10k.html">117 张逐图分数与已归档整帧</a><a href="../S1_front3_seed_coverage_20261210/index.html">远景有效点的补回证据</a></div>
+</section></main>
+<script>
+const choices = {
+  three10:["三摄 S1 · 10K（图一）","三摄训练，raw039 留出"],
+  near_off:["三摄 10K · 关闭 5 m 内静态点","同一 10K 权重，黄色框为中央诊断区域"],
+  observed:["真实左前相机","S1 原生评估实拍"],
+  single10:["原单摄 S1 · 10K（图二）","仅正前参与 RGB 训练"],
+  three5:["三摄 S1 · 5K","三摄训练，raw039 留出"],
+  screen5:["筛选种子的 S1 · 5K","HUGSIM 规则筛种子，S1 训练"],
+  screen10:["筛选种子的 S1 · 10K","HUGSIM 规则筛种子，S1 训练"],
+  hugsim:["原生 HUGSIM","raw039 留出"],
+  omni5:["OmniRe · 5K","raw039 参加训练"],
+  omni40:["OmniRe · 40K","raw039 参加训练"]
+};
+function show(side, key) {
+  const image = document.getElementById("image-"+side);
+  document.getElementById(side).value=key;
+  image.src="media/"+key+".png";
+  image.alt=choices[key][0]+"，raw039 左前原机位";
+  document.getElementById("open-"+side).href=image.getAttribute("src");
+  document.getElementById("caption-"+side).textContent=choices[key][1];
+}
+for (const side of ["left","right"]) {
+  const select=document.getElementById(side);
+  for(const [key,value] of Object.entries(choices)) select.add(new Option(value[0],key));
+  select.addEventListener("change",()=>show(side,select.value));
+}
+for (const button of document.querySelectorAll("[data-pair]")) button.addEventListener("click",()=>{
+  const [a,b]=button.dataset.pair.split(",");
+  show("left",a);show("right",b);
+});
+show("left","three10");show("right","near_off");
+</script>
+</body></html>

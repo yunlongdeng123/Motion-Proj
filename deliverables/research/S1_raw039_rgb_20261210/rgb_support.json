@@ -1,0 +1,171 @@
+{
+  "capture": {
+    "lineage": 189707,
+    "raw": 147,
+    "velodyne_row": 43278,
+    "original_ply_row": 206775,
+    "first_return_index": 43278,
+    "first_return_error_to_fused_m": 0.00012271552649230802,
+    "xyz_world": [
+      2281.854736328125,
+      1367.07666015625,
+      -19.699771881103516
+    ],
+    "source_ego_xyz_m": [
+      -25.866776061918475,
+      0.21763863482382895,
+      1.0575592127740396
+    ],
+    "dynamic_nn_m": 3.00758474443868,
+    "rgb_initial": [
+      0,
+      0,
+      0
+    ],
+    "hug_capture_keep": false,
+    "hug_self": false,
+    "closest_padded_box": {
+      "track": "I0B3UVs_AgF3Zr7ZnEdf-A",
+      "waymo_label": 1,
+      "strict_max_axis_margin_m": -0.28224436094952254,
+      "padded_max_axis_margin_m": -0.4838150873577923,
+      "padding_m": [
+        0.9219690705263075,
+        0.20157072640826973,
+        0.2
+      ]
+    },
+    "final_hug_membership": {
+      "ground": {
+        "member": false,
+        "nearest_m": 0.74806313803032
+      },
+      "background": {
+        "member": false,
+        "nearest_m": 11.370026698546273
+      }
+    }
+  },
+  "supervision": {
+    "draws_by_camera": {
+      "CAM_FRONT_LEFT": 3335,
+      "CAM_FRONT_RIGHT": 3335,
+      "CAM_FRONT": 3330
+    },
+    "fit_images_per_camera": {
+      "CAM_FRONT_LEFT": 160,
+      "CAM_FRONT_RIGHT": 160,
+      "CAM_FRONT": 160
+    },
+    "raw039_draws": 0,
+    "central_measured_pixels": 1988,
+    "target_static_nonsky_measured": 1715,
+    "nearby_fit_left": [
+      {
+        "raw": 37,
+        "rgb_draws_5k": 11,
+        "rgb_draws_10k": 21,
+        "fixed_roi_l1_support": 0.9136668225027271,
+        "fixed_roi_mean_owner_weight": 0.9083115458488464,
+        "fixed_roi_ssim_support": 0.8162692847124825,
+        "target_lidar_projects_eligible": 1701,
+        "target_lidar_matches_train_depth": 645,
+        "children_in_image": 0,
+        "children_in_static_rgb": 0,
+        "children_over_measured_far_surface": 0
+      },
+      {
+        "raw": 38,
+        "rgb_draws_5k": 11,
+        "rgb_draws_10k": 21,
+        "fixed_roi_l1_support": 0.9102384291725105,
+        "fixed_roi_mean_owner_weight": 0.9044577479362488,
+        "fixed_roi_ssim_support": 0.8083995636590307,
+        "target_lidar_projects_eligible": 1709,
+        "target_lidar_matches_train_depth": 803,
+        "children_in_image": 27,
+        "children_in_static_rgb": 27,
+        "children_over_measured_far_surface": 0
+      },
+      {
+        "raw": 40,
+        "rgb_draws_5k": 11,
+        "rgb_draws_10k": 20,
+        "fixed_roi_l1_support": 0.8986286426679133,
+        "fixed_roi_mean_owner_weight": 0.8907464146614075,
+        "fixed_roi_ssim_support": 0.799750662303257,
+        "target_lidar_projects_eligible": 1688,
+        "target_lidar_matches_train_depth": 883,
+        "children_in_image": 0,
+        "children_in_static_rgb": 0,
+        "children_over_measured_far_surface": 0
+      },
+      {
+        "raw": 41,
+        "rgb_draws_5k": 11,
+        "rgb_draws_10k": 21,
+        "fixed_roi_l1_support": 0.9144460028050491,
+        "fixed_roi_mean_owner_weight": 0.9079406261444092,
+        "fixed_roi_ssim_support": 0.8119058750194795,
+        "target_lidar_projects_eligible": 1658,
+        "target_lidar_matches_train_depth": 504,
+        "children_in_image": 0,
+        "children_in_static_rgb": 0,
+        "children_over_measured_far_surface": 0
+      }
+    ],
+    "surface_eligible_any": 1715,
+    "surface_eligible_all_four": 1640,
+    "surface_depthmatch_any": 1396,
+    "surface_depthmatch_two_or_more": 923,
+    "lineage_centre_projection": {
+      "seed": {
+        "valid_static_views": {
+          "min": 0,
+          "median": 0.0,
+          "max": 0
+        },
+        "valid_static_draws": {
+          "min": 0,
+          "median": 0.0,
+          "max": 0
+        },
+        "matching_depth_views": {
+          "min": 0,
+          "median": 0.0,
+          "max": 0
+        },
+        "far_surface_views": {
+          "min": 0,
+          "median": 0.0,
+          "max": 0
+        }
+      },
+      "top32_at_10k": {
+        "valid_static_views": {
+          "min": 0,
+          "median": 1.0,
+          "max": 1
+        },
+        "valid_static_draws": {
+          "min": 0,
+          "median": 21.0,
+          "max": 21
+        },
+        "matching_depth_views": {
+          "min": 0,
+          "median": 0.0,
+          "max": 0
+        },
+        "far_surface_views": {
+          "min": 0,
+          "median": 0.0,
+          "max": 0
+        }
+      }
+    },
+    "target_sha": "98515172f08549d06c7402ed725891a14c67dcece54881aae9dc86573634db0a",
+    "projection_note": "Source-world pinhole centres. Final 10K descendants projected at their final positions; visibility/alpha, changing training positions and individual step gradients are not inferred."
+  },
+  "optimizer_updates": 0
+}
