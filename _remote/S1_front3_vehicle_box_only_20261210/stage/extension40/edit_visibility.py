@@ -1,5 +1,6 @@
 """Measure which visible actor weights are protecting the deleted vehicle's residual pixels."""
 
+import argparse
 from pathlib import Path
 import sys
 from tempfile import TemporaryDirectory
@@ -12,7 +13,7 @@ from entry import HERE, ROOT, read, sha, write
 from video_inputs import DEST, inspect, scaled_camera
 
 
-def run():
+def run(full=False):
     import torch
 
     sys.path.insert(0,str(ROOT/"review"))
@@ -28,8 +29,16 @@ def run():
     inputs = read(root/"inputs.json")
     assert inputs["checkpoint_sha256"]==selected["sha256"]
     assert read(root/"qwen/pilot_complete.json")["calls"]==6
-    exported = root/"edit_visibility"
+    exported = root/("edit_visibility_full" if full else "edit_visibility")
     exported.mkdir(exist_ok=True)
+    receipt = exported/"visibility.json"
+    if receipt.is_file():
+        saved=read(receipt)
+        assert saved["checkpoint_sha256"]==selected["sha256"]
+        assert len(saved["observations"])==(242 if full else 6)
+        for row in saved["observations"].values():
+            assert all(sha(exported/name)==digest for name,digest in row["maps"].items())
+        return
     output = {}
     with TemporaryDirectory(dir=ROOT/"tmp") as tmp:
         scratch = Path(tmp)
@@ -47,7 +56,7 @@ def run():
             model.optimizer.state.clear()
         with torch.no_grad():
             for row in inputs["rows"]:
-                if row["raw"] not in (104,119,143):
+                if not full and row["raw"] not in (104,119,143):
                     continue
                 raw,role=row["raw"],row["role"]
                 q=query[raw]
@@ -74,10 +83,12 @@ def run():
                     measures["probes"]=[dict(x=x,y=y,a9=float(a9[y,x]),other_keep=float(keep_all[y,x]-a9[y,x]),
                                    other_delete=float(after_other[y,x])) for x,y in ((414,335),(414,349),(393,347),(414,359),(414,379))]
                 output[f"{role}_{raw}"]=measures
-    assert len(output)==6
-    write(exported/"visibility.json",dict(step=step,checkpoint_sha256=selected["sha256"],
+    assert len(output)==(242 if full else 6)
+    write(receipt,dict(step=step,checkpoint_sha256=selected["sha256"],
           observations=output,optimizer_updates=0))
 
 
 if __name__=="__main__":
-    run()
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--full",action="store_true")
+    run(parser.parse_args().full)

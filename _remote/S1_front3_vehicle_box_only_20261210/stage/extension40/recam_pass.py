@@ -24,7 +24,8 @@ def run(pair, output, steps, restored=None):
         assert sha(Path(package[role]))==package[role+"_sha256"]
     assert package["case"] in ("keep","delete_a9_qwen")
     if package["case"]=="delete_a9_qwen":
-        assert package["source_processing"]==package["condition_processing"]=="per_frame_qwen_with_native_mask"
+        assert package["source_processing"]==package["condition_processing"]=="per_frame_qwen_with_visibility_corrected_mask"
+        assert len(package["repair_manifest_sha256"])==64
     identity=dict(pair_sha=sha(pair),steps=steps,offset_m=1.0,seed=0,case=package["case"],
                   checkpoint_sha256=selected["sha256"],model_sha=sha(BASE/"weights/ReCamDriving.ckpt"),
                   vae_sha=sha(BASE/"weights/Wan2.1_VAE.pth"))

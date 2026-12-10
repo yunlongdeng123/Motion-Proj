@@ -38,19 +38,28 @@ def pair(root,edited):
     assert inputs["checkpoint_sha256"]==selected["sha256"]
     data={(r["role"],r["raw"]):r for r in inputs["rows"]}
     case="delete_a9_qwen" if edited else "keep"
+    repaired={}
     if edited:
         assert read(root/"qwen/all_complete.json")["calls"]==242
+        repair_path=root/"edited_visibility/comparison.json"
+        repair=read(repair_path)
+        assert repair["checkpoint_sha256"]==selected["sha256"] and repair["predictions_reused"]==242
+        repaired={(f["role"],f["raw"]):f["sha256"] for f in repair["metrics"]}
+        assert set(repaired)==set(data)
     target=root/"pairs"/case
     target.mkdir(parents=True,exist_ok=True)
     ffmpeg=subprocess.check_output([str(RECAM),"-c","import imageio_ffmpeg;print(imageio_ffmpeg.get_ffmpeg_exe())"],text=True).strip()
     result=dict(case=case,checkpoint_sha256=selected["sha256"],raw=RAWS,fps=10,offset_m=1)
+    if edited:
+        result["repair_manifest_sha256"]=sha(repair_path)
     for role,key in (("source","source"),("target","condition")):
         folder=target/role
         folder.mkdir(exist_ok=True)
         for raw in RAWS:
             row=data[(role,raw)]
             if edited:
-                path=root/"edited"/role/f"raw{raw:03}.png"
+                path=root/"edited_visibility"/role/f"raw{raw:03}.png"
+                assert sha(path)==repaired[role,raw]
             elif role=="source":
                 path=Path(row["reference_path"])
                 assert sha(path)==row["reference_sha"]
@@ -68,7 +77,7 @@ def pair(root,edited):
         temp.replace(video)
         result[key]=str(video)
         result[key+"_sha256"]=sha(video)
-        result[key+"_processing"]="per_frame_qwen_with_native_mask" if edited else ("actual" if role=="source" else "native_keep")
+        result[key+"_processing"]="per_frame_qwen_with_visibility_corrected_mask" if edited else ("actual" if role=="source" else "native_keep")
     path=target/"pair.json"
     write(path,result)
     return path
@@ -135,7 +144,12 @@ def main(expand):
                     state("waiting_for_available_gpu");time.sleep(20)
                 invoke("render_selected_video_inputs",[DRIVE,HERE/"video_inputs.py"])
                 if expand:
+                    pilot=root/"edited_visibility_pilot/comparison.json"
+                    review=read(root/"edited_visibility_pilot/review.json")
+                    assert review["passed"] and review["checkpoint_sha256"]==selected["sha256"] and review["pilot_sha256"]==sha(pilot)
+                    invoke("render_edit_visibility",[DRIVE,HERE/"edit_visibility.py","--full"])
                     qwen(root,True)
+                    invoke("apply_edit_visibility",[DRIVE,HERE/"repair_edit_mask.py","--full"])
                     recam(root,True)
                     state("edited_recam_clip_complete",root=str(root))
                 else:

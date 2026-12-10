@@ -26,7 +26,7 @@ def build():
     if edited_file.exists():
         edited = read(edited_file)
         assert edited["checkpoint_sha256"] == checkpoint and edited["verified_video"]["nb_read_frames"] == "121"
-        paths["qwen"] = "edited/target/raw{raw}.png"
+        paths["qwen"] = "edited_visibility/target/raw{raw}.png"
         paths["edit"] = "recam/delete_a9_qwen/formal50/evaluation/raw{raw}.png"
         labels["qwen"] = "原生删除 + Qwen 回填"
         labels["edit"] = "ReCamDriving · 删除 A9"

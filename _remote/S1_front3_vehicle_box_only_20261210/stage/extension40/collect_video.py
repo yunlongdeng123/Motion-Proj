@@ -133,7 +133,10 @@ def formal(selected, remote, local, views, case):
     assert proof["evaluate"] == list(RAWS) and len(proof["frame_rgb_sha256"]) == proof["decoded_frames"] == 121
     names = [f"{folder}/evaluation/raw{raw:03}.png" for raw in RAWS]
     if case == "delete_a9_qwen":
-        names.extend(f"edited/target/raw{raw:03}.png" for raw in RAWS)
+        pair = read_remote(remote/f"pairs/{case}/pair.json")
+        assert digest(pair)==proof["identity"]["pair_sha"]
+        assert json.loads(pair)["source_processing"]=="per_frame_qwen_with_visibility_corrected_mask"
+        names.extend(f"edited_visibility/target/raw{raw:03}.png" for raw in RAWS)
     expected = png_metadata(remote, names)
     expected[f"{folder}/result.mp4"] = proof["video_sha256"]
     for raw in RAWS:
