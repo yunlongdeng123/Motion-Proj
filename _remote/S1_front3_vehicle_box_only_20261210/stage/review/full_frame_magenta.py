@@ -59,13 +59,13 @@ def main():
         "control_step": scores["reference_step"], "trial_step": scores["step"],
         "checkpoint_sha256": scores["training_checkpoint"],
         "scope": "two rectified 480x320 full RGB frames, CAM_FRONT",
-        "strong_magenta": "min(R,B) - G > 15 on signed 8-bit-range channels",
+        "strong_magenta": "min(R,B) - G > 15, using 0..255 RGB levels and signed arithmetic",
         "component": "8-connected pixels strong in trial and below or equal to threshold in actual",
         "frames": {str(raw): scan(folder, row) for raw, row in rows.items()},
     }
     target = folder / "full_frame_magenta.json"
     pending = target.with_suffix(".tmp")
-    pending.write_text(json.dumps(result, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+    pending.write_bytes((json.dumps(result, indent=2, allow_nan=False) + "\n").encode("utf-8"))
     pending.replace(target)
 
 

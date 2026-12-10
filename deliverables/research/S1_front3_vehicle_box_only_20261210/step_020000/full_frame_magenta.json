@@ -1,0 +1,81 @@
+{
+  "control_step": 10000,
+  "trial_step": 20000,
+  "checkpoint_sha256": {
+    "control": "26dbedf16035f969a4c54396f3d9e534404814aee42eed1239728cc2832fda9c",
+    "trial": "93e69c41fed12f262ee5ae0efbc05495d14264760c465547130f7688a15f8477"
+  },
+  "scope": "two rectified 480x320 full RGB frames, CAM_FRONT",
+  "strong_magenta": "min(R,B) - G > 15, using 0..255 RGB levels and signed arithmetic",
+  "component": "8-connected pixels strong in trial and below or equal to threshold in actual",
+  "frames": {
+    "44": {
+      "sha256": {
+        "actual": "b37da2cc589cdd5cd43bbdd54ba31d28a5b86afb343173d48cc176169fefb26b",
+        "control": "a4c14b17bf00b32a197f6339a4fece87e9a38e550d287b71c2c3370be033da90",
+        "trial": "486625bfa34d49a1a4c42c9245d1ffa61a5c25f4c6ddd40edde8fa0d7a577fbf"
+      },
+      "whole_frame_strong_pixels": {
+        "actual": 266,
+        "control": 633,
+        "trial": 484
+      },
+      "strong_pixels_absent_in_actual": {
+        "control": 557,
+        "trial": 439
+      },
+      "largest_trial_component_absent_in_actual": {
+        "pixels": 185,
+        "xyxy_exclusive": [
+          305,
+          158,
+          319,
+          175
+        ],
+        "centroid_xy": [
+          311.3891891891892,
+          165.7891891891892
+        ],
+        "strong_at_same_pixels": {
+          "actual": 0,
+          "control": 1,
+          "trial": 185
+        }
+      }
+    },
+    "49": {
+      "sha256": {
+        "actual": "2ce577543a9f15aabef8bcff9ae6c19cfc7359d3ab3fbbda143cd992df6cad4d",
+        "control": "e9c1ca545e7d236f03cbaf71b2b7cad579a1779b1b8dd19c4713c02f37270213",
+        "trial": "9377920157b709da06ee6cefe704b9c519f43ab9b126772c28f2842137408f5f"
+      },
+      "whole_frame_strong_pixels": {
+        "actual": 136,
+        "control": 41,
+        "trial": 325
+      },
+      "strong_pixels_absent_in_actual": {
+        "control": 39,
+        "trial": 289
+      },
+      "largest_trial_component_absent_in_actual": {
+        "pixels": 177,
+        "xyxy_exclusive": [
+          352,
+          253,
+          375,
+          264
+        ],
+        "centroid_xy": [
+          363.3276836158192,
+          258.01129943502826
+        ],
+        "strong_at_same_pixels": {
+          "actual": 0,
+          "control": 5,
+          "trial": 177
+        }
+      }
+    }
+  }
+}

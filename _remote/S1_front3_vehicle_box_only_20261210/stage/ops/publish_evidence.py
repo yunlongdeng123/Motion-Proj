@@ -39,6 +39,9 @@ def main():
         folder = REPORT / f"step_{step:06d}"
         for name in ("index.html", "paired_scores.json", "browser_validation.json", "geometry_control.json", "geometry_trial.json", "delivery_analysis.json"):
             add(folder / name)
+    color_audit = REPORT / "step_020000/full_frame_magenta.json"
+    if stage == "20k" and color_audit.is_file():
+        add(color_audit)
     # Git stores a timestamped snapshot. The local working page continues to update.
     for name in ("progress.js", "remote_state.json", "extension_state.json"):
         add(REPORT / name)
