@@ -1,1 +1,1 @@
-window.s1Progress = {"phase": "从 10K 冷恢复 · 续训短程验证", "detail": "最近核验 12-10 19:45（UTC+8）。", "delivered": [5000, 10000], "refresh": true};
+window.s1Progress = {"phase": "20K 训练与逐帧渲染完成", "detail": "累计完成 20,000 次正式更新，5K、10K、20K 各核验 117 张留出整帧。GPU 保持开机。", "delivered": [5000, 10000, 20000], "refresh": false};

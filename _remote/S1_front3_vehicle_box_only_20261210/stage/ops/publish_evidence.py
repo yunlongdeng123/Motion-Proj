@@ -47,6 +47,10 @@ def main():
     if stage == "20k":
         assert json.loads((REPORT / "extension_state.json").read_bytes())["formal_optimizer_updates"] == 20000
         add(REPORT / "extension_smoke.json")
+        for report in sorted(REPORT.glob("extension_twenty_*_parent_restore.json")):
+            record = json.loads(report.read_bytes())
+            assert record["status"] == "PASS_EXACT_10000_STATE_BEFORE_FIRST_UPDATE"
+            add(report)
     assert all(0 < len(v) <= 4194304 for v in files.values())
     with tempfile.TemporaryDirectory(prefix="isolated-index-", dir=Path("D:/worldsim_artifacts") / NAME) as scratch:
         env = {**os.environ, "GIT_INDEX_FILE": str(Path(scratch) / "index"), "GIT_NO_LAZY_FETCH": "1"}

@@ -1,5 +1,5 @@
 {
-  "status": "smoke",
+  "status": "remote_20k_training_and_review_complete",
   "launcher_pid": 10244,
   "attempt": "/root/autodl-tmp/_wsjob/S1_front3_vehicle_box_only_20261210/runs/twenty_r1",
   "boot_id": "81f72984-0729-4646-82aa-ae9f1494dd76",
@@ -11,17 +11,60 @@
   "target_step": 20000,
   "target_added_formal_updates": 10000,
   "power_actions": 0,
-  "stages": {},
+  "stages": {
+    "smoke": {
+      "run": "/root/autodl-tmp/_wsjob/S1_front3_vehicle_box_only_20261210/runs/twenty_r1/smoke",
+      "step": 10608,
+      "checkpoint": "/root/autodl-tmp/_wsjob/S1_front3_vehicle_box_only_20261210/runs/twenty_r1/smoke/complete_010608.pt",
+      "checkpoint_sha256": "77d26e52c9172b30dc6d24f7e7694d85400ea3b4458b4daa0b2fca51a350a810",
+      "iteration_wall_seconds": 605.9836474452168
+    },
+    "smoke_replay": {
+      "run": "/root/autodl-tmp/_wsjob/S1_front3_vehicle_box_only_20261210/runs/twenty_r1/smoke_replay",
+      "step": 10111,
+      "checkpoint": "/root/autodl-tmp/_wsjob/S1_front3_vehicle_box_only_20261210/runs/twenty_r1/smoke_replay/complete_010111.pt",
+      "checkpoint_sha256": "b5c9f73cfcf3e09a5e675778e40aac46af25eb3469972a738cf90478d2c12b71",
+      "iteration_wall_seconds": 10.757985226809978
+    },
+    "smoke_review": {
+      "step": 10608,
+      "delivery": "/root/autodl-tmp/_wsjob/S1_front3_vehicle_box_only_20261210/runs/twenty_r1/smoke/review/step_010608/delivery.json",
+      "checkpoint_sha256": "77d26e52c9172b30dc6d24f7e7694d85400ea3b4458b4daa0b2fca51a350a810"
+    },
+    "formal_10k_to_20k": {
+      "run": "/root/autodl-tmp/_wsjob/S1_front3_vehicle_box_only_20261210/runs/twenty_r1/formal_10k_to_20k",
+      "step": 20000,
+      "checkpoint": "/root/autodl-tmp/_wsjob/S1_front3_vehicle_box_only_20261210/runs/twenty_r1/formal_10k_to_20k/complete_020000.pt",
+      "checkpoint_sha256": "93e69c41fed12f262ee5ae0efbc05495d14264760c465547130f7688a15f8477",
+      "iteration_wall_seconds": 10065.71116658859
+    },
+    "formal_20k_review": {
+      "step": 20000,
+      "delivery": "/root/autodl-tmp/_wsjob/S1_front3_vehicle_box_only_20261210/runs/twenty_r1/formal_10k_to_20k/review/step_020000/delivery.json",
+      "checkpoint_sha256": "93e69c41fed12f262ee5ae0efbc05495d14264760c465547130f7688a15f8477"
+    }
+  },
   "power_policy": "KEEP_ON",
   "contract_sha256": "1fc45a3740df8af7f91ce537af4865ba6033dde231caf64533c32b2054d61ce6",
   "extension_contract_sha256": "be40219176bf3dbbc46bb7c11fce526fe04dfc98a4e5d0f043d804252f9b1b8a",
-  "paired_reports": {},
-  "updated_unix": 1796903038.7434936,
-  "next_stage": "smoke",
-  "gpu_free_mib": 32230,
+  "paired_reports": {
+    "20000": "/root/autodl-tmp/_wsjob/S1_front3_vehicle_box_only_20261210/runs/twenty_r1/formal_10k_to_20k/review/step_020000/paired/index.html"
+  },
+  "updated_unix": 1796915136.5712707,
+  "next_stage": "formal_20k_review_frames",
+  "gpu_free_mib": 32227,
   "gpu_processes": "",
-  "anonymous_bytes": 454250496,
-  "worker_pid": 35916,
-  "active_run": "/root/autodl-tmp/_wsjob/S1_front3_vehicle_box_only_20261210/runs/twenty_r1/smoke",
-  "active_log": "/root/autodl-tmp/_wsjob/S1_front3_vehicle_box_only_20261210/logs/twenty_r1_smoke.log"
+  "anonymous_bytes": 1716690944,
+  "worker_pid": null,
+  "active_run": null,
+  "active_log": "/root/autodl-tmp/_wsjob/S1_front3_vehicle_box_only_20261210/logs/twenty_r1_formal_20k_review_compare.log",
+  "smoke_receipt": "/root/autodl-tmp/_wsjob/S1_front3_vehicle_box_only_20261210/runs/twenty_r1/smoke_passed.json",
+  "formal_optimizer_updates": 20000,
+  "added_formal_optimizer_updates": 10000,
+  "formal_camera_counts": {
+    "CAM_FRONT": 3339,
+    "CAM_FRONT_RIGHT": 3323,
+    "CAM_FRONT_LEFT": 3338
+  },
+  "peak_reserved_mib": 18232.0
 }

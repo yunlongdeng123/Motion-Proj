@@ -3,9 +3,9 @@
 <style>
 :root{color-scheme:dark;--page:#0d141c;--card:#15222d;--edge:#344955;--text:#e7eef2;--muted:#afc2ce;--accent:#90e3cd}*{box-sizing:border-box}body{margin:0;background:var(--page);color:var(--text);font:16px/1.65 "Segoe UI","Microsoft YaHei UI",sans-serif}main{max-width:1080px;margin:auto;padding:38px 26px 48px}h1,h2{line-height:1.35}h1{font-size:clamp(26px,4vw,39px);margin:5px 0 12px}h2{font-size:23px;margin:34px 0 12px}p{margin:8px 0 13px}a{color:var(--accent);text-underline-offset:3px}a:focus-visible{outline:2px solid var(--accent)}.meta,.refs,small{color:var(--muted)}.meta{font-size:14px}.lead{font-size:18px}.diagram{display:grid;grid-template-columns:1fr auto 1fr auto 1fr auto 1fr;align-items:stretch;gap:9px;margin:18px 0 0}.node{padding:12px 13px;background:var(--card);border:1px solid var(--edge);border-radius:8px}.node strong,.node small{display:block}.arrow{align-self:center;color:var(--accent);font-size:22px}.wrap{overflow-x:auto;border:1px solid var(--edge);border-radius:8px}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:9px 13px;border-bottom:1px solid var(--edge);vertical-align:top}th{background:var(--card);font-size:14px}tr:last-child td{border-bottom:none}td.num,th.num{text-align:right;white-space:nowrap}.refs{font-size:14px}.refs a{display:inline-block;margin:0 10px 0 0}.notice{border-left:3px solid var(--accent);padding-left:13px;margin:15px 0}code{overflow-wrap:anywhere;font:0.92em/1.7 Consolas,monospace}.status{color:var(--accent)}@media(max-width:760px){main{padding:22px 14px 32px}.diagram{grid-template-columns:1fr;gap:3px}.node{padding:8px 12px}.arrow{justify-self:center;line-height:1;transform:rotate(90deg)}.wrap table{min-width:560px}.refs a{margin-bottom:4px}}
 </style></head><body><main>
-<p class="meta">Waymo scene-065 · 2026-12-10 · <strong class="status" id="phase">GPU 队列已启动</strong></p>
+<p class="meta">Waymo scene-065 · 2026-12-10 · <strong class="status" id="phase">20K 训练与逐帧评估完成</strong></p>
 <h1>三摄 S1 的采集帧车辆框过滤实验</h1>
-<p id="progress">已部署 5K、10K 和 20K 的同机位对照。</p><p class="refs" id="reviews"></p>
+<p id="progress">5K、10K、20K 各完成 117 张同机位留出整帧评估。</p><p class="refs" id="reviews"></p>
 <p class="lead">沿用三摄 S1 原始点云和训练日程，只给静态背景增加一道筛选。采集时落入扩张车辆框的回波在第一次参数更新前剔除，其他种子沿用原始初始化参数。</p>
 <div class="diagram" role="group" aria-label="筛选、训练与评估流程">
 <div class="node"><strong>输入</strong><small>160 个训练时刻的原始回波、车辆框和速度</small></div><span class="arrow" aria-hidden="true">→</span>
@@ -13,12 +13,32 @@
 <div class="node"><strong>S1 静态初始化</strong><small>按原始种子编号删点，保留路面补点及动态车辆输入</small></div><span class="arrow" aria-hidden="true">→</span>
 <div class="node"><strong>三摄训练与对照</strong><small>5K、10K、20K 各评 117 张留出整帧</small></div>
 </div>
+<h2>三摄留出帧结果</h2>
+<p>同为 10K 时，车辆框过滤显著减轻了 raw039 的近处遮挡，全场平均 PSNR 下降 0.055 dB。从同一车辆框版 10K 接到 20K 后，平均提高 1.284 dB。117 张中有 112 张提高，5 张下降均在右前视，最大降幅为 raw124 的 0.25 dB。</p>
+<div class="wrap"><table><thead><tr><th>版本与步数</th><th class="num">正前</th><th class="num">左前</th><th class="num">右前</th><th class="num">全部</th></tr></thead><tbody>
+<tr><td>原三摄 S1 · 5K</td><td class="num">23.02</td><td class="num">25.59</td><td class="num">21.92</td><td class="num">23.51</td></tr>
+<tr><td>车辆框版 · 5K</td><td class="num">23.11</td><td class="num">25.61</td><td class="num">21.79</td><td class="num">23.50</td></tr>
+<tr><td>原三摄 S1 · 10K</td><td class="num">25.36</td><td class="num">26.95</td><td class="num">22.85</td><td class="num">25.05</td></tr>
+<tr><td>车辆框版 · 10K</td><td class="num">25.28</td><td class="num">26.69</td><td class="num">23.02</td><td class="num">25.00</td></tr>
+<tr><td><strong>车辆框版 · 20K</strong></td><td class="num"><strong>26.77</strong></td><td class="num"><strong>28.06</strong></td><td class="num"><strong>24.02</strong></td><td class="num"><strong>26.28</strong></td></tr>
+</tbody></table></div>
+<p>各相机均使用相同的 39 张留出图，在有效像素上计算每帧 PSNR 后取均值，单位为 dB。续训的 10,000 次 RGB 更新覆盖全部 480 张训练图，正前 3,339 次、左前 3,338 次、右前 3,323 次。</p>
+<h2>遮挡、紫雾与远景</h2>
+<div class="wrap"><table><thead><tr><th>留出整帧</th><th>车辆框版 10K → 20K</th></tr></thead><tbody>
+<tr><td>raw039 左前中央遮挡</td><td>原三摄 S1 10K 的 5 m 内静态高斯可见贡献为 87.16%。加框过滤后，10K 为 0.095%，20K 为 0.801%。续训使中央 RGB 误差从 14.08 降到 9.18，渲染深度中位数从 47.54 m 变为 47.85 m，同区稀疏 LiDAR 中位数为 69.14 m。</td></tr>
+<tr><td>raw044 正前车侧灰团</td><td>区域 RGB 误差从 11.88 降到 8.99。877 个区域像素中，强品红像素从 33 个降到 0，实拍为 0。</td></tr>
+<tr><td>raw049 正前路口紫雾</td><td>区域 RGB 误差从 36.76 降到 19.93。1,196 个区域像素中，强品红像素从 0 个变为 2 个，实拍为 1 个。20K 区域平均亮度仍比实拍低 14.66 灰阶。</td></tr>
+<tr><td>raw119 左前远景</td><td>874 个有实测深度的像素上，RGB 误差从 6.68 降到 5.38。整个远景框的误差从 9.27 降到 7.62。</td></tr>
+<tr><td>raw054 右前天空</td><td>这张图在 10K 时出现明显黑斑，续训后整帧有效像素 PSNR 从 12.65 升到 21.76 dB，是本次升幅最大的一张。</td></tr>
+</tbody></table></div>
+<p>区域 RGB 误差取渲染与实拍的平均绝对差（0–255 灰阶）。逐帧报告并排显示实拍与两次渲染，可查看区域以外的变化。</p>
+<p class="refs"><a href="step_020000/index.html">车辆框版 10K 与 20K 逐帧对照</a><a href="step_020000/delivery_analysis.json">区域误差与几何复核</a></p>
 <h2>单独改了什么</h2>
 <div class="wrap"><table><thead><tr><th>项目</th><th>三摄 S1 对照</th><th>本次车辆框版</th></tr></thead><tbody>
 <tr><td>静态回波归属</td><td>原有 10 cm 动态点近邻筛选和车体剔除</td><td>在两道筛选上增加采集时刻的 Waymo 车辆框。车长、车宽方向的每侧边距分别为 0.20 m 加该方向速度绝对值 × 0.10 s，竖直方向每侧 0.20 m。</td></tr>
 <tr><td>普通静态种子</td><td>442,971 个</td><td>427,152 个。保留种子沿用原有邻域估计的尺度、外观、不透明度及编号。删后不补抽。</td></tr>
 <tr><td>路面、动态车辆及输入范围</td><td>15,927 个路面补点，16 组动态车辆输入</td><td>路面补点全数保留，16 组车辆点云和原始静态点云与基线逐文件校验一致。沿用 S1 场景范围、增密上限和训练期裁剪日程。</td></tr>
-<tr><td>训练与对照</td><td>从头训练，随机种子 0。三摄各 160 张训练图、39 张留出图。</td><td>相同起点日程、相机采样和损失。对照使用已有三摄 S1 同步数权重。</td></tr>
+<tr><td>训练与对照</td><td>从头训练，随机种子 0。三摄各 160 张训练图、39 张留出图。</td><td>5K、10K 与已有三摄 S1 同步数权重配对，训练日程、相机采样和损失一致。20K 从车辆框版正式 10K 的完整状态继续。</td></tr>
 </tbody></table></div>
 <p>原始点云的 482,771 行均已匹配采集回波，最大位置差 0.137 mm。54,764 行命中扩张框，其中 22,437 行已被原 10 cm 规则剔除，16,508 行已被原车体规则剔除。本次额外删除 <strong>15,819</strong> 个普通静态种子，占基线全部 458,898 个初始静态种子的 <strong>3.45%</strong>，最终保留 <strong>443,079</strong> 个。仅用未扩张框会多保留 5,175 个，其中 4,581 个由固定边距剔除，594 个由速度补偿额外剔除。</p>
 <p class="refs"><a href="capture_boxes.json">逐采集帧筛选记录</a><a href="native_selection.json">原生种子编号与计数</a><a href="../../../_remote/S1_front3_vehicle_box_only_20261210/stage/code/capture_box_init.py">训练初始化改动</a></p>
@@ -52,7 +72,7 @@
 <p class="notice">看遮挡，检查 raw039 左前中央的 5 m 内静态高斯可见贡献和渲染深度。看灰团、紫雾，比较 raw044 / raw049 正前区域 RGB 误差及强品红像素。看背景损失，检查 raw119 左前远景有实测深度处的 RGB 误差，同时查看三摄全部留出整帧。</p>
 <p class="refs"><a href="../S1_front3_10k_20261209/step_005000/index.html">既有三摄 S1 · 5K</a><a href="../S1_front3_10k_20261209/step_010000/index.html">既有三摄 S1 · 10K</a><a href="front3_contract.json">冻结配置与文件指纹</a><a href="cpu_entrypoints.json">10K 采样回放</a><a href="gpu_launch.json">启动与 GPU 初始化回执</a></p>
 <p class="refs"><a href="extension_contract.json">20K 续训配置</a><a href="extension_state.json">续训队列状态</a></p>
-<p class="meta"><strong>免责声明</strong>　种子和稀疏深度的统计只反映训练前的支撑情况。训练后的遮挡、紫雾和背景保真度由各阶段的留出整帧及区域指标评价。</p>
+<p class="meta"><strong>免责声明</strong>　原三摄 S1 的同步数对照止于 10K。车辆框版从 10K 到 20K 的差异衡量续训收益，20K 时车辆框过滤本身的净收益仍待同预算对照。稀疏 LiDAR 深度仅覆盖有回波的像素。</p>
 </main><script src="progress.js"></script><script>
 const state=window.s1Progress;
 if(state){
