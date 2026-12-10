@@ -46,17 +46,36 @@
     "formal_5k_review": {
       "step": 5000,
       "delivery": "/root/autodl-tmp/_wsjob/S1_front3_vehicle_box_only_20261210/runs/r1/formal_2k_to_5k/review/step_005000/delivery.json"
+    },
+    "formal_5k_to_10k": {
+      "run": "/root/autodl-tmp/_wsjob/S1_front3_vehicle_box_only_20261210/runs/r1/formal_5k_to_10k",
+      "completed_step": 10000,
+      "checkpoint": "/root/autodl-tmp/_wsjob/S1_front3_vehicle_box_only_20261210/runs/r1/formal_5k_to_10k/complete_010000.pt",
+      "wall_seconds": 4681.916267871857
+    },
+    "formal_10k_review": {
+      "step": 10000,
+      "delivery": "/root/autodl-tmp/_wsjob/S1_front3_vehicle_box_only_20261210/runs/r1/formal_5k_to_10k/review/step_010000/delivery.json"
     }
   },
   "power_actions": 0,
   "contract_sha256": "1fc45a3740df8af7f91ce537af4865ba6033dde231caf64533c32b2054d61ce6",
-  "status": "formal_5k_to_10k",
-  "updated_unix": 1796897879.9476066,
-  "worker_pid": 20436,
-  "active_run": "/root/autodl-tmp/_wsjob/S1_front3_vehicle_box_only_20261210/runs/r1/formal_5k_to_10k",
-  "active_log": "/root/autodl-tmp/_wsjob/S1_front3_vehicle_box_only_20261210/logs/r1_formal_5k_to_10k.log",
+  "status": "remote_train_and_review_complete",
+  "updated_unix": 1796903034.271252,
+  "worker_pid": null,
+  "active_run": null,
+  "active_log": "/root/autodl-tmp/_wsjob/S1_front3_vehicle_box_only_20261210/logs/r1_formal_10k_review_paired_report.log",
   "smoke_receipt": "/root/autodl-tmp/_wsjob/S1_front3_vehicle_box_only_20261210/runs/r1/smoke_passed.json",
   "paired_reports": {
-    "5000": "/root/autodl-tmp/_wsjob/S1_front3_vehicle_box_only_20261210/runs/r1/formal_2k_to_5k/review/step_005000/paired/index.html"
-  }
+    "5000": "/root/autodl-tmp/_wsjob/S1_front3_vehicle_box_only_20261210/runs/r1/formal_2k_to_5k/review/step_005000/paired/index.html",
+    "10000": "/root/autodl-tmp/_wsjob/S1_front3_vehicle_box_only_20261210/runs/r1/formal_5k_to_10k/review/step_010000/paired/index.html"
+  },
+  "formal_optimizer_updates": 10000,
+  "formal_camera_counts": {
+    "CAM_FRONT_LEFT": 3335,
+    "CAM_FRONT_RIGHT": 3335,
+    "CAM_FRONT": 3330
+  },
+  "peak_allocated_mib": 14281.82421875,
+  "peak_reserved_mib": 16284.0
 }

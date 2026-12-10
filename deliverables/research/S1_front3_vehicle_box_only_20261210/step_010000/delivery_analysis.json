@@ -1,0 +1,187 @@
+{
+  "step": 10000,
+  "verified_full_frame_scores": 234,
+  "cpu_max_full_psnr_difference_db": 7.105427357601002e-15,
+  "checkpoint_sha256": {
+    "control": "4ac301f54fa082b0f9974b2c96cb700d4a3c564aa7b8b77e90f5e1a9619b247b",
+    "trial": "26dbedf16035f969a4c54396f3d9e534404814aee42eed1239728cc2832fda9c"
+  },
+  "control_step": 10000,
+  "trial_step": 10000,
+  "mean_valid_psnr": {
+    "all": {
+      "control_db": 25.051649207137878,
+      "trial_db": 24.996374846600734,
+      "delta_db": -0.055274360537144664,
+      "views": 117,
+      "improved": 23,
+      "regressed": 94
+    },
+    "CAM_FRONT": {
+      "control_db": 25.359658795297122,
+      "trial_db": 25.281782134030845,
+      "delta_db": -0.07787666126627968,
+      "views": 39,
+      "improved": 10,
+      "regressed": 29
+    },
+    "CAM_FRONT_LEFT": {
+      "control_db": 26.949843918441346,
+      "trial_db": 26.68789548535238,
+      "delta_db": -0.2619484330889647,
+      "views": 39,
+      "improved": 5,
+      "regressed": 34
+    },
+    "CAM_FRONT_RIGHT": {
+      "control_db": 22.84544490767517,
+      "trial_db": 23.01944692041898,
+      "delta_db": 0.1740020127438104,
+      "views": 39,
+      "improved": 8,
+      "regressed": 31
+    }
+  },
+  "median_paired_delta_db": {
+    "CAM_FRONT": -0.10537100382927989,
+    "CAM_FRONT_LEFT": -0.16436919870015743,
+    "CAM_FRONT_RIGHT": -0.03344475008967862,
+    "all": -0.07632586519073925
+  },
+  "raw039_left": {
+    "control": {
+      "near_5m_static_weight": 0.8716471937799253,
+      "rendered_depth": {
+        "p10": 1.196947979927063,
+        "median": 3.2469735145568848,
+        "p90": 13.833713054656984
+      },
+      "sparse_lidar_depth": {
+        "p10": 46.2544490814209,
+        "median": 69.14456176757812,
+        "p90": 73.13962783813477
+      },
+      "region_mae": 22.604825723339047
+    },
+    "trial": {
+      "near_5m_static_weight": 0.0009466568299103528,
+      "rendered_depth": {
+        "p10": 39.01579666137695,
+        "median": 47.53822708129883,
+        "p90": 72.19297790527344
+      },
+      "sparse_lidar_depth": {
+        "p10": 46.2544490814209,
+        "median": 69.14456176757812,
+        "p90": 73.13962783813477
+      },
+      "region_mae": 14.084307308711235
+    }
+  },
+  "focus": [
+    {
+      "raw": 39,
+      "camera": "CAM_FRONT_LEFT",
+      "control_db": 23.1017085868736,
+      "trial_db": 24.901405642047138,
+      "control_region": {
+        "xyxy": [
+          140,
+          90,
+          278,
+          183
+        ],
+        "mae": 22.604825723339047,
+        "measured_pixels": 1988,
+        "measured_mae": 19.312877263581488
+      },
+      "trial_region": {
+        "xyxy": [
+          140,
+          90,
+          278,
+          183
+        ],
+        "mae": 14.084307308711235,
+        "measured_pixels": 1988,
+        "measured_mae": 17.47669349429913
+      }
+    },
+    {
+      "raw": 44,
+      "camera": "CAM_FRONT",
+      "control_db": 23.12899958657081,
+      "trial_db": 21.374309519787413,
+      "control_region": {
+        "psnr_db": 23.126416009552315,
+        "whole_mae_gray": 9.234733072916667,
+        "region_mae_gray": 12.519194222729,
+        "region_luma_bias_gray": 5.994766476624858,
+        "region_pixels": 877,
+        "strong_magenta_pixels": 0,
+        "observed_strong_magenta_pixels": 0
+      },
+      "trial_region": {
+        "psnr_db": 21.373315830331627,
+        "whole_mae_gray": 11.492608506944444,
+        "region_mae_gray": 11.881413911060433,
+        "region_luma_bias_gray": 1.013492132269099,
+        "region_pixels": 877,
+        "strong_magenta_pixels": 33,
+        "observed_strong_magenta_pixels": 0
+      }
+    },
+    {
+      "raw": 49,
+      "camera": "CAM_FRONT",
+      "control_db": 21.91198105542863,
+      "trial_db": 22.513230718821006,
+      "control_region": {
+        "psnr_db": 21.910730982493085,
+        "whole_mae_gray": 10.940902777777778,
+        "region_mae_gray": 32.08054626532888,
+        "region_luma_bias_gray": 24.177486622073577,
+        "region_pixels": 1196,
+        "strong_magenta_pixels": 0,
+        "observed_strong_magenta_pixels": 1
+      },
+      "trial_region": {
+        "psnr_db": 22.51136118682335,
+        "whole_mae_gray": 10.606343315972222,
+        "region_mae_gray": 36.761148272017834,
+        "region_luma_bias_gray": -12.925244314381272,
+        "region_pixels": 1196,
+        "strong_magenta_pixels": 0,
+        "observed_strong_magenta_pixels": 1
+      }
+    },
+    {
+      "raw": 119,
+      "camera": "CAM_FRONT_LEFT",
+      "control_db": 29.345203442752087,
+      "trial_db": 29.180940924630757,
+      "control_region": {
+        "xyxy": [
+          262,
+          146,
+          407,
+          183
+        ],
+        "mae": 9.268654861758309,
+        "measured_pixels": 874,
+        "measured_mae": 6.450038138825325
+      },
+      "trial_region": {
+        "xyxy": [
+          262,
+          146,
+          407,
+          183
+        ],
+        "mae": 9.268592730661696,
+        "measured_pixels": 874,
+        "measured_mae": 6.6803966437833715
+      }
+    }
+  ]
+}
