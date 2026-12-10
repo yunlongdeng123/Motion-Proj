@@ -18,7 +18,7 @@
 </div>
 <div class="tri-timeline"><button id="tri-prev" type="button" aria-label="上一帧">上一帧</button><button id="tri-play" type="button">播放</button><input id="tri-seek" aria-label="三路相机同步时间轴" type="range" min="0" max="0" value="0" step="1"><button id="tri-next" type="button">下一帧</button></div>
 <p class="tri-info"><output id="tri-clock" aria-live="off"></output><span id="tri-status" role="status"></span></p>
-<div id="tri-metrics" class="scroll"></div><p class="muted" id="tri-training"></p><div class="tri-flow" role="group" aria-label="后续视频生成流程"><b>选定 S1 权重</b><span>→</span><div>完整场景三视 <span>→</span> ReCamDriving<br>逐帧实例编辑 <span>→</span> Qwen 编辑参考与条件 <span>→</span> ReCamDriving</div></div>
+<div id="tri-metrics" class="scroll"></div><p class="muted" id="tri-training"></p><p><a id="s1-video-review" href="../../research/S1_front3_vehicle_box_only_20261210/continuation/video_review.html">正前视右移 1 m · ReCamDriving 逐帧对照</a></p><div class="tri-flow" role="group" aria-label="后续视频生成流程"><b>选定 S1 权重</b><span>→</span><div>完整场景三视 <span>→</span> ReCamDriving<br>逐帧实例编辑 <span>→</span> Qwen 编辑参考与条件 <span>→</span> ReCamDriving</div></div>
 </section>
 <link rel="stylesheet" href="s1_three_view.css"><script defer src="s1_three_view_data.js"></script><script defer src="s1_three_view_status.js"></script><script defer src="s1_three_view.js"></script>
 
