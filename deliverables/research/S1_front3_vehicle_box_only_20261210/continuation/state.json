@@ -77,12 +77,44 @@
       "warnings": [],
       "action": "continue",
       "useful_gain": true
+    },
+    {
+      "previous_step": 30000,
+      "step": 35000,
+      "delta": {
+        "all": {
+          "psnr": 0.04877703937692601,
+          "ssim": 0.001231943293745097,
+          "mae": -0.00581176476831935
+        },
+        "CAM_FRONT_LEFT": {
+          "psnr": 0.1293576623915662,
+          "ssim": 0.0033301788735129456,
+          "mae": -0.11830044738248002
+        },
+        "CAM_FRONT": {
+          "psnr": -0.017820562516746463,
+          "ssim": -0.0016752593467130872,
+          "mae": 0.15943417770981494
+        },
+        "CAM_FRONT_RIGHT": {
+          "psnr": 0.034794018255936976,
+          "ssim": 0.0020409103544360985,
+          "mae": -0.05856902463228675
+        }
+      },
+      "paired_psnr_improved": 63,
+      "measured_views": 117,
+      "warnings": [],
+      "action": "stop_small_gain",
+      "useful_gain": false
     }
   ],
-  "worker_pid": 104786,
-  "phase": "formal_035000",
-  "updated_unix": 1796929434.5287042,
-  "active_run": "/root/autodl-tmp/_wsjob/S1_front3_vehicle_box_only_20261210/runs/adaptive_r1/formal_035000_r01",
-  "active_log": "/root/autodl-tmp/_wsjob/S1_front3_vehicle_box_only_20261210/logs/adaptive_r1_formal_035000.1.log",
-  "last_formal_step": 30000
+  "worker_pid": null,
+  "phase": "training_and_native_render_complete",
+  "updated_unix": 1796935045.664313,
+  "active_run": null,
+  "active_log": "/root/autodl-tmp/_wsjob/S1_front3_vehicle_box_only_20261210/logs/adaptive_r1_step_035000_render.1.log",
+  "last_formal_step": 35000,
+  "selected_step": 35000
 }

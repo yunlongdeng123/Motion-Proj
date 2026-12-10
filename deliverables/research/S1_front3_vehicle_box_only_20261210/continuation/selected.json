@@ -1,0 +1,48 @@
+{
+  "step": 35000,
+  "checkpoint": "/root/autodl-tmp/_wsjob/S1_front3_vehicle_box_only_20261210/runs/adaptive_r1/formal_035000_r01/complete_035000.pt",
+  "sha256": "1430ef8bcf1d4791980d3bb15fb8a1225addb8e0a83f9dce46dfb36cecdebc33",
+  "decision": {
+    "previous_step": 30000,
+    "step": 35000,
+    "delta": {
+      "all": {
+        "psnr": 0.04877703937692601,
+        "ssim": 0.001231943293745097,
+        "mae": -0.00581176476831935
+      },
+      "CAM_FRONT_LEFT": {
+        "psnr": 0.1293576623915662,
+        "ssim": 0.0033301788735129456,
+        "mae": -0.11830044738248002
+      },
+      "CAM_FRONT": {
+        "psnr": -0.017820562516746463,
+        "ssim": -0.0016752593467130872,
+        "mae": 0.15943417770981494
+      },
+      "CAM_FRONT_RIGHT": {
+        "psnr": 0.034794018255936976,
+        "ssim": 0.0020409103544360985,
+        "mae": -0.05856902463228675
+      }
+    },
+    "paired_psnr_improved": 63,
+    "measured_views": 117,
+    "warnings": [],
+    "action": "stop_small_gain",
+    "useful_gain": false
+  },
+  "policy": {
+    "psnr_gain_db": 0.15,
+    "ssim_gain": 0.002,
+    "camera_loss_db": 0.2,
+    "near_weight_jump": 0.1,
+    "raw039_mae_jump": 5.0,
+    "raw054_right_loss_db": 2.0,
+    "color_area_growth_pixels": 120,
+    "color_area_growth_ratio": 2.0,
+    "max_step": 40000
+  },
+  "power_policy": "KEEP_ON"
+}
