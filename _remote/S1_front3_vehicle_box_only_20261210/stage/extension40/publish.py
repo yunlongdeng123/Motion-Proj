@@ -15,7 +15,8 @@ PARENT="abc3f9773c426f2cf6ae344d4feca4ac4085c979"
 def publish(label):
     assert label in {"launch","native_20k","25k","30k","35k","40k","selected","downstream"}
     paths=[*sorted(HERE.glob("*.py")),REPORT/"index.html",ABC/"index.html",ABC/"s1_three_view.css",ABC/"s1_three_view.js",ABC/"s1_three_view_data.js",ABC/"s1_three_view_status.js"]
-    paths.extend(p for p in sorted((REPORT/"continuation").glob("*.json")) if not p.name.startswith("git_"))
+    paths.extend(p for p in sorted((REPORT/"continuation").glob("*.json"))
+                 if not p.name.startswith(("git_", "auto_shutdown_", "shutdown_")))
     contents={p.relative_to(WORK).as_posix():p.read_bytes() for p in paths}
     assert all(0<len(v)<2000000 for v in contents.values())
     with tempfile.TemporaryDirectory(dir=D) as tmp:

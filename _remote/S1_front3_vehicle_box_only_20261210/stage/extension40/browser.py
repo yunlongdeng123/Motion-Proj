@@ -41,8 +41,11 @@ def check():
                           for(let y=0;y<320;y++)for(let x=0;x<480;x++){let k=((y>>4)*30+(x>>4))*3,i=(y*480+x)*4;
                             for(let ch=0;ch<3;ch++)bins[k+ch]+=p[i+ch]/256;}return Array.from(bins);
                         })""")
-                        if key=="20000":
-                            with Image.open(MEDIA/"s1_20k_holdout"/f"raw{raw:03}.png") as target:
+                        reference=MEDIA/Path(series["folder"]).name/f"raw{raw:03}.png"
+                        if not reference.exists() and key=="20000":
+                            reference=MEDIA/"s1_20k_holdout"/f"raw{raw:03}.png"
+                        if reference.exists():
+                            with Image.open(reference) as target:
                                 for cam in range(3):
                                     pixels=np.asarray(target.crop((cam*480,0,(cam+1)*480,320)))
                                     avg=pixels.reshape(20,16,30,16,3).mean(axis=(1,3)).ravel()
