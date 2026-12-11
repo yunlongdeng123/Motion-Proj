@@ -12,6 +12,36 @@ PAGE = DEST / "video_review.html"
 RAW_START, RAW_STOP = 104, 143
 
 
+def build_final():
+    selected = read(DEST / "selected.json")
+    checkpoint = selected["sha256"]
+    local = D / "video_review" / checkpoint[:16]
+    link_directory(local, DEST / "video_media")
+    metrics = read(DEST / "video_metrics.json")
+    assessment = read(DEST / "video_assessment.json")
+    frames = read(DEST / "video_frames.json")
+    assert all(d["checkpoint_sha256"] == checkpoint for d in (metrics, assessment, frames))
+    assert assessment["reviewed"]["paired_evaluation_frames"] == 40 and metrics["checked_qwen_inputs"] == 242
+    assert metrics["changed_outside_writeback_pixels"] == 0 and not assessment["road_completion"]["accepted"]
+    for case, data in frames["cases"].items():
+        assert data["mp4_sha256"] == metrics["video_sha256"][case] and len(data["frames"]) == 121
+    spec = frames["portable"]
+    assert spec["tile_size"] == [520, 300] and [r["raw"] for r in spec["frames"]] == list(range(64, 185))
+    from deliver import digest
+    for frame in spec["frames"]:
+        assert digest((local / frame["file"]).read_bytes()) == frame["sha256"]
+    dif = metrics["mean"]["keep_delete_mae"]
+    temporal = metrics["mean"]["adjacent_a9_mae"]
+    values = dict(STEP=str(selected["step"] // 1000), A9=f"{dif['a9']:.2f}", OTHER=f"{dif['other']:.2f}",
+                  OUTSIDE=f"{dif['outside_target_writeback']:.2f}", CHECKED=f"{metrics['checked_outside_pixels']:,}",
+                  TEMP_Q=f"{temporal['qwen']:.2f}", TEMP_E=f"{temporal['delete_a9_qwen']:.2f}")
+    template = Path(__file__).with_name("final_video_report.html").read_text(encoding="utf8")
+    for key, value in values.items():
+        assert "__" + key + "__" in template
+        template = template.replace("__" + key + "__", value)
+    write(PAGE, template.encode("utf8"))
+
+
 def build():
     selected = read(DEST/"selected.json")
     checkpoint = selected["sha256"]
@@ -128,6 +158,12 @@ def link_report():
 
 
 if __name__ == "__main__":
-    check(build())
+    if all((DEST / name).is_file() for name in ("video_delete_a9_qwen_delivery.json", "video_assessment.json",
+                                                "video_metrics.json", "video_frames.json")):
+        build_final()
+        from video_browser import check_final
+        check_final()
+    else:
+        check(build())
     link_report()
     print(PAGE,flush=True)

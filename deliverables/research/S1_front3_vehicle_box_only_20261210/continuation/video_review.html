@@ -1,49 +1,187 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>S1 正前视横移逐帧对照</title>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A9 删车逐帧对照 · 正前视右移 1 米</title>
 <style>
-:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#0c151f;color:#e1ebf3;font:16px/1.6 system-ui,sans-serif}
-main{max-width:1360px;margin:auto;padding:3vw}h1{line-height:1.2;margin:14px 0 8px;font-size:clamp(25px,4vw,44px)}
-a,output{color:#9ae0ca}p{color:#b9cbd8}.flow,.links,.controls{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:18px 0}
-.flow b,button{background:#183447;border:1px solid #496678;border-radius:7px;padding:6px 10px;color:#ecf5fb;font:inherit}
-.flow span{color:#a2dfcb}button{cursor:pointer}button:disabled{opacity:.45}output{min-width:5em}
-input{flex:1;min-width:110px;accent-color:#93dbbe}.panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-figure{margin:0;min-width:0;background:#122635;border:1px solid #365264;border-radius:9px;overflow:hidden}
-figcaption{padding:6px 12px;font-size:14px}img{display:block;width:100%;height:auto;background:#0f1c28}
-@media(max-width:650px){.panels{grid-template-columns:1fr}main{padding:14px}}
-</style></head><body><main>
-<a href="../../../editable_abc_20261128/evaluation_ABC/index.html#s1-three-view">返回 S1 三摄回放</a>
-<h1>正前视横移逐帧对照</h1>
-<p>scene-065 · S1 35K · 正前视右移 1 m · raw104–143 · 10 Hz</p>
-<div class="flow" role="group" aria-label="正前视视频生成组件"><b>实拍参考</b><span>＋</span><b>S1 目标机位渲染</b><span>→</span><b>ReCamDriving</b><span>→</span><b>同机位逐帧对照</b></div>
-<div class="controls"><button type="button" id="prev">上一帧</button><button type="button" id="play">播放</button>
-<input type="range" id="seek" min="104" max="143" value="119" step="1" aria-label="同步时刻">
+:root{color-scheme:dark;--bg:#0c151e;--panel:#142633;--line:#35505f;--text:#edf3f5;--sub:#b4c7ce;--accent:#99e5ca}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 "Segoe UI","Microsoft YaHei UI",system-ui,sans-serif}
+main{max-width:1460px;margin:auto;padding:20px clamp(15px,3vw,50px) 44px}
+a{color:var(--accent);text-underline-offset:.24em}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+nav,.meta{color:var(--sub);font-size:14px}nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+h1{font-size:clamp(27px,3.3vw,46px);line-height:1.22;margin:24px 0 7px}h2{font-size:22px;margin:27px 0 10px}p{margin:8px 0}
+.controls,.scope,.links{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.scope{margin:16px 0 10px}.controls{margin:0 0 14px}
+button,select{background:#192f3e;color:var(--text);border:1px solid var(--line);border-radius:6px;font:inherit;padding:5px 10px}
+button{cursor:pointer}button:disabled{opacity:.45;cursor:default}.scope button[aria-pressed=true]{color:var(--accent);background:#193b38;border-color:#689b8a}
+input[type=range]{min-width:80px;flex:1;accent-color:var(--accent)}output{color:var(--accent);min-width:7.5em;font-variant-numeric:tabular-nums}
+.panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+figure{min-width:0;margin:0;border:1px solid var(--line);border-radius:8px;background:var(--panel);overflow:hidden}
+figcaption{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;min-height:36px;padding:5px 12px;font-size:15px}
+figcaption small{font-size:13px;color:var(--sub)}figcaption select{padding:2px 5px;font-size:14px}
+figure canvas{display:block;width:100%;height:auto;aspect-ratio:832/480}
+.links{margin:12px 0 0;gap:18px}.findings{max-width:90ch}
+table{width:100%;max-width:830px;border-collapse:collapse;margin:10px 0}th,td{text-align:left;border-bottom:1px solid var(--line);padding:6px 9px}
+td:last-child,th:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.flow{display:grid;grid-template-columns:5em 1fr auto 1fr auto 1fr;align-items:center;gap:7px 12px;max-width:970px}
+.flow b{font-size:14px}.flow .node{padding:8px 10px;background:var(--panel);border:1px solid var(--line);border-radius:5px}.arrow{color:var(--accent)}
+details{margin:14px 0}summary{color:var(--accent);cursor:pointer}.note{margin-top:25px;color:var(--sub);font-size:14px}
+@media(max-width:700px){.panels{grid-template-columns:1fr}.controls output{order:-1;width:100%}h1{margin-top:16px}.flow{grid-template-columns:1fr auto 1fr auto 1fr;gap:5px}.flow b{grid-column:1/-1}.flow .node{padding:5px;font-size:13px}}
+</style>
+</head>
+<body><main>
+<nav><a href="../../../editable_abc_20261128/evaluation_ABC/index.html#s1-three-view">← 三摄原机位同步回放</a><span>Waymo scene-065 · S1 35K</span></nav>
+<h1>正前视右移 1 米后的 A9 删车对照</h1>
+<p>白色 SUV 在 40 张评估帧中持续消失，原车位仍看得出回填边界和暗痕。</p>
+<div class="scope" role="group" aria-label="回放范围">
+<button type="button" id="eval" aria-pressed="true">评估段 · 四图 · 40 帧</button>
+<button type="button" id="clip" aria-pressed="false">全片 · 两版成片 · 121 帧</button>
+<span class="meta" id="frame-source"></span></div>
+<div class="controls">
+<button type="button" id="prev">上一帧</button><button type="button" id="play" aria-pressed="false">播放</button>
+<input id="seek" type="range" min="104" max="143" value="119" step="1" aria-label="同步帧">
 <button type="button" id="next">下一帧</button><output id="clock" for="seek"></output></div>
-<div class="panels"><figure><figcaption>原生 S1 · 保留车辆</figcaption><img alt="原生 S1 · 保留车辆" width="832" height="480"></figure><figure><figcaption>ReCamDriving · 保留车辆</figcaption><img alt="ReCamDriving · 保留车辆" width="832" height="480"></figure></div><div class="links"><a href="video_media/recam/keep/formal50/result.mp4">ReCamDriving · 保留车辆 · 121 帧 MP4</a></div>
+<div class="panels">
+<figure data-panel="keep"><figcaption>保留 A9 <small>ReCamDriving 成片</small></figcaption><canvas aria-label="保留 A9 的右移正前视" width="832" height="480"></canvas></figure>
+<figure data-panel="edit"><figcaption>删除 A9 <small>Qwen → ReCamDriving 成片</small></figcaption><canvas aria-label="删除 A9 的右移正前视" width="832" height="480"></canvas></figure>
+<figure data-panel="native"><figcaption>保留 A9 <small>S1 目标机位渲染</small></figcaption><canvas aria-label="S1 保留车辆的原生横移图" width="832" height="480"></canvas></figure>
+<figure data-panel="condition"><figcaption><label for="condition">删车条件</label><select id="condition"><option value="qwen">Qwen 回填后</option><option value="deleted">S1 原生删除后</option></select></figcaption><canvas aria-label="S1 删车后的目标机位条件" width="832" height="480"></canvas></figure>
+</div>
+<div class="links"><a href="video_media/recam/keep/formal50/result.mp4">保留 A9 · 完整 MP4</a><a href="video_media/recam/delete_a9_qwen/formal50/result.mp4">删除 A9 · 完整 MP4</a></div>
+<section class="findings"><h2>删车效果</h2>
+<p><strong>目标车外观。</strong>保留版连续可见白色尾门、后窗和尾灯。删车版在 raw104–143 的 40 个同机位时刻均已移除这些特征。</p>
+<p><strong>补出的路面。</strong>在 <a href="#eval-119">raw119</a> 切换删车条件，可以看到原生删除露出的彩色条带与模糊车影。Qwen 用粗颗粒路面覆盖了它们，留下不连续的白线和一道暗痕。ReCamDriving 保留了这片纹理。在全片开头的 <a href="#clip-064">raw064</a>，路面补丁上缘仍描出近似车顶的弧线。</p>
+<p><strong>其他车辆与时序。</strong>右侧银色皮卡和路口横穿的车辆仍可辨认，正前方深色皮卡下沿与回填面相接。相邻帧中暗痕持续存在，路面恢复未通过视觉复核。</p>
+<details><summary>查看像素差与回填写入范围</summary>
+<p>同一目标机位，保留与删车两版成片的 RGB 平均绝对差。每帧在相应区域内求均值，40 帧等权，色值范围为 0–255。</p>
+<table><thead><tr><th>测量区域</th><th>平均绝对差</th></tr></thead><tbody>
+<tr><td>原 A9 可见像素</td><td>75.42</td></tr><tr><td>其他车辆可见像素</td><td>6.98</td></tr><tr><td>目标机位回填区外</td><td>1.83</td></tr></tbody></table>
+<p>车辆区域取 S1 删车前可见权重至少 0.5 的像素。核对源机位与目标机位各 121 帧后，Qwen 两道回填覆盖范围之外，85,637,911 个像素与各自的底图逐点一致。</p>
+<p>在前后两帧都属于原 A9 的区域，39 对邻帧的 RGB 平均绝对差为 Qwen 条件 1.75、ReCam 删车成片 4.40。此项按原像素位置计算，包含车体与相机运动的影响。</p>
+<p><a href="video_metrics.json">逐帧测量</a> · <a href="video_assessment.json">视觉复核记录</a> · <a href="video_frames.json">视频帧时间与校验值</a></p>
+</details></section>
+<h2>两条视频如何生成</h2>
+<div class="flow" role="group" aria-label="两条正前视视频生成流程">
+<b>保留 A9</b><span class="node">源机位实拍<br>目标机位 S1 渲染</span><span class="arrow">→</span><span class="node">原始参考与目标条件</span><span class="arrow">→</span><span class="node">ReCamDriving 保留版</span>
+<b>删除 A9</b><span class="node">S1 源、目标机位删车</span><span class="arrow">→</span><span class="node">Qwen 逐帧修复<br>两机位局部回填</span><span class="arrow">→</span><span class="node">ReCamDriving 删车版</span>
+</div>
+<p class="meta">两条成片均为 832 × 480、10 fps、121 帧。车辆框版 S1 的 199 个原机位时刻另有左前、正前、右前三摄同步回放。</p>
+<p class="note"><strong>免责声明</strong>　该横移机位缺少删车后的实拍真值。成对图像差值衡量编辑带来的变化，补出的路面和被遮挡车体的真实形状仍待独立验证。</p>
+</main>
 <script>
-const data={"paths": {"native": "target/raw{raw}_keep.png", "keep": "recam/keep/formal50/evaluation/raw{raw}.png"}, "start": 104, "stop": 143},seek=document.querySelector('#seek'),clock=document.querySelector('#clock');
-const prev=document.querySelector('#prev'),next=document.querySelector('#next'),play=document.querySelector('#play');
-const items=Array.from(document.querySelectorAll('.panels img'));let timer=0,revision=0;
-function stop(){clearTimeout(timer);timer=0;play.textContent='播放';}
-async function draw(raw){
-  const id=++revision;
-  raw=Math.min(data.stop,Math.max(data.start,raw));
-  seek.value=raw;prev.disabled=raw===data.start;next.disabled=raw===data.stop;
-  const srcs=Object.values(data.paths).map(path=>'video_media/'+path.replace('{raw}',raw));
-  try{
-    await Promise.all(srcs.map(src=>{const i=new Image();i.src=src;return i.decode();}));
-    if(id!==revision)return;
-    items.forEach((img,i)=>img.src=srcs[i]);
-    clock.value='raw'+raw;
-    clock.dataset.raw=raw;
-  }catch(err){if(id===revision){stop();clock.value='帧读取失败';}}
-}
-function advance(){const raw=Number(seek.value);
-  if(raw===data.stop){stop();return;}
-  timer=setTimeout(async()=>{await draw(raw+1);if(timer)advance();},100);
-}
-seek.oninput=()=>{stop();draw(Number(seek.value));};
-prev.onclick=()=>{stop();draw(Number(seek.value)-1);};next.onclick=()=>{stop();draw(Number(seek.value)+1);};
-play.onclick=async()=>{if(timer){stop();return;}if(Number(seek.value)===data.stop)await draw(data.start);
-  play.textContent='暂停';advance();};
-draw(Number(seek.value));
-</script></main></body></html>
+(() => {
+  'use strict';
+  const el = id => document.getElementById(id);
+  const figures = Array.from(document.querySelectorAll('[data-panel]'));
+  const seek = el('seek'), clock = el('clock'), condition = el('condition');
+  const paths = {
+    keep: 'recam/keep/formal50/evaluation/raw', edit: 'recam/delete_a9_qwen/formal50/evaluation/raw',
+    native: 'target/raw', deleted: 'target/raw', qwen: 'edited_visibility/target/raw',
+    clip_keep: 'decoded_mp4/keep/raw', clip_edit: 'decoded_mp4/delete_a9_qwen/raw'
+  };
+  const suffix = { native: '_keep', deleted: '_delete' };
+  const tiles = ['clip_keep','clip_edit','keep','edit','native','qwen','deleted'];
+  let compact = new URLSearchParams(location.search).get('media') === 'preview';
+  let scope = 'eval', raw = 119, version = 0, timer = 0, playing = false;
+  const cache = new Map();
+  function source(key, frame) {
+    return 'video_media/' + paths[key] + String(frame).padStart(3,'0') + (suffix[key] || '') + '.png';
+  }
+  function preview(frame) { return 'video_media/preview/raw' + String(frame).padStart(3,'0') + '.webp'; }
+  function preload(url) {
+    if (!cache.has(url)) {
+      const image = new Image();
+      image.src = url;
+      cache.set(url, image.decode().then(() => image).catch(error => {cache.delete(url); throw error;}));
+      if (cache.size > 24) cache.delete(cache.keys().next().value);
+    }
+    return cache.get(url);
+  }
+  function stop() {
+    playing = false; clearTimeout(timer);
+    el('play').textContent = '播放'; el('play').setAttribute('aria-pressed','false');
+  }
+  async function draw(frame) {
+    const token = ++version;
+    raw = Math.max(Number(seek.min),Math.min(Number(seek.max),frame));
+    seek.value = raw; el('prev').disabled = raw === Number(seek.min); el('next').disabled = raw === Number(seek.max);
+    const visible = figures.filter(f => !f.hidden);
+    const keys = visible.map(f => scope === 'clip' ? 'clip_' + f.dataset.panel :
+      (f.dataset.panel === 'condition' ? condition.value : f.dataset.panel));
+    try {
+      let images;
+      if (!compact) {
+        try { images = await Promise.all(keys.map(key => preload(source(key,raw)))); }
+        catch (error) { if (token !== version) return false; compact = true; }
+      }
+      const sheet = images ? null : await preload(preview(raw));
+      if (token !== version) return false;
+      const width = sheet ? 520 : 832, height = sheet ? 300 : 480;
+      if (sheet && (sheet.width !== 1040 || sheet.height !== (raw >= 104 && raw <= 143 ? 1200 : 300))) throw Error('预览图幅异常');
+      for (let i=0; i<visible.length; i++) {
+        const canvas = visible[i].querySelector('canvas');
+        if (canvas.width !== width || canvas.height !== height) { canvas.width=width; canvas.height=height; }
+        const ctx = canvas.getContext('2d');
+        if (sheet) {
+          const tile = tiles.indexOf(keys[i]);
+          ctx.drawImage(sheet,width*(tile%2),height*Math.floor(tile/2),width,height,0,0,width,height);
+        } else {
+          ctx.drawImage(images[i],0,0);
+        }
+      }
+      el('frame-source').textContent = (scope === 'clip' ? 'raw064–184 · MP4 逐帧解码' : 'raw104–143 · 编码前原始帧')
+        + (sheet ? ' · 520 × 300 预览' : ' · 832 × 480') + ' · 10 fps';
+      clock.dataset.raw = raw; clock.dataset.scope = scope; clock.dataset.condition = condition.value;
+      clock.dataset.media = sheet ? 'preview' : 'native';
+      clock.value = 'raw' + String(raw).padStart(3,'0') + ' · ' + ((raw-64)/10).toFixed(1) + ' s';
+      seek.setAttribute('aria-valuetext',clock.value);
+      if (raw < Number(seek.max)) {
+        const urls = sheet ? [preview(raw+1)] : keys.map(key => source(key,raw+1));
+        urls.forEach(url => preload(url).catch(() => {}));
+      }
+      return true;
+    } catch (error) {
+      if (token === version) {
+        stop(); delete clock.dataset.raw; clock.value = '帧读取失败';
+        visible.forEach(f => { const c=f.querySelector('canvas'); c.getContext('2d').clearRect(0,0,c.width,c.height); });
+      }
+      return false;
+    }
+  }
+  function select(next, frame) {
+    stop(); scope = next;
+    const full = scope === 'clip';
+    seek.min = full ? 64 : 104; seek.max = full ? 184 : 143;
+    el('eval').setAttribute('aria-pressed',String(!full)); el('clip').setAttribute('aria-pressed',String(full));
+    figures.forEach(f => { f.hidden = full && ['native','condition'].includes(f.dataset.panel); });
+    draw(frame);
+  }
+  function jump() {
+    const match = /^#(eval|clip)-(\d{3})$/.exec(location.hash);
+    select(match ? match[1] : 'eval',match ? Number(match[2]) : 119);
+  }
+  function manual(frame) { stop(); draw(frame); }
+  el('eval').onclick = () => select('eval',raw); el('clip').onclick = () => select('clip',raw);
+  el('prev').onclick = () => manual(raw-1); el('next').onclick = () => manual(raw+1);
+  seek.oninput = () => manual(Number(seek.value)); condition.onchange = () => manual(raw);
+  el('play').onclick = async () => {
+    if (playing) { stop(); return; }
+    playing = true; el('play').textContent = '暂停'; el('play').setAttribute('aria-pressed','true');
+    if (raw === Number(seek.max) && !await draw(Number(seek.min))) return;
+    let due = performance.now();
+    function advance() {
+      if (!playing) return;
+      if (raw >= Number(seek.max)) { stop(); return; }
+      due += 100;
+      timer = setTimeout(async () => { if (playing && await draw(raw+1)) advance(); },Math.max(0,due-performance.now()));
+    }
+    advance();
+  };
+  document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click',() => {
+    if (a.hash === location.hash) jump();
+  }));
+  window.addEventListener('hashchange',jump);
+  jump();
+})();
+</script></body></html>

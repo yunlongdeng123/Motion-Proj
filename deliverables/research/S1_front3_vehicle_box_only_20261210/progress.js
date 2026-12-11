@@ -1,1 +1,1 @@
-window.s1Progress = {"phase": "20K 训练与逐帧渲染完成", "detail": "累计完成 20,000 次正式更新，5K、10K、20K 各核验 117 张留出整帧。GPU 保持开机。", "delivered": [5000, 10000, 20000], "refresh": false};
+window.s1Progress = {"phase": "已选定 35K · 视频复核完成", "detail": "同一组 117 张留出图上，35K 达到 26.585 dB PSNR、0.84179 SSIM。最后 5K 增益为 0.049 dB 和 0.00123，均低于预设续训阈值。", "delivered": [5000, 10000, 20000], "refresh": false};

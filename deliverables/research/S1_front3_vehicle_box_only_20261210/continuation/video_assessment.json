@@ -1,0 +1,30 @@
+{
+  "checkpoint_sha256": "1430ef8bcf1d4791980d3bb15fb8a1225addb8e0a83f9dce46dfb36cecdebc33",
+  "step": 35000,
+  "camera": "CAM_FRONT",
+  "right_offset_m": 1,
+  "eval_raw_inclusive": [104, 143],
+  "clip_raw_inclusive": [64, 184],
+  "reviewed": {
+    "paired_evaluation_frames": 40,
+    "paired_full_clip_decoded_frames": 121,
+    "source_and_target_visibility_corrected_pilot_raw": [104, 119, 143],
+    "human_verdict": null
+  },
+  "a9_appearance": {
+    "evaluation_frames_with_recognizable_white_a9_in_keep": 40,
+    "evaluation_frames_with_recognizable_white_a9_in_edit": 0,
+    "finding": "删车版的白色尾门、后窗和尾灯持续消失，保留版的同一辆白色 SUV 在整段可辨认。"
+  },
+  "road_completion": {
+    "accepted": false,
+    "finding": "原车位仍有成片的粗颗粒路面、断开的左侧标线和一道暗痕。raw119 的 Qwen 目标条件中已经可见这些痕迹，最终视频保留了它们。raw064 的整片回填还描出近似车顶的弧形边界。"
+  },
+  "other_traffic": {
+    "finding": "右侧银色皮卡和路口横穿的车辆持续可见。前方深色皮卡下沿与回填面相接，车轮及车底的连续轮廓未得到可信恢复。"
+  },
+  "temporal": {
+    "finding": "评估段未见白车反复消失和重现。原车位上的颗粒边界和暗痕在相邻帧持续出现。"
+  },
+  "scope": "单相机视频定性复核。双视频的像素差和未做运动补偿的邻帧差只量化图像变化。"
+}

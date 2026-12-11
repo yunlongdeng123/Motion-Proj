@@ -146,6 +146,9 @@ def index():
     selected=REPORT/"continuation/selected.json"
     if selected.is_file() and str(read(selected)["step"]) in {s["key"] for s in best}:
         preferred=str(read(selected)["step"])
+        portable=MEDIA/f"step_{int(preferred):06}"/"three_view_preview.mp4"
+        if portable.is_file():
+            next(s for s in best if s["key"]==preferred)["portableVideo"]=f"{LINK}/{portable.parent.name}/{portable.name}"
     best.reverse()
     best.append(option("actual","实拍 · 留出",HOLDOUT,"truth_holdout"))
     payload=json.dumps(dict(preferred=preferred,series=best,metrics=values),ensure_ascii=False,allow_nan=False)

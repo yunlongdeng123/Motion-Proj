@@ -7,7 +7,20 @@
   if (!data || !data.series.length) { el('status').textContent = '三摄媒体索引未载入'; return; }
   let series, times = [], position = 0, drawId = 0, playing = false, timer = 0;
   const cache = new Map();
-  let video, loaded, seekQueue = Promise.resolve();
+  let video, loaded, portable = false, seekQueue = Promise.resolve();
+  function openVideo(url) {
+    video=document.createElement('video');video.muted=true;video.preload='auto';video.playsInline=true;
+    loaded=new Promise((ok,fail)=>{video.onloadeddata=ok;video.onerror=fail;});
+    video.src=url;seekQueue=Promise.resolve();
+  }
+  function checkOtherSources() {
+    for (const row of data.series.filter(row=>!row.portableVideo && !row.videoOnly)) {
+      const image=new Image();
+      const option=Array.from(method.options).find(item=>item.value===row.key);
+      image.onerror=()=>{ option.disabled=true;option.title='此对照可在本机完整报告中查看'; };
+      image.src=row.folder+'/raw'+pad(row.raw[0])+'.png';
+    }
+  }
   function movieFrame(raw, token) {
     const current = video, ready = loaded;
     seekQueue = seekQueue.catch(() => {}).then(async () => {
@@ -51,7 +64,18 @@
     el('prev').disabled = position === 0;
     el('next').disabled = position === times.length-1;
     try {
-      const image = series.videoOnly ? await movieFrame(times[position], id) : await fetchFrame(position);
+      let image;
+      if (!series.videoOnly && !portable) {
+        try { image=await fetchFrame(position); }
+        catch (error) {
+          if (id!==drawId) return false;
+          if (!series.portableVideo) throw error;
+          portable=true;openVideo(series.portableVideo);
+          el('mp4').href=el('mp4').dataset.file=series.portableVideo;
+          checkOtherSources();
+        }
+      }
+      if (!image) image=await movieFrame(times[position],id);
       if (id !== drawId) return false;
       if ((image.videoWidth || image.width) !== 1440 || (image.videoHeight || image.height) !== 320) throw Error('三视图幅异常');
       ctx.forEach((c,i) => c.drawImage(image, i*480,0,480,320,0,0,480,320));
@@ -60,8 +84,9 @@
       el('views').dataset.source = series.key;
       el('clock').textContent = 'raw' + pad(raw) + '　·　' + (raw/10).toFixed(1) + ' 秒　·　' +
         (raw % 5 === 4 ? '留出时刻' : '拟合时刻');
-      el('status').textContent = times.length + ' 个同步时刻';
-      if (!series.videoOnly && position < times.length-1) fetchFrame(position+1).catch(() => {});
+      el('views').dataset.media = portable || series.videoOnly ? 'mp4' : 'png';
+      el('status').textContent = times.length + ' 个同步时刻' + (portable ? ' · MP4 预览' : '');
+      if (!series.videoOnly && !portable && position < times.length-1) fetchFrame(position+1).catch(() => {});
       return true;
     } catch (err) {
       if (id === drawId) {
@@ -78,12 +103,8 @@
     const old = times[position] ?? 39;
     stop();
     series = data.series.find(s => s.key === method.value);
-    if (series.videoOnly) {
-      video=document.createElement('video');video.muted=true;video.preload='auto';video.playsInline=true;
-      loaded=new Promise((ok,fail)=>{video.onloadeddata=ok;video.onerror=fail;});
-      video.src=series.video;
-      seekQueue=Promise.resolve();
-    }
+    portable=false;
+    if (series.videoOnly) openVideo(series.video);
     times = series.raw.filter(r => subset.value === 'all' || r % 5 === 4);
     seek.max = String(times.length-1);
     const nearest = times.reduce((best,r,i) => Math.abs(r-old)<Math.abs(times[best]-old) ? i : best,0);
