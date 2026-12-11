@@ -1,5 +1,11 @@
 # 实验索引
 
+<!-- S1_RECAM199_INDEX_BEGIN -->
+## scene-065 三摄原机位199时刻（2026-12-11）
+
+- `S1_front3_recam199_20261211`：[逐帧工作台、组件与媒体来源](../deliverables/research/S1_front3_recam199_20261211/index.html)，[同raw的A/B/C入口](../deliverables/editable_abc_20261128/evaluation_ABC/index.html#s1-recam199)。输入为车辆框版S1 35K、三摄原机位与同摄实拍参考；前视删A9沿用原C固定参考双层Qwen后接ReCam。当前阶段与执行范围见[RESEARCH_STATUS](RESEARCH_STATUS.md)。human_verdict=null；failure_ledger_delta=none。
+<!-- S1_RECAM199_INDEX_END -->
+
 ## scene-065 新视角重建与视频修复（2026-12-09）
 
 - `OmniRe_scene065_gpu_20261208`：OmniRe-noSMPL 官方扩展配置 40K；三摄、同机位 5K／25K／40K 横移与连续路径对照。见 [结果汇总](v9/LATEST_RESULTS.md) 与 [固定提交归档](https://github.com/yunlongdeng123/Motion-Proj/blob/78627c4df7cbe3b766c771dc00a19668ff64acce/research/omnire_final40k_20261209/README.md)。

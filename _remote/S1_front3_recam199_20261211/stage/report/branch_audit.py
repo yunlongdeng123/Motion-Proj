@@ -20,7 +20,8 @@ def git(*args, body=None, index=None, timeout=180):
     result = subprocess.run(["git", "-c", "http.version=HTTP/1.1", "--git-dir", str(DB), *args],
                             input=body, capture_output=True, env=env, timeout=timeout)
     if result.returncode:
-        raise RuntimeError(result.stderr.decode(errors="replace")[-1400:])
+        detail = (result.stderr or result.stdout).decode(errors="replace")[-1400:]
+        raise RuntimeError(f"git {args[0]} exited {result.returncode}: {detail}")
     return result.stdout
 
 
