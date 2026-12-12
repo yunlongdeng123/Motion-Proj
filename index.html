@@ -12,9 +12,9 @@
   <title>Motion-Proj · 物理一致性可编辑三维世界模型</title>
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
   <link rel="preload" as="image" href="assets/editing/119-delete_a9.png">
-  <link rel="stylesheet" href="style.css?v=20261212">
+  <link rel="stylesheet" href="style.css?v=20261212-r3">
   <script src="data.js" defer></script>
-  <script src="app.js?v=20261212" defer></script>
+  <script src="app.js?v=20261212-r3" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">跳转到正文</a>
@@ -51,7 +51,7 @@
     <div><strong>597<span>帧</span></strong><p>三前视视频修复</p></div>
     <div><strong>199<span>帧</span></strong><p>正前视移除前车</p></div>
     <div><strong>6<span>分支</span></strong><p>三前视闭环对照</p></div>
-    <div><strong>2.68<span>米</span></strong><p>后车最大位置差</p></div>
+    <div><strong>1.174<span>米</span></strong><p>后车最大位置差</p></div>
   </div>
 
   <section id="feedback" class="section wrap" aria-labelledby="feedback-title">
@@ -65,29 +65,35 @@
     <div class="response-study">
       <div class="response-copy">
         <p class="eyebrow">PAIRED TEST / 配对制动</p>
-        <h3>后车位置最多相差 2.68 米</h3>
+        <h3>后车位置最多相差 1.174 米</h3>
+        <p>后车参考线向起点后方延伸90米，覆盖全部受控车辆初始位置。</p>
         <p>对照组运行 8&nbsp;秒，自车未发生碰撞，结束时与前车净距 2.03&nbsp;米。</p>
-        <p>制动组只在 1.5–3.0 秒将自车加速度设为 −3&nbsp;m/s²。1.6 秒时图像已出现差异，两个分支中后车的位置差在 2.2 秒首次超过 10<sup>−6</sup> 米。</p>
+        <p>制动组只在 1.5–3.0 秒将自车加速度设为 −3&nbsp;m/s²。1.6 秒时图像已出现差异，两个分支中后车的位置差在 1.7 秒首次超过 10<sup>−6</sup> 米。</p>
       </div>
       <figure class="viewer-panel response-chart">
         <div class="panel-heading"><h3>后车平面位置差</h3><span>内部配对实验 · 米</span></div>
         <div class="splice-plot">
-          <div class="splice-grid" aria-hidden="true"><span>3</span><span>1.5</span><span>0</span></div>
+          <div class="splice-grid" aria-hidden="true"><span>1.5</span><span>0.75</span><span>0</span></div>
           <svg id="response-plot" viewBox="0 0 240 100" preserveAspectRatio="none" role="img" aria-label="制动组与对照组的后车平面位置差，随时间变化">
             <rect x="45" width="45" height="100"></rect>
-            <polyline points="0,100.0000 3,100.0000 6,100.0000 9,100.0000 12,100.0000 15,100.0000 18,100.0000 21,100.0000 24,100.0000 27,100.0000 30,100.0000 33,100.0000 36,100.0000 39,100.0000 42,100.0000 45,100.0000 48,100.0000 51,100.0000 54,100.0000 57,100.0000 60,100.0000 63,100.0000 66,99.5992 69,98.4021 72,96.5563 75,94.2583 78,91.6032 81,88.7082 84,85.6833 87,82.5781 90,79.4146 93,76.2109 96,72.9886 99,69.7617 102,66.5410 105,63.3384 108,60.1666 111,57.0416 114,53.9776 117,50.9873 120,48.0830 123,45.2761 126,42.5765 129,39.9930 132,37.5329 135,35.2022 138,33.0050 141,30.9445 144,29.0129 147,27.1967 150,25.4921 153,23.9009 156,22.4229 159,21.0531 162,19.7821 165,18.6044 168,17.5167 171,16.5130 174,15.5878 177,14.7358 180,13.9521 183,13.2318 186,12.5703 189,11.9634 192,11.4071 195,10.9229 198,10.6451 201,10.7485 204,11.3308 207,12.4416 210,14.0919 213,16.1780 216,18.5172 219,20.9764 222,23.4820 225,25.9946 228,28.4938 231,30.9685 234,33.4128 237,35.8233 240,38.1977"></polyline>
+            <polyline points="0,100.0000 3,100.0000 6,100.0000 9,100.0000 12,100.0000 15,100.0000 18,100.0000 21,100.0000 24,100.0000 27,100.0000 30,100.0000 33,100.0000 36,100.0000 39,100.0000 42,100.0000 45,100.0000 48,100.0000 51,99.9213 54,99.6490 57,99.0827 60,98.1352 63,96.7523 66,94.8718 69,92.4729 72,89.5386 75,86.0282 78,81.9536 81,77.4171 84,72.5788 87,67.5678 90,62.4605 93,57.3841 96,52.4885 99,47.8319 102,43.4547 105,39.3923 108,35.6814 111,32.3844 114,29.5257 117,27.1129 120,25.1558 123,23.6529 126,22.5957 129,21.9720 132,21.7642 135,21.9456 138,22.4865 141,23.3572 144,24.3935 147,25.4229 150,26.4884 153,27.6897 156,29.0455 159,30.5031 162,31.9680 165,33.4444 168,34.9665 171,36.5054 174,38.0537 177,39.6061 180,41.1607 183,42.7159 186,44.2707 189,45.8241 192,47.3755 195,48.9237 198,50.4676 201,52.0061 204,53.5383 207,55.0630 210,56.5784 213,58.0834 216,59.5762 219,61.0554 222,62.5193 225,63.9660 228,65.3938 231,66.8008 234,68.1855 237,69.5457 240,70.8798"></polyline>
             <line x1="240" x2="240" y2="100"></line><ellipse fill="var(--accent)"></ellipse>
           </svg>
           <div class="splice-axis" aria-hidden="true"><span>0</span><span>2</span><span>4</span><span>6</span><span>8</span></div>
         </div>
         <div class="legend"><span><i class="brake-band"></i>制动区间</span><span><i class="legend-line edited"></i>后车位置差</span></div>
-        <div class="playback"><label for="response-tick">时间</label><input id="response-tick" type="range" min="0" max="80" value="66"><output id="response-value" for="response-tick" aria-live="polite"></output></div>
+        <div class="playback"><label for="response-tick">时间</label><input id="response-tick" type="range" min="0" max="80" value="44"><output id="response-value" for="response-tick" aria-live="polite"></output></div>
       </figure>
     </div>
     <div class="response-outcomes">
-      <article><h3>屏蔽视觉匹配</h3><p>自车控制器失去所有视觉匹配，前车仍在场景中。自车在 2.291 秒与前车碰撞。</p></article>
+      <article><h3>屏蔽视觉匹配</h3><p>自车控制器失去所有视觉匹配，前车仍在场景中。自车在 2.292 秒与前车碰撞。</p></article>
       <article><h3>相邻车辆请求让行</h3><p>脚本触发让行请求。由于目标车道前方间隙不足，相邻车辆未并入。</p></article>
       <article><h3>交通与物理模型</h3><p>接入 StreetWorld 的 TrajectoryIDMPolicy，车辆按自定义运动学更新，利用实测几何检查道路与碰撞。</p></article>
+    </div>
+    <div class="application-strip">
+      <div><strong>1.458 m</strong><span>后车最大位置差</span></div>
+      <div><strong>1.7 s</strong><span>后车首次响应</span></div>
+      <p><strong>StreetWorld · scene-065</strong>　在 Bullet 平地上接入三前视 ReCam，重复制动与视觉匹配对照。后车在同一时刻响应，屏蔽视觉匹配的自车在 2.1 秒与前车碰撞。</p>
     </div>
     <div class="application-strip">
       <div><strong>3 / 3</strong><span>到达终点的回合</span></div>
@@ -222,7 +228,7 @@
     </div>
   </section>
 
-  <section class="resources section wrap" aria-labelledby="resources-title"><div><p class="eyebrow">CODE / EXPERIMENTS</p><h2 id="resources-title">从场景重建，到反事实驾驶。</h2><p>探索实现、实验配置与结果来源。</p></div><div class="resource-links"><a href="https://github.com/yunlongdeng123/Motion-Proj/blob/e2efe62616016e0dd7fb87697878c4e5f91bcd51/deliverables/research/S1_front3_recam199_20261211/checks/final_delivery_validation.json" target="_blank" rel="noopener"><span>VIDEO</span><strong>三前视与前车移除</strong></a><a href="https://github.com/yunlongdeng123/Motion-Proj/tree/research/s1-full-scene-retrain-20261206" target="_blank" rel="noopener"><span>RECONSTRUCTION</span><strong>三维重建与三前视优化</strong></a><a href="https://github.com/yunlongdeng123/Motion-Proj/tree/research/worldsim-v9-layered-diffusion-editing" target="_blank" rel="noopener"><span>EDITING</span><strong>固定参考与分层实例编辑</strong></a><a href="https://github.com/yunlongdeng123/Motion-Proj/tree/research/hugsim-alignment-20261206" target="_blank" rel="noopener"><span>SIMULATION</span><strong>HUGSIM 对照与驾驶闭环</strong></a><a href="results.json?v=20261212"><span>PROVENANCE</span><strong>展示结果与来源清单</strong></a></div></section>
+  <section class="resources section wrap" aria-labelledby="resources-title"><div><p class="eyebrow">CODE / EXPERIMENTS</p><h2 id="resources-title">从场景重建，到反事实驾驶。</h2><p>探索实现、实验配置与结果来源。</p></div><div class="resource-links"><a href="https://github.com/yunlongdeng123/Motion-Proj/blob/e2efe62616016e0dd7fb87697878c4e5f91bcd51/deliverables/research/S1_front3_recam199_20261211/checks/final_delivery_validation.json" target="_blank" rel="noopener"><span>VIDEO</span><strong>三前视与前车移除</strong></a><a href="https://github.com/yunlongdeng123/Motion-Proj/tree/research/s1-full-scene-retrain-20261206" target="_blank" rel="noopener"><span>RECONSTRUCTION</span><strong>三维重建与三前视优化</strong></a><a href="https://github.com/yunlongdeng123/Motion-Proj/tree/research/worldsim-v9-layered-diffusion-editing" target="_blank" rel="noopener"><span>EDITING</span><strong>固定参考与分层实例编辑</strong></a><a href="https://github.com/yunlongdeng123/Motion-Proj/tree/research/hugsim-alignment-20261206" target="_blank" rel="noopener"><span>SIMULATION</span><strong>HUGSIM 对照与驾驶闭环</strong></a><a href="results.json?v=20261212-r3"><span>PROVENANCE</span><strong>展示结果与来源清单</strong></a></div></section>
 </main>
 <footer class="wrap"><div class="footer-line"><a class="brand" href="#main">Motion-Proj<span class="brand-mark">/</span></a><span>邓云龙 · 2026</span><span>重建 · 编辑 · 闭环验证</span></div><p class="disclaimer"><strong>免责声明</strong>：HUGSIM 对照中各方法的训练预算不同。ReCam 视频为原机位离线输出，跨视角几何一致性仍待验证。试拼接只在第 95–120 帧内选取和评价切点。三前视闭环使用单场景和三维框辅助关联，侧视重投影在原先被遮挡的区域仍有拉伸。结果仅代表所列实验条件，不作榜单成绩。LTF 回放使用独立实验的三维渲染。所用数据与基线归原作者所有。</p></footer>
 </body>
