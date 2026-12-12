@@ -164,6 +164,36 @@
         0.456814,
         0.436803
       ]
+    },
+    "online_rendering": {
+      "training_step": 35000,
+      "integration": "ReCam appearance only where depth and object identity agree",
+      "first_rear_response_s": 1.7,
+      "peak_xy_difference_m": 1.1995512533232586,
+      "first_contact_without_vision_matches_s": 2.291666666666667,
+      "fixed_state_comparison": {
+        "states": 81,
+        "byte_identical_base_views": 243,
+        "matched_frame_counts": {
+          "A9": {
+            "native": 81,
+            "recam": 81
+          },
+          "A3": {
+            "native": 81,
+            "recam": 52
+          }
+        },
+        "A3_candidate_analysis": {
+          "frames": 29,
+          "iou_strictly_above": 0.18,
+          "confidence_threshold": 0.3,
+          "per_frame_max_confidence_range": [
+            0.2060786336660385,
+            0.2956398129463196
+          ]
+        }
+      }
     }
   },
   "streetworld_bullet_crosscheck": {

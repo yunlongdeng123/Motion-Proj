@@ -13,8 +13,8 @@
   <link rel="icon" href="assets/icon.svg?v=show1">
   <link rel="preload" as="image" href="assets/gallery/junction-keep.webp">
   <link rel="preload" as="image" href="assets/gallery/junction-remove.webp">
-  <link rel="stylesheet" href="style.css?v=show1">
-  <script defer src="data.js?v=show1"></script>
+  <link rel="stylesheet" href="style.css?v=show2">
+  <script defer src="data.js?v=show2"></script>
   <script defer src="app.js?v=show1"></script>
 </head>
 <body>
@@ -103,6 +103,17 @@
       </figure>
     </div>
     <p class="caption">三前视 ReCam 观测经深度重投影，SSDLite 检测与三维框关联后参与跟车决策。曲线采用实测地面与运动学模型，Bullet 复验单独统计。</p>
+    <div class="online-study">
+      <div>
+        <h3>在线重渲染闭环</h3>
+        <p>S1 35K 按当前世界状态逐帧渲染，只在深度与对象身份一致的区域引入 ReCam 外观。制动后，后车位置在 1.7 秒首次分化，最大差值为 1.200 米。屏蔽视觉匹配后，自车在 2.292 秒与前车碰撞。</p>
+      </div>
+      <div>
+        <h3>同一世界状态下，外观变化会影响检测匹配</h3>
+        <p>固定 81 个世界状态，243 张原生图与在线底图逐字节一致。引入 ReCam 后，检测框与三维投影框的匹配帧数在正前车 A9 上保持 81 帧，在右侧车 A3 上从 81 帧降至 52 帧。</p>
+        <p>其余 29 帧均有与 A3 投影框交并比（IoU）大于 0.18 的车辆候选，每帧最高置信度为 0.206–0.296，低于固定阈值 0.30。</p>
+      </div>
+    </div>
   </section>
   <section class="wrap block" id="research" aria-labelledby="research-h">
     <p class="kicker">FRAMEWORK</p>
@@ -120,7 +131,7 @@
 </main>
 <footer class="wrap">
   <div class="footrow"><a href="#project" class="brand"><img width="26" height="22" alt="" src="assets/icon.svg?v=show1">Motion-Proj</a>
-    <div><a href="results.json?v=show1">实验记录 ↗</a><a href="https://github.com/yunlongdeng123/Motion-Proj">GitHub ↗</a><a href="https://zju3dv.github.io/StreetWorld/">StreetWorld ↗</a></div>
+    <div><a href="results.json?v=show2">实验记录 ↗</a><a href="https://github.com/yunlongdeng123/Motion-Proj">GitHub ↗</a><a href="https://zju3dv.github.io/StreetWorld/">StreetWorld ↗</a></div>
   </div>
   <p><strong>免责声明</strong>　视频选自 scene-065 的原机位离线扩散结果。制动实验使用三维框辅助关联，单场景结果仅适用于所列条件。</p>
 </footer>
