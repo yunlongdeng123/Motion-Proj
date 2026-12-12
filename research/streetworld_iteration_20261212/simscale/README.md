@@ -1,5 +1,7 @@
 # SimScale 实测与 NAVSIM v2 两阶段评分
 
+[完整对照结果](RESULTS.md) 汇总 225 组正式评分。纯真实组在百分制综合 EPDMS 上获得 15.19 分，仿真数据替换一半样本的混合组为 12.67 分。三个种子的全量得分均下降。[首批 34 组](SCREEN.md) 的小幅增益未在全量中维持。
+
 本实验检验把一半真实训练轨迹换成仿真示范后，短时轨迹规划和两阶段驾驶评分怎样变化。评分采用 [OpenDriveLab/SimScale 固定提交](https://github.com/OpenDriveLab/SimScale/tree/07c3305c5cd4c4d517ce913749bb6f713b81e9b1) 的原生 navhard 数据及评测代码。自研轻量规划器只读取自车运动历史。输入中没有相机、路线、导航意图、周车真值或评测未来。
 
 ~~~mermaid
@@ -46,6 +48,7 @@ bash cpu.sh environment.py
 bash cpu.sh summarize.py training
 bash cpu.sh summarize.py screen
 bash cpu.sh summarize.py full
+python3 -B report.py
 ~~~
 
 新复现时，在同一远端根路径下使用一个空的同级目录，仅复制本目录的 .py 与 .sh 文件，不复制现成回执。环境、AutoDL CPU 亲和范围及网络接入由 [setup.sh](setup.sh)、[cpu.sh](cpu.sh)、[fetch.sh](fetch.sh) 管理。复现按以下入口依次执行安装、官方数据校验、工程恢复与评分、开发实验、冻结、正式训练与全量两阶段评测。
@@ -64,5 +67,9 @@ bash run_all.sh
 | [训练验收](delivery/training.json) | 三种子配对、开发迭代与独立轨迹核验 |
 | [补充试验](delivery/followup.json) | 额外真实录制中的镜像、低比例筛选仿真及组合 |
 | [误差分析](delivery/error_analysis.json) | 已冻结模型在相同输入下的纵横向误差、运动及静止分组 |
+| [全量汇总](delivery/full.json)及[配对成绩](delivery/full_paired.json) | 225 组、5,912 场景、35,472 次正式评分及按录制重采样的配对区间 |
+| [子集汇总](delivery/screen.json)及[配对成绩](delivery/screen_paired.json) | 34 组、844 场景，204 个组别与模型分数逐项匹配全量 |
+
+本机只需标准 Python 执行 `python -B report.py` 即可复查配对分数。原始轨迹、检查点及逐帧评测缓存留在远端。独立按场景权重重算各组分项的最大误差为 4.44×10⁻¹⁶。实测第一批用时约 1,383 秒，剩余 191 组用时约 3,514 秒，两阶段合计 34,247 个工作进程秒。工程迭代 36,900 次更新及 41 次额外恢复重放、正式 5,400 次更新、补充实验 8,100 次更新及纯真实复算 2,700 次更新分别计数。
 
 **免责声明**　这里验证的是状态输入轻量策略对真实与仿真日志混合训练的响应。它没有使用 ReCam 图像。两阶段分数属于 NAVSIM 伪闭环协议，单独的轨迹误差描述对未来示范的拟合程度。不能据此判定三目视觉策略效果或真实道路部署能力。

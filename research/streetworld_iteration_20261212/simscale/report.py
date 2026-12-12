@@ -62,6 +62,13 @@ def main(write):
     a=check('screen')
     full=(ROOT/'delivery/full.json').exists()
     b=check('full') if full else a
+    if full:
+        small=J('delivery/screen_paired.json')
+        big=J('delivery/full_paired.json')
+        lookup={r['group']:r for r in big['groups']}
+        assert small['key_order']==big['key_order']
+        assert all(lookup[r['group']]==r for r in small['groups'])
+        print('Matched all 34 shared group receipts including 204 model scores.')
     if not write:return
     phase='全部 225 组' if full else '预先固定的 34 组'
     lines=[f'# SimScale 数据增强对照 · {phase}',

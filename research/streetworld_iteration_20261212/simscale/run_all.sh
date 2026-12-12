@@ -23,3 +23,4 @@ bash cpu.sh summarize.py screen
 bash cpu.sh summarize.py full
 bash cpu.sh adapt.py
 bash cpu.sh error_analysis.py
+python3 -B report.py --write
