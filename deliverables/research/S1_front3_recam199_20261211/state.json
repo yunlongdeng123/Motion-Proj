@@ -1,7 +1,7 @@
 {
-  "phase": "running",
+  "phase": "gpu_routes_complete",
   "supervisor_pid": 151261,
-  "active": "qwen_all",
+  "active": null,
   "jobs": {
     "qwen_layers": {
       "status": "complete",
@@ -67,44 +67,43 @@
       "at_sgt": "2026-12-12T04:25:58+08:00"
     },
     "qwen_all": {
-      "status": "running",
+      "status": "complete",
       "attempt": "queue/attempts/qwen_all/1797020763867917430",
-      "worker_pid": 230655,
-      "child_pid": 230656,
-      "since": "2026-12-12T04:26:03+08:00"
+      "receipt": {
+        "path": "qwen/all_complete.json",
+        "sha256": "b473150f08659872027c1fb1fa61abe8159237d100b0b1e29a5df59f777722b2"
+      },
+      "at_sgt": "2026-12-12T08:47:46+08:00"
     },
     "recam_edit_front": {
-      "status": "waiting_dependency",
-      "prior_attempts": 0,
-      "waiting": [
-        "qwen_all"
-      ]
+      "status": "complete",
+      "attempt": "queue/attempts/recam_edit_front/1797036467993714605",
+      "receipt": {
+        "path": "recam/merged/delete_a9_qwen/CAM_FRONT/complete.json",
+        "sha256": "4a5465fbc60e43db6d090d06b69d502276e3002ecde8ab646350e235190a3e9c"
+      },
+      "at_sgt": "2026-12-12T09:44:53+08:00"
     }
   },
-  "updated_at_sgt": "2026-12-12T04:30:27+08:00",
+  "updated_at_sgt": "2026-12-12T09:44:55+08:00",
   "host": "autodl-container-396445a2a1-1984c713",
   "boot_id": "81f72984-0729-4646-82aa-ae9f1494dd76",
   "gpu": {
     "name": "NVIDIA GeForce RTX 4080 SUPER",
     "uuid": "GPU-c53e61af-abd6-af9f-0c48-2bfbe5bd6b10",
-    "utilization_percent": 24,
-    "used_mib": 1112,
+    "utilization_percent": 0,
+    "used_mib": 1,
     "total_mib": 32760,
-    "compute_pids": [
-      230858
-    ]
+    "compute_pids": []
   },
   "power_policy": "KEEP_ON",
   "selected_checkpoint_sha256": "1430ef8bcf1d4791980d3bb15fb8a1225addb8e0a83f9dce46dfb36cecdebc33",
   "selected_step": 35000,
   "qwen_progress": {
-    "phase": "FORMAL_QWEN",
+    "phase": "COMPLETE",
     "checkpoint_sha256": "1430ef8bcf1d4791980d3bb15fb8a1225addb8e0a83f9dce46dfb36cecdebc33",
-    "unix": 1797020786.5731428,
-    "pid": 230656,
-    "completed_predictions": 258,
-    "remaining_predictions": 140,
-    "complete_frames": 129
+    "unix": 1797036466.1727712,
+    "pid": 230656
   },
   "recam_smoke_progress": {
     "status": "PASSED",
@@ -113,10 +112,10 @@
   },
   "recam_release": {
     "status": "UP_TO_DATE",
-    "time": "2026-12-11T20:30:32Z",
-    "rows": 1791,
-    "artifacts": 9,
-    "complete": 3
+    "time": "2026-12-12T01:44:58Z",
+    "rows": 1990,
+    "artifacts": 12,
+    "complete": 4
   },
   "qwen_35k_audit": {
     "status": "PASSED",
@@ -133,11 +132,11 @@
     },
     "old_prediction_reuse": 0,
     "manual_anchor_bypass": 0,
-    "verified_model_calls": 258,
+    "verified_model_calls": 398,
     "current_35k_smoke_calls_reused": 6,
     "handoff_preserved_predictions": 258,
-    "verified_composites": 129,
-    "captured_at_sgt": "2026-12-12T01:30:17+08:00",
-    "audit_elapsed_s": 40.70977144688368
+    "verified_composites": 199,
+    "captured_at_sgt": "2026-12-12T08:48:36+08:00",
+    "audit_elapsed_s": 47.83130742050707
   }
 }

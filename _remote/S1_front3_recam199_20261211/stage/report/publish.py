@@ -193,8 +193,11 @@ def publish(label):
     assert all(not line.startswith("D\t") for line in staged.splitlines())
     tree = git("write-tree", "--missing-ok", index=index).decode().strip()
     commit = git("commit-tree", tree, "-p", previous, "-m", f"feat(v9): add original-camera 199-frame review workbench ({label})").decode().strip()
+    outgoing = git("rev-list", "--objects", "--missing=print", commit, "--not", previous).splitlines()
+    assert not any(line.startswith(b"?") for line in outgoing), "Publication has missing outgoing objects"
     assert head() == previous, "Target advanced during staging; rerun without forcing"
-    git("push", "origin", commit + ":" + BRANCH, timeout=600)
+    # The parent is a partial clone. Avoid probing unchanged promisor blobs as delta bases.
+    git("-c", "pack.window=0", "-c", "pack.depth=0", "push", "--no-thin", "origin", commit + ":" + BRANCH, timeout=600)
     assert head() == commit
     verify = verify_independent(commit, contents)
     receipt = dict(commit=commit, parent=previous, branch=BRANCH, fast_forward=True, forced_update=False,
