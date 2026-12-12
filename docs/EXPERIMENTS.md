@@ -1,5 +1,12 @@
 # 实验索引
 
+<!-- S1_TEMPORAL_AUTO_BEGIN -->
+## scene-065 正前视分层删车与时序约束
+
+- [正前视时序对照](../deliverables/research/S1_front3_recam199_20261211/temporal_auto_20261212/index.html) · 正前视删车 199 帧已生成，ReCam raw103→104 车尾 MAE 41.64 → 1.07。
+- task/run=`S1_front3_recam199_20261211/temporal_auto_20261212` · human_verdict=null · failure_ledger_refs=[] · failure_ledger_delta=none
+<!-- S1_TEMPORAL_AUTO_END -->
+
 <!-- S1_RECAM199_INDEX_BEGIN -->
 ## scene-065 三摄原机位199时刻（2026-12-11）
 
