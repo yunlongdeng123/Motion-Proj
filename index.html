@@ -2,234 +2,127 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0b1016">
-  <meta name="description" content="Motion-Proj：让真实重建世界能够进行高精度、几何一致的反事实编辑。真实场景重建、实例级编辑、遮挡恢复与闭环自动驾驶仿真。">
-  <meta property="og:title" content="Motion-Proj · 物理一致性可编辑三维世界模型">
-  <meta property="og:description" content="重建真实世界，编辑局部实例，在驾驶闭环中验证。查看三前视视频修复、前车移除与闭环轨迹。">
-  <meta property="og:image" content="https://yunlongdeng123.github.io/Motion-Proj/assets/editing/119-delete_a9.png">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Motion-Proj · 可编辑三维世界与闭环驾驶仿真</title>
+  <meta name="theme-color" content="#060d19">
+  <meta name="description" content="在同一段路口视频中保留或移除前车，观察扩散模型如何补全遮挡区域。通过配对制动实验研究车辆之间的响应。">
+  <meta property="og:title" content="Motion-Proj · 可编辑三维世界与闭环驾驶仿真">
+  <meta property="og:description" content="前车移除与遮挡恢复 · 三前视闭环驾驶 · 多车交互">
   <meta property="og:type" content="website">
-  <title>Motion-Proj · 物理一致性可编辑三维世界模型</title>
-  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
-  <link rel="preload" as="image" href="assets/editing/119-delete_a9.png">
-  <link rel="stylesheet" href="style.css?v=20261212-r3">
-  <script src="data.js" defer></script>
-  <script src="app.js?v=20261212-r3" defer></script>
+  <meta property="og:image" content="https://yunlongdeng123.github.io/Motion-Proj/assets/gallery/junction-keep.webp">
+  <link rel="icon" href="assets/icon.svg?v=show1">
+  <link rel="preload" as="image" href="assets/gallery/junction-keep.webp">
+  <link rel="preload" as="image" href="assets/gallery/junction-remove.webp">
+  <link rel="stylesheet" href="style.css?v=show1">
+  <script defer src="data.js?v=show1"></script>
+  <script defer src="app.js?v=show1"></script>
 </head>
 <body>
-<a class="skip" href="#main">跳转到正文</a>
-<header class="site-header">
-  <div class="wrap header-inner">
-    <a class="brand" href="#main" aria-label="Motion-Proj 首页"><svg width="28" height="28" viewBox="0 0 30 30" aria-hidden="true"><path d="m15 2 13 7v12l-13 7L2 21V9Zm0 14v12M2 9l13 7 13-7M8.5 5.5l13 7v12" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>Motion-Proj<span class="brand-mark">/</span></a>
-    <nav aria-label="主导航"><a href="#feedback">闭环</a><a href="#recam">三前视</a><a href="#research">架构</a><a href="#comparison">HUGSIM</a><a href="#editing">编辑</a><a href="#closed-loop">回放</a></nav>
-    <a class="repo-link" href="https://github.com/yunlongdeng123/Motion-Proj" target="_blank" rel="noopener">GitHub <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 5 3 12l6 7m6-14 6 7-6 7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+<a class="skip" href="#editing">跳至视频</a>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#project"><img src="assets/icon.svg?v=show1" width="30" height="25" alt="">Motion-Proj</a>
+    <nav aria-label="项目导航">
+      <a href="#editing">场景编辑</a><a href="#feedback">闭环响应</a><a href="#research">系统架构</a>
+    </nav>
+    <a class="repo" href="https://github.com/yunlongdeng123/Motion-Proj" aria-label="在 GitHub 查看项目">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M8 6 2 12l6 6m8-12 6 6-6 6M14 3l-4 18" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span>GitHub ↗</span>
+    </a>
   </div>
 </header>
-<main id="main">
-  <section class="hero wrap" aria-labelledby="hero-title">
-    <div class="hero-copy">
-      <p class="eyebrow"><span class="rule"></span> EDITABLE 3D WORLD MODELS</p>
-      <h1 id="hero-title">让真实重建世界<br>能够进行<span>高精度、<br>几何一致的反事实编辑。</span></h1>
-      <p class="hero-description">聚焦真实场景的局部修改、遮挡恢复与物理一致性，<br class="desktop-break">在闭环自动驾驶中验证编辑的价值。</p>
-      <div class="hero-actions"><a class="button primary" href="#feedback">闭环实验</a><a class="button secondary" href="#recam">三前视修复</a></div>
-      <p class="byline">邓云龙 <span>独立研究项目</span><time datetime="2026-12-12">更新于 2026.12.12</time></p>
-    </div>
-    <figure class="hero-visual">
-      <div class="visual-top"><span class="tiny-square"></span><span>REAL SCENE / COUNTERFACTUAL EDIT</span><span class="visual-scene">scene-065</span></div>
-      <div class="swipe hero-swipe" style="--split:60%" data-swipe="hero">
-        <img class="base" src="assets/editing/119-native.png" width="480" height="320" alt="原始 S1 三维渲染中的路口与前方白色目标车辆" fetchpriority="high">
-        <img class="overlay" src="assets/editing/119-delete_a9.png" width="480" height="320" alt="固定参考编辑移除目标车辆并恢复遮挡内容，保留周围车辆与街景" fetchpriority="high">
-        <span class="image-label label-left">固定参考编辑</span><span class="image-label label-right">S1 渲染输入</span>
-        <span class="split-line" aria-hidden="true"><span>‹ ›</span></span>
-      </div>
-      <div class="swipe-control"><span>编辑输出</span><input id="hero-split" type="range" min="0" max="100" value="60" aria-label="调整编辑输出与原始渲染的分割位置"><span>原始输入</span></div>
-      <figcaption><span>实例移除 · 遮挡内容恢复 · 保留周围车辆</span><span>固定参考实验 / 第 119 帧</span></figcaption>
-    </figure>
-  </section>
-
-  <div class="stats wrap" aria-label="已完成实验概况">
-    <div><strong>597<span>帧</span></strong><p>三前视视频修复</p></div>
-    <div><strong>199<span>帧</span></strong><p>正前视移除前车</p></div>
-    <div><strong>6<span>分支</span></strong><p>三前视闭环对照</p></div>
-    <div><strong>1.174<span>米</span></strong><p>后车最大位置差</p></div>
+<main id="project">
+  <div class="hero wrap">
+    <h1>Motion<span>-Proj</span></h1>
+    <p class="title">面向闭环驾驶仿真的可编辑三维世界模型</p>
+    <p class="author">邓云龙 <i></i> 独立研究项目</p>
   </div>
-
-  <section id="feedback" class="section wrap" aria-labelledby="feedback-title">
-    <div class="section-heading heading-row">
-      <div><p class="eyebrow">CLOSED-LOOP DRIVING / REACTIVE TRAFFIC</p>
-        <h2 id="feedback-title">自车制动，后车如何响应？</h2>
-        <p>按当前位姿重投影三前视 ReCam 图像与深度。SSDLite 检测结果与三维框匹配后参与控制。</p>
+  <section class="wrap demo" id="editing" aria-label="前车移除与遮挡恢复">
+    <div class="film-head">
+      <span class="scene">SCENE 065 <b>/</b> FRONT</span>
+      <div class="group clips" role="group" aria-label="选择精选片段">
+        <button data-clip="0" aria-pressed="true">路口候行</button>
+        <button data-clip="1" aria-pressed="false">驶近路口</button>
       </div>
-      <span class="outline-tag">scene-065 · 6 个分支</span>
+      <div class="group modes" role="group" aria-label="画面对照方式">
+        <button data-mode="pair" aria-pressed="true"><svg viewBox="0 0 18 16" aria-hidden="true"><path d="M1 2h6v12H1zM11 2h6v12h-6z"/></svg>并排</button>
+        <button data-mode="wipe" aria-pressed="false"><svg viewBox="0 0 18 16" aria-hidden="true"><path d="M6 2H1v12h5M12 2h5v12h-5M9 0v16"/></svg>滑动</button>
+      </div>
     </div>
-    <div class="response-study">
-      <div class="response-copy">
-        <p class="eyebrow">PAIRED TEST / 配对制动</p>
-        <h3>后车位置最多相差 1.174 米</h3>
-        <p>后车参考线向起点后方延伸90米，覆盖全部受控车辆初始位置。</p>
-        <p>对照组运行 8&nbsp;秒，自车未发生碰撞，结束时与前车净距 2.03&nbsp;米。</p>
-        <p>制动组只在 1.5–3.0 秒将自车加速度设为 −3&nbsp;m/s²。1.6 秒时图像已出现差异，两个分支中后车的位置差在 1.7 秒首次超过 10<sup>−6</sup> 米。</p>
-      </div>
-      <figure class="viewer-panel response-chart">
-        <div class="panel-heading"><h3>后车平面位置差</h3><span>内部配对实验 · 米</span></div>
-        <div class="splice-plot">
-          <div class="splice-grid" aria-hidden="true"><span>1.5</span><span>0.75</span><span>0</span></div>
-          <svg id="response-plot" viewBox="0 0 240 100" preserveAspectRatio="none" role="img" aria-label="制动组与对照组的后车平面位置差，随时间变化">
-            <rect x="45" width="45" height="100"></rect>
-            <polyline points="0,100.0000 3,100.0000 6,100.0000 9,100.0000 12,100.0000 15,100.0000 18,100.0000 21,100.0000 24,100.0000 27,100.0000 30,100.0000 33,100.0000 36,100.0000 39,100.0000 42,100.0000 45,100.0000 48,100.0000 51,99.9213 54,99.6490 57,99.0827 60,98.1352 63,96.7523 66,94.8718 69,92.4729 72,89.5386 75,86.0282 78,81.9536 81,77.4171 84,72.5788 87,67.5678 90,62.4605 93,57.3841 96,52.4885 99,47.8319 102,43.4547 105,39.3923 108,35.6814 111,32.3844 114,29.5257 117,27.1129 120,25.1558 123,23.6529 126,22.5957 129,21.9720 132,21.7642 135,21.9456 138,22.4865 141,23.3572 144,24.3935 147,25.4229 150,26.4884 153,27.6897 156,29.0455 159,30.5031 162,31.9680 165,33.4444 168,34.9665 171,36.5054 174,38.0537 177,39.6061 180,41.1607 183,42.7159 186,44.2707 189,45.8241 192,47.3755 195,48.9237 198,50.4676 201,52.0061 204,53.5383 207,55.0630 210,56.5784 213,58.0834 216,59.5762 219,61.0554 222,62.5193 225,63.9660 228,65.3938 231,66.8008 234,68.1855 237,69.5457 240,70.8798"></polyline>
-            <line x1="240" x2="240" y2="100"></line><ellipse fill="var(--accent)"></ellipse>
-          </svg>
-          <div class="splice-axis" aria-hidden="true"><span>0</span><span>2</span><span>4</span><span>6</span><span>8</span></div>
-        </div>
-        <div class="legend"><span><i class="brake-band"></i>制动区间</span><span><i class="legend-line edited"></i>后车位置差</span></div>
-        <div class="playback"><label for="response-tick">时间</label><input id="response-tick" type="range" min="0" max="80" value="44"><output id="response-value" for="response-tick" aria-live="polite"></output></div>
+    <div id="screen" class="screen" data-view="pair">
+      <figure class="shot keep">
+        <img src="assets/gallery/junction-keep.webp" width="832" height="480" alt="保留白色前车的正前视扩散结果" fetchpriority="high">
+        <canvas width="832" height="480" aria-hidden="true"></canvas>
+        <figcaption>保留前车</figcaption>
       </figure>
+      <figure class="shot remove">
+        <img src="assets/gallery/junction-remove.webp" width="832" height="480" alt="前车移除后的正前视扩散结果，可见原先被遮挡的道路与皮卡" fetchpriority="high">
+        <canvas width="832" height="480" aria-hidden="true"></canvas>
+        <figcaption>移除前车</figcaption>
+      </figure>
+      <div class="divider" aria-hidden="true"><span>‹ ›</span></div>
+      <input type="range" id="split" aria-label="拖动查看保留前车和移除前车的结果" min="0" max="100" value="50" hidden>
     </div>
-    <div class="response-outcomes">
-      <article><h3>屏蔽视觉匹配</h3><p>自车控制器失去所有视觉匹配，前车仍在场景中。自车在 2.292 秒与前车碰撞。</p></article>
-      <article><h3>相邻车辆请求让行</h3><p>脚本触发让行请求。由于目标车道前方间隙不足，相邻车辆未并入。</p></article>
-      <article><h3>交通与物理模型</h3><p>接入 StreetWorld 的 TrajectoryIDMPolicy，车辆按自定义运动学更新，利用实测几何检查道路与碰撞。</p></article>
+    <video id="film" playsinline muted loop preload="auto" hidden></video>
+    <div class="transport">
+      <button id="play" aria-label="播放" title="播放"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M6 3 21 12 6 21z"/></svg></button>
+      <input type="range" id="time" min="0" max="31" value="0" aria-label="逐帧查看两路视频">
+      <output for="time" id="frame">第 119 帧</output><span class="rate">10 Hz</span>
     </div>
-    <div class="application-strip">
-      <div><strong>1.458 m</strong><span>后车最大位置差</span></div>
-      <div><strong>1.7 s</strong><span>后车首次响应</span></div>
-      <p><strong>StreetWorld · scene-065</strong>　在 Bullet 平地上接入三前视 ReCam，重复制动与视觉匹配对照。后车在同一时刻响应，屏蔽视觉匹配的自车在 2.1 秒与前车碰撞。</p>
-    </div>
-    <div class="application-strip">
-      <div><strong>3 / 3</strong><span>到达终点的回合</span></div>
-      <div><strong>196</strong><span>每回合步数</span></div>
-      <p><strong>StreetWorld · nuScenes 0001</strong>　关闭高斯观测，在 ScenarioEnv 和 Bullet 中运行 ExpertILQRPolicy。日志回放、轨迹 IDM、地图 IDM 三种交通设置下，自车均到达终点。</p>
-    </div>
+    <p class="caption">同一时刻、同一机位。两侧均经 ReCamDriving 视频扩散处理，移除前车的分支先用 Qwen 分层补全遮挡区域。</p>
   </section>
 
-
-  <section id="recam" class="section wrap" aria-labelledby="recam-title">
-    <div class="section-heading heading-row">
-      <div><p class="eyebrow">VIDEO REFINEMENT / RECAMDRIVING</p>
-        <h2 id="recam-title">三前视修复与前车移除</h2>
-        <p>在同一段行驶记录上，保留前车的三路视频与移除前车的正前视视频逐帧对齐。</p>
+  <section class="wrap block" id="feedback" aria-labelledby="feedback-h">
+    <p class="kicker">CLOSED-LOOP DRIVING</p>
+    <h2 id="feedback-h">自车制动，后车如何响应？</h2>
+    <p class="lead">从相同初始状态出发，仅在其中一组让自车制动 1.5 秒，比较两组后车的运动轨迹。</p>
+    <div class="study">
+      <div class="copy">
+        <div class="metric"><strong id="peak"></strong> <span>m</span></div>
+        <h3>后车最大位置差</h3>
+        <p id="story"></p>
+        <div class="fact"><span>对照组末帧前车净距</span><strong id="gap"></strong></div>
+        <div class="fact"><span>Bullet 复验最大位置差</span><strong id="bullet"></strong></div>
       </div>
-      <span class="outline-tag">scene-065 · 10 Hz · 199 时刻</span>
-    </div>
-    <figure class="architecture recam-flow">
-      <figcaption class="architecture-top"><span>原机位 · 离线视频生成</span><span>第 0–198 帧</span></figcaption>
-      <div class="recam-row">
-        <div class="module"><small>保留前车</small><strong>三前视观测</strong><span>左前、正前、右前原机位</span></div><span class="flow" aria-hidden="true">→</span>
-        <div class="module"><small>视频条件</small><strong>分层三维高斯场</strong><span>训练 35,000 步后渲染</span></div><span class="flow" aria-hidden="true">→</span>
-        <div class="module accent"><small>逐路修复</small><strong>ReCamDriving</strong><span>以同机位实拍视频为参考</span></div><span class="flow" aria-hidden="true">→</span>
-        <div class="module"><small>三路输出</small><strong>597 帧</strong><span>每路 199 帧</span></div>
-      </div>
-      <div class="recam-row">
-        <div class="module"><small>移除前车</small><strong>正前视分层渲染</strong><span>分别提取背景与保留车辆</span></div><span class="flow" aria-hidden="true">→</span>
-        <div class="module"><small>局部编辑</small><strong>Qwen 分层修复</strong><span>按固定参考修复后合成</span></div><span class="flow" aria-hidden="true">→</span>
-        <div class="module accent"><small>视频修复</small><strong>ReCamDriving</strong><span>以逐帧合成结果为条件</span></div><span class="flow" aria-hidden="true">→</span>
-        <div class="module"><small>单路输出</small><strong>199 帧</strong><span>与正前视原序列同步</span></div>
-      </div>
-    </figure>
-    <div class="splice-layout">
-      <div class="splice-copy">
-        <p class="eyebrow">TEMPORAL CONSISTENCY</p>
-        <h3>切点如何影响车尾亮度？</h3>
-        <p>每路视频分两段生成，分别覆盖第 0–120 帧和第 78–198 帧。删车视频从第 99 帧切到第二段，保留的黑色皮卡车尾出现亮带，到第 104 帧消失。</p>
-        <p>复用两段生成结果，在第 95–120 帧内比较切点。将切换推迟到第 109 帧，这一区间的车尾最大帧间差从 <strong>48.83</strong> 降至 <strong>11.36</strong>。</p>
-      </div>
-      <figure class="viewer-panel splice-chart">
-        <div class="panel-heading"><h3>相邻帧 RGB 平均绝对差</h3>
-          <div class="segmented" role="group" aria-label="测量区域">
-            <button type="button" data-area="tail" aria-pressed="true">车尾</button>
-            <button type="button" data-area="full" aria-pressed="false">全图</button>
+      <figure class="chart">
+        <figcaption><span>后车平面位置差 <small>/ m</small></span><span class="key">自车制动</span></figcaption>
+        <div class="chart-area">
+          <div class="ticks"><span>1.5</span><span>1.0</span><span>0.5</span><span>0</span></div>
+          <div class="graph">
+            <svg id="graph" viewBox="0 0 800 150" preserveAspectRatio="none" role="img" aria-label="8 秒内后车的平面位置差随时间变化">
+              <defs><linearGradient id="under" x2="0" y2="1"><stop stop-color="#53d9ff" stop-opacity=".25"/><stop offset="1" stop-color="#53d9ff" stop-opacity=".01"/></linearGradient></defs>
+              <path d="M0 0H800M0 50H800M0 100H800M0 150H800" stroke="#29445a" stroke-width="1" vector-effect="non-scaling-stroke"/>
+              <rect x="150" width="150" height="150" fill="#4d82d9" opacity=".23"/>
+              <path id="shade" fill="url(#under)"/><path id="curve" fill="none" stroke="#6aebeb" stroke-width="3" vector-effect="non-scaling-stroke"/>
+            </svg>
+            <div id="cursor"><i></i></div>
+            <input id="tick" min="0" max="80" type="range" step="1" aria-label="查看指定时刻的后车位置差">
           </div>
+          <div class="axis"><span>0</span><span>2</span><span>4</span><span>6</span><span>8 s</span></div>
         </div>
-        <div class="splice-plot">
-          <div class="splice-grid" aria-hidden="true"><span>50</span><span>25</span><span>0</span></div>
-          <svg id="splice-lines" viewBox="0 0 240 100" preserveAspectRatio="none" role="img" aria-label="前车移除后，正式拼接与试拼接在相邻帧之间的像素差"></svg>
-          <div class="splice-axis" aria-hidden="true"><span>96</span><span>102</span><span>108</span><span>114</span><span>120</span></div>
-        </div>
-        <div class="legend"><span><i class="legend-line original"></i>正式拼接 <b id="splice-original"></b></span><span><i class="legend-line edited"></i>延后拼接 <b id="splice-test"></b></span></div>
-        <div class="playback"><label for="splice-frame">帧号</label><input id="splice-frame" type="range" min="96" max="120" value="104"><output id="splice-value" for="splice-frame" aria-live="polite"></output></div>
+        <div class="read"><button type="button" id="replay">播放曲线</button><output for="tick" id="delta"></output></div>
       </figure>
     </div>
+    <p class="caption">三前视 ReCam 观测经深度重投影，SSDLite 检测与三维框关联后参与跟车决策。曲线采用实测地面与运动学模型，Bullet 复验单独统计。</p>
   </section>
-
-
-  <section id="research" class="section wrap" aria-labelledby="architecture-title">
-    <div class="section-heading heading-row">
-      <div>
-        <p class="eyebrow">SYSTEM DESIGN / PROPOSED ARCHITECTURE</p>
-        <h2 id="architecture-title">统一世界状态驱动仿真</h2>
-        <p>世界状态是唯一的物理事实来源。扩散模型只修复 RGB 图像，不能改变车辆的存在状态。</p>
-      </div>
-      <span class="outline-tag">暂定架构</span>
-    </div>
-    <div class="architecture system-design">
-      <div class="sim-cycle" role="img" aria-label="场景管理与反事实编辑写入统一世界状态。交通行为引擎和物理与几何引擎共同更新状态。传感器渲染器和监督标签生成器读取更新后的状态。驾驶策略或伪专家产生控制动作，得到下一时刻状态，继续循环。">
-        <div class="sim-input">场景管理与反事实编辑</div>
-        <span class="sim-enter">↓</span>
-        <div class="module accent sim-state"><small>01 / 状态</small><strong>统一世界状态</strong><span>道路、车辆与物理属性</span></div>
-        <span class="flow sim-forward">→</span>
-        <div class="module sim-models"><small>02 / 推演</small><strong>交通行为引擎</strong><strong>物理与几何引擎</strong></div>
-        <span class="flow sim-forward">→</span>
-        <div class="module sim-update"><small>03 / 更新</small><strong>更新后状态</strong><span>位姿、速度与接触关系</span></div>
-        <span class="flow sim-down">↓</span>
-        <div class="module sim-outputs"><small>04 / 观测</small><strong>传感器渲染器</strong><strong>监督标签生成器</strong></div>
-        <span class="flow sim-back">←</span>
-        <div class="module sim-policy"><small>05 / 决策</small><strong>驾驶策略或伪专家</strong><span>规划轨迹与控制动作</span></div>
-        <span class="flow sim-back">←</span>
-        <div class="module accent sim-next"><small>06 / 反馈</small><strong>下一时刻状态</strong><span>执行动作后继续推演</span></div>
-        <span class="flow sim-return">↑</span>
-      </div>
-      <aside class="sim-eval" aria-label="规划中的评测">
-        <h3>评测规划</h3>
-        <div><strong>WorldLens</strong><span>综合评测</span></div>
-        <div><strong>WOSAC</strong><span>交通行为</span></div>
-        <div><strong>SimScale</strong><span>训练收益</span></div>
-      </aside>
-      <p class="sim-progress">已调用 WorldLens 时序一致性、WOSAC 交互特征与 SimScale 舒适度计算函数，整套基准仍待完成。</p>
+  <section class="wrap block" id="research" aria-labelledby="research-h">
+    <p class="kicker">FRAMEWORK</p>
+    <h2 id="research-h">统一世界状态，驱动闭环仿真</h2>
+    <p class="lead">车辆的存在、位置与碰撞由三维世界状态决定。扩散模型负责生成相机画面，驾驶策略通过控制动作影响下一时刻。</p>
+    <div class="flow" role="group" aria-label="场景、物理、观测和驾驶策略的反馈路径">
+      <div class="node"><em>01</em><strong>场景与编辑</strong><span>道路地图 · 车辆实例</span></div>
+      <b>→</b><div class="node main-node"><em>02</em><strong>三维世界状态</strong><span>身份 · 位姿 · 速度</span></div>
+      <b>→</b><div class="node"><em>03</em><strong>交通与物理</strong><span>跟车 · 让行 · 碰撞</span></div>
+      <b>→</b><div class="node"><em>04</em><strong>观测与监督</strong><span>相机画面 · 三维标签</span></div>
+      <b>→</b><div class="node"><em>05</em><strong>驾驶策略</strong><span>规划 · 转向 · 制动</span></div>
+      <div class="return"><span>执行控制动作，更新世界状态</span></div>
     </div>
   </section>
-
-
-  <section id="comparison" class="section section-tinted">
-    <div class="wrap">
-      <div class="section-heading heading-row"><div><p class="eyebrow">RECONSTRUCTION / BASELINE COMPARISON</p><h2>同一世界，同一机位。</h2><p>与 HUGSIM 对齐场景、相机内参、物理位姿和时刻。</p></div><a class="text-link" href="https://github.com/hyzhou404/HUGSIM" target="_blank" rel="noopener">HUGSIM 基线代码</a></div>
-      <div class="viewer-panel">
-        <div class="viewer-toolbar"><label class="select-label" for="comparison-example">视角样例<select id="comparison-example"><option value="0">路口 · 前视</option><option value="1">路口 · 后续时刻</option><option value="2">街景 · 左前视</option><option value="3">街景 · 右前视</option></select></label><div class="segmented" role="group" aria-label="对照显示方式"><button type="button" data-layout="parallel" aria-pressed="true">并排</button><button type="button" data-layout="swipe" aria-pressed="false">滑动</button></div></div>
-        <div id="baseline-comparison" class="swipe comparison-stage parallel" style="--split:50%" data-swipe="baseline">
-          <img id="baseline-image" class="base" src="assets/comparison/119-cam_front-hugsim.png" alt="HUGSIM 在相同相机位姿的原生三维渲染" width="480" height="320" loading="lazy">
-          <img id="ours-image" class="overlay" src="assets/comparison/119-cam_front-ours.png" alt="Motion-Proj 最佳 S1 在相同相机位姿的原生三维渲染" width="480" height="320" loading="lazy">
-          <span class="image-label label-left">Motion-Proj <span id="version-label">最佳 S1</span></span><span class="image-label label-right">HUGSIM</span><span class="split-line" aria-hidden="true"><span>‹ ›</span></span>
-        </div>
-        <div id="baseline-range-row" class="swipe-control" hidden><span>Motion-Proj</span><input id="baseline-split" type="range" min="0" max="100" value="50" aria-label="调整 Motion-Proj 与 HUGSIM 的分割位置"><span>HUGSIM</span></div>
-        <div class="viewer-caption"><span id="comparison-caption" aria-live="polite">scene-065 / 119 / 前视 / 原机位</span><span>原生三维渲染</span></div>
-      </div>
-      <div class="latest-result">
-        <div><span class="layer-tag">BASELINE / 三前视联合优化</span><h3>让侧向真实观测<br>进入共享三维表示。</h3><p>从最佳 S1 初始化，新增 5,000 步联合优化。<br>59 个评价时刻，共 177 张真实相机图像。</p></div>
-        <div class="metrics-table"><table><caption>侧视画质 · 原 S1 与三前视新增 5K</caption><thead><tr><th scope="col">相机</th><th scope="col">PSNR ↑ / dB</th><th scope="col">LPIPS ↓</th></tr></thead><tbody><tr><th scope="row">左前视</th><td><span>18.024</span><b>25.726</b></td><td><span>0.605</span><b>0.255</b></td></tr><tr><th scope="row">右前视</th><td><span>16.613</span><b>24.214</b></td><td><span>0.646</span><b>0.316</b></td></tr></tbody></table><p class="micro">每格依次为原 S1 与新增 5K；前视展示使用最佳 S1。</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="editing" class="section wrap">
-    <div class="section-heading heading-row"><div><p class="eyebrow">EDITING / LOCAL COUNTERFACTUALS</p><h2>改变目标，保留世界。</h2><p>固定参考编辑，将实例移除、道路恢复与车辆身份保护放在同一画面中。</p></div><span class="outline-tag">早期实验 · 108 帧</span></div>
-    <div class="editing-layout">
-      <div class="edit-copy"><div class="segmented editing-tabs" role="group" aria-label="编辑任务"><button type="button" data-edit="delete" aria-pressed="true">实例删除</button><button type="button" data-edit="restore" aria-pressed="false">外观修复</button></div><h3 id="edit-title">移除前车，恢复被遮挡内容</h3><p id="edit-description">删除目标白色车辆 A9，恢复原遮挡区域，保留相邻车辆和街景。</p><ul class="feature-list"><li>按实例身份选择目标</li><li>背景与保留车辆分层处理</li><li>固定外观参考约束输出</li></ul><label class="select-label frame-select" for="edit-frame">观测时刻<select id="edit-frame"><option value="0">029</option><option value="1" selected>114</option><option value="2">119 · 固定参考帧</option></select></label><span class="micro">图像域 · 固定参考 C</span></div>
-      <figure class="edit-visual"><div id="edit-comparison" class="swipe" style="--split:50%" data-swipe="edit"><img id="edit-before" class="base" src="assets/editing/114-joint.png" alt="编辑前，保留白色目标车辆 A9" width="480" height="320" loading="lazy"><img id="edit-after" class="overlay" src="assets/editing/114-delete_a9.png" alt="移除 A9 后的固定参考编辑画面，周围车辆保持" width="480" height="320" loading="lazy"><span id="edit-after-label" class="image-label label-left">删除目标</span><span id="edit-before-label" class="image-label label-right">保留目标</span><span class="split-line" aria-hidden="true"><span>‹ ›</span></span></div><div class="swipe-control"><span>编辑后</span><input id="edit-split" type="range" min="0" max="100" value="50" aria-label="调整实例编辑前后对照的分割位置"><span>编辑前</span></div><figcaption id="edit-caption">scene-065 / 114 / 固定参考编辑输出</figcaption></figure>
-    </div>
-  </section>
-
-  <section id="closed-loop" class="section section-tinted">
-    <div class="wrap">
-      <div class="section-heading heading-row"><div><p class="eyebrow">ARCHIVE / LTF · VAD · UniAD</p><h2>LTF 反事实轨迹回放</h2><p>渲染观测交给真实驾驶策略，控制执行后更新场景，形成连续反馈。</p></div><div class="model-tags" aria-label="已接入驾驶模型"><span>LTF</span><span>VAD</span><span>UniAD</span></div></div>
-      <div class="loop-layout">
-        <div class="trajectory-panel"><div class="panel-heading"><h3>反事实轨迹回放</h3><span>LTF / 日志交通</span></div><div class="loop-toolbar"><label class="select-label" for="loop-case">干预方式<select id="loop-case"><option value="move_a9">移动目标</option><option value="delete_a9">删除目标</option></select></label><span class="outline-tag small-tag">6 s 真实闭环</span></div><canvas id="trajectory" width="960" height="600" role="img" aria-label="实际执行的原始与反事实驾驶轨迹，横轴为前进距离，纵轴为横向位置，单位米"></canvas><div class="legend"><span><i class="legend-line original"></i>原始场景</span><span><i class="legend-line edited"></i>反事实场景</span><span><i class="legend-line planned"></i>当前规划</span></div><div class="playback"><button id="play-loop" type="button" aria-label="播放闭环轨迹回放">播放</button><label for="loop-time" class="sr-only">闭环回放时间</label><input id="loop-time" type="range" min="0" max="120" value="0" step="1"><output id="loop-time-label" for="loop-time">0.00 s</output></div></div>
-        <div class="loop-observation"><figure><div class="panel-heading"><h3>原始分支 · 前视观测</h3><span id="observation-time">0.0 s</span></div><img id="loop-image" src="assets/loop/native-00.png" width="800" height="450" loading="lazy" alt="LTF 闭环原始分支在当前决策时刻的真实三维渲染输入"><figcaption>三摄外观与局部编辑版 · 已归档 GPU 闭环</figcaption></figure><div class="loop-facts"><div><span>干预前位姿差</span><strong>0 <small>m</small></strong></div><div><span>同刻决策帧最大轨迹差</span><strong id="trajectory-difference">0.339 <small>m</small></strong></div></div><p class="loop-note">轨迹来自策略实际执行；拖动时间轴可同时查看位置、规划与原生观测。</p></div>
-      </div>
-      <div class="application-strip"><div><strong>72</strong><span>已完成正式回合</span></div><div><strong>1,008</strong><span>真实策略前向</span></div><p>覆盖三种场景表示、三种驾驶模型、两种交通设置，以及原始、删车、移车和转向四种条件。上方展示完整执行的 LTF 配对回合。</p></div>
-    </div>
-  </section>
-
-  <section class="resources section wrap" aria-labelledby="resources-title"><div><p class="eyebrow">CODE / EXPERIMENTS</p><h2 id="resources-title">从场景重建，到反事实驾驶。</h2><p>探索实现、实验配置与结果来源。</p></div><div class="resource-links"><a href="https://github.com/yunlongdeng123/Motion-Proj/blob/e2efe62616016e0dd7fb87697878c4e5f91bcd51/deliverables/research/S1_front3_recam199_20261211/checks/final_delivery_validation.json" target="_blank" rel="noopener"><span>VIDEO</span><strong>三前视与前车移除</strong></a><a href="https://github.com/yunlongdeng123/Motion-Proj/tree/research/s1-full-scene-retrain-20261206" target="_blank" rel="noopener"><span>RECONSTRUCTION</span><strong>三维重建与三前视优化</strong></a><a href="https://github.com/yunlongdeng123/Motion-Proj/tree/research/worldsim-v9-layered-diffusion-editing" target="_blank" rel="noopener"><span>EDITING</span><strong>固定参考与分层实例编辑</strong></a><a href="https://github.com/yunlongdeng123/Motion-Proj/tree/research/hugsim-alignment-20261206" target="_blank" rel="noopener"><span>SIMULATION</span><strong>HUGSIM 对照与驾驶闭环</strong></a><a href="results.json?v=20261212-r3"><span>PROVENANCE</span><strong>展示结果与来源清单</strong></a></div></section>
 </main>
-<footer class="wrap"><div class="footer-line"><a class="brand" href="#main">Motion-Proj<span class="brand-mark">/</span></a><span>邓云龙 · 2026</span><span>重建 · 编辑 · 闭环验证</span></div><p class="disclaimer"><strong>免责声明</strong>：HUGSIM 对照中各方法的训练预算不同。ReCam 视频为原机位离线输出，跨视角几何一致性仍待验证。试拼接只在第 95–120 帧内选取和评价切点。三前视闭环使用单场景和三维框辅助关联，侧视重投影在原先被遮挡的区域仍有拉伸。结果仅代表所列实验条件，不作榜单成绩。LTF 回放使用独立实验的三维渲染。所用数据与基线归原作者所有。</p></footer>
+<footer class="wrap">
+  <div class="footrow"><a href="#project" class="brand"><img width="26" height="22" alt="" src="assets/icon.svg?v=show1">Motion-Proj</a>
+    <div><a href="results.json?v=show1">实验记录 ↗</a><a href="https://github.com/yunlongdeng123/Motion-Proj">GitHub ↗</a><a href="https://zju3dv.github.io/StreetWorld/">StreetWorld ↗</a></div>
+  </div>
+  <p><strong>免责声明</strong>　视频选自 scene-065 的原机位离线扩散结果。制动实验使用三维框辅助关联，单场景结果仅适用于所列条件。</p>
+</footer>
 </body>
 </html>
