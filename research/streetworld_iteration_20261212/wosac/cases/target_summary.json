@@ -1,0 +1,2524 @@
+{
+  "s17/local065/kinematic": {
+    "scores": {
+      "scenario_id": "local-perception-065-raw070",
+      "metametric": 0.5300665497779846,
+      "average_displacement_error": 7.308786392211914,
+      "min_average_displacement_error": 5.349728107452393,
+      "linear_speed_likelihood": 0.04316169023513794,
+      "linear_acceleration_likelihood": 0.3210315406322479,
+      "angular_speed_likelihood": 0.9250062704086304,
+      "angular_acceleration_likelihood": 0.8819448947906494,
+      "distance_to_nearest_object_likelihood": 0.5553715229034424,
+      "collision_indication_likelihood": 0.00028583325911313295,
+      "time_to_collision_likelihood": 0.3074827492237091,
+      "distance_to_road_edge_likelihood": 0.9111491441726685,
+      "offroad_indication_likelihood": 0.9583861231803894,
+      "traffic_light_violation_likelihood": 0.9999687671661377,
+      "simulated_collision_rate": 0.9453125,
+      "simulated_offroad_rate": 0.0390625,
+      "simulated_traffic_light_violation_rate": 0.0
+    },
+    "buckets": {
+      "realism_meta_metric": 0.5300665497779846,
+      "kinematic_metrics": 0.5427861213684082,
+      "interactive_metrics": 0.1919041872024536,
+      "map_based_metrics": 0.9575783610343933,
+      "min_ade": 5.349728107452393,
+      "simulated_collision_rate": 0.9453125,
+      "simulated_offroad_rate": 0.0390625,
+      "simulated_traffic_light_violation_rate": 0.0
+    },
+    "diagnostics": {
+      "targets": {
+        "0": {
+          "valid_history": 11,
+          "valid_future": 80,
+          "ade_m": 7.772550582885742,
+          "last_valid_index": 80,
+          "logged_displacement_m": 8.135441760707433,
+          "mean_predicted_displacement_m": 31.00634412155656,
+          "mean_final_error_m": 22.87259292602539,
+          "n_collision": 32,
+          "n_offroad": 0,
+          "unique_trajectories": 32,
+          "log_collision": false,
+          "log_offroad": false,
+          "first_collision": {
+            "step": 27,
+            "rollout": 18
+          }
+        },
+        "4": {
+          "valid_history": 11,
+          "valid_future": 80,
+          "ade_m": 0.014105267822742462,
+          "last_valid_index": 80,
+          "logged_displacement_m": 0.014163304510566849,
+          "mean_predicted_displacement_m": 7.944943629510729e-05,
+          "mean_final_error_m": 0.022003430873155594,
+          "n_collision": 25,
+          "n_offroad": 0,
+          "unique_trajectories": 1,
+          "log_collision": false,
+          "log_offroad": false,
+          "first_collision": {
+            "step": 51,
+            "rollout": 10
+          }
+        },
+        "10": {
+          "valid_history": 11,
+          "valid_future": 80,
+          "ade_m": 0.03896811604499817,
+          "last_valid_index": 80,
+          "logged_displacement_m": 0.05043690913228096,
+          "mean_predicted_displacement_m": 4.407400403000197e-05,
+          "mean_final_error_m": 0.05756324157118797,
+          "n_collision": 32,
+          "n_offroad": 0,
+          "unique_trajectories": 1,
+          "log_collision": false,
+          "log_offroad": false,
+          "first_collision": {
+            "step": 27,
+            "rollout": 18
+          }
+        },
+        "40": {
+          "valid_history": 11,
+          "valid_future": 80,
+          "ade_m": 21.409523010253906,
+          "last_valid_index": 80,
+          "logged_displacement_m": 54.78059953515517,
+          "mean_predicted_displacement_m": 122.35060238326395,
+          "mean_final_error_m": 67.58242797851562,
+          "n_collision": 32,
+          "n_offroad": 5,
+          "unique_trajectories": 32,
+          "log_collision": false,
+          "log_offroad": false,
+          "first_collision": {
+            "step": 36,
+            "rollout": 5
+          },
+          "first_offroad": {
+            "step": 74,
+            "rollout": 11
+          }
+        }
+      },
+      "n_collisions": 121,
+      "n_offroad": 5,
+      "incidence_denominator": 128,
+      "full_horizon_n_collisions": 121,
+      "full_horizon_n_offroad": 5,
+      "matching_motion_tracks": 0,
+      "matching_stationary_tracks": 0,
+      "independent_future_only_min_ade_m": 6.085315704345703,
+      "best_joint_index": 27,
+      "worst_joint_index": 18
+    }
+  },
+  "s17/local065/idm": {
+    "scores": {
+      "scenario_id": "local-perception-065-raw070",
+      "metametric": 0.8614993691444397,
+      "average_displacement_error": 0.7672004699707031,
+      "min_average_displacement_error": 0.40818333625793457,
+      "linear_speed_likelihood": 0.5600724220275879,
+      "linear_acceleration_likelihood": 0.42023521661758423,
+      "angular_speed_likelihood": 0.9478172063827515,
+      "angular_acceleration_likelihood": 0.8819448947906494,
+      "distance_to_nearest_object_likelihood": 0.797944962978363,
+      "collision_indication_likelihood": 0.9999687671661377,
+      "time_to_collision_likelihood": 0.4319446384906769,
+      "distance_to_road_edge_likelihood": 0.9604813456535339,
+      "offroad_indication_likelihood": 0.9999687671661377,
+      "traffic_light_violation_likelihood": 0.9999687671661377,
+      "simulated_collision_rate": 0.0,
+      "simulated_offroad_rate": 0.0,
+      "simulated_traffic_light_violation_rate": 0.0
+    },
+    "buckets": {
+      "realism_meta_metric": 0.8614993691444397,
+      "kinematic_metrics": 0.7025174498558044,
+      "interactive_metrics": 0.8288469910621643,
+      "map_based_metrics": 0.99432772397995,
+      "min_ade": 0.40818333625793457,
+      "simulated_collision_rate": 0.0,
+      "simulated_offroad_rate": 0.0,
+      "simulated_traffic_light_violation_rate": 0.0
+    },
+    "diagnostics": {
+      "targets": {
+        "0": {
+          "valid_history": 11,
+          "valid_future": 80,
+          "ade_m": 1.0091657638549805,
+          "last_valid_index": 80,
+          "logged_displacement_m": 8.135441760707433,
+          "mean_predicted_displacement_m": 9.874317547643223,
+          "mean_final_error_m": 1.7526819705963135,
+          "n_collision": 0,
+          "n_offroad": 0,
+          "unique_trajectories": 32,
+          "log_collision": false,
+          "log_offroad": false
+        },
+        "4": {
+          "valid_history": 11,
+          "valid_future": 80,
+          "ade_m": 0.014105267822742462,
+          "last_valid_index": 80,
+          "logged_displacement_m": 0.014163304510566849,
+          "mean_predicted_displacement_m": 7.944943629510729e-05,
+          "mean_final_error_m": 0.022003430873155594,
+          "n_collision": 0,
+          "n_offroad": 0,
+          "unique_trajectories": 1,
+          "log_collision": false,
+          "log_offroad": false
+        },
+        "10": {
+          "valid_history": 11,
+          "valid_future": 80,
+          "ade_m": 0.03896811604499817,
+          "last_valid_index": 80,
+          "logged_displacement_m": 0.05043690913228096,
+          "mean_predicted_displacement_m": 4.407400403000197e-05,
+          "mean_final_error_m": 0.05756324157118797,
+          "n_collision": 0,
+          "n_offroad": 0,
+          "unique_trajectories": 1,
+          "log_collision": false,
+          "log_offroad": false
+        },
+        "40": {
+          "valid_history": 11,
+          "valid_future": 80,
+          "ade_m": 2.0065627098083496,
+          "last_valid_index": 80,
+          "logged_displacement_m": 54.78059953515517,
+          "mean_predicted_displacement_m": 57.289416337202766,
+          "mean_final_error_m": 2.521116018295288,
+          "n_collision": 0,
+          "n_offroad": 0,
+          "unique_trajectories": 32,
+          "log_collision": false,
+          "log_offroad": false
+        }
+      },
+      "n_collisions": 0,
+      "n_offroad": 0,
+      "incidence_denominator": 128,
+      "full_horizon_n_collisions": 0,
+      "full_horizon_n_offroad": 0,
+      "matching_motion_tracks": 0,
+      "matching_stationary_tracks": 0,
+      "independent_future_only_min_ade_m": 0.4643084704875946,
+      "best_joint_index": 0,
+      "worst_joint_index": 16
+    }
+  },
+  "s17/local065/adaptive": {
+    "scores": {
+      "scenario_id": "local-perception-065-raw070",
+      "metametric": 0.8629490733146667,
+      "average_displacement_error": 0.24395208060741425,
+      "min_average_displacement_error": 0.1540955752134323,
+      "linear_speed_likelihood": 0.5670017600059509,
+      "linear_acceleration_likelihood": 0.4646269679069519,
+      "angular_speed_likelihood": 0.9478172063827515,
+      "angular_acceleration_likelihood": 0.8819448947906494,
+      "distance_to_nearest_object_likelihood": 0.7978110909461975,
+      "collision_indication_likelihood": 0.9999687671661377,
+      "time_to_collision_likelihood": 0.42091548442840576,
+      "distance_to_road_edge_likelihood": 0.9604813456535339,
+      "offroad_indication_likelihood": 0.9999687671661377,
+      "traffic_light_violation_likelihood": 0.9999687671661377,
+      "simulated_collision_rate": 0.0,
+      "simulated_offroad_rate": 0.0,
+      "simulated_traffic_light_violation_rate": 0.0
+    },
+    "buckets": {
+      "realism_meta_metric": 0.8629490733146667,
+      "kinematic_metrics": 0.7153477072715759,
+      "interactive_metrics": 0.8263663053512573,
+      "map_based_metrics": 0.99432772397995,
+      "min_ade": 0.1540955752134323,
+      "simulated_collision_rate": 0.0,
+      "simulated_offroad_rate": 0.0,
+      "simulated_traffic_light_violation_rate": 0.0
+    },
+    "diagnostics": {
+      "targets": {
+        "0": {
+          "valid_history": 11,
+          "valid_future": 80,
+          "ade_m": 0.3594225347042084,
+          "last_valid_index": 80,
+          "logged_displacement_m": 8.135441760707433,
+          "mean_predicted_displacement_m": 8.465731794652362,
+          "mean_final_error_m": 0.525309681892395,
+          "n_collision": 0,
+          "n_offroad": 0,
+          "unique_trajectories": 32,
+          "log_collision": false,
+          "log_offroad": false
+        },
+        "4": {
+          "valid_history": 11,
+          "valid_future": 80,
+          "ade_m": 0.014105267822742462,
+          "last_valid_index": 80,
+          "logged_displacement_m": 0.014163304510566849,
+          "mean_predicted_displacement_m": 7.944943629510729e-05,
+          "mean_final_error_m": 0.022003430873155594,
+          "n_collision": 0,
+          "n_offroad": 0,
+          "unique_trajectories": 1,
+          "log_collision": false,
+          "log_offroad": false
+        },
+        "10": {
+          "valid_history": 11,
+          "valid_future": 80,
+          "ade_m": 0.03896811604499817,
+          "last_valid_index": 80,
+          "logged_displacement_m": 0.05043690913228096,
+          "mean_predicted_displacement_m": 4.407400403000197e-05,
+          "mean_final_error_m": 0.05756324157118797,
+          "n_collision": 0,
+          "n_offroad": 0,
+          "unique_trajectories": 1,
+          "log_collision": false,
+          "log_offroad": false
+        },
+        "40": {
+          "valid_history": 11,
+          "valid_future": 80,
+          "ade_m": 0.5633124113082886,
+          "last_valid_index": 80,
+          "logged_displacement_m": 54.78059953515517,
+          "mean_predicted_displacement_m": 54.41734907223049,
+          "mean_final_error_m": 0.6310945749282837,
+          "n_collision": 0,
+          "n_offroad": 0,
+          "unique_trajectories": 32,
+          "log_collision": false,
+          "log_offroad": false
+        }
+      },
+      "n_collisions": 0,
+      "n_offroad": 0,
+      "incidence_denominator": 128,
+      "full_horizon_n_collisions": 0,
+      "full_horizon_n_offroad": 0,
+      "matching_motion_tracks": 0,
+      "matching_stationary_tracks": 0,
+      "independent_future_only_min_ade_m": 0.17528371512889862,
+      "best_joint_index": 30,
+      "worst_joint_index": 16
+    }
+  },
+  "s17/womd637/kinematic": {
+    "scores": {
+      "scenario_id": "637f20cafde22ff8",
+      "metametric": 0.2849408984184265,
+      "average_displacement_error": 2.040466785430908,
+      "min_average_displacement_error": 1.16783607006073,
+      "linear_speed_likelihood": 0.7096261978149414,
+      "linear_acceleration_likelihood": 0.12974363565444946,
+      "angular_speed_likelihood": 0.16117918491363525,
+      "angular_acceleration_likelihood": 0.5303826928138733,
+      "distance_to_nearest_object_likelihood": 0.2613370418548584,
+      "collision_indication_likelihood": 0.06884006410837173,
+      "time_to_collision_likelihood": 0.7166641354560852,
+      "distance_to_road_edge_likelihood": 0.5128013491630554,
+      "offroad_indication_likelihood": 0.07098262012004852,
+      "traffic_light_violation_likelihood": 0.9999687671661377,
+      "simulated_collision_rate": 0.5703125,
+      "simulated_offroad_rate": 0.296875,
+      "simulated_traffic_light_violation_rate": 0.0
+    },
+    "buckets": {
+      "realism_meta_metric": 0.2849408984184265,
+      "kinematic_metrics": 0.38273292779922485,
+      "interactive_metrics": 0.25557807087898254,
+      "map_based_metrics": 0.26681187748908997,
+      "min_ade": 1.16783607006073,
+      "simulated_collision_rate": 0.5703125,
+      "simulated_offroad_rate": 0.296875,
+      "simulated_traffic_light_violation_rate": 0.0
+    },
+    "diagnostics": {
+      "targets": {
+        "1675": {
+          "valid_history": 11,
+          "valid_future": 80,
+          "ade_m": 4.848874092102051,
+          "last_valid_index": 80,
+          "logged_displacement_m": 31.84516380997445,
+          "mean_predicted_displacement_m": 42.08841104516972,
+          "mean_final_error_m": 11.056174278259277,
+          "n_collision": 9,
+          "n_offroad": 32,
+          "unique_trajectories": 32,
+          "log_collision": false,
+          "log_offroad": false,
+          "first_collision": {
+            "step": 64,
+            "rollout": 13
+          },
+          "first_offroad": {
+            "step": 17,
+            "rollout": 2
+          }
+        },
+        "1676": {
+          "valid_history": 10,
+          "valid_future": 69,
+          "ade_m": 2.250743865966797,
+          "last_valid_index": 75,
+          "logged_displacement_m": 106.21684361963892,
+          "mean_predicted_displacement_m": 110.16351437832024,
+          "mean_final_error_m": 5.858142852783203,
+          "n_collision": 0,
+          "n_offroad": 6,
+          "unique_trajectories": 32,
+          "log_collision": false,
+          "log_offroad": false,
+          "first_offroad": {
+            "step": 44,
+            "rollout": 12
+          }
+        },
+        "2320": {
+          "valid_history": 11,
+          "valid_future": 80,
+          "ade_m": 1.0618751049041748,
+          "last_valid_index": 80,
+          "logged_displacement_m": 11.207629672135711,
+          "mean_predicted_displacement_m": 13.249551459265415,
+          "mean_final_error_m": 2.4848885536193848,
+          "n_collision": 32,
+          "n_offroad": 0,
+          "unique_trajectories": 32,
+          "log_collision": true,
+          "log_offroad": false,
+          "first_collision": {
+            "step": 1,
+            "rollout": 0
+          }
+        },
+        "2406": {
+          "valid_history": 11,
+          "valid_future": 80,
+          "ade_m": 0.00037398614222183824,
+          "last_valid_index": 80,
+          "logged_displacement_m": 0.00010723158631210864,
+          "mean_predicted_displacement_m": 0.00010723158631210864,
+          "mean_final_error_m": 4.57763671875e-05,
+          "n_collision": 32,
+          "n_offroad": 0,
+          "unique_trajectories": 1,
+          "log_collision": false,
+          "log_offroad": false,
+          "first_collision": {
+            "step": 21,
+            "rollout": 5
+          }
+        }
+      },
+      "n_collisions": 73,
+      "n_offroad": 38,
+      "incidence_denominator": 128,
+      "full_horizon_n_collisions": 73,
+      "full_horizon_n_offroad": 38,
+      "matching_motion_tracks": 0,
+      "matching_stationary_tracks": 0,
+      "independent_future_only_min_ade_m": 1.330211877822876,
+      "best_joint_index": 3,
+      "worst_joint_index": 6
+    }
+  },
+  "s17/womd637/idm": {
+    "scores": {
+      "scenario_id": "637f20cafde22ff8",
+      "metametric": 0.7150962352752686,
+      "average_displacement_error": 2.535252571105957,
+      "min_average_displacement_error": 1.9198821783065796,
+      "linear_speed_likelihood": 0.2594504952430725,
+      "linear_acceleration_likelihood": 0.1526627093553543,
+      "angular_speed_likelihood": 0.18447072803974152,
+      "angular_acceleration_likelihood": 0.5207793712615967,
+      "distance_to_nearest_object_likelihood": 0.1644269973039627,
+      "collision_indication_likelihood": 0.9999687671661377,
+      "time_to_collision_likelihood": 0.6417221426963806,
+      "distance_to_road_edge_likelihood": 0.5726065039634705,
+      "offroad_indication_likelihood": 0.9999687671661377,
+      "traffic_light_violation_likelihood": 0.9999687671661377,
+      "simulated_collision_rate": 0.25,
+      "simulated_offroad_rate": 0.0,
+      "simulated_traffic_light_violation_rate": 0.0
+    },
+    "buckets": {
+      "realism_meta_metric": 0.7150962352752686,
+      "kinematic_metrics": 0.27934083342552185,
+      "interactive_metrics": 0.7346824407577515,
+      "map_based_metrics": 0.9389170408248901,
+      "min_ade": 1.9198821783065796,
+      "simulated_collision_rate": 0.25,
+      "simulated_offroad_rate": 0.0,
+      "simulated_traffic_light_violation_rate": 0.0
+    },
+    "diagnostics": {
+      "targets": {
+        "1675": {
+          "valid_history": 11,
+          "valid_future": 80,
+          "ade_m": 7.214776992797852,
+          "last_valid_index": 80,
+          "logged_displacement_m": 31.84516380997445,
+          "mean_predicted_displacement_m": 43.85238888666679,
+          "mean_final_error_m": 25.15364646911621,
+          "n_collision": 0,
+          "n_offroad": 0,
+          "unique_trajectories": 32,
+          "log_collision": false,
+          "log_offroad": false
+        },
+        "1676": {
+          "valid_history": 10,
+          "valid_future": 69,
+          "ade_m": 1.9572482109069824,
+          "last_valid_index": 75,
+          "logged_displacement_m": 106.21684361963892,
+          "mean_predicted_displacement_m": 102.00435885887114,
+          "mean_final_error_m": 4.8920793533325195,
+          "n_collision": 0,
+          "n_offroad": 0,
+          "unique_trajectories": 32,
+          "log_collision": false,
+          "log_offroad": false
+        },
+        "2320": {
+          "valid_history": 11,
+          "valid_future": 80,
+          "ade_m": 0.9686102867126465,
+          "last_valid_index": 80,
+          "logged_displacement_m": 11.207629672135711,
+          "mean_predicted_displacement_m": 12.901115010299215,
+          "mean_final_error_m": 2.288407802581787,
+          "n_collision": 32,
+          "n_offroad": 0,
+          "unique_trajectories": 32,
+          "log_collision": true,
+          "log_offroad": false,
+          "first_collision": {
+            "step": 1,
+            "rollout": 0
+          }
+        },
+        "2406": {
+          "valid_history": 11,
+          "valid_future": 80,
+          "ade_m": 0.00037398614222183824,
+          "last_valid_index": 80,
+          "logged_displacement_m": 0.00010723158631210864,
+          "mean_predicted_displacement_m": 0.00010723158631210864,
+          "mean_final_error_m": 4.57763671875e-05,
+          "n_collision": 0,
+          "n_offroad": 0,
+          "unique_trajectories": 1,
+          "log_collision": false,
+          "log_offroad": false
+        }
+      },
+      "n_collisions": 32,
+      "n_offroad": 0,
+      "incidence_denominator": 128,
+      "full_horizon_n_collisions": 32,
+      "full_horizon_n_offroad": 0,
+      "matching_motion_tracks": 0,
+      "matching_stationary_tracks": 0,
+      "independent_future_only_min_ade_m": 2.1848201751708984,
+      "best_joint_index": 17,
+      "worst_joint_index": 23
+    }
+  },
+  "s17/womd637/adaptive": {
+    "scores": {
+      "scenario_id": "637f20cafde22ff8",
+      "metametric": 0.7153270244598389,
+      "average_displacement_error": 2.535165548324585,
+      "min_average_displacement_error": 1.9198431968688965,
+      "linear_speed_likelihood": 0.2640666663646698,
+      "linear_acceleration_likelihood": 0.1526627093553543,
+      "angular_speed_likelihood": 0.18447072803974152,
+      "angular_acceleration_likelihood": 0.5207793712615967,
+      "distance_to_nearest_object_likelihood": 0.1644269973039627,
+      "collision_indication_likelihood": 0.9999687671661377,
+      "time_to_collision_likelihood": 0.6417221426963806,
+      "distance_to_road_edge_likelihood": 0.5726065039634705,
+      "offroad_indication_likelihood": 0.9999687671661377,
+      "traffic_light_violation_likelihood": 0.9999687671661377,
+      "simulated_collision_rate": 0.25,
+      "simulated_offroad_rate": 0.0,
+      "simulated_traffic_light_violation_rate": 0.0
+    },
+    "buckets": {
+      "realism_meta_metric": 0.7153270244598389,
+      "kinematic_metrics": 0.2804948687553406,
+      "interactive_metrics": 0.7346824407577515,
+      "map_based_metrics": 0.9389170408248901,
+      "min_ade": 1.9198431968688965,
+      "simulated_collision_rate": 0.25,
+      "simulated_offroad_rate": 0.0,
+      "simulated_traffic_light_violation_rate": 0.0
+    },
+    "diagnostics": {
+      "targets": {
+        "1675": {
+          "valid_history": 11,
+          "valid_future": 80,
+          "ade_m": 7.214428901672363,
+          "last_valid_index": 80,
+          "logged_displacement_m": 31.84516380997445,
+          "mean_predicted_displacement_m": 43.851611406727976,
+          "mean_final_error_m": 25.153072357177734,
+          "n_collision": 0,
+          "n_offroad": 0,
+          "unique_trajectories": 32,
+          "log_collision": false,
+          "log_offroad": false
+        },
+        "1676": {
+          "valid_history": 10,
+          "valid_future": 69,
+          "ade_m": 1.9572482109069824,
+          "last_valid_index": 75,
+          "logged_displacement_m": 106.21684361963892,
+          "mean_predicted_displacement_m": 102.00435885887114,
+          "mean_final_error_m": 4.8920793533325195,
+          "n_collision": 0,
+          "n_offroad": 0,
+          "unique_trajectories": 32,
+          "log_collision": false,
+          "log_offroad": false
+        },
+        "2320": {
+          "valid_history": 11,
+          "valid_future": 80,
+          "ade_m": 0.9686102867126465,
+          "last_valid_index": 80,
+          "logged_displacement_m": 11.207629672135711,
+          "mean_predicted_displacement_m": 12.901115010299215,
+          "mean_final_error_m": 2.288407802581787,
+          "n_collision": 32,
+          "n_offroad": 0,
+          "unique_trajectories": 32,
+          "log_collision": true,
+          "log_offroad": false,
+          "first_collision": {
+            "step": 1,
+            "rollout": 0
+          }
+        },
+        "2406": {
+          "valid_history": 11,
+          "valid_future": 80,
+          "ade_m": 0.00037398614222183824,
+          "last_valid_index": 80,
+          "logged_displacement_m": 0.00010723158631210864,
+          "mean_predicted_displacement_m": 0.00010723158631210864,
+          "mean_final_error_m": 4.57763671875e-05,
+          "n_collision": 0,
+          "n_offroad": 0,
+          "unique_trajectories": 1,
+          "log_collision": false,
+          "log_offroad": false
+        }
+      },
+      "n_collisions": 32,
+      "n_offroad": 0,
+      "incidence_denominator": 128,
+      "full_horizon_n_collisions": 32,
+      "full_horizon_n_offroad": 0,
+      "matching_motion_tracks": 0,
+      "matching_stationary_tracks": 0,
+      "independent_future_only_min_ade_m": 2.1847763061523438,
+      "best_joint_index": 17,
+      "worst_joint_index": 23
+    }
+  },
+  "s17/womdee5/kinematic": {
+    "scores": {
+      "scenario_id": "ee519cf571686d19",
+      "metametric": 0.3940899074077606,
+      "average_displacement_error": 2.9077365398406982,
+      "min_average_displacement_error": 2.2490909099578857,
+      "linear_speed_likelihood": 0.42799612879753113,
+      "linear_acceleration_likelihood": 0.2052738219499588,
+      "angular_speed_likelihood": 0.004250368569046259,
+      "angular_acceleration_likelihood": 0.18191267549991608,
+      "distance_to_nearest_object_likelihood": 0.2829533815383911,
+      "collision_indication_likelihood": 0.3449704349040985,
+      "time_to_collision_likelihood": 0.9036996364593506,
+      "distance_to_road_edge_likelihood": 0.6842506527900696,
+      "offroad_indication_likelihood": 0.2559974789619446,
+      "traffic_light_violation_likelihood": 0.9999687671661377,
+      "simulated_collision_rate": 0.4375,
+      "simulated_offroad_rate": 0.731249988079071,
+      "simulated_traffic_light_violation_rate": 0.0
+    },
+    "buckets": {
+      "realism_meta_metric": 0.3940899074077606,
+      "kinematic_metrics": 0.20485824346542358,
+      "interactive_metrics": 0.4553509056568146,
+      "map_based_metrics": 0.42345812916755676,
+      "min_ade": 2.2490909099578857,
+      "simulated_collision_rate": 0.4375,
+      "simulated_offroad_rate": 0.731249988079071,
+      "simulated_traffic_light_violation_rate": 0.0
+    },
+    "diagnostics": {
+      "targets": {
+        "625": {
+          "valid_history": 11,
+          "valid_future": 80,
+          "ade_m": 3.6519103050231934,
+          "last_valid_index": 80,
+          "logged_displacement_m": 21.179569189176714,
+          "mean_predicted_displacement_m": 30.286081190250012,
+          "mean_final_error_m": 10.772880554199219,
+          "n_collision": 30,
+          "n_offroad": 29,
+          "unique_trajectories": 32,
+          "log_collision": false,
+          "log_offroad": false,
+          "first_collision": {
+            "step": 22,
+            "rollout": 14
+          },
+          "first_offroad": {
+            "step": 51,
+            "rollout": 4
+          }
+        },
+        "635": {
+          "valid_history": 11,
+          "valid_future": 57,
+          "ade_m": 5.333957195281982,
+          "last_valid_index": 57,
+          "logged_displacement_m": 20.71565038855636,
+          "mean_predicted_displacement_m": 14.12019217591132,
+          "mean_final_error_m": 17.622682571411133,
+          "n_collision": 28,
+          "n_offroad": 26,
+          "unique_trajectories": 32,
+          "log_collision": false,
+          "log_offroad": false,
+          "first_collision": {
+            "step": 22,
+            "rollout": 14
+          },
+          "first_offroad": {
+            "step": 32,
+            "rollout": 14
+          }
+        },
+        "2677": {
+          "valid_history": 11,
+          "valid_future": 51,
+          "ade_m": 0.5089091062545776,
+          "last_valid_index": 66,
+          "logged_displacement_m": 5.48659570712981,
+          "mean_predicted_displacement_m": 6.723994848258683,
+          "mean_final_error_m": 1.4189951419830322,
+          "n_collision": 0,
+          "n_offroad": 32,
+          "unique_trajectories": 32,
+          "log_collision": false,
+          "log_offroad": true,
+          "first_offroad": {
+            "step": 1,
+            "rollout": 0
+          }
+        },
+        "2694": {
+          "valid_history": 11,
+          "valid_future": 80,
+          "ade_m": 1.056746482849121,
+          "last_valid_index": 80,
+          "logged_displacement_m": 10.794951914922702,
+          "mean_predicted_displacement_m": 8.863814691282013,
+          "mean_final_error_m": 2.1508002281188965,
+          "n_collision": 12,
+          "n_offroad": 0,
+          "unique_trajectories": 32,
+          "log_collision": false,
+          "log_offroad": false,
+          "first_collision": {
+            "step": 47,
+            "rollout": 5
+          }
+        },
+        "2893": {
+          "valid_history": 11,
+          "valid_future": 80,
+          "ade_m": 3.9871606826782227,
+          "last_valid_index": 80,
+          "logged_displacement_m": 21.836025731261618,
+          "mean_predicted_displacement_m": 23.785013160785596,
+          "mean_final_error_m": 12.206903457641602,
+          "n_collision": 0,
+          "n_offroad": 30,
+          "unique_trajectories": 32,
+          "log_collision": false,
+          "log_offroad": false,
+          "first_offroad": {
+            "step": 39,
+            "rollout": 13
+          }
+        }
+      },
+      "n_collisions": 70,
+      "n_offroad": 117,
+      "incidence_denominator": 160,
+      "full_horizon_n_collisions": 71,
+      "full_horizon_n_offroad": 123,
+      "matching_motion_tracks": 0,
+      "matching_stationary_tracks": 0,
+      "independent_future_only_min_ade_m": 2.621511459350586,
+      "best_joint_index": 23,
+      "worst_joint_index": 9
+    }
+  },
+  "s17/womdee5/idm": {
+    "scores": {
+      "scenario_id": "ee519cf571686d19",
+      "metametric": 0.769765317440033,
+      "average_displacement_error": 1.706573724746704,
+      "min_average_displacement_error": 1.5287654399871826,
+      "linear_speed_likelihood": 0.3383887708187103,
+      "linear_acceleration_likelihood": 0.49296656250953674,
+      "angular_speed_likelihood": 0.05641146004199982,
+      "angular_acceleration_likelihood": 0.23123876750469208,
+      "distance_to_nearest_object_likelihood": 0.31844836473464966,
+      "collision_indication_likelihood": 0.9744853377342224,
+      "time_to_collision_likelihood": 0.992697536945343,
+      "distance_to_road_edge_likelihood": 0.7817697525024414,
+      "offroad_indication_likelihood": 0.9999687671661377,
+      "traffic_light_violation_likelihood": 0.9999687671661377,
+      "simulated_collision_rate": 0.02500000037252903,
+      "simulated_offroad_rate": 0.20000000298023224,
+      "simulated_traffic_light_violation_rate": 0.0
+    },
+    "buckets": {
+      "realism_meta_metric": 0.769765317440033,
+      "kinematic_metrics": 0.27975139021873474,
+      "interactive_metrics": 0.8327465057373047,
+      "map_based_metrics": 0.968797504901886,
+      "min_ade": 1.5287654399871826,
+      "simulated_collision_rate": 0.02500000037252903,
+      "simulated_offroad_rate": 0.20000000298023224,
+      "simulated_traffic_light_violation_rate": 0.0
+    },
+    "diagnostics": {
+      "targets": {
+        "625": {
+          "valid_history": 11,
+          "valid_future": 80,
+          "ade_m": 1.5055673122406006,
+          "last_valid_index": 80,
+          "logged_displacement_m": 21.179569189176714,
+          "mean_predicted_displacement_m": 16.98659735397788,
+          "mean_final_error_m": 4.530467510223389,
+          "n_collision": 2,
+          "n_offroad": 0,
+          "unique_trajectories": 32,
+          "log_collision": false,
+          "log_offroad": false,
+          "first_collision": {
+            "step": 45,
+            "rollout": 3
+          }
+        },
+        "635": {
+          "valid_history": 11,
+          "valid_future": 57,
+          "ade_m": 4.551941871643066,
+          "last_valid_index": 57,
+          "logged_displacement_m": 20.71565038855636,
+          "mean_predicted_displacement_m": 9.274111712918508,
+          "mean_final_error_m": 13.019638061523438,
+          "n_collision": 0,
+          "n_offroad": 0,
+          "unique_trajectories": 32,
+          "log_collision": false,
+          "log_offroad": false
+        },
+        "2677": {
+          "valid_history": 11,
+          "valid_future": 51,
+          "ade_m": 0.4035855531692505,
+          "last_valid_index": 66,
+          "logged_displacement_m": 5.48659570712981,
+          "mean_predicted_displacement_m": 6.589790366843467,
+          "mean_final_error_m": 1.1373569965362549,
+          "n_collision": 0,
+          "n_offroad": 32,
+          "unique_trajectories": 32,
+          "log_collision": false,
+          "log_offroad": true,
+          "first_offroad": {
+            "step": 1,
+            "rollout": 0
+          }
+        },
+        "2694": {
+          "valid_history": 11,
+          "valid_future": 80,
+          "ade_m": 1.0146291255950928,
+          "last_valid_index": 80,
+          "logged_displacement_m": 10.794951914922702,
+          "mean_predicted_displacement_m": 8.548617493101968,
+          "mean_final_error_m": 2.345672845840454,
+          "n_collision": 2,
+          "n_offroad": 0,
+          "unique_trajectories": 32,
+          "log_collision": false,
+          "log_offroad": false,
+          "first_collision": {
+            "step": 45,
+            "rollout": 3
+          }
+        },
+        "2893": {
+          "valid_history": 11,
+          "valid_future": 80,
+          "ade_m": 1.0571448802947998,
+          "last_valid_index": 80,
+          "logged_displacement_m": 21.836025731261618,
+          "mean_predicted_displacement_m": 25.07632305041736,
+          "mean_final_error_m": 3.492549419403076,
+          "n_collision": 0,
+          "n_offroad": 0,
+          "unique_trajectories": 32,
+          "log_collision": false,
+          "log_offroad": false
+        }
+      },
+      "n_collisions": 4,
+      "n_offroad": 32,
+      "incidence_denominator": 160,
+      "full_horizon_n_collisions": 4,
+      "full_horizon_n_offroad": 32,
+      "matching_motion_tracks": 0,
+      "matching_stationary_tracks": 0,
+      "independent_future_only_min_ade_m": 1.7913897037506104,
+      "best_joint_index": 12,
+      "worst_joint_index": 30
+    }
+  },
+  "s17/womdee5/adaptive": {
+    "scores": {
+      "scenario_id": "ee519cf571686d19",
+      "metametric": 0.769802987575531,
+      "average_displacement_error": 1.7052898406982422,
+      "min_average_displacement_error": 1.5309003591537476,
+      "linear_speed_likelihood": 0.33825263381004333,
+      "linear_acceleration_likelihood": 0.49260416626930237,
+      "angular_speed_likelihood": 0.05637752264738083,
+      "angular_acceleration_likelihood": 0.2312542349100113,
+      "distance_to_nearest_object_likelihood": 0.3190278708934784,
+      "collision_indication_likelihood": 0.9744853377342224,
+      "time_to_collision_likelihood": 0.9924060702323914,
+      "distance_to_road_edge_likelihood": 0.782463550567627,
+      "offroad_indication_likelihood": 0.9999687671661377,
+      "traffic_light_violation_likelihood": 0.9999687671661377,
+      "simulated_collision_rate": 0.02500000037252903,
+      "simulated_offroad_rate": 0.20000000298023224,
+      "simulated_traffic_light_violation_rate": 0.0
+    },
+    "buckets": {
+      "realism_meta_metric": 0.769802987575531,
+      "kinematic_metrics": 0.2796221375465393,
+      "interactive_metrics": 0.8328105211257935,
+      "map_based_metrics": 0.9688965678215027,
+      "min_ade": 1.5309003591537476,
+      "simulated_collision_rate": 0.02500000037252903,
+      "simulated_offroad_rate": 0.20000000298023224,
+      "simulated_traffic_light_violation_rate": 0.0
+    },
+    "diagnostics": {
+      "targets": {
+        "625": {
+          "valid_history": 11,
+          "valid_future": 80,
+          "ade_m": 1.4850718975067139,
+          "last_valid_index": 80,
+          "logged_displacement_m": 21.179569189176714,
+          "mean_predicted_displacement_m": 16.801811378276334,
+          "mean_final_error_m": 4.715974807739258,
+          "n_collision": 2,
+          "n_offroad": 0,
+          "unique_trajectories": 32,
+          "log_collision": false,
+          "log_offroad": false,
+          "first_collision": {
+            "step": 47,
+            "rollout": 3
+          }
+        },
+        "635": {
+          "valid_history": 11,
+          "valid_future": 57,
+          "ade_m": 4.566018104553223,
+          "last_valid_index": 57,
+          "logged_displacement_m": 20.71565038855636,
+          "mean_predicted_displacement_m": 9.21835128132562,
+          "mean_final_error_m": 13.087254524230957,
+          "n_collision": 0,
+          "n_offroad": 0,
+          "unique_trajectories": 32,
+          "log_collision": false,
+          "log_offroad": false
+        },
+        "2677": {
+          "valid_history": 11,
+          "valid_future": 51,
+          "ade_m": 0.4035855531692505,
+          "last_valid_index": 66,
+          "logged_displacement_m": 5.48659570712981,
+          "mean_predicted_displacement_m": 6.589790366843467,
+          "mean_final_error_m": 1.1373569965362549,
+          "n_collision": 0,
+          "n_offroad": 32,
+          "unique_trajectories": 32,
+          "log_collision": false,
+          "log_offroad": true,
+          "first_offroad": {
+            "step": 1,
+            "rollout": 0
+          }
+        },
+        "2694": {
+          "valid_history": 11,
+          "valid_future": 80,
+          "ade_m": 1.0146291255950928,
+          "last_valid_index": 80,
+          "logged_displacement_m": 10.794951914922702,
+          "mean_predicted_displacement_m": 8.548617493101968,
+          "mean_final_error_m": 2.345672845840454,
+          "n_collision": 2,
+          "n_offroad": 0,
+          "unique_trajectories": 32,
+          "log_collision": false,
+          "log_offroad": false,
+          "first_collision": {
+            "step": 47,
+            "rollout": 3
+          }
+        },
+        "2893": {
+          "valid_history": 11,
+          "valid_future": 80,
+          "ade_m": 1.0571448802947998,
+          "last_valid_index": 80,
+          "logged_displacement_m": 21.836025731261618,
+          "mean_predicted_displacement_m": 25.07632305041736,
+          "mean_final_error_m": 3.492549419403076,
+          "n_collision": 0,
+          "n_offroad": 0,
+          "unique_trajectories": 32,
+          "log_collision": false,
+          "log_offroad": false
+        }
+      },
+      "n_collisions": 4,
+      "n_offroad": 32,
+      "incidence_denominator": 160,
+      "full_horizon_n_collisions": 4,
+      "full_horizon_n_offroad": 32,
+      "matching_motion_tracks": 0,
+      "matching_stationary_tracks": 0,
+      "independent_future_only_min_ade_m": 1.793715476989746,
+      "best_joint_index": 12,
+      "worst_joint_index": 30
+    }
+  },
+  "s113/local065/kinematic": {
+    "scores": {
+      "scenario_id": "local-perception-065-raw070",
+      "metametric": 0.5372465252876282,
+      "average_displacement_error": 6.766120910644531,
+      "min_average_displacement_error": 5.009394645690918,
+      "linear_speed_likelihood": 0.06258933246135712,
+      "linear_acceleration_likelihood": 0.33609193563461304,
+      "angular_speed_likelihood": 0.9250062704086304,
+      "angular_acceleration_likelihood": 0.8819448947906494,
+      "distance_to_nearest_object_likelihood": 0.5415437817573547,
+      "collision_indication_likelihood": 0.00024852200294844806,
+      "time_to_collision_likelihood": 0.31039664149284363,
+      "distance_to_road_edge_likelihood": 0.9143826961517334,
+      "offroad_indication_likelihood": 0.9839646220207214,
+      "traffic_light_violation_likelihood": 0.9999687671661377,
+      "simulated_collision_rate": 0.96875,
+      "simulated_offroad_rate": 0.015625,
+      "simulated_traffic_light_violation_rate": 0.0
+    },
+    "buckets": {
+      "realism_meta_metric": 0.5372465252876282,
+      "kinematic_metrics": 0.5514081120491028,
+      "interactive_metrics": 0.18945816159248352,
+      "map_based_metrics": 0.976310670375824,
+      "min_ade": 5.009394645690918,
+      "simulated_collision_rate": 0.96875,
+      "simulated_offroad_rate": 0.015625,
+      "simulated_traffic_light_violation_rate": 0.0
+    },
+    "diagnostics": {
+      "targets": {
+        "0": {
+          "valid_history": 11,
+          "valid_future": 80,
+          "ade_m": 7.366307735443115,
+          "last_valid_index": 80,
+          "logged_displacement_m": 8.135441760707433,
+          "mean_predicted_displacement_m": 29.89418966977844,
+          "mean_final_error_m": 21.760730743408203,
+          "n_collision": 32,
+          "n_offroad": 0,
+          "unique_trajectories": 32,
+          "log_collision": false,
+          "log_offroad": false,
+          "first_collision": {
+            "step": 27,
+            "rollout": 1
+          }
+        },
+        "4": {
+          "valid_history": 11,
+          "valid_future": 80,
+          "ade_m": 0.014105267822742462,
+          "last_valid_index": 80,
+          "logged_displacement_m": 0.014163304510566849,
+          "mean_predicted_displacement_m": 7.944943629510729e-05,
+          "mean_final_error_m": 0.022003430873155594,
+          "n_collision": 28,
+          "n_offroad": 0,
+          "unique_trajectories": 1,
+          "log_collision": false,
+          "log_offroad": false,
+          "first_collision": {
+            "step": 43,
+            "rollout": 30
+          }
+        },
+        "10": {
+          "valid_history": 11,
+          "valid_future": 80,
+          "ade_m": 0.03896811604499817,
+          "last_valid_index": 80,
+          "logged_displacement_m": 0.05043690913228096,
+          "mean_predicted_displacement_m": 4.407400403000197e-05,
+          "mean_final_error_m": 0.05756324157118797,
+          "n_collision": 32,
+          "n_offroad": 0,
+          "unique_trajectories": 1,
+          "log_collision": false,
+          "log_offroad": false,
+          "first_collision": {
+            "step": 27,
+            "rollout": 1
+          }
+        },
+        "40": {
+          "valid_history": 11,
+          "valid_future": 80,
+          "ade_m": 19.645105361938477,
+          "last_valid_index": 80,
+          "logged_displacement_m": 54.78059953515517,
+          "mean_predicted_displacement_m": 117.56453783298085,
+          "mean_final_error_m": 62.800994873046875,
+          "n_collision": 32,
+          "n_offroad": 2,
+          "unique_trajectories": 32,
+          "log_collision": false,
+          "log_offroad": false,
+          "first_collision": {
+            "step": 31,
+            "rollout": 20
+          },
+          "first_offroad": {
+            "step": 76,
+            "rollout": 16
+          }
+        }
+      },
+      "n_collisions": 124,
+      "n_offroad": 2,
+      "incidence_denominator": 128,
+      "full_horizon_n_collisions": 124,
+      "full_horizon_n_offroad": 2,
+      "matching_motion_tracks": 0,
+      "matching_stationary_tracks": 0,
+      "independent_future_only_min_ade_m": 5.698186874389648,
+      "best_joint_index": 9,
+      "worst_joint_index": 8
+    }
+  },
+  "s113/local065/idm": {
+    "scores": {
+      "scenario_id": "local-perception-065-raw070",
+      "metametric": 0.8625096082687378,
+      "average_displacement_error": 0.8424766659736633,
+      "min_average_displacement_error": 0.3020976483821869,
+      "linear_speed_likelihood": 0.557857096195221,
+      "linear_acceleration_likelihood": 0.42916667461395264,
+      "angular_speed_likelihood": 0.9496436715126038,
+      "angular_acceleration_likelihood": 0.8819448947906494,
+      "distance_to_nearest_object_likelihood": 0.7980849742889404,
+      "collision_indication_likelihood": 0.9999687671661377,
+      "time_to_collision_likelihood": 0.43763601779937744,
+      "distance_to_road_edge_likelihood": 0.9604813456535339,
+      "offroad_indication_likelihood": 0.9999687671661377,
+      "traffic_light_violation_likelihood": 0.9999687671661377,
+      "simulated_collision_rate": 0.0,
+      "simulated_offroad_rate": 0.0,
+      "simulated_traffic_light_violation_rate": 0.0
+    },
+    "buckets": {
+      "realism_meta_metric": 0.8625096082687378,
+      "kinematic_metrics": 0.7046530842781067,
+      "interactive_metrics": 0.8301428556442261,
+      "map_based_metrics": 0.99432772397995,
+      "min_ade": 0.3020976483821869,
+      "simulated_collision_rate": 0.0,
+      "simulated_offroad_rate": 0.0,
+      "simulated_traffic_light_violation_rate": 0.0
+    },
+    "diagnostics": {
+      "targets": {
+        "0": {
+          "valid_history": 11,
+          "valid_future": 80,
+          "ade_m": 0.9773952960968018,
+          "last_valid_index": 80,
+          "logged_displacement_m": 8.135441760707433,
+          "mean_predicted_displacement_m": 9.725012598306527,
+          "mean_final_error_m": 1.6068549156188965,
+          "n_collision": 0,
+          "n_offroad": 0,
+          "unique_trajectories": 32,
+          "log_collision": false,
+          "log_offroad": false
+        },
+        "4": {
+          "valid_history": 11,
+          "valid_future": 80,
+          "ade_m": 0.014105267822742462,
+          "last_valid_index": 80,
+          "logged_displacement_m": 0.014163304510566849,
+          "mean_predicted_displacement_m": 7.944943629510729e-05,
+          "mean_final_error_m": 0.022003430873155594,
+          "n_collision": 0,
+          "n_offroad": 0,
+          "unique_trajectories": 1,
+          "log_collision": false,
+          "log_offroad": false
+        },
+        "10": {
+          "valid_history": 11,
+          "valid_future": 80,
+          "ade_m": 0.03896811604499817,
+          "last_valid_index": 80,
+          "logged_displacement_m": 0.05043690913228096,
+          "mean_predicted_displacement_m": 4.407400403000197e-05,
+          "mean_final_error_m": 0.05756324157118797,
+          "n_collision": 0,
+          "n_offroad": 0,
+          "unique_trajectories": 1,
+          "log_collision": false,
+          "log_offroad": false
+        },
+        "40": {
+          "valid_history": 11,
+          "valid_future": 80,
+          "ade_m": 2.339437961578369,
+          "last_valid_index": 80,
+          "logged_displacement_m": 54.78059953515517,
+          "mean_predicted_displacement_m": 57.44121322237872,
+          "mean_final_error_m": 2.670043706893921,
+          "n_collision": 0,
+          "n_offroad": 0,
+          "unique_trajectories": 32,
+          "log_collision": false,
+          "log_offroad": false
+        }
+      },
+      "n_collisions": 0,
+      "n_offroad": 0,
+      "incidence_denominator": 128,
+      "full_horizon_n_collisions": 0,
+      "full_horizon_n_offroad": 0,
+      "matching_motion_tracks": 0,
+      "matching_stationary_tracks": 0,
+      "independent_future_only_min_ade_m": 0.34363609552383423,
+      "best_joint_index": 27,
+      "worst_joint_index": 0
+    }
+  },
+  "s113/local065/adaptive": {
+    "scores": {
+      "scenario_id": "local-perception-065-raw070",
+      "metametric": 0.8628333806991577,
+      "average_displacement_error": 0.25600045919418335,
+      "min_average_displacement_error": 0.13430720567703247,
+      "linear_speed_likelihood": 0.5666437149047852,
+      "linear_acceleration_likelihood": 0.4428618252277374,
+      "angular_speed_likelihood": 0.9500974416732788,
+      "angular_acceleration_likelihood": 0.8819448947906494,
+      "distance_to_nearest_object_likelihood": 0.7979724407196045,
+      "collision_indication_likelihood": 0.9999687671661377,
+      "time_to_collision_likelihood": 0.4295184910297394,
+      "distance_to_road_edge_likelihood": 0.9604813456535339,
+      "offroad_indication_likelihood": 0.9999687671661377,
+      "traffic_light_violation_likelihood": 0.9999687671661377,
+      "simulated_collision_rate": 0.0,
+      "simulated_offroad_rate": 0.0,
+      "simulated_traffic_light_violation_rate": 0.0
+    },
+    "buckets": {
+      "realism_meta_metric": 0.8628333806991577,
+      "kinematic_metrics": 0.7103869915008545,
+      "interactive_metrics": 0.828313946723938,
+      "map_based_metrics": 0.99432772397995,
+      "min_ade": 0.13430720567703247,
+      "simulated_collision_rate": 0.0,
+      "simulated_offroad_rate": 0.0,
+      "simulated_traffic_light_violation_rate": 0.0
+    },
+    "diagnostics": {
+      "targets": {
+        "0": {
+          "valid_history": 11,
+          "valid_future": 80,
+          "ade_m": 0.32772716879844666,
+          "last_valid_index": 80,
+          "logged_displacement_m": 8.135441760707433,
+          "mean_predicted_displacement_m": 8.315152065394287,
+          "mean_final_error_m": 0.45288389921188354,
+          "n_collision": 0,
+          "n_offroad": 0,
+          "unique_trajectories": 32,
+          "log_collision": false,
+          "log_offroad": false
+        },
+        "4": {
+          "valid_history": 11,
+          "valid_future": 80,
+          "ade_m": 0.014105267822742462,
+          "last_valid_index": 80,
+          "logged_displacement_m": 0.014163304510566849,
+          "mean_predicted_displacement_m": 7.944943629510729e-05,
+          "mean_final_error_m": 0.022003430873155594,
+          "n_collision": 0,
+          "n_offroad": 0,
+          "unique_trajectories": 1,
+          "log_collision": false,
+          "log_offroad": false
+        },
+        "10": {
+          "valid_history": 11,
+          "valid_future": 80,
+          "ade_m": 0.03896811604499817,
+          "last_valid_index": 80,
+          "logged_displacement_m": 0.05043690913228096,
+          "mean_predicted_displacement_m": 4.407400403000197e-05,
+          "mean_final_error_m": 0.05756324157118797,
+          "n_collision": 0,
+          "n_offroad": 0,
+          "unique_trajectories": 1,
+          "log_collision": false,
+          "log_offroad": false
+        },
+        "40": {
+          "valid_history": 11,
+          "valid_future": 80,
+          "ade_m": 0.6432012319564819,
+          "last_valid_index": 80,
+          "logged_displacement_m": 54.78059953515517,
+          "mean_predicted_displacement_m": 54.5904653249482,
+          "mean_final_error_m": 0.5530444383621216,
+          "n_collision": 0,
+          "n_offroad": 0,
+          "unique_trajectories": 32,
+          "log_collision": false,
+          "log_offroad": false
+        }
+      },
+      "n_collisions": 0,
+      "n_offroad": 0,
+      "incidence_denominator": 128,
+      "full_horizon_n_collisions": 0,
+      "full_horizon_n_offroad": 0,
+      "matching_motion_tracks": 0,
+      "matching_stationary_tracks": 0,
+      "independent_future_only_min_ade_m": 0.15277445316314697,
+      "best_joint_index": 2,
+      "worst_joint_index": 27
+    }
+  },
+  "s113/womd637/kinematic": {
+    "scores": {
+      "scenario_id": "637f20cafde22ff8",
+      "metametric": 0.2865138053894043,
+      "average_displacement_error": 1.935947299003601,
+      "min_average_displacement_error": 1.300627589225769,
+      "linear_speed_likelihood": 0.7157873511314392,
+      "linear_acceleration_likelihood": 0.15514801442623138,
+      "angular_speed_likelihood": 0.15891195833683014,
+      "angular_acceleration_likelihood": 0.5187612771987915,
+      "distance_to_nearest_object_likelihood": 0.2620828151702881,
+      "collision_indication_likelihood": 0.07029005885124207,
+      "time_to_collision_likelihood": 0.714726448059082,
+      "distance_to_road_edge_likelihood": 0.5087902545928955,
+      "offroad_indication_likelihood": 0.07356791943311691,
+      "traffic_light_violation_likelihood": 0.9999687671661377,
+      "simulated_collision_rate": 0.5546875,
+      "simulated_offroad_rate": 0.265625,
+      "simulated_traffic_light_violation_rate": 0.0
+    },
+    "buckets": {
+      "realism_meta_metric": 0.2865138053894043,
+      "kinematic_metrics": 0.38715213537216187,
+      "interactive_metrics": 0.2561187446117401,
+      "map_based_metrics": 0.2680855095386505,
+      "min_ade": 1.300627589225769,
+      "simulated_collision_rate": 0.5546875,
+      "simulated_offroad_rate": 0.265625,
+      "simulated_traffic_light_violation_rate": 0.0
+    },
+    "diagnostics": {
+      "targets": {
+        "1675": {
+          "valid_history": 11,
+          "valid_future": 80,
+          "ade_m": 4.743059158325195,
+          "last_valid_index": 80,
+          "logged_displacement_m": 31.84516380997445,
+          "mean_predicted_displacement_m": 41.7576492951718,
+          "mean_final_error_m": 10.786165237426758,
+          "n_collision": 7,
+          "n_offroad": 32,
+          "unique_trajectories": 32,
+          "log_collision": false,
+          "log_offroad": false,
+          "first_collision": {
+            "step": 61,
+            "rollout": 2
+          },
+          "first_offroad": {
+            "step": 16,
+            "rollout": 11
+          }
+        },
+        "1676": {
+          "valid_history": 10,
+          "valid_future": 69,
+          "ade_m": 2.0003013610839844,
+          "last_valid_index": 75,
+          "logged_displacement_m": 106.21684361963892,
+          "mean_predicted_displacement_m": 108.74672485384684,
+          "mean_final_error_m": 5.1082305908203125,
+          "n_collision": 0,
+          "n_offroad": 2,
+          "unique_trajectories": 32,
+          "log_collision": false,
+          "log_offroad": false,
+          "first_offroad": {
+            "step": 47,
+            "rollout": 2
+          }
+        },
+        "2320": {
+          "valid_history": 11,
+          "valid_future": 80,
+          "ade_m": 1.0000545978546143,
+          "last_valid_index": 80,
+          "logged_displacement_m": 11.207629672135711,
+          "mean_predicted_displacement_m": 13.024115844871787,
+          "mean_final_error_m": 2.3620386123657227,
+          "n_collision": 32,
+          "n_offroad": 0,
+          "unique_trajectories": 32,
+          "log_collision": true,
+          "log_offroad": false,
+          "first_collision": {
+            "step": 1,
+            "rollout": 0
+          }
+        },
+        "2406": {
+          "valid_history": 11,
+          "valid_future": 80,
+          "ade_m": 0.00037398614222183824,
+          "last_valid_index": 80,
+          "logged_displacement_m": 0.00010723158631210864,
+          "mean_predicted_displacement_m": 0.00010723158631210864,
+          "mean_final_error_m": 4.57763671875e-05,
+          "n_collision": 32,
+          "n_offroad": 0,
+          "unique_trajectories": 1,
+          "log_collision": false,
+          "log_offroad": false,
+          "first_collision": {
+            "step": 21,
+            "rollout": 1
+          }
+        }
+      },
+      "n_collisions": 71,
+      "n_offroad": 34,
+      "incidence_denominator": 128,
+      "full_horizon_n_collisions": 71,
+      "full_horizon_n_offroad": 36,
+      "matching_motion_tracks": 0,
+      "matching_stationary_tracks": 0,
+      "independent_future_only_min_ade_m": 1.4809761047363281,
+      "best_joint_index": 1,
+      "worst_joint_index": 11
+    }
+  },
+  "s113/womd637/idm": {
+    "scores": {
+      "scenario_id": "637f20cafde22ff8",
+      "metametric": 0.7241097688674927,
+      "average_displacement_error": 2.399096727371216,
+      "min_average_displacement_error": 1.933349847793579,
+      "linear_speed_likelihood": 0.43748965859413147,
+      "linear_acceleration_likelihood": 0.1531853973865509,
+      "angular_speed_likelihood": 0.17318236827850342,
+      "angular_acceleration_likelihood": 0.534808337688446,
+      "distance_to_nearest_object_likelihood": 0.16507188975811005,
+      "collision_indication_likelihood": 0.9999687671661377,
+      "time_to_collision_likelihood": 0.6417221426963806,
+      "distance_to_road_edge_likelihood": 0.5702854990959167,
+      "offroad_indication_likelihood": 0.9999687671661377,
+      "traffic_light_violation_likelihood": 0.9999687671661377,
+      "simulated_collision_rate": 0.25,
+      "simulated_offroad_rate": 0.0,
+      "simulated_traffic_light_violation_rate": 0.0
+    },
+    "buckets": {
+      "realism_meta_metric": 0.7241097688674927,
+      "kinematic_metrics": 0.32466644048690796,
+      "interactive_metrics": 0.7348257899284363,
+      "map_based_metrics": 0.9385854601860046,
+      "min_ade": 1.933349847793579,
+      "simulated_collision_rate": 0.25,
+      "simulated_offroad_rate": 0.0,
+      "simulated_traffic_light_violation_rate": 0.0
+    },
+    "diagnostics": {
+      "targets": {
+        "1675": {
+          "valid_history": 11,
+          "valid_future": 80,
+          "ade_m": 6.879549026489258,
+          "last_valid_index": 80,
+          "logged_displacement_m": 31.84516380997445,
+          "mean_predicted_displacement_m": 42.71600476780806,
+          "mean_final_error_m": 24.288219451904297,
+          "n_collision": 0,
+          "n_offroad": 0,
+          "unique_trajectories": 32,
+          "log_collision": false,
+          "log_offroad": false
+        },
+        "1676": {
+          "valid_history": 10,
+          "valid_future": 69,
+          "ade_m": 1.7263025045394897,
+          "last_valid_index": 75,
+          "logged_displacement_m": 106.21684361963892,
+          "mean_predicted_displacement_m": 103.09150835372175,
+          "mean_final_error_m": 4.317126274108887,
+          "n_collision": 0,
+          "n_offroad": 0,
+          "unique_trajectories": 32,
+          "log_collision": false,
+          "log_offroad": false
+        },
+        "2320": {
+          "valid_history": 11,
+          "valid_future": 80,
+          "ade_m": 0.9901613593101501,
+          "last_valid_index": 80,
+          "logged_displacement_m": 11.207629672135711,
+          "mean_predicted_displacement_m": 12.937658151504968,
+          "mean_final_error_m": 2.335202217102051,
+          "n_collision": 32,
+          "n_offroad": 0,
+          "unique_trajectories": 32,
+          "log_collision": true,
+          "log_offroad": false,
+          "first_collision": {
+            "step": 1,
+            "rollout": 0
+          }
+        },
+        "2406": {
+          "valid_history": 11,
+          "valid_future": 80,
+          "ade_m": 0.00037398614222183824,
+          "last_valid_index": 80,
+          "logged_displacement_m": 0.00010723158631210864,
+          "mean_predicted_displacement_m": 0.00010723158631210864,
+          "mean_final_error_m": 4.57763671875e-05,
+          "n_collision": 0,
+          "n_offroad": 0,
+          "unique_trajectories": 1,
+          "log_collision": false,
+          "log_offroad": false
+        }
+      },
+      "n_collisions": 32,
+      "n_offroad": 0,
+      "incidence_denominator": 128,
+      "full_horizon_n_collisions": 32,
+      "full_horizon_n_offroad": 0,
+      "matching_motion_tracks": 0,
+      "matching_stationary_tracks": 0,
+      "independent_future_only_min_ade_m": 2.200402021408081,
+      "best_joint_index": 12,
+      "worst_joint_index": 2
+    }
+  },
+  "s113/womd637/adaptive": {
+    "scores": {
+      "scenario_id": "637f20cafde22ff8",
+      "metametric": 0.7241097688674927,
+      "average_displacement_error": 2.39902400970459,
+      "min_average_displacement_error": 1.9333288669586182,
+      "linear_speed_likelihood": 0.43748965859413147,
+      "linear_acceleration_likelihood": 0.1531853973865509,
+      "angular_speed_likelihood": 0.17318236827850342,
+      "angular_acceleration_likelihood": 0.534808337688446,
+      "distance_to_nearest_object_likelihood": 0.16507188975811005,
+      "collision_indication_likelihood": 0.9999687671661377,
+      "time_to_collision_likelihood": 0.6417221426963806,
+      "distance_to_road_edge_likelihood": 0.5702854990959167,
+      "offroad_indication_likelihood": 0.9999687671661377,
+      "traffic_light_violation_likelihood": 0.9999687671661377,
+      "simulated_collision_rate": 0.25,
+      "simulated_offroad_rate": 0.0,
+      "simulated_traffic_light_violation_rate": 0.0
+    },
+    "buckets": {
+      "realism_meta_metric": 0.7241097688674927,
+      "kinematic_metrics": 0.32466644048690796,
+      "interactive_metrics": 0.7348257899284363,
+      "map_based_metrics": 0.9385854601860046,
+      "min_ade": 1.9333288669586182,
+      "simulated_collision_rate": 0.25,
+      "simulated_offroad_rate": 0.0,
+      "simulated_traffic_light_violation_rate": 0.0
+    },
+    "diagnostics": {
+      "targets": {
+        "1675": {
+          "valid_history": 11,
+          "valid_future": 80,
+          "ade_m": 6.879258155822754,
+          "last_valid_index": 80,
+          "logged_displacement_m": 31.84516380997445,
+          "mean_predicted_displacement_m": 42.71533405537933,
+          "mean_final_error_m": 24.287734985351562,
+          "n_collision": 0,
+          "n_offroad": 0,
+          "unique_trajectories": 32,
+          "log_collision": false,
+          "log_offroad": false
+        },
+        "1676": {
+          "valid_history": 10,
+          "valid_future": 69,
+          "ade_m": 1.7263025045394897,
+          "last_valid_index": 75,
+          "logged_displacement_m": 106.21684361963892,
+          "mean_predicted_displacement_m": 103.09150835372175,
+          "mean_final_error_m": 4.317126274108887,
+          "n_collision": 0,
+          "n_offroad": 0,
+          "unique_trajectories": 32,
+          "log_collision": false,
+          "log_offroad": false
+        },
+        "2320": {
+          "valid_history": 11,
+          "valid_future": 80,
+          "ade_m": 0.9901613593101501,
+          "last_valid_index": 80,
+          "logged_displacement_m": 11.207629672135711,
+          "mean_predicted_displacement_m": 12.937658151504968,
+          "mean_final_error_m": 2.335202217102051,
+          "n_collision": 32,
+          "n_offroad": 0,
+          "unique_trajectories": 32,
+          "log_collision": true,
+          "log_offroad": false,
+          "first_collision": {
+            "step": 1,
+            "rollout": 0
+          }
+        },
+        "2406": {
+          "valid_history": 11,
+          "valid_future": 80,
+          "ade_m": 0.00037398614222183824,
+          "last_valid_index": 80,
+          "logged_displacement_m": 0.00010723158631210864,
+          "mean_predicted_displacement_m": 0.00010723158631210864,
+          "mean_final_error_m": 4.57763671875e-05,
+          "n_collision": 0,
+          "n_offroad": 0,
+          "unique_trajectories": 1,
+          "log_collision": false,
+          "log_offroad": false
+        }
+      },
+      "n_collisions": 32,
+      "n_offroad": 0,
+      "incidence_denominator": 128,
+      "full_horizon_n_collisions": 32,
+      "full_horizon_n_offroad": 0,
+      "matching_motion_tracks": 0,
+      "matching_stationary_tracks": 0,
+      "independent_future_only_min_ade_m": 2.200378179550171,
+      "best_joint_index": 12,
+      "worst_joint_index": 2
+    }
+  },
+  "s113/womdee5/kinematic": {
+    "scores": {
+      "scenario_id": "ee519cf571686d19",
+      "metametric": 0.3798038065433502,
+      "average_displacement_error": 2.918069839477539,
+      "min_average_displacement_error": 2.386392116546631,
+      "linear_speed_likelihood": 0.47395187616348267,
+      "linear_acceleration_likelihood": 0.22085805237293243,
+      "angular_speed_likelihood": 0.0041380771435797215,
+      "angular_acceleration_likelihood": 0.183547243475914,
+      "distance_to_nearest_object_likelihood": 0.28371742367744446,
+      "collision_indication_likelihood": 0.25880929827690125,
+      "time_to_collision_likelihood": 0.8886589407920837,
+      "distance_to_road_edge_likelihood": 0.6765992641448975,
+      "offroad_indication_likelihood": 0.27964267134666443,
+      "traffic_light_violation_likelihood": 0.9999687671661377,
+      "simulated_collision_rate": 0.4625000059604645,
+      "simulated_offroad_rate": 0.71875,
+      "simulated_traffic_light_violation_rate": 0.0
+    },
+    "buckets": {
+      "realism_meta_metric": 0.3798038065433502,
+      "kinematic_metrics": 0.22062380611896515,
+      "interactive_metrics": 0.40431103110313416,
+      "map_based_metrics": 0.439254492521286,
+      "min_ade": 2.386392116546631,
+      "simulated_collision_rate": 0.4625000059604645,
+      "simulated_offroad_rate": 0.71875,
+      "simulated_traffic_light_violation_rate": 0.0
+    },
+    "diagnostics": {
+      "targets": {
+        "625": {
+          "valid_history": 11,
+          "valid_future": 80,
+          "ade_m": 3.2315104007720947,
+          "last_valid_index": 80,
+          "logged_displacement_m": 21.179569189176714,
+          "mean_predicted_displacement_m": 27.54774584945916,
+          "mean_final_error_m": 9.611178398132324,
+          "n_collision": 31,
+          "n_offroad": 25,
+          "unique_trajectories": 32,
+          "log_collision": false,
+          "log_offroad": false,
+          "first_collision": {
+            "step": 22,
+            "rollout": 29
+          },
+          "first_offroad": {
+            "step": 48,
+            "rollout": 15
+          }
+        },
+        "635": {
+          "valid_history": 11,
+          "valid_future": 57,
+          "ade_m": 5.354409217834473,
+          "last_valid_index": 57,
+          "logged_displacement_m": 20.71565038855636,
+          "mean_predicted_displacement_m": 14.212564412798663,
+          "mean_final_error_m": 17.693973541259766,
+          "n_collision": 30,
+          "n_offroad": 28,
+          "unique_trajectories": 32,
+          "log_collision": false,
+          "log_offroad": false,
+          "first_collision": {
+            "step": 22,
+            "rollout": 29
+          },
+          "first_offroad": {
+            "step": 34,
+            "rollout": 2
+          }
+        },
+        "2677": {
+          "valid_history": 11,
+          "valid_future": 51,
+          "ade_m": 0.5670372247695923,
+          "last_valid_index": 66,
+          "logged_displacement_m": 5.48659570712981,
+          "mean_predicted_displacement_m": 6.935873277039056,
+          "mean_final_error_m": 1.589348316192627,
+          "n_collision": 0,
+          "n_offroad": 32,
+          "unique_trajectories": 32,
+          "log_collision": false,
+          "log_offroad": true,
+          "first_offroad": {
+            "step": 1,
+            "rollout": 0
+          }
+        },
+        "2694": {
+          "valid_history": 11,
+          "valid_future": 80,
+          "ade_m": 1.0782380104064941,
+          "last_valid_index": 80,
+          "logged_displacement_m": 10.794951914922702,
+          "mean_predicted_displacement_m": 8.664913305205749,
+          "mean_final_error_m": 2.255474805831909,
+          "n_collision": 13,
+          "n_offroad": 0,
+          "unique_trajectories": 32,
+          "log_collision": false,
+          "log_offroad": false,
+          "first_collision": {
+            "step": 57,
+            "rollout": 21
+          }
+        },
+        "2893": {
+          "valid_history": 11,
+          "valid_future": 80,
+          "ade_m": 4.359153747558594,
+          "last_valid_index": 80,
+          "logged_displacement_m": 21.836025731261618,
+          "mean_predicted_displacement_m": 25.58615850285498,
+          "mean_final_error_m": 13.464553833007812,
+          "n_collision": 0,
+          "n_offroad": 30,
+          "unique_trajectories": 32,
+          "log_collision": false,
+          "log_offroad": false,
+          "first_offroad": {
+            "step": 37,
+            "rollout": 24
+          }
+        }
+      },
+      "n_collisions": 74,
+      "n_offroad": 115,
+      "incidence_denominator": 160,
+      "full_horizon_n_collisions": 74,
+      "full_horizon_n_offroad": 117,
+      "matching_motion_tracks": 0,
+      "matching_stationary_tracks": 0,
+      "independent_future_only_min_ade_m": 2.779244899749756,
+      "best_joint_index": 9,
+      "worst_joint_index": 15
+    }
+  },
+  "s113/womdee5/idm": {
+    "scores": {
+      "scenario_id": "ee519cf571686d19",
+      "metametric": 0.7664262652397156,
+      "average_displacement_error": 1.7222001552581787,
+      "min_average_displacement_error": 1.5993894338607788,
+      "linear_speed_likelihood": 0.33917534351348877,
+      "linear_acceleration_likelihood": 0.4925960600376129,
+      "angular_speed_likelihood": 0.05990811437368393,
+      "angular_acceleration_likelihood": 0.24183811247348785,
+      "distance_to_nearest_object_likelihood": 0.31514599919319153,
+      "collision_indication_likelihood": 0.9613603353500366,
+      "time_to_collision_likelihood": 0.9897764921188354,
+      "distance_to_road_edge_likelihood": 0.778548002243042,
+      "offroad_indication_likelihood": 0.9999687671661377,
+      "traffic_light_violation_likelihood": 0.9999687671661377,
+      "simulated_collision_rate": 0.03750000149011612,
+      "simulated_offroad_rate": 0.20000000298023224,
+      "simulated_traffic_light_violation_rate": 0.0
+    },
+    "buckets": {
+      "realism_meta_metric": 0.7664262652397156,
+      "kinematic_metrics": 0.2833794057369232,
+      "interactive_metrics": 0.8240718245506287,
+      "map_based_metrics": 0.9683372378349304,
+      "min_ade": 1.5993894338607788,
+      "simulated_collision_rate": 0.03750000149011612,
+      "simulated_offroad_rate": 0.20000000298023224,
+      "simulated_traffic_light_violation_rate": 0.0
+    },
+    "diagnostics": {
+      "targets": {
+        "625": {
+          "valid_history": 11,
+          "valid_future": 80,
+          "ade_m": 1.6503963470458984,
+          "last_valid_index": 80,
+          "logged_displacement_m": 21.179569189176714,
+          "mean_predicted_displacement_m": 17.394763500643073,
+          "mean_final_error_m": 4.131279945373535,
+          "n_collision": 3,
+          "n_offroad": 0,
+          "unique_trajectories": 32,
+          "log_collision": false,
+          "log_offroad": false,
+          "first_collision": {
+            "step": 44,
+            "rollout": 23
+          }
+        },
+        "635": {
+          "valid_history": 11,
+          "valid_future": 57,
+          "ade_m": 4.5319108963012695,
+          "last_valid_index": 57,
+          "logged_displacement_m": 20.71565038855636,
+          "mean_predicted_displacement_m": 9.385868827397504,
+          "mean_final_error_m": 12.89883041381836,
+          "n_collision": 0,
+          "n_offroad": 0,
+          "unique_trajectories": 32,
+          "log_collision": false,
+          "log_offroad": false
+        },
+        "2677": {
+          "valid_history": 11,
+          "valid_future": 51,
+          "ade_m": 0.4063815474510193,
+          "last_valid_index": 66,
+          "logged_displacement_m": 5.48659570712981,
+          "mean_predicted_displacement_m": 6.594837877170434,
+          "mean_final_error_m": 1.1399344205856323,
+          "n_collision": 0,
+          "n_offroad": 32,
+          "unique_trajectories": 32,
+          "log_collision": false,
+          "log_offroad": true,
+          "first_offroad": {
+            "step": 1,
+            "rollout": 0
+          }
+        },
+        "2694": {
+          "valid_history": 11,
+          "valid_future": 80,
+          "ade_m": 1.0087740421295166,
+          "last_valid_index": 80,
+          "logged_displacement_m": 10.794951914922702,
+          "mean_predicted_displacement_m": 8.555825275572976,
+          "mean_final_error_m": 2.3599627017974854,
+          "n_collision": 3,
+          "n_offroad": 0,
+          "unique_trajectories": 32,
+          "log_collision": false,
+          "log_offroad": false,
+          "first_collision": {
+            "step": 44,
+            "rollout": 23
+          }
+        },
+        "2893": {
+          "valid_history": 11,
+          "valid_future": 80,
+          "ade_m": 1.0135380029678345,
+          "last_valid_index": 80,
+          "logged_displacement_m": 21.836025731261618,
+          "mean_predicted_displacement_m": 24.49950782344823,
+          "mean_final_error_m": 3.1278929710388184,
+          "n_collision": 0,
+          "n_offroad": 0,
+          "unique_trajectories": 32,
+          "log_collision": false,
+          "log_offroad": false
+        }
+      },
+      "n_collisions": 6,
+      "n_offroad": 32,
+      "incidence_denominator": 160,
+      "full_horizon_n_collisions": 6,
+      "full_horizon_n_offroad": 32,
+      "matching_motion_tracks": 0,
+      "matching_stationary_tracks": 0,
+      "independent_future_only_min_ade_m": 1.876002311706543,
+      "best_joint_index": 6,
+      "worst_joint_index": 28
+    }
+  },
+  "s113/womdee5/adaptive": {
+    "scores": {
+      "scenario_id": "ee519cf571686d19",
+      "metametric": 0.7698118686676025,
+      "average_displacement_error": 1.7152141332626343,
+      "min_average_displacement_error": 1.5928689241409302,
+      "linear_speed_likelihood": 0.3390336334705353,
+      "linear_acceleration_likelihood": 0.49219077825546265,
+      "angular_speed_likelihood": 0.05983866751194,
+      "angular_acceleration_likelihood": 0.2418205738067627,
+      "distance_to_nearest_object_likelihood": 0.31578880548477173,
+      "collision_indication_likelihood": 0.9744853377342224,
+      "time_to_collision_likelihood": 0.9893370270729065,
+      "distance_to_road_edge_likelihood": 0.7808628678321838,
+      "offroad_indication_likelihood": 0.9999687671661377,
+      "traffic_light_violation_likelihood": 0.9999687671661377,
+      "simulated_collision_rate": 0.02500000037252903,
+      "simulated_offroad_rate": 0.20000000298023224,
+      "simulated_traffic_light_violation_rate": 0.0
+    },
+    "buckets": {
+      "realism_meta_metric": 0.7698118686676025,
+      "kinematic_metrics": 0.28322091698646545,
+      "interactive_metrics": 0.831408679485321,
+      "map_based_metrics": 0.9686679244041443,
+      "min_ade": 1.5928689241409302,
+      "simulated_collision_rate": 0.02500000037252903,
+      "simulated_offroad_rate": 0.20000000298023224,
+      "simulated_traffic_light_violation_rate": 0.0
+    },
+    "diagnostics": {
+      "targets": {
+        "625": {
+          "valid_history": 11,
+          "valid_future": 80,
+          "ade_m": 1.6046892404556274,
+          "last_valid_index": 80,
+          "logged_displacement_m": 21.179569189176714,
+          "mean_predicted_displacement_m": 17.181810902993075,
+          "mean_final_error_m": 4.345331192016602,
+          "n_collision": 2,
+          "n_offroad": 0,
+          "unique_trajectories": 32,
+          "log_collision": false,
+          "log_offroad": false,
+          "first_collision": {
+            "step": 47,
+            "rollout": 1
+          }
+        },
+        "635": {
+          "valid_history": 11,
+          "valid_future": 57,
+          "ade_m": 4.542687892913818,
+          "last_valid_index": 57,
+          "logged_displacement_m": 20.71565038855636,
+          "mean_predicted_displacement_m": 9.337049056685421,
+          "mean_final_error_m": 12.958418846130371,
+          "n_collision": 0,
+          "n_offroad": 0,
+          "unique_trajectories": 32,
+          "log_collision": false,
+          "log_offroad": false
+        },
+        "2677": {
+          "valid_history": 11,
+          "valid_future": 51,
+          "ade_m": 0.4063815474510193,
+          "last_valid_index": 66,
+          "logged_displacement_m": 5.48659570712981,
+          "mean_predicted_displacement_m": 6.594837877170434,
+          "mean_final_error_m": 1.1399344205856323,
+          "n_collision": 0,
+          "n_offroad": 32,
+          "unique_trajectories": 32,
+          "log_collision": false,
+          "log_offroad": true,
+          "first_offroad": {
+            "step": 1,
+            "rollout": 0
+          }
+        },
+        "2694": {
+          "valid_history": 11,
+          "valid_future": 80,
+          "ade_m": 1.0087740421295166,
+          "last_valid_index": 80,
+          "logged_displacement_m": 10.794951914922702,
+          "mean_predicted_displacement_m": 8.555825275572976,
+          "mean_final_error_m": 2.3599627017974854,
+          "n_collision": 2,
+          "n_offroad": 0,
+          "unique_trajectories": 32,
+          "log_collision": false,
+          "log_offroad": false,
+          "first_collision": {
+            "step": 47,
+            "rollout": 1
+          }
+        },
+        "2893": {
+          "valid_history": 11,
+          "valid_future": 80,
+          "ade_m": 1.0135380029678345,
+          "last_valid_index": 80,
+          "logged_displacement_m": 21.836025731261618,
+          "mean_predicted_displacement_m": 24.49950782344823,
+          "mean_final_error_m": 3.1278929710388184,
+          "n_collision": 0,
+          "n_offroad": 0,
+          "unique_trajectories": 32,
+          "log_collision": false,
+          "log_offroad": false
+        }
+      },
+      "n_collisions": 4,
+      "n_offroad": 32,
+      "incidence_denominator": 160,
+      "full_horizon_n_collisions": 4,
+      "full_horizon_n_offroad": 32,
+      "matching_motion_tracks": 0,
+      "matching_stationary_tracks": 0,
+      "independent_future_only_min_ade_m": 1.865239143371582,
+      "best_joint_index": 10,
+      "worst_joint_index": 28
+    }
+  },
+  "vision/rgb17": {
+    "scores": {
+      "scenario_id": "local-perception-065-raw070",
+      "metametric": 0.5865936875343323,
+      "average_displacement_error": 1.2967710494995117,
+      "min_average_displacement_error": 0.7045214176177979,
+      "linear_speed_likelihood": 0.5282432436943054,
+      "linear_acceleration_likelihood": 0.4658539593219757,
+      "angular_speed_likelihood": 0.9513171911239624,
+      "angular_acceleration_likelihood": 0.8819448947906494,
+      "distance_to_nearest_object_likelihood": 0.6302788257598877,
+      "collision_indication_likelihood": 0.005589908454567194,
+      "time_to_collision_likelihood": 0.3278564512729645,
+      "distance_to_road_edge_likelihood": 0.9604813456535339,
+      "offroad_indication_likelihood": 0.9999687671661377,
+      "traffic_light_violation_likelihood": 0.9999687671661377,
+      "simulated_collision_rate": 0.5,
+      "simulated_offroad_rate": 0.0,
+      "simulated_traffic_light_violation_rate": 0.0
+    },
+    "buckets": {
+      "realism_meta_metric": 0.5865936875343323,
+      "kinematic_metrics": 0.7068397998809814,
+      "interactive_metrics": 0.2160244584083557,
+      "map_based_metrics": 0.99432772397995,
+      "min_ade": 0.7045214176177979,
+      "simulated_collision_rate": 0.5,
+      "simulated_offroad_rate": 0.0,
+      "simulated_traffic_light_violation_rate": 0.0
+    },
+    "diagnostics": {
+      "targets": {
+        "0": {
+          "valid_history": 11,
+          "valid_future": 80,
+          "ade_m": 3.3691251277923584,
+          "last_valid_index": 80,
+          "logged_displacement_m": 8.135441760707433,
+          "mean_predicted_displacement_m": 17.109159458120722,
+          "mean_final_error_m": 8.973823547363281,
+          "n_collision": 32,
+          "n_offroad": 0,
+          "unique_trajectories": 32,
+          "log_collision": false,
+          "log_offroad": false,
+          "first_collision": {
+            "step": 43,
+            "rollout": 13
+          }
+        },
+        "4": {
+          "valid_history": 11,
+          "valid_future": 80,
+          "ade_m": 0.014105267822742462,
+          "last_valid_index": 80,
+          "logged_displacement_m": 0.014163304510566849,
+          "mean_predicted_displacement_m": 7.944943629510729e-05,
+          "mean_final_error_m": 0.022003430873155594,
+          "n_collision": 0,
+          "n_offroad": 0,
+          "unique_trajectories": 1,
+          "log_collision": false,
+          "log_offroad": false
+        },
+        "10": {
+          "valid_history": 11,
+          "valid_future": 80,
+          "ade_m": 0.03896811604499817,
+          "last_valid_index": 80,
+          "logged_displacement_m": 0.05043690913228096,
+          "mean_predicted_displacement_m": 4.407400403000197e-05,
+          "mean_final_error_m": 0.05756324157118797,
+          "n_collision": 32,
+          "n_offroad": 0,
+          "unique_trajectories": 1,
+          "log_collision": false,
+          "log_offroad": false,
+          "first_collision": {
+            "step": 43,
+            "rollout": 13
+          }
+        },
+        "40": {
+          "valid_history": 11,
+          "valid_future": 80,
+          "ade_m": 1.764885663986206,
+          "last_valid_index": 80,
+          "logged_displacement_m": 54.78059953515517,
+          "mean_predicted_displacement_m": 61.21352915036249,
+          "mean_final_error_m": 6.438760757446289,
+          "n_collision": 0,
+          "n_offroad": 0,
+          "unique_trajectories": 32,
+          "log_collision": false,
+          "log_offroad": false
+        }
+      },
+      "n_collisions": 64,
+      "n_offroad": 0,
+      "incidence_denominator": 128,
+      "full_horizon_n_collisions": 64,
+      "full_horizon_n_offroad": 0,
+      "matching_motion_tracks": 0,
+      "matching_stationary_tracks": 0,
+      "independent_future_only_min_ade_m": 0.8013931512832642,
+      "best_joint_index": 18,
+      "worst_joint_index": 27
+    }
+  },
+  "vision/native17": {
+    "scores": {
+      "scenario_id": "local-perception-065-raw070",
+      "metametric": 0.6344730854034424,
+      "average_displacement_error": 1.1370757818222046,
+      "min_average_displacement_error": 0.48415741324424744,
+      "linear_speed_likelihood": 0.5520438551902771,
+      "linear_acceleration_likelihood": 0.45842763781547546,
+      "angular_speed_likelihood": 0.9513171911239624,
+      "angular_acceleration_likelihood": 0.8819448947906494,
+      "distance_to_nearest_object_likelihood": 0.6529703140258789,
+      "collision_indication_likelihood": 0.17685677111148834,
+      "time_to_collision_likelihood": 0.3476047217845917,
+      "distance_to_road_edge_likelihood": 0.9604813456535339,
+      "offroad_indication_likelihood": 0.9999687671661377,
+      "traffic_light_violation_likelihood": 0.9999687671661377,
+      "simulated_collision_rate": 0.484375,
+      "simulated_offroad_rate": 0.0,
+      "simulated_traffic_light_violation_rate": 0.0
+    },
+    "buckets": {
+      "realism_meta_metric": 0.6344730854034424,
+      "kinematic_metrics": 0.7109333872795105,
+      "interactive_metrics": 0.32060375809669495,
+      "map_based_metrics": 0.99432772397995,
+      "min_ade": 0.48415741324424744,
+      "simulated_collision_rate": 0.484375,
+      "simulated_offroad_rate": 0.0,
+      "simulated_traffic_light_violation_rate": 0.0
+    },
+    "diagnostics": {
+      "targets": {
+        "0": {
+          "valid_history": 11,
+          "valid_future": 80,
+          "ade_m": 2.9011874198913574,
+          "last_valid_index": 80,
+          "logged_displacement_m": 8.135441760707433,
+          "mean_predicted_displacement_m": 15.283056779107332,
+          "mean_final_error_m": 7.147747039794922,
+          "n_collision": 31,
+          "n_offroad": 0,
+          "unique_trajectories": 32,
+          "log_collision": false,
+          "log_offroad": false,
+          "first_collision": {
+            "step": 42,
+            "rollout": 8
+          }
+        },
+        "4": {
+          "valid_history": 11,
+          "valid_future": 80,
+          "ade_m": 0.014105267822742462,
+          "last_valid_index": 80,
+          "logged_displacement_m": 0.014163304510566849,
+          "mean_predicted_displacement_m": 7.944943629510729e-05,
+          "mean_final_error_m": 0.022003430873155594,
+          "n_collision": 0,
+          "n_offroad": 0,
+          "unique_trajectories": 1,
+          "log_collision": false,
+          "log_offroad": false
+        },
+        "10": {
+          "valid_history": 11,
+          "valid_future": 80,
+          "ade_m": 0.03896811604499817,
+          "last_valid_index": 80,
+          "logged_displacement_m": 0.05043690913228096,
+          "mean_predicted_displacement_m": 4.407400403000197e-05,
+          "mean_final_error_m": 0.05756324157118797,
+          "n_collision": 31,
+          "n_offroad": 0,
+          "unique_trajectories": 1,
+          "log_collision": false,
+          "log_offroad": false,
+          "first_collision": {
+            "step": 42,
+            "rollout": 8
+          }
+        },
+        "40": {
+          "valid_history": 11,
+          "valid_future": 80,
+          "ade_m": 1.5940423011779785,
+          "last_valid_index": 80,
+          "logged_displacement_m": 54.78059953515517,
+          "mean_predicted_displacement_m": 59.94676752372638,
+          "mean_final_error_m": 5.173250198364258,
+          "n_collision": 0,
+          "n_offroad": 0,
+          "unique_trajectories": 32,
+          "log_collision": false,
+          "log_offroad": false
+        }
+      },
+      "n_collisions": 62,
+      "n_offroad": 0,
+      "incidence_denominator": 128,
+      "full_horizon_n_collisions": 62,
+      "full_horizon_n_offroad": 0,
+      "matching_motion_tracks": 0,
+      "matching_stationary_tracks": 0,
+      "independent_future_only_min_ade_m": 0.550728976726532,
+      "best_joint_index": 28,
+      "worst_joint_index": 27
+    }
+  },
+  "vision/rgb_guard17": {
+    "scores": {
+      "scenario_id": "local-perception-065-raw070",
+      "metametric": 0.8628994822502136,
+      "average_displacement_error": 0.2629327178001404,
+      "min_average_displacement_error": 0.13850697875022888,
+      "linear_speed_likelihood": 0.5659498572349548,
+      "linear_acceleration_likelihood": 0.4612762928009033,
+      "angular_speed_likelihood": 0.9513171911239624,
+      "angular_acceleration_likelihood": 0.8819448947906494,
+      "distance_to_nearest_object_likelihood": 0.7979545593261719,
+      "collision_indication_likelihood": 0.9999687671661377,
+      "time_to_collision_likelihood": 0.42072731256484985,
+      "distance_to_road_edge_likelihood": 0.9604813456535339,
+      "offroad_indication_likelihood": 0.9999687671661377,
+      "traffic_light_violation_likelihood": 0.9999687671661377,
+      "simulated_collision_rate": 0.0,
+      "simulated_offroad_rate": 0.0,
+      "simulated_traffic_light_violation_rate": 0.0
+    },
+    "buckets": {
+      "realism_meta_metric": 0.8628994822502136,
+      "kinematic_metrics": 0.7151220440864563,
+      "interactive_metrics": 0.8263564109802246,
+      "map_based_metrics": 0.99432772397995,
+      "min_ade": 0.13850697875022888,
+      "simulated_collision_rate": 0.0,
+      "simulated_offroad_rate": 0.0,
+      "simulated_traffic_light_violation_rate": 0.0
+    },
+    "diagnostics": {
+      "targets": {
+        "0": {
+          "valid_history": 11,
+          "valid_future": 80,
+          "ade_m": 0.34821414947509766,
+          "last_valid_index": 80,
+          "logged_displacement_m": 8.135441760707433,
+          "mean_predicted_displacement_m": 8.177192333020415,
+          "mean_final_error_m": 0.28235843777656555,
+          "n_collision": 0,
+          "n_offroad": 0,
+          "unique_trajectories": 32,
+          "log_collision": false,
+          "log_offroad": false
+        },
+        "4": {
+          "valid_history": 11,
+          "valid_future": 80,
+          "ade_m": 0.014105267822742462,
+          "last_valid_index": 80,
+          "logged_displacement_m": 0.014163304510566849,
+          "mean_predicted_displacement_m": 7.944943629510729e-05,
+          "mean_final_error_m": 0.022003430873155594,
+          "n_collision": 0,
+          "n_offroad": 0,
+          "unique_trajectories": 1,
+          "log_collision": false,
+          "log_offroad": false
+        },
+        "10": {
+          "valid_history": 11,
+          "valid_future": 80,
+          "ade_m": 0.03896811604499817,
+          "last_valid_index": 80,
+          "logged_displacement_m": 0.05043690913228096,
+          "mean_predicted_displacement_m": 4.407400403000197e-05,
+          "mean_final_error_m": 0.05756324157118797,
+          "n_collision": 0,
+          "n_offroad": 0,
+          "unique_trajectories": 1,
+          "log_collision": false,
+          "log_offroad": false
+        },
+        "40": {
+          "valid_history": 11,
+          "valid_future": 80,
+          "ade_m": 0.6504433155059814,
+          "last_valid_index": 80,
+          "logged_displacement_m": 54.78059953515517,
+          "mean_predicted_displacement_m": 54.2763816177135,
+          "mean_final_error_m": 0.702154278755188,
+          "n_collision": 0,
+          "n_offroad": 0,
+          "unique_trajectories": 32,
+          "log_collision": false,
+          "log_offroad": false
+        }
+      },
+      "n_collisions": 0,
+      "n_offroad": 0,
+      "incidence_denominator": 128,
+      "full_horizon_n_collisions": 0,
+      "full_horizon_n_offroad": 0,
+      "matching_motion_tracks": 0,
+      "matching_stationary_tracks": 0,
+      "independent_future_only_min_ade_m": 0.15755169093608856,
+      "best_joint_index": 10,
+      "worst_joint_index": 26
+    }
+  },
+  "vision/native_guard17": {
+    "scores": {
+      "scenario_id": "local-perception-065-raw070",
+      "metametric": 0.8642932176589966,
+      "average_displacement_error": 0.2619911730289459,
+      "min_average_displacement_error": 0.17625364661216736,
+      "linear_speed_likelihood": 0.5663600564002991,
+      "linear_acceleration_likelihood": 0.4661034643650055,
+      "angular_speed_likelihood": 0.9513171911239624,
+      "angular_acceleration_likelihood": 0.8819448947906494,
+      "distance_to_nearest_object_likelihood": 0.7979089617729187,
+      "collision_indication_likelihood": 0.9999687671661377,
+      "time_to_collision_likelihood": 0.4320913851261139,
+      "distance_to_road_edge_likelihood": 0.9604813456535339,
+      "offroad_indication_likelihood": 0.9999687671661377,
+      "traffic_light_violation_likelihood": 0.9999687671661377,
+      "simulated_collision_rate": 0.0,
+      "simulated_offroad_rate": 0.0,
+      "simulated_traffic_light_violation_rate": 0.0
+    },
+    "buckets": {
+      "realism_meta_metric": 0.8642932176589966,
+      "kinematic_metrics": 0.7164313793182373,
+      "interactive_metrics": 0.8288716077804565,
+      "map_based_metrics": 0.99432772397995,
+      "min_ade": 0.17625364661216736,
+      "simulated_collision_rate": 0.0,
+      "simulated_offroad_rate": 0.0,
+      "simulated_traffic_light_violation_rate": 0.0
+    },
+    "diagnostics": {
+      "targets": {
+        "0": {
+          "valid_history": 11,
+          "valid_future": 80,
+          "ade_m": 0.3195619583129883,
+          "last_valid_index": 80,
+          "logged_displacement_m": 8.135441760707433,
+          "mean_predicted_displacement_m": 7.658404092540085,
+          "mean_final_error_m": 0.49052608013153076,
+          "n_collision": 0,
+          "n_offroad": 0,
+          "unique_trajectories": 32,
+          "log_collision": false,
+          "log_offroad": false
+        },
+        "4": {
+          "valid_history": 11,
+          "valid_future": 80,
+          "ade_m": 0.014105267822742462,
+          "last_valid_index": 80,
+          "logged_displacement_m": 0.014163304510566849,
+          "mean_predicted_displacement_m": 7.944943629510729e-05,
+          "mean_final_error_m": 0.022003430873155594,
+          "n_collision": 0,
+          "n_offroad": 0,
+          "unique_trajectories": 1,
+          "log_collision": false,
+          "log_offroad": false
+        },
+        "10": {
+          "valid_history": 11,
+          "valid_future": 80,
+          "ade_m": 0.03896811604499817,
+          "last_valid_index": 80,
+          "logged_displacement_m": 0.05043690913228096,
+          "mean_predicted_displacement_m": 4.407400403000197e-05,
+          "mean_final_error_m": 0.05756324157118797,
+          "n_collision": 0,
+          "n_offroad": 0,
+          "unique_trajectories": 1,
+          "log_collision": false,
+          "log_offroad": false
+        },
+        "40": {
+          "valid_history": 11,
+          "valid_future": 80,
+          "ade_m": 0.675329327583313,
+          "last_valid_index": 80,
+          "logged_displacement_m": 54.78059953515517,
+          "mean_predicted_displacement_m": 53.79178911809485,
+          "mean_final_error_m": 1.0404119491577148,
+          "n_collision": 0,
+          "n_offroad": 0,
+          "unique_trajectories": 32,
+          "log_collision": false,
+          "log_offroad": false
+        }
+      },
+      "n_collisions": 0,
+      "n_offroad": 0,
+      "incidence_denominator": 128,
+      "full_horizon_n_collisions": 0,
+      "full_horizon_n_offroad": 0,
+      "matching_motion_tracks": 0,
+      "matching_stationary_tracks": 0,
+      "independent_future_only_min_ade_m": 0.20048852264881134,
+      "best_joint_index": 29,
+      "worst_joint_index": 18
+    }
+  }
+}

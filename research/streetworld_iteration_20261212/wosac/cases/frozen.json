@@ -1,0 +1,56 @@
+{
+  "time_utc": "2026-12-12T06:08:39.729989+00:00",
+  "model_sha": {
+    "prepare.py": "7d28154d3c80da975ea96d132a22725d234f9e1bcf003663711c6d774a762f4a",
+    "dynamics.py": "da9ca47327c477648631c0d5626a885e1e90ec81c461efc93da6d94ba1a55541",
+    "simulate.py": "7cb68a4608e14b919182535fda44697925fe4208d163869ae8a62f5a9d179f8a",
+    "idm.py": "c707b64c3ce2c9caf2af043a316a09855d85f0e377ac95353d43d8ff62526ed8",
+    "adaptive.py": "2ba672bcb4ac45c74a16b2a7d42231699279ccf47e7230daffa0272442606d6b"
+  },
+  "development": "local065",
+  "seed": 17,
+  "policies": [
+    "kinematic",
+    "idm",
+    "adaptive"
+  ],
+  "external_evaluation": [
+    "womd637",
+    "womdee5"
+  ],
+  "dev_scores": {
+    "kinematic": {
+      "realism_meta_metric": 0.5300665497779846,
+      "kinematic_metrics": 0.5427861213684082,
+      "interactive_metrics": 0.1919041872024536,
+      "map_based_metrics": 0.9575783610343933,
+      "min_ade": 5.349728107452393,
+      "simulated_collision_rate": 0.9453125,
+      "simulated_offroad_rate": 0.0390625,
+      "simulated_traffic_light_violation_rate": 0.0
+    },
+    "idm": {
+      "realism_meta_metric": 0.8614993691444397,
+      "kinematic_metrics": 0.7025174498558044,
+      "interactive_metrics": 0.8288469910621643,
+      "map_based_metrics": 0.99432772397995,
+      "min_ade": 0.40818333625793457,
+      "simulated_collision_rate": 0.0,
+      "simulated_offroad_rate": 0.0,
+      "simulated_traffic_light_violation_rate": 0.0
+    },
+    "adaptive": {
+      "realism_meta_metric": 0.8629490733146667,
+      "kinematic_metrics": 0.7153477072715759,
+      "interactive_metrics": 0.8263663053512573,
+      "map_based_metrics": 0.99432772397995,
+      "min_ade": 0.1540955752134323,
+      "simulated_collision_rate": 0.0,
+      "simulated_offroad_rate": 0.0,
+      "simulated_traffic_light_violation_rate": 0.0
+    }
+  },
+  "selected": "adaptive",
+  "selection": "Lower collision rate, off-road rate and minADE in that order, then higher Realism.",
+  "external_scoring_artifacts_absent": true
+}
