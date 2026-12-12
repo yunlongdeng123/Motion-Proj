@@ -13,7 +13,7 @@
   <link rel="icon" href="assets/icon.svg?v=show1">
   <link rel="preload" as="image" href="assets/gallery/junction-keep.webp">
   <link rel="preload" as="image" href="assets/gallery/junction-remove.webp">
-  <link rel="stylesheet" href="style.css?v=show2">
+  <link rel="stylesheet" href="style.css?v=eval-01928bbc">
   <script defer src="data.js?v=show2"></script>
   <script defer src="app.js?v=show1"></script>
 </head>
@@ -114,6 +114,20 @@
         <p>其余 29 帧均有与 A3 投影框交并比（IoU）大于 0.18 的车辆候选，每帧最高置信度为 0.206–0.296，低于固定阈值 0.30。</p>
       </div>
     </div>
+    <div class="eval-study" id="benchmarks">
+      <h3>车辆还在，视觉为什么会跟丢？</h3>
+      <p>固定 81 个三维状态，用光流和低置信度候选延续轨迹后，右侧车辆的匹配从 52 帧增至 81 帧。再用两条新轨迹检查相反的问题。突然移除车辆时，增加局部可见性复核，右侧近车误报从 30/100 降到 0/100。</p>
+      <dl>
+        <div><dt>规划一致性 · WorldLens</dt><dd>0.243 → 0.098 m</dd>
+          <dd>按论文公式比较 199 个原机位时刻，ReCam 缩小了 UniAD 相对实拍的 1 秒规划差。另用 80 个实测位姿检验，按表面加权后，跟车加速度与实拍对照的偏差从 0.303 降至 0.024 m/s²。</dd></div>
+        <div><dt>交通行为 · WOSAC</dt><dd>0.530 → 0.863</dd>
+          <dd>场景 065 转换后用官方 SDK 做 32 次联合推演。相对运动外推，加入跟车、车道约束和制动记忆提高了真实度。另做车队起步测试，前车主动让行后，64 次推演中的新增接触从 64 次降至 0 次。</dd></div>
+        <div><dt>增强训练 · SimScale</dt><dd>15.19 → 12.67</dd>
+          <dd>225 组两阶段 EPDMS 百分制。只用自车历史，将一半真实训练样本替换为合成轨迹。配对差的 95% 区间为 [-4.67, -0.46] 分。三个训练种子均下降。</dd></div>
+      </dl>
+      <p class="eval-finding"><strong>逐步更新三维观测</strong>　相同随机输入下，关闭里程计保护后，首帧重投影加 ReCam 的 32 次推演全部发生自车碰撞。按当前三维状态逐步渲染，原生与加入 ReCam 两组均为 0/32，自车平均位移误差分别为 0.405 米和 0.430 米。开启里程计保护后，包括首帧重投影在内的四组均为零碰撞。</p>
+      <a href="https://github.com/yunlongdeng123/Motion-Proj/tree/01928bbc821accd387c16d6d13410ac8e6f235ba/research/streetworld_iteration_20261212">实验设置、分组结果与复核代码 ↗</a>
+    </div>
   </section>
   <section class="wrap block" id="research" aria-labelledby="research-h">
     <p class="kicker">FRAMEWORK</p>
@@ -133,7 +147,7 @@
   <div class="footrow"><a href="#project" class="brand"><img width="26" height="22" alt="" src="assets/icon.svg?v=show1">Motion-Proj</a>
     <div><a href="results.json?v=show2">实验记录 ↗</a><a href="https://github.com/yunlongdeng123/Motion-Proj">GitHub ↗</a><a href="https://zju3dv.github.io/StreetWorld/">StreetWorld ↗</a></div>
   </div>
-  <p><strong>免责声明</strong>　视频选自 scene-065 的原机位离线扩散结果。制动实验使用三维框辅助关联，单场景结果仅适用于所列条件。</p>
+  <p><strong>免责声明</strong>　视频选自 scene-065 的原机位离线扩散结果。制动实验使用三维框辅助关联，单场景结果仅适用于所列条件。评测区采用三目视觉控制与离线重建先验，变位配对单独查询实测轨迹，增强训练使用独立的历史轨迹策略。</p>
 </footer>
 </body>
 </html>
