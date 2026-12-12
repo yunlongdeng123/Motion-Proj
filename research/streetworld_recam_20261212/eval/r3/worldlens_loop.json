@@ -1,0 +1,572 @@
+{
+  "runner_sha256": "cd99660e3e0b1c4e539e23c228b94576ea54ca456753b52d88be271af7294ffa",
+  "adapter_sha256": "bcfbca3e7ee2e2d44c71bfa9f37bc8f4ba3e4dce95be82262c8e456da970535d",
+  "case_io_sha256": "6487b71c77764621a2bf011371ebe924816db673ca8d40f0f63c8be44945de0c",
+  "source_commit": "fa6c5ff177e99d0d5b126f238ca42a430982b19a",
+  "torch": "2.7.1+cu126",
+  "device": "cpu",
+  "clip_sha256": "40d365715913c9da98579312b702a82c18be219cc2a73407c4526f58eba950af",
+  "status": "unpaired CLIP ACM and TJI on actual 10 Hz policy observations by camera",
+  "note": "No real RGB at changed ego poses. No blind-case extension. Scores are computed independently per camera, then averaged. All-policy common prefix includes the last captured blind frame.",
+  "official_benchmark_score": null,
+  "action_following_score": null,
+  "paired_ts": null,
+  "cases": {
+    "blind": {
+      "case_sha256": "0da5d8faaac12de6cccec0f3fa15ae62fe0f3c769e568601fe7997810e8e5aa5",
+      "triplet_digest": "321947f15bd4fce1103016ab1f2e447f3c7db09714730d244f3a87189312b54d",
+      "triplets_checked": 24,
+      "views_checked": 72,
+      "by_camera": {
+        "CAM_FRONT_LEFT": {
+          "file_count": 24,
+          "ordered_sha256_digest": "ab5a24ce522df27a720f7c836a467bf57260d7d7cc946520d27473ce69f69991",
+          "feature_sha256": "973b027daaac1f659bdcae7e04867decd992ae373d68005c1c52cbd648ab8834",
+          "frames": 24,
+          "transitions": 23,
+          "acm": 0.9696106651554937,
+          "tji": 1.6241692304611206,
+          "tji_score": 0.4439316689968109,
+          "step_l2_median": 0.19344401359558105,
+          "step_l2_max": 0.2739737033843994,
+          "step_l2_max_to_raw": 90,
+          "common": {
+            "frames": 24,
+            "transitions": 23,
+            "acm": 0.9696106651554937,
+            "tji": 1.6241692304611206,
+            "tji_score": 0.4439316689968109,
+            "step_l2_median": 0.19344401359558105,
+            "step_l2_max": 0.2739737033843994,
+            "step_l2_max_to_raw": 90
+          }
+        },
+        "CAM_FRONT": {
+          "file_count": 24,
+          "ordered_sha256_digest": "ab5a24ce522df27a720f7c836a467bf57260d7d7cc946520d27473ce69f69991",
+          "feature_sha256": "d35f59b9df7bee4c83b9ba120eec317e76c123e3745e0ef71ceccb224f468052",
+          "frames": 24,
+          "transitions": 23,
+          "acm": 0.9378034822318865,
+          "tji": 1.546800136566162,
+          "tji_score": 0.4614414572715759,
+          "step_l2_median": 0.1987963169813156,
+          "step_l2_max": 0.34658971428871155,
+          "step_l2_max_to_raw": 91,
+          "common": {
+            "frames": 24,
+            "transitions": 23,
+            "acm": 0.9378034822318865,
+            "tji": 1.546800136566162,
+            "tji_score": 0.4614414572715759,
+            "step_l2_median": 0.1987963169813156,
+            "step_l2_max": 0.34658971428871155,
+            "step_l2_max_to_raw": 91
+          }
+        },
+        "CAM_FRONT_RIGHT": {
+          "file_count": 24,
+          "ordered_sha256_digest": "ab5a24ce522df27a720f7c836a467bf57260d7d7cc946520d27473ce69f69991",
+          "feature_sha256": "8e14f13729f1a391f2da641ef91bfb4937e5a4a18fbe1ce15ad0ce9a3c3071db",
+          "frames": 24,
+          "transitions": 23,
+          "acm": 0.9218733401402183,
+          "tji": 1.5657005310058594,
+          "tji_score": 0.4571012854576111,
+          "step_l2_median": 0.2413233518600464,
+          "step_l2_max": 0.39419639110565186,
+          "step_l2_max_to_raw": 78,
+          "common": {
+            "frames": 24,
+            "transitions": 23,
+            "acm": 0.9218733401402183,
+            "tji": 1.5657005310058594,
+            "tji_score": 0.4571012854576111,
+            "step_l2_median": 0.2413233518600464,
+            "step_l2_max": 0.39419639110565186,
+            "step_l2_max_to_raw": 78
+          }
+        }
+      },
+      "mean": {
+        "acm": 0.9430958291758662,
+        "tji": 1.5788899660110474,
+        "tji_score": 0.4541581372419993
+      },
+      "common_mean": {
+        "acm": 0.9430958291758662,
+        "tji": 1.5788899660110474,
+        "tji_score": 0.4541581372419993
+      }
+    },
+    "brake": {
+      "case_sha256": "2f8a470dafbe273615b23ef976b3b3cfacd41b0fffae918ddd6b53ce68601da6",
+      "triplet_digest": "787853da79a3fecc3644bb49502470a71564c11bc29e1e54611b4a224c068c8f",
+      "triplets_checked": 81,
+      "views_checked": 243,
+      "by_camera": {
+        "CAM_FRONT_LEFT": {
+          "file_count": 81,
+          "ordered_sha256_digest": "d9697e36d0ad0bca4ae8795b5b429be1c4efbf222f770b050e8e190c13929120",
+          "feature_sha256": "59a4229fd849d9902fdee58f4d6a388fcbba730ea8c45bd94b3620740164bb6d",
+          "frames": 81,
+          "transitions": 80,
+          "acm": 0.9705371800810099,
+          "tji": 1.5898183584213257,
+          "tji_score": 0.45162224769592285,
+          "step_l2_median": 0.11815066635608673,
+          "step_l2_max": 0.3870261013507843,
+          "step_l2_max_to_raw": 149,
+          "step_l2_98_to_99": 0.14166080951690674,
+          "seam_rank_descending": 22,
+          "common": {
+            "frames": 24,
+            "transitions": 23,
+            "acm": 0.9786045007083727,
+            "tji": 1.579291820526123,
+            "tji_score": 0.45400553941726685,
+            "step_l2_median": 0.12714599072933197,
+            "step_l2_max": 0.18439599871635437,
+            "step_l2_max_to_raw": 79
+          }
+        },
+        "CAM_FRONT": {
+          "file_count": 81,
+          "ordered_sha256_digest": "d9697e36d0ad0bca4ae8795b5b429be1c4efbf222f770b050e8e190c13929120",
+          "feature_sha256": "e38fbe405f65eaf5841acdbf43ea82c47fa9c81120b8e4cef4a3c338aeb52871",
+          "frames": 81,
+          "transitions": 80,
+          "acm": 0.9606467101722955,
+          "tji": 1.5743228197097778,
+          "tji_score": 0.45513489842414856,
+          "step_l2_median": 0.14407415688037872,
+          "step_l2_max": 0.28511059284210205,
+          "step_l2_max_to_raw": 129,
+          "step_l2_98_to_99": 0.15892449021339417,
+          "seam_rank_descending": 28,
+          "common": {
+            "frames": 24,
+            "transitions": 23,
+            "acm": 0.9706155735513439,
+            "tji": 1.5718985795974731,
+            "tji_score": 0.45568692684173584,
+            "step_l2_median": 0.14203831553459167,
+            "step_l2_max": 0.27396419644355774,
+            "step_l2_max_to_raw": 90
+          }
+        },
+        "CAM_FRONT_RIGHT": {
+          "file_count": 81,
+          "ordered_sha256_digest": "d9697e36d0ad0bca4ae8795b5b429be1c4efbf222f770b050e8e190c13929120",
+          "feature_sha256": "50558c37ab7619797b17d4bb21216c70e9a7bf97a8bdf32bd439a23660fa85a2",
+          "frames": 81,
+          "transitions": 80,
+          "acm": 0.9318949270993471,
+          "tji": 1.6101657152175903,
+          "tji_score": 0.44705086946487427,
+          "step_l2_median": 0.19724562764167786,
+          "step_l2_max": 0.39645665884017944,
+          "step_l2_max_to_raw": 79,
+          "step_l2_98_to_99": 0.1633845567703247,
+          "seam_rank_descending": 58,
+          "common": {
+            "frames": 24,
+            "transitions": 23,
+            "acm": 0.9489211919515029,
+            "tji": 1.5940476655960083,
+            "tji_score": 0.45066824555397034,
+            "step_l2_median": 0.21552568674087524,
+            "step_l2_max": 0.39645665884017944,
+            "step_l2_max_to_raw": 79
+          }
+        }
+      },
+      "mean": {
+        "acm": 0.9543596057842175,
+        "tji": 1.5914356311162312,
+        "tji_score": 0.45126933852831524
+      },
+      "common_mean": {
+        "acm": 0.9660470887370732,
+        "tji": 1.581746021906535,
+        "tji_score": 0.45345357060432434
+      }
+    },
+    "native": {
+      "case_sha256": "6adfb8fffd644533904ba8a5ed19996550aca30202d729a86165eb1c66a3879e",
+      "triplet_digest": "8714b2ba5ef64fb247b84b3440f6dc3cac4e91fb3807b1d172e3c56400996015",
+      "triplets_checked": 81,
+      "views_checked": 243,
+      "by_camera": {
+        "CAM_FRONT_LEFT": {
+          "file_count": 81,
+          "ordered_sha256_digest": "bd53b8d46f7a88faa12087b747236664bc3a90c9fcc4c2d2dbf1a61c422d95a7",
+          "feature_sha256": "db7f2e5e00e0ec4d755f53d4e5787c316d137fcb4d8dc8b0d14ce5692e1390fe",
+          "frames": 81,
+          "transitions": 80,
+          "acm": 0.945406885817647,
+          "tji": 1.596159815788269,
+          "tji_score": 0.45019254088401794,
+          "step_l2_median": 0.1388184130191803,
+          "step_l2_max": 0.3969799876213074,
+          "step_l2_max_to_raw": 150,
+          "step_l2_98_to_99": 0.08529935032129288,
+          "seam_rank_descending": 74,
+          "common": {
+            "frames": 24,
+            "transitions": 23,
+            "acm": 0.9807116816873136,
+            "tji": 1.5809303522109985,
+            "tji_score": 0.45363372564315796,
+            "step_l2_median": 0.1294672191143036,
+            "step_l2_max": 0.1688411384820938,
+            "step_l2_max_to_raw": 82
+          }
+        },
+        "CAM_FRONT": {
+          "file_count": 81,
+          "ordered_sha256_digest": "bd53b8d46f7a88faa12087b747236664bc3a90c9fcc4c2d2dbf1a61c422d95a7",
+          "feature_sha256": "2f2046a584162de45aa326d8d1fdaa94bd986716def7f2a95d1f6dca4e5e4f92",
+          "frames": 81,
+          "transitions": 80,
+          "acm": 0.952845587208867,
+          "tji": 1.580746054649353,
+          "tji_score": 0.4536755383014679,
+          "step_l2_median": 0.14577126502990723,
+          "step_l2_max": 0.2900443375110626,
+          "step_l2_max_to_raw": 106,
+          "step_l2_98_to_99": 0.19931091368198395,
+          "seam_rank_descending": 8,
+          "common": {
+            "frames": 24,
+            "transitions": 23,
+            "acm": 0.9674530469852946,
+            "tji": 1.502011775970459,
+            "tji_score": 0.4718916416168213,
+            "step_l2_median": 0.14631029963493347,
+            "step_l2_max": 0.2579057812690735,
+            "step_l2_max_to_raw": 71
+          }
+        },
+        "CAM_FRONT_RIGHT": {
+          "file_count": 81,
+          "ordered_sha256_digest": "bd53b8d46f7a88faa12087b747236664bc3a90c9fcc4c2d2dbf1a61c422d95a7",
+          "feature_sha256": "16358f21823d1214116ab5e3e375b0dd57a6a7ab039c1bdc8667d696dd3c9850",
+          "frames": 81,
+          "transitions": 80,
+          "acm": 0.9340511601418257,
+          "tji": 1.6341160535812378,
+          "tji_score": 0.4417293071746826,
+          "step_l2_median": 0.16217085719108582,
+          "step_l2_max": 0.2935849130153656,
+          "step_l2_max_to_raw": 96,
+          "step_l2_98_to_99": 0.13815729320049286,
+          "seam_rank_descending": 52,
+          "common": {
+            "frames": 24,
+            "transitions": 23,
+            "acm": 0.9553818534249845,
+            "tji": 1.5909092426300049,
+            "tji_score": 0.4513759911060333,
+            "step_l2_median": 0.18453000485897064,
+            "step_l2_max": 0.2622164785861969,
+            "step_l2_max_to_raw": 85
+          }
+        }
+      },
+      "mean": {
+        "acm": 0.9441012110561132,
+        "tji": 1.6036739746729534,
+        "tji_score": 0.44853246212005615
+      },
+      "common_mean": {
+        "acm": 0.9678488606991976,
+        "tji": 1.557950456937154,
+        "tji_score": 0.4589671194553375
+      }
+    },
+    "oracle": {
+      "case_sha256": "2d89d764cd42a38e06568b0fddcd5242741e01f1c4896d5c782ea7fc165febbb",
+      "triplet_digest": "2ca69b6bfb87d9beca80c82e38840e739f87ec2e1c937d6774932a4413afb079",
+      "triplets_checked": 81,
+      "views_checked": 243,
+      "by_camera": {
+        "CAM_FRONT_LEFT": {
+          "file_count": 81,
+          "ordered_sha256_digest": "ce653b792e90292ff2c4d3b0eb30084ccfd643d55bd77cf34936dbf71d029e5e",
+          "feature_sha256": "a60e3f1a122d896b087efbe0147a7aa9d3cd954f9030a68cbcf1ae8e9c240d8f",
+          "frames": 81,
+          "transitions": 80,
+          "acm": 0.9708819657564163,
+          "tji": 1.6021640300750732,
+          "tji_score": 0.4488430321216583,
+          "step_l2_median": 0.12288878858089447,
+          "step_l2_max": 0.35082918405532837,
+          "step_l2_max_to_raw": 150,
+          "step_l2_98_to_99": 0.1463085412979126,
+          "seam_rank_descending": 18,
+          "common": {
+            "frames": 24,
+            "transitions": 23,
+            "acm": 0.9781782238379769,
+            "tji": 1.5797724723815918,
+            "tji_score": 0.4538964331150055,
+            "step_l2_median": 0.13554924726486206,
+            "step_l2_max": 0.2014814019203186,
+            "step_l2_max_to_raw": 81
+          }
+        },
+        "CAM_FRONT": {
+          "file_count": 81,
+          "ordered_sha256_digest": "ce653b792e90292ff2c4d3b0eb30084ccfd643d55bd77cf34936dbf71d029e5e",
+          "feature_sha256": "bb822132f8cfce340e6efe79cdef885d35675f13c4f7ddaaab3f811d70c4ce4e",
+          "frames": 81,
+          "transitions": 80,
+          "acm": 0.9565387662500143,
+          "tji": 1.5708016157150269,
+          "tji_score": 0.45593690872192383,
+          "step_l2_median": 0.15512298047542572,
+          "step_l2_max": 0.27178502082824707,
+          "step_l2_max_to_raw": 89,
+          "step_l2_98_to_99": 0.17171628773212433,
+          "seam_rank_descending": 28,
+          "common": {
+            "frames": 24,
+            "transitions": 23,
+            "acm": 0.9699321648348933,
+            "tji": 1.584150791168213,
+            "tji_score": 0.4529038667678833,
+            "step_l2_median": 0.158686563372612,
+            "step_l2_max": 0.27178502082824707,
+            "step_l2_max_to_raw": 89
+          }
+        },
+        "CAM_FRONT_RIGHT": {
+          "file_count": 81,
+          "ordered_sha256_digest": "ce653b792e90292ff2c4d3b0eb30084ccfd643d55bd77cf34936dbf71d029e5e",
+          "feature_sha256": "187533a00ee802ac49824453fd6afeaa80a2a8d56d41dffbaadfc4b4f369498f",
+          "frames": 81,
+          "transitions": 80,
+          "acm": 0.9368938136845827,
+          "tji": 1.6317559480667114,
+          "tji_score": 0.4422508776187897,
+          "step_l2_median": 0.18082484602928162,
+          "step_l2_max": 0.4501075744628906,
+          "step_l2_max_to_raw": 79,
+          "step_l2_98_to_99": 0.25631147623062134,
+          "seam_rank_descending": 11,
+          "common": {
+            "frames": 24,
+            "transitions": 23,
+            "acm": 0.9464779820131219,
+            "tji": 1.5733340978622437,
+            "tji_score": 0.45535996556282043,
+            "step_l2_median": 0.20974914729595184,
+            "step_l2_max": 0.4501075744628906,
+            "step_l2_max_to_raw": 79
+          }
+        }
+      },
+      "mean": {
+        "acm": 0.9547715152303379,
+        "tji": 1.6015738646189372,
+        "tji_score": 0.4490102728207906
+      },
+      "common_mean": {
+        "acm": 0.964862790228664,
+        "tji": 1.5790857871373494,
+        "tji_score": 0.4540534218152364
+      }
+    },
+    "recam": {
+      "case_sha256": "2eafb4b3da622497f499c9a611b457685e5f946849c1756527bd45cd9c553baf",
+      "triplet_digest": "021dcac4628274283211803fa68aea8c0eb6c58dd4f94ee7632f120c593bfbe3",
+      "triplets_checked": 81,
+      "views_checked": 243,
+      "by_camera": {
+        "CAM_FRONT_LEFT": {
+          "file_count": 81,
+          "ordered_sha256_digest": "4436afe071b1e56ae579fd0e323d492deb82e5b202c3b028d9f6658fd7a9d603",
+          "feature_sha256": "4bde91efa77b553f12bea3ceb743544399abfb9d48798670309621fde4d5a2f6",
+          "frames": 81,
+          "transitions": 80,
+          "acm": 0.9707893960177898,
+          "tji": 1.5980843305587769,
+          "tji_score": 0.4497595429420471,
+          "step_l2_median": 0.12168340384960175,
+          "step_l2_max": 0.30536043643951416,
+          "step_l2_max_to_raw": 149,
+          "step_l2_98_to_99": 0.1286269873380661,
+          "seam_rank_descending": 33,
+          "common": {
+            "frames": 24,
+            "transitions": 23,
+            "acm": 0.9787528385286746,
+            "tji": 1.5905712842941284,
+            "tji_score": 0.45145225524902344,
+            "step_l2_median": 0.14403827488422394,
+            "step_l2_max": 0.18439599871635437,
+            "step_l2_max_to_raw": 79
+          }
+        },
+        "CAM_FRONT": {
+          "file_count": 81,
+          "ordered_sha256_digest": "4436afe071b1e56ae579fd0e323d492deb82e5b202c3b028d9f6658fd7a9d603",
+          "feature_sha256": "2e7f327187ed910f178a883f9e24b4c41a087ec671f8bcea1b9aebff6e0a6d22",
+          "frames": 81,
+          "transitions": 80,
+          "acm": 0.9521527104079723,
+          "tji": 1.5976414680480957,
+          "tji_score": 0.4498591423034668,
+          "step_l2_median": 0.15542379021644592,
+          "step_l2_max": 0.2729804515838623,
+          "step_l2_max_to_raw": 132,
+          "step_l2_98_to_99": 0.1784505397081375,
+          "seam_rank_descending": 21,
+          "common": {
+            "frames": 24,
+            "transitions": 23,
+            "acm": 0.9729636194913284,
+            "tji": 1.5893326997756958,
+            "tji_score": 0.45173192024230957,
+            "step_l2_median": 0.14286655187606812,
+            "step_l2_max": 0.23133914172649384,
+            "step_l2_max_to_raw": 83
+          }
+        },
+        "CAM_FRONT_RIGHT": {
+          "file_count": 81,
+          "ordered_sha256_digest": "4436afe071b1e56ae579fd0e323d492deb82e5b202c3b028d9f6658fd7a9d603",
+          "feature_sha256": "e973353e7356a318d5c75c146df1da82392eede17de6239fbb877d3c59eff5b3",
+          "frames": 81,
+          "transitions": 80,
+          "acm": 0.9314847763627767,
+          "tji": 1.6336548328399658,
+          "tji_score": 0.44183117151260376,
+          "step_l2_median": 0.19727014005184174,
+          "step_l2_max": 0.39645665884017944,
+          "step_l2_max_to_raw": 79,
+          "step_l2_98_to_99": 0.17922791838645935,
+          "seam_rank_descending": 57,
+          "common": {
+            "frames": 24,
+            "transitions": 23,
+            "acm": 0.9505962833114292,
+            "tji": 1.5691879987716675,
+            "tji_score": 0.4563049376010895,
+            "step_l2_median": 0.20814691483974457,
+            "step_l2_max": 0.39645665884017944,
+            "step_l2_max_to_raw": 79
+          }
+        }
+      },
+      "mean": {
+        "acm": 0.9514756275961797,
+        "tji": 1.6097935438156128,
+        "tji_score": 0.4471499522527059
+      },
+      "common_mean": {
+        "acm": 0.9674375804438107,
+        "tji": 1.5830306609471638,
+        "tji_score": 0.4531630376974742
+      }
+    },
+    "yield": {
+      "case_sha256": "e36096913c9452b3dbf99a29281542cdcb10030444726ac52c34aec001bca73c",
+      "triplet_digest": "fcf995e444f747444b77fae11598e6b7cba4522285cd0cd465593820ebcabcfd",
+      "triplets_checked": 81,
+      "views_checked": 243,
+      "by_camera": {
+        "CAM_FRONT_LEFT": {
+          "file_count": 81,
+          "ordered_sha256_digest": "328b1a99a5f699d8e420b2b38ff44629c88f198b5beb2c527b2f414539caeeb3",
+          "feature_sha256": "0000685550fa9e58b6291eee52932287058ab0334afeb66941d6b664769d6672",
+          "frames": 81,
+          "transitions": 80,
+          "acm": 0.9730197418481111,
+          "tji": 1.5623135566711426,
+          "tji_score": 0.457876056432724,
+          "step_l2_median": 0.11109395325183868,
+          "step_l2_max": 0.20643426477909088,
+          "step_l2_max_to_raw": 145,
+          "step_l2_98_to_99": 0.14170710742473602,
+          "seam_rank_descending": 21,
+          "common": {
+            "frames": 24,
+            "transitions": 23,
+            "acm": 0.9786526690358701,
+            "tji": 1.5761798620224,
+            "tji_score": 0.45471251010894775,
+            "step_l2_median": 0.12714599072933197,
+            "step_l2_max": 0.18439599871635437,
+            "step_l2_max_to_raw": 79
+          }
+        },
+        "CAM_FRONT": {
+          "file_count": 81,
+          "ordered_sha256_digest": "328b1a99a5f699d8e420b2b38ff44629c88f198b5beb2c527b2f414539caeeb3",
+          "feature_sha256": "7623436b5cba9f8a316d943adcf85ad981a1df9b6105357a2028bb5594c3ba49",
+          "frames": 81,
+          "transitions": 80,
+          "acm": 0.964501253515482,
+          "tji": 1.5867286920547485,
+          "tji_score": 0.4523204565048218,
+          "step_l2_median": 0.1401480734348297,
+          "step_l2_max": 0.27396419644355774,
+          "step_l2_max_to_raw": 90,
+          "step_l2_98_to_99": 0.16438943147659302,
+          "seam_rank_descending": 19,
+          "common": {
+            "frames": 24,
+            "transitions": 23,
+            "acm": 0.9701653939226399,
+            "tji": 1.5750409364700317,
+            "tji_score": 0.4549715220928192,
+            "step_l2_median": 0.14286655187606812,
+            "step_l2_max": 0.27396419644355774,
+            "step_l2_max_to_raw": 90
+          }
+        },
+        "CAM_FRONT_RIGHT": {
+          "file_count": 81,
+          "ordered_sha256_digest": "328b1a99a5f699d8e420b2b38ff44629c88f198b5beb2c527b2f414539caeeb3",
+          "feature_sha256": "9648715d6fda53fa71e356cf66e190575590fe7216dea0b4bb57871ed3f41361",
+          "frames": 81,
+          "transitions": 80,
+          "acm": 0.9321884490549565,
+          "tji": 1.591064453125,
+          "tji_score": 0.4513409435749054,
+          "step_l2_median": 0.17282837629318237,
+          "step_l2_max": 0.39645665884017944,
+          "step_l2_max_to_raw": 79,
+          "step_l2_98_to_99": 0.17846746742725372,
+          "seam_rank_descending": 36,
+          "common": {
+            "frames": 24,
+            "transitions": 23,
+            "acm": 0.94864956062773,
+            "tji": 1.5952064990997314,
+            "tji_score": 0.4504071772098541,
+            "step_l2_median": 0.220271036028862,
+            "step_l2_max": 0.39645665884017944,
+            "step_l2_max_to_raw": 79
+          }
+        }
+      },
+      "mean": {
+        "acm": 0.9565698148061831,
+        "tji": 1.5800355672836304,
+        "tji_score": 0.4538458188374837
+      },
+      "common_mean": {
+        "acm": 0.9658225411954134,
+        "tji": 1.582142432530721,
+        "tji_score": 0.45336373647054035
+      }
+    }
+  },
+  "common_frames": 24,
+  "common_start_raw": 70,
+  "views_checked": 1287,
+  "wall_s": 64.449
+}

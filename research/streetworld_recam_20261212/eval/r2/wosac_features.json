@@ -1,0 +1,622 @@
+{
+  "sdk": "1.6.1",
+  "tensorflow": "2.11.0",
+  "device": "cpu",
+  "sdk_sha256": {
+    "trajectory_features.py": "acc0631857320e8071e906bbe4fab493cef900cf398649b100815473780cd935",
+    "interaction_features.py": "1f49ca415686e0dc941ad390ec0c2f49904cc57d323529d9745170ae6b39e23c",
+    "map_metric_features.py": "f25be485dd48e108f36f2ef263aa923b0c91285fa4c9f7c3f34add67db47180e",
+    "submission_specs.py": "4044d74802c8d088f90b5834ad4f4e102514884df47e9bd2b079c8ff337b6467"
+  },
+  "map_sha256": "e211065e3cadec9fe153558391f30ac2641a534ad7fb8a9d255c8f57f0e8a04a",
+  "runner_sha256": "ba2d858619b4fe26b91446c3fc89f9de32a71c7b4570219ddac0bc30bb3f7f9d",
+  "adapter_sha256": "6487b71c77764621a2bf011371ebe924816db673ca8d40f0f63c8be44945de0c",
+  "rollouts_required": 32,
+  "future_steps_required": 80,
+  "seconds_per_step": 0.1,
+  "current_time_index": 10,
+  "negative_test_one_rollout": "Incorrect number of parallel simulations. (Actual: 1, Expected: 32)",
+  "simulated_trajectories_per_case": 1,
+  "status": "official feature functions only",
+  "realism_meta_metric": null,
+  "minADE": null,
+  "missing": [
+    "Official WOMD Scenario and tracks_to_predict",
+    "32 joint rollouts under one policy",
+    "WOMD history and aligned validity for all current actors"
+  ],
+  "conventions": [
+    "Subtract initial ego xyz from objects and map before float32 conversion. Original edge directions.",
+    "Geometric box centers. Ego signed 2D box distances, positive means separated. All observed neighbors.",
+    "Positive signed road-edge distance means outside. Map orientation is assumed as delivered.",
+    "Only steps 1..T are scored. Speed needs two samples, acceleration three. No padding.",
+    "Ignore actors for following TTC until they have a previous valid position. 5 s is the SDK cap including no valid lead. A following TTC does not cover all conflicts."
+  ],
+  "cases": {
+    "blind": {
+      "case_sha256": "f125a6d6d18173991249021925501ac340d8531680d43fec103778980a32be8d",
+      "states": 24,
+      "future_steps": 23,
+      "horizon_match": false,
+      "actors_including_ego": 27,
+      "other_actors_at_start": 26,
+      "initial_actors_missing_future_steps": 2,
+      "newly_observed_actors": 0,
+      "kinematics": {
+        "speed_mps": {
+          "ego": {
+            "n": 23,
+            "mean": 5.609713554382324,
+            "min": 3.9313268661499023,
+            "max": 6.935312271118164,
+            "p95_abs": 6.847564458847046
+          },
+          "other_boxes": {
+            "n": 579,
+            "mean": 2.8130924701690674,
+            "min": 0.004357542842626572,
+            "max": 14.89416217803955,
+            "p95_abs": 11.338988971710204
+          }
+        },
+        "accel_mps2": {
+          "ego": {
+            "n": 22,
+            "mean": 1.365447998046875,
+            "min": 0.7924222946166992,
+            "max": 1.6933202743530273,
+            "p95_abs": 1.6927263736724854
+          },
+          "other_boxes": {
+            "n": 553,
+            "mean": -0.17510390281677246,
+            "min": -12.322006225585938,
+            "max": 17.75350570678711,
+            "p95_abs": 3.6178455352783163
+          }
+        },
+        "yaw_rate_radps": {
+          "ego": {
+            "n": 23,
+            "mean": -0.001708424650132656,
+            "min": -0.004808902740478516,
+            "max": 4.291534423828125e-05,
+            "p95_abs": 0.004206657409667969
+          },
+          "other_boxes": {
+            "n": 579,
+            "mean": 0.019722191616892815,
+            "min": -0.45500993728637695,
+            "max": 0.5626749992370605,
+            "p95_abs": 0.275768280029297
+          }
+        },
+        "yaw_accel_radps2": {
+          "ego": {
+            "n": 22,
+            "mean": 0.002205371856689453,
+            "min": -0.0003814697265625,
+            "max": 0.008153915405273438,
+            "p95_abs": 0.0069773197174072266
+          },
+          "other_boxes": {
+            "n": 553,
+            "mean": -0.002515941159799695,
+            "min": -3.395700454711914,
+            "max": 2.2693395614624023,
+            "p95_abs": 0.07948398590087885
+          }
+        }
+      },
+      "ego_interaction": {
+        "min_signed_distance_m": -0.06722860783338547,
+        "closest_step": 23,
+        "collision_steps": [
+          23
+        ],
+        "min_following_ttc_s": 0.09115959703922272,
+        "min_ttc_step": 22,
+        "ttc_below_cap_steps": 23
+      },
+      "ego_road": {
+        "road_edges": 35,
+        "max_signed_distance_m": -3.842031955718994,
+        "closest_or_furthest_out_step": 1,
+        "offroad_steps": []
+      },
+      "ego_ref_3d_error_m": {
+        "n": 23,
+        "mean": 2.428114175796509,
+        "min": 0.03357179835438728,
+        "max": 6.611119747161865,
+        "p95_abs": 6.036489820480346
+      }
+    },
+    "brake": {
+      "case_sha256": "a6156447d6dbd0de49d6ad38d0bfb18cef74dd5edba5cfffdff774fb937613ea",
+      "states": 81,
+      "future_steps": 80,
+      "horizon_match": true,
+      "actors_including_ego": 31,
+      "other_actors_at_start": 26,
+      "initial_actors_missing_future_steps": 5,
+      "newly_observed_actors": 4,
+      "kinematics": {
+        "speed_mps": {
+          "ego": {
+            "n": 80,
+            "mean": 1.3724315166473389,
+            "min": 0.0,
+            "max": 3.966893196105957,
+            "p95_abs": 3.9093440651893614
+          },
+          "other_boxes": {
+            "n": 1958,
+            "mean": 2.4170053005218506,
+            "min": 0.0,
+            "max": 14.89416217803955,
+            "p95_abs": 10.645901203155518
+          }
+        },
+        "accel_mps2": {
+          "ego": {
+            "n": 79,
+            "mean": -0.47080478072166443,
+            "min": -3.0041873455047607,
+            "max": 1.6816606521606445,
+            "p95_abs": 2.999618721008301
+          },
+          "other_boxes": {
+            "n": 1928,
+            "mean": -0.22190916538238525,
+            "min": -28.56633186340332,
+            "max": 17.75350570678711,
+            "p95_abs": 3.812046289443964
+          }
+        },
+        "yaw_rate_radps": {
+          "ego": {
+            "n": 80,
+            "mean": -0.00048109889030456543,
+            "min": -0.004737377166748047,
+            "max": 0.0001049041748046875,
+            "p95_abs": 0.003181219100952146
+          },
+          "other_boxes": {
+            "n": 1958,
+            "mean": 0.020012924447655678,
+            "min": -0.45500993728637695,
+            "max": 0.5626749992370605,
+            "p95_abs": 0.24418938159942627
+          }
+        },
+        "yaw_accel_radps2": {
+          "ego": {
+            "n": 79,
+            "mean": 0.0006005733739584684,
+            "min": -0.0008106231689453125,
+            "max": 0.008726119995117188,
+            "p95_abs": 0.006654262542724609
+          },
+          "other_boxes": {
+            "n": 1928,
+            "mean": 0.0005251638940535486,
+            "min": -3.395700454711914,
+            "max": 3.067350387573242,
+            "p95_abs": 0.047950744628905896
+          }
+        }
+      },
+      "ego_interaction": {
+        "min_signed_distance_m": 1.3304692506790161,
+        "closest_step": 1,
+        "collision_steps": [],
+        "min_following_ttc_s": 2.7187492847442627,
+        "min_ttc_step": 47,
+        "ttc_below_cap_steps": 46
+      },
+      "ego_road": {
+        "road_edges": 35,
+        "max_signed_distance_m": -3.8419601917266846,
+        "closest_or_furthest_out_step": 1,
+        "offroad_steps": []
+      },
+      "ego_ref_3d_error_m": {
+        "n": 80,
+        "mean": 1.142135500907898,
+        "min": 0.028664948418736458,
+        "max": 2.8422441482543945,
+        "p95_abs": 2.773474836349487
+      }
+    },
+    "native": {
+      "case_sha256": "7921ff1b87fdb6528d325e855f54d959b91341055f780b38320482e9a4531b66",
+      "states": 81,
+      "future_steps": 80,
+      "horizon_match": true,
+      "actors_including_ego": 31,
+      "other_actors_at_start": 26,
+      "initial_actors_missing_future_steps": 5,
+      "newly_observed_actors": 4,
+      "kinematics": {
+        "speed_mps": {
+          "ego": {
+            "n": 80,
+            "mean": 1.3879772424697876,
+            "min": 0.040642231702804565,
+            "max": 3.9623992443084717,
+            "p95_abs": 3.906657302379608
+          },
+          "other_boxes": {
+            "n": 1958,
+            "mean": 2.419239044189453,
+            "min": 0.0,
+            "max": 14.89416217803955,
+            "p95_abs": 10.646106100082397
+          }
+        },
+        "accel_mps2": {
+          "ego": {
+            "n": 79,
+            "mean": -0.4847220778465271,
+            "min": -1.4199483394622803,
+            "max": 0.30308961868286133,
+            "p95_abs": 1.2682385444641109
+          },
+          "other_boxes": {
+            "n": 1928,
+            "mean": -0.22294962406158447,
+            "min": -28.56633186340332,
+            "max": 17.75350570678711,
+            "p95_abs": 3.812046289443964
+          }
+        },
+        "yaw_rate_radps": {
+          "ego": {
+            "n": 80,
+            "mean": -0.00048106908798217773,
+            "min": -0.004734992980957031,
+            "max": 0.00010013580322265625,
+            "p95_abs": 0.0031858682632446263
+          },
+          "other_boxes": {
+            "n": 1958,
+            "mean": 0.020012488588690758,
+            "min": -0.45500993728637695,
+            "max": 0.5626749992370605,
+            "p95_abs": 0.24418938159942627
+          }
+        },
+        "yaw_accel_radps2": {
+          "ego": {
+            "n": 79,
+            "mean": 0.0005996680120006204,
+            "min": -0.000762939453125,
+            "max": 0.008702278137207031,
+            "p95_abs": 0.006453990936279296
+          },
+          "other_boxes": {
+            "n": 1928,
+            "mean": 0.0005252504488453269,
+            "min": -3.395700454711914,
+            "max": 3.067350387573242,
+            "p95_abs": 0.047950744628905896
+          }
+        }
+      },
+      "ego_interaction": {
+        "min_signed_distance_m": 1.3304678201675415,
+        "closest_step": 1,
+        "collision_steps": [],
+        "min_following_ttc_s": 2.692037343978882,
+        "min_ttc_step": 23,
+        "ttc_below_cap_steps": 46
+      },
+      "ego_road": {
+        "road_edges": 35,
+        "max_signed_distance_m": -3.841956377029419,
+        "closest_or_furthest_out_step": 1,
+        "offroad_steps": []
+      },
+      "ego_ref_3d_error_m": {
+        "n": 80,
+        "mean": 1.932739496231079,
+        "min": 0.03049064800143242,
+        "max": 2.96663236618042,
+        "p95_abs": 2.9489600896835326
+      }
+    },
+    "oracle": {
+      "case_sha256": "79bd40c4199825a0c8761e31722531911f030403d1b117719e6a476785426f99",
+      "states": 81,
+      "future_steps": 80,
+      "horizon_match": true,
+      "actors_including_ego": 31,
+      "other_actors_at_start": 26,
+      "initial_actors_missing_future_steps": 5,
+      "newly_observed_actors": 4,
+      "kinematics": {
+        "speed_mps": {
+          "ego": {
+            "n": 80,
+            "mean": 1.3354274034500122,
+            "min": 0.04243882745504379,
+            "max": 3.9284143447875977,
+            "p95_abs": 3.86846489906311
+          },
+          "other_boxes": {
+            "n": 1958,
+            "mean": 2.417327880859375,
+            "min": 0.0,
+            "max": 14.89416217803955,
+            "p95_abs": 10.645901203155518
+          }
+        },
+        "accel_mps2": {
+          "ego": {
+            "n": 79,
+            "mean": -0.4841531813144684,
+            "min": -1.1408090591430664,
+            "max": 0.2432727813720703,
+            "p95_abs": 1.0956375598907468
+          },
+          "other_boxes": {
+            "n": 1928,
+            "mean": -0.22309400141239166,
+            "min": -28.56633186340332,
+            "max": 17.75350570678711,
+            "p95_abs": 3.812046289443964
+          }
+        },
+        "yaw_rate_radps": {
+          "ego": {
+            "n": 80,
+            "mean": -0.0004832148551940918,
+            "min": -0.004730224609375,
+            "max": 0.00010013580322265625,
+            "p95_abs": 0.0031744241714477513
+          },
+          "other_boxes": {
+            "n": 1958,
+            "mean": 0.020012563094496727,
+            "min": -0.45500993728637695,
+            "max": 0.5626749992370605,
+            "p95_abs": 0.24418938159942627
+          }
+        },
+        "yaw_accel_radps2": {
+          "ego": {
+            "n": 79,
+            "mean": 0.0005990643985569477,
+            "min": -0.000476837158203125,
+            "max": 0.008797645568847656,
+            "p95_abs": 0.006732940673828123
+          },
+          "other_boxes": {
+            "n": 1928,
+            "mean": 0.0005256214644759893,
+            "min": -3.395700454711914,
+            "max": 3.067350387573242,
+            "p95_abs": 0.047950744628905896
+          }
+        }
+      },
+      "ego_interaction": {
+        "min_signed_distance_m": 1.330466389656067,
+        "closest_step": 1,
+        "collision_steps": [],
+        "min_following_ttc_s": 2.8730597496032715,
+        "min_ttc_step": 6,
+        "ttc_below_cap_steps": 42
+      },
+      "ego_road": {
+        "road_edges": 35,
+        "max_signed_distance_m": -3.8419530391693115,
+        "closest_or_furthest_out_step": 1,
+        "offroad_steps": []
+      },
+      "ego_ref_3d_error_m": {
+        "n": 80,
+        "mean": 1.6451098918914795,
+        "min": 0.03037666343152523,
+        "max": 2.546112298965454,
+        "p95_abs": 2.527420926094055
+      }
+    },
+    "recam": {
+      "case_sha256": "b36765726a3e9d31a31eb9e9e1950348b7385b6f8241f7e4f599ba2e4bc210c2",
+      "states": 81,
+      "future_steps": 80,
+      "horizon_match": true,
+      "actors_including_ego": 31,
+      "other_actors_at_start": 26,
+      "initial_actors_missing_future_steps": 5,
+      "newly_observed_actors": 4,
+      "kinematics": {
+        "speed_mps": {
+          "ego": {
+            "n": 80,
+            "mean": 1.3882266283035278,
+            "min": 0.03907393291592598,
+            "max": 3.966893196105957,
+            "p95_abs": 3.9093440651893614
+          },
+          "other_boxes": {
+            "n": 1958,
+            "mean": 2.4192702770233154,
+            "min": 0.0,
+            "max": 14.89416217803955,
+            "p95_abs": 10.646106100082397
+          }
+        },
+        "accel_mps2": {
+          "ego": {
+            "n": 79,
+            "mean": -0.4852983355522156,
+            "min": -1.5461516380310059,
+            "max": 0.3480815887451172,
+            "p95_abs": 1.1558384895324705
+          },
+          "other_boxes": {
+            "n": 1928,
+            "mean": -0.22296462953090668,
+            "min": -28.56633186340332,
+            "max": 17.75350570678711,
+            "p95_abs": 3.812046289443964
+          }
+        },
+        "yaw_rate_radps": {
+          "ego": {
+            "n": 80,
+            "mean": -0.0004806816577911377,
+            "min": -0.004737377166748047,
+            "max": 0.0001049041748046875,
+            "p95_abs": 0.003181219100952146
+          },
+          "other_boxes": {
+            "n": 1958,
+            "mean": 0.020012468099594116,
+            "min": -0.45500993728637695,
+            "max": 0.5626749992370605,
+            "p95_abs": 0.24418938159942627
+          }
+        },
+        "yaw_accel_radps2": {
+          "ego": {
+            "n": 79,
+            "mean": 0.0005999698187224567,
+            "min": -0.0008106231689453125,
+            "max": 0.008726119995117188,
+            "p95_abs": 0.006654262542724609
+          },
+          "other_boxes": {
+            "n": 1928,
+            "mean": 0.0005251638940535486,
+            "min": -3.395700454711914,
+            "max": 3.067350387573242,
+            "p95_abs": 0.047950744628905896
+          }
+        }
+      },
+      "ego_interaction": {
+        "min_signed_distance_m": 1.3304692506790161,
+        "closest_step": 1,
+        "collision_steps": [],
+        "min_following_ttc_s": 2.6503188610076904,
+        "min_ttc_step": 24,
+        "ttc_below_cap_steps": 46
+      },
+      "ego_road": {
+        "road_edges": 35,
+        "max_signed_distance_m": -3.8419601917266846,
+        "closest_or_furthest_out_step": 1,
+        "offroad_steps": []
+      },
+      "ego_ref_3d_error_m": {
+        "n": 80,
+        "mean": 1.9452974796295166,
+        "min": 0.030619027093052864,
+        "max": 2.968228816986084,
+        "p95_abs": 2.951268804073334
+      }
+    },
+    "yield": {
+      "case_sha256": "a3806146465be60712e7dee1e3036b3bce40fcbcbd2f46e88cf9a54e2a8404be",
+      "states": 81,
+      "future_steps": 80,
+      "horizon_match": true,
+      "actors_including_ego": 31,
+      "other_actors_at_start": 26,
+      "initial_actors_missing_future_steps": 5,
+      "newly_observed_actors": 4,
+      "kinematics": {
+        "speed_mps": {
+          "ego": {
+            "n": 80,
+            "mean": 1.2807146310806274,
+            "min": 0.12428366392850876,
+            "max": 3.966893196105957,
+            "p95_abs": 3.9093440651893614
+          },
+          "other_boxes": {
+            "n": 1958,
+            "mean": 2.4112164974212646,
+            "min": 0.0,
+            "max": 14.89416217803955,
+            "p95_abs": 10.645901203155518
+          }
+        },
+        "accel_mps2": {
+          "ego": {
+            "n": 79,
+            "mean": -0.3947566747665405,
+            "min": -3.0041873455047607,
+            "max": 1.5932756662368774,
+            "p95_abs": 2.996683955192566
+          },
+          "other_boxes": {
+            "n": 1928,
+            "mean": -0.2202567309141159,
+            "min": -28.56633186340332,
+            "max": 17.75350570678711,
+            "p95_abs": 3.812046289443964
+          }
+        },
+        "yaw_rate_radps": {
+          "ego": {
+            "n": 80,
+            "mean": -0.0004862546920776367,
+            "min": -0.004737377166748047,
+            "max": 0.00010013580322265625,
+            "p95_abs": 0.003181219100952146
+          },
+          "other_boxes": {
+            "n": 1958,
+            "mean": 0.020012790337204933,
+            "min": -0.45500993728637695,
+            "max": 0.5626749992370605,
+            "p95_abs": 0.24418938159942627
+          }
+        },
+        "yaw_accel_radps2": {
+          "ego": {
+            "n": 79,
+            "mean": 0.0006063075270503759,
+            "min": -0.0008106231689453125,
+            "max": 0.008726119995117188,
+            "p95_abs": 0.006654262542724609
+          },
+          "other_boxes": {
+            "n": 1928,
+            "mean": 0.0005254730931483209,
+            "min": -3.395700454711914,
+            "max": 3.067350387573242,
+            "p95_abs": 0.047950744628905896
+          }
+        }
+      },
+      "ego_interaction": {
+        "min_signed_distance_m": 1.3304692506790161,
+        "closest_step": 1,
+        "collision_steps": [],
+        "min_following_ttc_s": 2.7997424602508545,
+        "min_ttc_step": 7,
+        "ttc_below_cap_steps": 39
+      },
+      "ego_road": {
+        "road_edges": 35,
+        "max_signed_distance_m": -3.8419601917266846,
+        "closest_or_furthest_out_step": 1,
+        "offroad_steps": []
+      },
+      "ego_ref_3d_error_m": {
+        "n": 80,
+        "mean": 0.5359451174736023,
+        "min": 0.024233421310782433,
+        "max": 2.1080079078674316,
+        "p95_abs": 1.7761724293231962
+      }
+    }
+  },
+  "wall_s": 2.843
+}

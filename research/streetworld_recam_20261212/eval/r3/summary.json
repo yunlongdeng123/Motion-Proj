@@ -1,0 +1,662 @@
+{
+  "component": "OpenDriveLab/SimScale ego_is_comfortable",
+  "simscale_commit": "07c3305c5cd4c4d517ce913749bb6f713b81e9b1",
+  "runner_sha256": "0e63b3e8f1d357c0d5f4ee0298d133dd98c15dfc4c23b2f4440d56def95024ac",
+  "adapter_sha256": "6487b71c77764621a2bf011371ebe924816db673ca8d40f0f63c8be44945de0c",
+  "dependencies": {
+    "numpy": "2.2.6",
+    "scipy": "1.15.3",
+    "nuplan_devkit": "1.1.1"
+  },
+  "assumptions": {
+    "rear_axle_to_center_m": 1.458,
+    "wheelbase_m": 2.8,
+    "dynamics": "Speed at rear axle. Central differences with one-sided endpoints for yaw and longitudinal speed. Rear lateral acceleration v*yaw_rate.",
+    "comfort": "Six official limits on executed motion. No padded human history or plan pairs.",
+    "route": "Fraction of route remaining at reset traversed up to the first environment collision, mapped road edge contact or horizon. No credit for route prefix. Unconfirmed road support alone is not counted as a road departure.",
+    "contacts": "Future sampled planar footprints. Static and swept tests stay separate."
+  },
+  "official_scores": {
+    "worldlens_ads": null,
+    "simscale_epdms": null,
+    "wosac_realism": null
+  },
+  "cases": {
+    "blind": {
+      "case_sha256": "0da5d8faaac12de6cccec0f3fa15ae62fe0f3c769e568601fe7997810e8e5aa5",
+      "states": 24,
+      "future_steps": 23,
+      "horizon_s": 2.3000000000000003,
+      "closed_loop_ref_xy": {
+        "mean_error_m": 2.426772509844263,
+        "final_error_m": 6.611069107686517
+      },
+      "route": {
+        "length_m": 8.222506402652584,
+        "start_arc_m": 0.0,
+        "remaining_at_start_m": 8.222506402652584,
+        "projected_progress_m": 8.178088438249778,
+        "progress_fraction_at_first_contact_or_end": 0.9945980018466782,
+        "progress_fraction_at_end": 0.9945980018466782,
+        "cut_step": 23,
+        "max_route_deviation_m": 4.723367297240903
+      },
+      "sampled_2d": {
+        "closest": {
+          "id": "A9",
+          "step": 23,
+          "t_s": 2.3,
+          "gap_m": 0.0
+        },
+        "overlap_steps": [
+          23
+        ],
+        "first_overlap": {
+          "id": "A9",
+          "step": 23,
+          "t_s": 2.3
+        }
+      },
+      "environment": {
+        "collision_steps": [
+          23
+        ],
+        "road_edge_contact_steps": [],
+        "drivable_unconfirmed_steps": [
+          22,
+          23
+        ],
+        "collision_checks": 24,
+        "road_checks": 24
+      },
+      "simscale_comfort": {
+        "full": {
+          "all_six": true,
+          "passed_count": 6,
+          "measurements": {
+            "lon_accel_mps2": {
+              "passed": true,
+              "lower": -4.05,
+              "upper": 2.4,
+              "min": 0.73407552,
+              "max": 1.70092716,
+              "first_violation_time_s": null
+            },
+            "lat_accel_mps2": {
+              "passed": true,
+              "lower": -4.89,
+              "upper": 4.89,
+              "min": -0.01921124,
+              "max": 0.0004063,
+              "first_violation_time_s": null
+            },
+            "magnitude_jerk_mps3": {
+              "passed": true,
+              "lower": -8.37,
+              "upper": 8.37,
+              "min": -0.59396195,
+              "max": 0.17937917,
+              "first_violation_time_s": null
+            },
+            "lon_jerk_mps3": {
+              "passed": true,
+              "lower": -4.13,
+              "upper": 4.13,
+              "min": -0.59740347,
+              "max": 0.1718128,
+              "first_violation_time_s": null
+            },
+            "yaw_accel_radps2": {
+              "passed": true,
+              "lower": -1.93,
+              "upper": 1.93,
+              "min": -0.0004722,
+              "max": 0.00432025,
+              "first_violation_time_s": null
+            },
+            "yaw_rate_radps": {
+              "passed": true,
+              "lower": -0.95,
+              "upper": 0.95,
+              "min": -0.00490941,
+              "max": 0.00010876,
+              "first_violation_time_s": null
+            }
+          },
+          "failed": []
+        },
+        "windows_4s": {}
+      }
+    },
+    "brake": {
+      "case_sha256": "2f8a470dafbe273615b23ef976b3b3cfacd41b0fffae918ddd6b53ce68601da6",
+      "states": 81,
+      "future_steps": 80,
+      "horizon_s": 8.0,
+      "closed_loop_ref_xy": {
+        "mean_error_m": 1.1512352905686503,
+        "final_error_m": 2.8435702404681886
+      },
+      "route": {
+        "length_m": 8.222506402652584,
+        "start_arc_m": 0.0,
+        "remaining_at_start_m": 8.222506402652584,
+        "projected_progress_m": 8.178088438249778,
+        "progress_fraction_at_first_contact_or_end": 0.9945980018466782,
+        "progress_fraction_at_end": 0.9945980018466782,
+        "cut_step": 80,
+        "max_route_deviation_m": 2.801203957344683
+      },
+      "sampled_2d": {
+        "closest": {
+          "id": "A17",
+          "step": 1,
+          "t_s": 0.1,
+          "gap_m": 1.3304694279779326
+        },
+        "overlap_steps": [],
+        "first_overlap": null
+      },
+      "environment": {
+        "collision_steps": [],
+        "road_edge_contact_steps": [],
+        "drivable_unconfirmed_steps": [],
+        "collision_checks": 81,
+        "road_checks": 81
+      },
+      "simscale_comfort": {
+        "full": {
+          "all_six": true,
+          "passed_count": 6,
+          "measurements": {
+            "lon_accel_mps2": {
+              "passed": true,
+              "lower": -4.05,
+              "upper": 2.4,
+              "min": -3.14036862,
+              "max": 1.67887035,
+              "first_violation_time_s": null
+            },
+            "lat_accel_mps2": {
+              "passed": true,
+              "lower": -4.89,
+              "upper": 4.89,
+              "min": -0.01889515,
+              "max": 0.00015028,
+              "first_violation_time_s": null
+            },
+            "magnitude_jerk_mps3": {
+              "passed": true,
+              "lower": -8.37,
+              "upper": 8.37,
+              "min": -2.474593,
+              "max": 2.07857866,
+              "first_violation_time_s": null
+            },
+            "lon_jerk_mps3": {
+              "passed": true,
+              "lower": -4.13,
+              "upper": 4.13,
+              "min": -2.07460064,
+              "max": 4.09564832,
+              "first_violation_time_s": null
+            },
+            "yaw_accel_radps2": {
+              "passed": true,
+              "lower": -1.93,
+              "upper": 1.93,
+              "min": -0.00013257,
+              "max": 0.00812386,
+              "first_violation_time_s": null
+            },
+            "yaw_rate_radps": {
+              "passed": true,
+              "lower": -0.95,
+              "upper": 0.95,
+              "min": -0.00460794,
+              "max": 9.708e-05,
+              "first_violation_time_s": null
+            }
+          },
+          "failed": []
+        },
+        "windows_4s": {
+          "0-40": {
+            "all_six": true,
+            "passed_count": 6,
+            "failed": []
+          },
+          "40-80": {
+            "all_six": true,
+            "passed_count": 6,
+            "failed": []
+          }
+        }
+      }
+    },
+    "native": {
+      "case_sha256": "6adfb8fffd644533904ba8a5ed19996550aca30202d729a86165eb1c66a3879e",
+      "states": 81,
+      "future_steps": 80,
+      "horizon_s": 8.0,
+      "closed_loop_ref_xy": {
+        "mean_error_m": 1.912678457402557,
+        "final_error_m": 2.9646880078405298
+      },
+      "route": {
+        "length_m": 8.222506402652584,
+        "start_arc_m": 0.0,
+        "remaining_at_start_m": 8.222506402652584,
+        "projected_progress_m": 8.178088438249778,
+        "progress_fraction_at_first_contact_or_end": 0.9945980018466782,
+        "progress_fraction_at_end": 0.9945980018466782,
+        "cut_step": 80,
+        "max_route_deviation_m": 2.922322320880918
+      },
+      "sampled_2d": {
+        "closest": {
+          "id": "A17",
+          "step": 1,
+          "t_s": 0.1,
+          "gap_m": 1.3304677387674595
+        },
+        "overlap_steps": [],
+        "first_overlap": null
+      },
+      "environment": {
+        "collision_steps": [],
+        "road_edge_contact_steps": [],
+        "drivable_unconfirmed_steps": [],
+        "collision_checks": 81,
+        "road_checks": 81
+      },
+      "simscale_comfort": {
+        "full": {
+          "all_six": true,
+          "passed_count": 6,
+          "measurements": {
+            "lon_accel_mps2": {
+              "passed": true,
+              "lower": -4.05,
+              "upper": 2.4,
+              "min": -1.23750345,
+              "max": 0.47779978,
+              "first_violation_time_s": null
+            },
+            "lat_accel_mps2": {
+              "passed": true,
+              "lower": -4.89,
+              "upper": 4.89,
+              "min": -0.01888984,
+              "max": 0.00014961,
+              "first_violation_time_s": null
+            },
+            "magnitude_jerk_mps3": {
+              "passed": true,
+              "lower": -8.37,
+              "upper": 8.37,
+              "min": -0.63671853,
+              "max": 0.84899609,
+              "first_violation_time_s": null
+            },
+            "lon_jerk_mps3": {
+              "passed": true,
+              "lower": -4.13,
+              "upper": 4.13,
+              "min": -2.70524221,
+              "max": 0.68608596,
+              "first_violation_time_s": null
+            },
+            "yaw_accel_radps2": {
+              "passed": true,
+              "lower": -1.93,
+              "upper": 1.93,
+              "min": -0.00012066,
+              "max": 0.00817567,
+              "first_violation_time_s": null
+            },
+            "yaw_rate_radps": {
+              "passed": true,
+              "lower": -0.95,
+              "upper": 0.95,
+              "min": -0.00460146,
+              "max": 9.85e-05,
+              "first_violation_time_s": null
+            }
+          },
+          "failed": []
+        },
+        "windows_4s": {
+          "0-40": {
+            "all_six": true,
+            "passed_count": 6,
+            "failed": []
+          },
+          "40-80": {
+            "all_six": true,
+            "passed_count": 6,
+            "failed": []
+          }
+        }
+      }
+    },
+    "oracle": {
+      "case_sha256": "2d89d764cd42a38e06568b0fddcd5242741e01f1c4896d5c782ea7fc165febbb",
+      "states": 81,
+      "future_steps": 80,
+      "horizon_s": 8.0,
+      "closed_loop_ref_xy": {
+        "mean_error_m": 1.6443914375842845,
+        "final_error_m": 2.5460362659386173
+      },
+      "route": {
+        "length_m": 8.222506402652584,
+        "start_arc_m": 0.0,
+        "remaining_at_start_m": 8.222506402652584,
+        "projected_progress_m": 8.178088438249778,
+        "progress_fraction_at_first_contact_or_end": 0.9945980018466782,
+        "progress_fraction_at_end": 0.9945980018466782,
+        "cut_step": 80,
+        "max_route_deviation_m": 2.503668326531422
+      },
+      "sampled_2d": {
+        "closest": {
+          "id": "A17",
+          "step": 1,
+          "t_s": 0.1,
+          "gap_m": 1.330466562533788
+        },
+        "overlap_steps": [],
+        "first_overlap": null
+      },
+      "environment": {
+        "collision_steps": [],
+        "road_edge_contact_steps": [],
+        "drivable_unconfirmed_steps": [],
+        "collision_checks": 81,
+        "road_checks": 81
+      },
+      "simscale_comfort": {
+        "full": {
+          "all_six": true,
+          "passed_count": 6,
+          "measurements": {
+            "lon_accel_mps2": {
+              "passed": true,
+              "lower": -4.05,
+              "upper": 2.4,
+              "min": -1.13541418,
+              "max": 0.48985256,
+              "first_violation_time_s": null
+            },
+            "lat_accel_mps2": {
+              "passed": true,
+              "lower": -4.89,
+              "upper": 4.89,
+              "min": -0.0188706,
+              "max": 0.0001266,
+              "first_violation_time_s": null
+            },
+            "magnitude_jerk_mps3": {
+              "passed": true,
+              "lower": -8.37,
+              "upper": 8.37,
+              "min": -0.27514997,
+              "max": 1.11727058,
+              "first_violation_time_s": null
+            },
+            "lon_jerk_mps3": {
+              "passed": true,
+              "lower": -4.13,
+              "upper": 4.13,
+              "min": -3.10020456,
+              "max": 0.27484581,
+              "first_violation_time_s": null
+            },
+            "yaw_accel_radps2": {
+              "passed": true,
+              "lower": -1.93,
+              "upper": 1.93,
+              "min": -0.00012343,
+              "max": 0.00820944,
+              "first_violation_time_s": null
+            },
+            "yaw_rate_radps": {
+              "passed": true,
+              "lower": -0.95,
+              "upper": 0.95,
+              "min": -0.00459677,
+              "max": 9.038e-05,
+              "first_violation_time_s": null
+            }
+          },
+          "failed": []
+        },
+        "windows_4s": {
+          "0-40": {
+            "all_six": true,
+            "passed_count": 6,
+            "failed": []
+          },
+          "40-80": {
+            "all_six": true,
+            "passed_count": 6,
+            "failed": []
+          }
+        }
+      }
+    },
+    "recam": {
+      "case_sha256": "2eafb4b3da622497f499c9a611b457685e5f946849c1756527bd45cd9c553baf",
+      "states": 81,
+      "future_steps": 80,
+      "horizon_s": 8.0,
+      "closed_loop_ref_xy": {
+        "mean_error_m": 1.953189306711161,
+        "final_error_m": 2.968135598286765
+      },
+      "route": {
+        "length_m": 8.222506402652584,
+        "start_arc_m": 0.0,
+        "remaining_at_start_m": 8.222506402652584,
+        "projected_progress_m": 8.178088438249778,
+        "progress_fraction_at_first_contact_or_end": 0.9945980018466782,
+        "progress_fraction_at_end": 0.9945980018466782,
+        "cut_step": 80,
+        "max_route_deviation_m": 2.9257699333405895
+      },
+      "sampled_2d": {
+        "closest": {
+          "id": "A17",
+          "step": 1,
+          "t_s": 0.1,
+          "gap_m": 1.3304694279779326
+        },
+        "overlap_steps": [],
+        "first_overlap": null
+      },
+      "environment": {
+        "collision_steps": [],
+        "road_edge_contact_steps": [],
+        "drivable_unconfirmed_steps": [],
+        "collision_checks": 81,
+        "road_checks": 81
+      },
+      "simscale_comfort": {
+        "full": {
+          "all_six": true,
+          "passed_count": 6,
+          "measurements": {
+            "lon_accel_mps2": {
+              "passed": true,
+              "lower": -4.05,
+              "upper": 2.4,
+              "min": -1.33994219,
+              "max": 0.57445764,
+              "first_violation_time_s": null
+            },
+            "lat_accel_mps2": {
+              "passed": true,
+              "lower": -4.89,
+              "upper": 4.89,
+              "min": -0.01889515,
+              "max": 0.00015695,
+              "first_violation_time_s": null
+            },
+            "magnitude_jerk_mps3": {
+              "passed": true,
+              "lower": -8.37,
+              "upper": 8.37,
+              "min": -0.4268519,
+              "max": 0.87167446,
+              "first_violation_time_s": null
+            },
+            "lon_jerk_mps3": {
+              "passed": true,
+              "lower": -4.13,
+              "upper": 4.13,
+              "min": -2.6726833,
+              "max": 0.42672126,
+              "first_violation_time_s": null
+            },
+            "yaw_accel_radps2": {
+              "passed": true,
+              "lower": -1.93,
+              "upper": 1.93,
+              "min": -0.00017425,
+              "max": 0.00812386,
+              "first_violation_time_s": null
+            },
+            "yaw_rate_radps": {
+              "passed": true,
+              "lower": -0.95,
+              "upper": 0.95,
+              "min": -0.00460794,
+              "max": 0.00010035,
+              "first_violation_time_s": null
+            }
+          },
+          "failed": []
+        },
+        "windows_4s": {
+          "0-40": {
+            "all_six": true,
+            "passed_count": 6,
+            "failed": []
+          },
+          "40-80": {
+            "all_six": true,
+            "passed_count": 6,
+            "failed": []
+          }
+        }
+      }
+    },
+    "yield": {
+      "case_sha256": "e36096913c9452b3dbf99a29281542cdcb10030444726ac52c34aec001bca73c",
+      "states": 81,
+      "future_steps": 80,
+      "horizon_s": 8.0,
+      "closed_loop_ref_xy": {
+        "mean_error_m": 0.535816850740907,
+        "final_error_m": 2.121222423983553
+      },
+      "route": {
+        "length_m": 8.222506402652584,
+        "start_arc_m": 0.0,
+        "remaining_at_start_m": 8.222506402652584,
+        "projected_progress_m": 8.178088438249778,
+        "progress_fraction_at_first_contact_or_end": 0.9945980018466782,
+        "progress_fraction_at_end": 0.9945980018466782,
+        "cut_step": 80,
+        "max_route_deviation_m": 2.0788513230376373
+      },
+      "sampled_2d": {
+        "closest": {
+          "id": "A17",
+          "step": 1,
+          "t_s": 0.1,
+          "gap_m": 1.3304694279779326
+        },
+        "overlap_steps": [],
+        "first_overlap": null
+      },
+      "environment": {
+        "collision_steps": [],
+        "road_edge_contact_steps": [],
+        "drivable_unconfirmed_steps": [],
+        "collision_checks": 81,
+        "road_checks": 81
+      },
+      "simscale_comfort": {
+        "full": {
+          "all_six": true,
+          "passed_count": 6,
+          "measurements": {
+            "lon_accel_mps2": {
+              "passed": true,
+              "lower": -4.05,
+              "upper": 2.4,
+              "min": -3.14270192,
+              "max": 1.55370718,
+              "first_violation_time_s": null
+            },
+            "lat_accel_mps2": {
+              "passed": true,
+              "lower": -4.89,
+              "upper": 4.89,
+              "min": -0.01889515,
+              "max": 0.00012778,
+              "first_violation_time_s": null
+            },
+            "magnitude_jerk_mps3": {
+              "passed": true,
+              "lower": -8.37,
+              "upper": 8.37,
+              "min": -2.55150171,
+              "max": 2.10438988,
+              "first_violation_time_s": null
+            },
+            "lon_jerk_mps3": {
+              "passed": true,
+              "lower": -4.13,
+              "upper": 4.13,
+              "min": -2.10041161,
+              "max": 2.55009331,
+              "first_violation_time_s": null
+            },
+            "yaw_accel_radps2": {
+              "passed": true,
+              "lower": -1.93,
+              "upper": 1.93,
+              "min": -0.00011462,
+              "max": 0.00812386,
+              "first_violation_time_s": null
+            },
+            "yaw_rate_radps": {
+              "passed": true,
+              "lower": -0.95,
+              "upper": 0.95,
+              "min": -0.00460794,
+              "max": 9.087e-05,
+              "first_violation_time_s": null
+            }
+          },
+          "failed": []
+        },
+        "windows_4s": {
+          "0-40": {
+            "all_six": true,
+            "passed_count": 6,
+            "failed": []
+          },
+          "40-80": {
+            "all_six": true,
+            "passed_count": 6,
+            "failed": []
+          }
+        }
+      }
+    }
+  }
+}

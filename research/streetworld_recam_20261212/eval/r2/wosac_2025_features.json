@@ -1,0 +1,1076 @@
+{
+  "source": "waymo-open-dataset-tf-2-12-0",
+  "sdk": "1.6.7",
+  "tensorflow": "2.13.0",
+  "numpy": "1.23.5",
+  "device": "cpu",
+  "status": "WOSAC 2025 component features only",
+  "sdk_sha256": {
+    "trajectory_features.py": "258b091478af0f6dbcc8df4fc2f1e4924a632c2d1dab1a6f60d99020d447e484",
+    "interaction_features.py": "89a0cc0c0e02cf2a9f0df82082994f6b3804801fe6d00b6d79202c24718b07ff",
+    "map_metric_features.py": "b747f6028977f99d569a5a930ab3bfe4d2b75be50813e9b7d515709b1a028833",
+    "submission_specs.py": "f2ca7f238fdf739c280b6ab4c4144ab172133cb9c2fce7843f526ca350c68a2f"
+  },
+  "source_sha256": {
+    "case_io.py": "6487b71c77764621a2bf011371ebe924816db673ca8d40f0f63c8be44945de0c",
+    "wosac.py": "ba2d858619b4fe26b91446c3fc89f9de32a71c7b4570219ddac0bc30bb3f7f9d",
+    "wosac_2025.py": "f3fe676e900c75df82ebcba2c42866393fceed3b1686731ed313201ff8363ff2"
+  },
+  "map_sha256": "e211065e3cadec9fe153558391f30ac2641a534ad7fb8a9d255c8f57f0e8a04a",
+  "config": {
+    "current_time_index": 10,
+    "n_simulation_steps": 80,
+    "n_rollouts": 32,
+    "step_duration_seconds": 0.1
+  },
+  "negative_count_test": "Incorrect number of parallel simulations. (Actual: 1, Expected: 32)",
+  "corner_rounding_factor": 0.7,
+  "notes": [
+    "Only controlled actors and ego evaluated. Every observed actor is an interaction partner.",
+    "Coordinates translated by initial ego center before float32 conversion, original map orientation.",
+    "Use SDK central-difference validity. TTC ignores actors without valid speeds. 5 s includes no lead. Last step unavailable for central-difference TTC.",
+    "No WOMD Scenario or dynamic map signals. Traffic lights and official score left unobserved."
+  ],
+  "traffic_light_violations": null,
+  "realism_meta_metric": null,
+  "minADE": null,
+  "cases": {
+    "blind": {
+      "states": 24,
+      "future_steps": 23,
+      "evaluated_actor_count": 4,
+      "observed_ids": 27,
+      "initial_ids": 27,
+      "initial_ids_missing_future": 2,
+      "road_edges": 35,
+      "actors": {
+        "ego": {
+          "kinematics": {
+            "speed_mps": {
+              "n": 22,
+              "mean": 5.617593765258789,
+              "min": 4.008188247680664,
+              "max": 6.895663261413574,
+              "p95_abs": 6.80913097858429
+            },
+            "accel_mps2": {
+              "n": 20,
+              "mean": 1.3816111087799072,
+              "min": 0.8514261245727539,
+              "max": 1.692357063293457,
+              "p95_abs": 1.6923547983169556
+            },
+            "yaw_rate_radps": {
+              "n": 22,
+              "mean": -0.0016780875157564878,
+              "min": -0.00449061393737793,
+              "max": 3.933906555175781e-05,
+              "p95_abs": 0.004173755645751953
+            },
+            "yaw_accel_radps2": {
+              "n": 20,
+              "mean": 0.0021821260452270508,
+              "min": 0.0005841255187988281,
+              "max": 0.004088878631591797,
+              "p95_abs": 0.0038057565689086914
+            }
+          },
+          "min_signed_distance_m": -0.06381493806838989,
+          "closest_step": 23,
+          "collision_steps": [
+            23
+          ],
+          "min_following_ttc_s": 0.0904667004942894,
+          "min_ttc_step": 22,
+          "valid_ttc_steps": 22,
+          "max_signed_road_edge_m": -3.842031955718994,
+          "offroad_steps": []
+        },
+        "A3": {
+          "kinematics": {
+            "speed_mps": {
+              "n": 22,
+              "mean": 0.5178401470184326,
+              "min": 0.12337570637464523,
+              "max": 0.7233357429504395,
+              "p95_abs": 0.718327733874321
+            },
+            "accel_mps2": {
+              "n": 20,
+              "mean": 0.0936984270811081,
+              "min": -0.43176233768463135,
+              "max": 1.0950548648834229,
+              "p95_abs": 0.9836054503917695
+            },
+            "yaw_rate_radps": {
+              "n": 22,
+              "mean": -0.002469474682584405,
+              "min": -0.0033140182495117188,
+              "max": -0.0006592273712158203,
+              "p95_abs": 0.003291606903076172
+            },
+            "yaw_accel_radps2": {
+              "n": 20,
+              "mean": -0.0003713369369506836,
+              "min": -0.005829334259033203,
+              "max": 0.002002716064453125,
+              "p95_abs": 0.005240440368652345
+            }
+          },
+          "min_signed_distance_m": 1.5658259391784668,
+          "closest_step": 23,
+          "collision_steps": [],
+          "min_following_ttc_s": 4.8779144287109375,
+          "min_ttc_step": 12,
+          "valid_ttc_steps": 22,
+          "max_signed_road_edge_m": -7.699273109436035,
+          "offroad_steps": []
+        },
+        "A9": {
+          "kinematics": {
+            "speed_mps": {
+              "n": 22,
+              "mean": 0.42915743589401245,
+              "min": 0.11234283447265625,
+              "max": 0.6136608719825745,
+              "p95_abs": 0.6066933810710907
+            },
+            "accel_mps2": {
+              "n": 20,
+              "mean": 0.057368479669094086,
+              "min": -0.3914351761341095,
+              "max": 0.9797096252441406,
+              "p95_abs": 0.8660531044006349
+            },
+            "yaw_rate_radps": {
+              "n": 22,
+              "mean": 0.0009878657292574644,
+              "min": 0.00028252601623535156,
+              "max": 0.001354217529296875,
+              "p95_abs": 0.001341700553894043
+            },
+            "yaw_accel_radps2": {
+              "n": 20,
+              "mean": 0.00010907649993896484,
+              "min": -0.0008225440979003906,
+              "max": 0.002467632293701172,
+              "p95_abs": 0.0021845102310180664
+            }
+          },
+          "min_signed_distance_m": -0.06381493806838989,
+          "closest_step": 23,
+          "collision_steps": [
+            23
+          ],
+          "min_following_ttc_s": 5.0,
+          "min_ttc_step": null,
+          "valid_ttc_steps": 22,
+          "max_signed_road_edge_m": -4.254638195037842,
+          "offroad_steps": []
+        },
+        "rear": {
+          "kinematics": {
+            "speed_mps": {
+              "n": 22,
+              "mean": 12.234918594360352,
+              "min": 11.5403413772583,
+              "max": 14.659029960632324,
+              "p95_abs": 14.183066129684448
+            },
+            "accel_mps2": {
+              "n": 20,
+              "mean": -1.441105604171753,
+              "min": -4.517617225646973,
+              "max": -0.17884254455566406,
+              "p95_abs": 4.501295804977417
+            },
+            "yaw_rate_radps": {
+              "n": 22,
+              "mean": 0.003823096165433526,
+              "min": -0.02719879150390625,
+              "max": 0.08622288703918457,
+              "p95_abs": 0.07150632143020628
+            },
+            "yaw_accel_radps2": {
+              "n": 20,
+              "mean": -0.051912665367126465,
+              "min": -0.13827085494995117,
+              "max": 0.008475780487060547,
+              "p95_abs": 0.12968659400939941
+            }
+          },
+          "min_signed_distance_m": 7.813216686248779,
+          "closest_step": 1,
+          "collision_steps": [],
+          "min_following_ttc_s": 4.62224817276001,
+          "min_ttc_step": 1,
+          "valid_ttc_steps": 22,
+          "max_signed_road_edge_m": -1.4958833456039429,
+          "offroad_steps": []
+        }
+      },
+      "case_sha256": "f125a6d6d18173991249021925501ac340d8531680d43fec103778980a32be8d"
+    },
+    "brake": {
+      "states": 81,
+      "future_steps": 80,
+      "evaluated_actor_count": 4,
+      "observed_ids": 31,
+      "initial_ids": 27,
+      "initial_ids_missing_future": 5,
+      "road_edges": 35,
+      "actors": {
+        "ego": {
+          "kinematics": {
+            "speed_mps": {
+              "n": 79,
+              "mean": 1.3642388582229614,
+              "min": 0.0,
+              "max": 3.962860584259033,
+              "p95_abs": 3.9109891653060913
+            },
+            "accel_mps2": {
+              "n": 77,
+              "mean": -0.48551732301712036,
+              "min": -3.000391721725464,
+              "max": 1.625249981880188,
+              "p95_abs": 2.9999339103698732
+            },
+            "yaw_rate_radps": {
+              "n": 79,
+              "mean": -0.00045732606668025255,
+              "min": -0.004403591156005859,
+              "max": 0.00010013580322265625,
+              "p95_abs": 0.0031780004501342747
+            },
+            "yaw_accel_radps2": {
+              "n": 77,
+              "mean": 0.000552078359760344,
+              "min": -0.00013113021850585938,
+              "max": 0.004541873931884766,
+              "p95_abs": 0.0033187866210937504
+            }
+          },
+          "min_signed_distance_m": 1.3330903053283691,
+          "closest_step": 1,
+          "collision_steps": [],
+          "min_following_ttc_s": 2.7787985801696777,
+          "min_ttc_step": 46,
+          "valid_ttc_steps": 79,
+          "max_signed_road_edge_m": -3.8419601917266846,
+          "offroad_steps": []
+        },
+        "A3": {
+          "kinematics": {
+            "speed_mps": {
+              "n": 79,
+              "mean": 0.19257748126983643,
+              "min": 0.0,
+              "max": 0.7233357429504395,
+              "p95_abs": 0.6763953447341917
+            },
+            "accel_mps2": {
+              "n": 77,
+              "mean": -0.023503776639699936,
+              "min": -0.43176233768463135,
+              "max": 1.0950548648834229,
+              "p95_abs": 0.6240714430809025
+            },
+            "yaw_rate_radps": {
+              "n": 79,
+              "mean": -0.0008724912768229842,
+              "min": -0.0033140182495117188,
+              "max": 0.0,
+              "p95_abs": 0.0031422376632690425
+            },
+            "yaw_accel_radps2": {
+              "n": 77,
+              "mean": 0.00012555679131764919,
+              "min": -0.005829334259033203,
+              "max": 0.0023484230041503906,
+              "p95_abs": 0.0026679039001464887
+            }
+          },
+          "min_signed_distance_m": 1.579864501953125,
+          "closest_step": 80,
+          "collision_steps": [],
+          "min_following_ttc_s": 4.8779144287109375,
+          "min_ttc_step": 12,
+          "valid_ttc_steps": 79,
+          "max_signed_road_edge_m": -7.699273109436035,
+          "offroad_steps": []
+        },
+        "A9": {
+          "kinematics": {
+            "speed_mps": {
+              "n": 79,
+              "mean": 0.15809530019760132,
+              "min": 0.001945498981513083,
+              "max": 0.6136608719825745,
+              "p95_abs": 0.578672569990158
+            },
+            "accel_mps2": {
+              "n": 77,
+              "mean": -0.021070009097456932,
+              "min": -0.3914351761341095,
+              "max": 0.9797096252441406,
+              "p95_abs": 0.5132960081100467
+            },
+            "yaw_rate_radps": {
+              "n": 79,
+              "mean": 0.0003606307436712086,
+              "min": 3.5762786865234375e-06,
+              "max": 0.001354217529296875,
+              "p95_abs": 0.0012958049774169922
+            },
+            "yaw_accel_radps2": {
+              "n": 77,
+              "mean": -5.3876407037023455e-05,
+              "min": -0.0008225440979003906,
+              "max": 0.002467632293701172,
+              "p95_abs": 0.0009727478027343772
+            }
+          },
+          "min_signed_distance_m": 1.1230037212371826,
+          "closest_step": 22,
+          "collision_steps": [],
+          "min_following_ttc_s": 5.0,
+          "min_ttc_step": null,
+          "valid_ttc_steps": 79,
+          "max_signed_road_edge_m": -4.254638195037842,
+          "offroad_steps": []
+        },
+        "rear": {
+          "kinematics": {
+            "speed_mps": {
+              "n": 79,
+              "mean": 7.055517196655273,
+              "min": 1.733199954032898,
+              "max": 14.659029960632324,
+              "p95_abs": 12.900423717498777
+            },
+            "accel_mps2": {
+              "n": 77,
+              "mean": -1.6431865692138672,
+              "min": -4.517617225646973,
+              "max": -0.9470504522323608,
+              "p95_abs": 3.904515266418459
+            },
+            "yaw_rate_radps": {
+              "n": 79,
+              "mean": -0.0008982646395452321,
+              "min": -0.025643110275268555,
+              "max": 0.08622288703918457,
+              "p95_abs": 0.03587222099304192
+            },
+            "yaw_accel_radps2": {
+              "n": 77,
+              "mean": -0.010267945006489754,
+              "min": -0.13827085494995117,
+              "max": 0.018656253814697266,
+              "p95_abs": 0.09038925170898442
+            }
+          },
+          "min_signed_distance_m": 1.3366107940673828,
+          "closest_step": 63,
+          "collision_steps": [],
+          "min_following_ttc_s": 2.8209195137023926,
+          "min_ttc_step": 67,
+          "valid_ttc_steps": 79,
+          "max_signed_road_edge_m": -1.4958833456039429,
+          "offroad_steps": []
+        }
+      },
+      "case_sha256": "a6156447d6dbd0de49d6ad38d0bfb18cef74dd5edba5cfffdff774fb937613ea"
+    },
+    "native": {
+      "states": 81,
+      "future_steps": 80,
+      "evaluated_actor_count": 4,
+      "observed_ids": 31,
+      "initial_ids": 27,
+      "initial_ids_missing_future": 5,
+      "road_edges": 35,
+      "actors": {
+        "ego": {
+          "kinematics": {
+            "speed_mps": {
+              "n": 79,
+              "mean": 1.380726933479309,
+              "min": 0.04175135865807533,
+              "max": 3.9582579135894775,
+              "p95_abs": 3.9165428638458253
+            },
+            "accel_mps2": {
+              "n": 77,
+              "mean": -0.5006920099258423,
+              "min": -1.3463956117630005,
+              "max": 0.28432369232177734,
+              "p95_abs": 1.2169184684753418
+            },
+            "yaw_rate_radps": {
+              "n": 79,
+              "mean": -0.000457205343991518,
+              "min": -0.004400014877319336,
+              "max": 9.179115295410156e-05,
+              "p95_abs": 0.0031634569168090794
+            },
+            "yaw_accel_radps2": {
+              "n": 77,
+              "mean": 0.0005496012745425105,
+              "min": -9.5367431640625e-05,
+              "max": 0.004613399505615234,
+              "p95_abs": 0.0031280517578125013
+            }
+          },
+          "min_signed_distance_m": 1.3330888748168945,
+          "closest_step": 1,
+          "collision_steps": [],
+          "min_following_ttc_s": 2.743629217147827,
+          "min_ttc_step": 23,
+          "valid_ttc_steps": 79,
+          "max_signed_road_edge_m": -3.841956377029419,
+          "offroad_steps": []
+        },
+        "A3": {
+          "kinematics": {
+            "speed_mps": {
+              "n": 79,
+              "mean": 0.19257748126983643,
+              "min": 0.0,
+              "max": 0.7233357429504395,
+              "p95_abs": 0.6763953447341917
+            },
+            "accel_mps2": {
+              "n": 77,
+              "mean": -0.023503776639699936,
+              "min": -0.43176233768463135,
+              "max": 1.0950548648834229,
+              "p95_abs": 0.6240714430809025
+            },
+            "yaw_rate_radps": {
+              "n": 79,
+              "mean": -0.0008724912768229842,
+              "min": -0.0033140182495117188,
+              "max": 0.0,
+              "p95_abs": 0.0031422376632690425
+            },
+            "yaw_accel_radps2": {
+              "n": 77,
+              "mean": 0.00012555679131764919,
+              "min": -0.005829334259033203,
+              "max": 0.0023484230041503906,
+              "p95_abs": 0.0026679039001464887
+            }
+          },
+          "min_signed_distance_m": 1.5790131092071533,
+          "closest_step": 80,
+          "collision_steps": [],
+          "min_following_ttc_s": 4.8779144287109375,
+          "min_ttc_step": 12,
+          "valid_ttc_steps": 79,
+          "max_signed_road_edge_m": -7.699273109436035,
+          "offroad_steps": []
+        },
+        "A9": {
+          "kinematics": {
+            "speed_mps": {
+              "n": 79,
+              "mean": 0.15809530019760132,
+              "min": 0.001945498981513083,
+              "max": 0.6136608719825745,
+              "p95_abs": 0.578672569990158
+            },
+            "accel_mps2": {
+              "n": 77,
+              "mean": -0.021070009097456932,
+              "min": -0.3914351761341095,
+              "max": 0.9797096252441406,
+              "p95_abs": 0.5132960081100467
+            },
+            "yaw_rate_radps": {
+              "n": 79,
+              "mean": 0.0003606307436712086,
+              "min": 3.5762786865234375e-06,
+              "max": 0.001354217529296875,
+              "p95_abs": 0.0012958049774169922
+            },
+            "yaw_accel_radps2": {
+              "n": 77,
+              "mean": -5.3876407037023455e-05,
+              "min": -0.0008225440979003906,
+              "max": 0.002467632293701172,
+              "p95_abs": 0.0009727478027343772
+            }
+          },
+          "min_signed_distance_m": 1.1230037212371826,
+          "closest_step": 22,
+          "collision_steps": [],
+          "min_following_ttc_s": 5.0,
+          "min_ttc_step": null,
+          "valid_ttc_steps": 79,
+          "max_signed_road_edge_m": -4.254638195037842,
+          "offroad_steps": []
+        },
+        "rear": {
+          "kinematics": {
+            "speed_mps": {
+              "n": 79,
+              "mean": 7.112135410308838,
+              "min": 1.5308319330215454,
+              "max": 14.659029960632324,
+              "p95_abs": 12.900423717498777
+            },
+            "accel_mps2": {
+              "n": 77,
+              "mean": -1.6697126626968384,
+              "min": -4.517617225646973,
+              "max": -0.91083824634552,
+              "p95_abs": 3.894665718078615
+            },
+            "yaw_rate_radps": {
+              "n": 79,
+              "mean": -0.000909008551388979,
+              "min": -0.02578139305114746,
+              "max": 0.08622288703918457,
+              "p95_abs": 0.03587222099304192
+            },
+            "yaw_accel_radps2": {
+              "n": 77,
+              "mean": -0.010269492864608765,
+              "min": -0.13827085494995117,
+              "max": 0.017964839935302734,
+              "p95_abs": 0.09039163589477543
+            }
+          },
+          "min_signed_distance_m": 1.3323683738708496,
+          "closest_step": 60,
+          "collision_steps": [],
+          "min_following_ttc_s": 2.5795528888702393,
+          "min_ttc_step": 62,
+          "valid_ttc_steps": 79,
+          "max_signed_road_edge_m": -1.4958833456039429,
+          "offroad_steps": []
+        }
+      },
+      "case_sha256": "7921ff1b87fdb6528d325e855f54d959b91341055f780b38320482e9a4531b66"
+    },
+    "oracle": {
+      "states": 81,
+      "future_steps": 80,
+      "evaluated_actor_count": 4,
+      "observed_ids": 31,
+      "initial_ids": 27,
+      "initial_ids_missing_future": 5,
+      "road_edges": 35,
+      "actors": {
+        "ego": {
+          "kinematics": {
+            "speed_mps": {
+              "n": 79,
+              "mean": 1.3275022506713867,
+              "min": 0.044179294258356094,
+              "max": 3.923750877380371,
+              "p95_abs": 3.8784061908721923
+            },
+            "accel_mps2": {
+              "n": 77,
+              "mean": -0.49925148487091064,
+              "min": -1.1385095119476318,
+              "max": 0.22548556327819824,
+              "p95_abs": 1.0976440906524658
+            },
+            "yaw_rate_radps": {
+              "n": 79,
+              "mean": -0.00045940844574943185,
+              "min": -0.0043964385986328125,
+              "max": 9.775161743164062e-05,
+              "p95_abs": 0.0031520128250122044
+            },
+            "yaw_accel_radps2": {
+              "n": 77,
+              "mean": 0.0005485175643116236,
+              "min": -0.00013113021850585938,
+              "max": 0.004661083221435547,
+              "p95_abs": 0.0033926963806152352
+            }
+          },
+          "min_signed_distance_m": 1.333087682723999,
+          "closest_step": 1,
+          "collision_steps": [],
+          "min_following_ttc_s": 2.922982692718506,
+          "min_ttc_step": 5,
+          "valid_ttc_steps": 79,
+          "max_signed_road_edge_m": -3.8419530391693115,
+          "offroad_steps": []
+        },
+        "A3": {
+          "kinematics": {
+            "speed_mps": {
+              "n": 79,
+              "mean": 0.19257748126983643,
+              "min": 0.0,
+              "max": 0.7233357429504395,
+              "p95_abs": 0.6763953447341917
+            },
+            "accel_mps2": {
+              "n": 77,
+              "mean": -0.023503776639699936,
+              "min": -0.43176233768463135,
+              "max": 1.0950548648834229,
+              "p95_abs": 0.6240714430809025
+            },
+            "yaw_rate_radps": {
+              "n": 79,
+              "mean": -0.0008724912768229842,
+              "min": -0.0033140182495117188,
+              "max": 0.0,
+              "p95_abs": 0.0031422376632690425
+            },
+            "yaw_accel_radps2": {
+              "n": 77,
+              "mean": 0.00012555679131764919,
+              "min": -0.005829334259033203,
+              "max": 0.0023484230041503906,
+              "p95_abs": 0.0026679039001464887
+            }
+          },
+          "min_signed_distance_m": 1.5818898677825928,
+          "closest_step": 80,
+          "collision_steps": [],
+          "min_following_ttc_s": 4.8779144287109375,
+          "min_ttc_step": 12,
+          "valid_ttc_steps": 79,
+          "max_signed_road_edge_m": -7.699273109436035,
+          "offroad_steps": []
+        },
+        "A9": {
+          "kinematics": {
+            "speed_mps": {
+              "n": 79,
+              "mean": 0.15809530019760132,
+              "min": 0.001945498981513083,
+              "max": 0.6136608719825745,
+              "p95_abs": 0.578672569990158
+            },
+            "accel_mps2": {
+              "n": 77,
+              "mean": -0.021070009097456932,
+              "min": -0.3914351761341095,
+              "max": 0.9797096252441406,
+              "p95_abs": 0.5132960081100467
+            },
+            "yaw_rate_radps": {
+              "n": 79,
+              "mean": 0.0003606307436712086,
+              "min": 3.5762786865234375e-06,
+              "max": 0.001354217529296875,
+              "p95_abs": 0.0012958049774169922
+            },
+            "yaw_accel_radps2": {
+              "n": 77,
+              "mean": -5.3876407037023455e-05,
+              "min": -0.0008225440979003906,
+              "max": 0.002467632293701172,
+              "p95_abs": 0.0009727478027343772
+            }
+          },
+          "min_signed_distance_m": 1.1230037212371826,
+          "closest_step": 22,
+          "collision_steps": [],
+          "min_following_ttc_s": 5.0,
+          "min_ttc_step": null,
+          "valid_ttc_steps": 79,
+          "max_signed_road_edge_m": -4.254638195037842,
+          "offroad_steps": []
+        },
+        "rear": {
+          "kinematics": {
+            "speed_mps": {
+              "n": 79,
+              "mean": 7.064949989318848,
+              "min": 1.5021787881851196,
+              "max": 14.659029960632324,
+              "p95_abs": 12.900423717498777
+            },
+            "accel_mps2": {
+              "n": 77,
+              "mean": -1.67352294921875,
+              "min": -4.517617225646973,
+              "max": -0.8969193696975708,
+              "p95_abs": 3.9455804824829115
+            },
+            "yaw_rate_radps": {
+              "n": 79,
+              "mean": -0.0009078315342776477,
+              "min": -0.025752782821655273,
+              "max": 0.08622288703918457,
+              "p95_abs": 0.03587222099304192
+            },
+            "yaw_accel_radps2": {
+              "n": 77,
+              "mean": -0.010260049253702164,
+              "min": -0.13827085494995117,
+              "max": 0.018584728240966797,
+              "p95_abs": 0.09032726287841801
+            }
+          },
+          "min_signed_distance_m": 1.3336052894592285,
+          "closest_step": 61,
+          "collision_steps": [],
+          "min_following_ttc_s": 2.58005952835083,
+          "min_ttc_step": 62,
+          "valid_ttc_steps": 79,
+          "max_signed_road_edge_m": -1.4958833456039429,
+          "offroad_steps": []
+        }
+      },
+      "case_sha256": "79bd40c4199825a0c8761e31722531911f030403d1b117719e6a476785426f99"
+    },
+    "recam": {
+      "states": 81,
+      "future_steps": 80,
+      "evaluated_actor_count": 4,
+      "observed_ids": 31,
+      "initial_ids": 27,
+      "initial_ids_missing_future": 5,
+      "road_edges": 35,
+      "actors": {
+        "ego": {
+          "kinematics": {
+            "speed_mps": {
+              "n": 79,
+              "mean": 1.380933165550232,
+              "min": 0.04012392833828926,
+              "max": 3.962860584259033,
+              "p95_abs": 3.9109891653060913
+            },
+            "accel_mps2": {
+              "n": 77,
+              "mean": -0.5018239617347717,
+              "min": -1.3743031024932861,
+              "max": 0.30702710151672363,
+              "p95_abs": 1.1474542617797854
+            },
+            "yaw_rate_radps": {
+              "n": 79,
+              "mean": -0.00045694882282987237,
+              "min": -0.004403591156005859,
+              "max": 0.0001049041748046875,
+              "p95_abs": 0.0031780004501342747
+            },
+            "yaw_accel_radps2": {
+              "n": 77,
+              "mean": 0.0005496012745425105,
+              "min": -0.00015497207641601562,
+              "max": 0.004541873931884766,
+              "p95_abs": 0.003223419189453126
+            }
+          },
+          "min_signed_distance_m": 1.3330903053283691,
+          "closest_step": 1,
+          "collision_steps": [],
+          "min_following_ttc_s": 2.7041242122650146,
+          "min_ttc_step": 23,
+          "valid_ttc_steps": 79,
+          "max_signed_road_edge_m": -3.8419601917266846,
+          "offroad_steps": []
+        },
+        "A3": {
+          "kinematics": {
+            "speed_mps": {
+              "n": 79,
+              "mean": 0.19257748126983643,
+              "min": 0.0,
+              "max": 0.7233357429504395,
+              "p95_abs": 0.6763953447341917
+            },
+            "accel_mps2": {
+              "n": 77,
+              "mean": -0.023503776639699936,
+              "min": -0.43176233768463135,
+              "max": 1.0950548648834229,
+              "p95_abs": 0.6240714430809025
+            },
+            "yaw_rate_radps": {
+              "n": 79,
+              "mean": -0.0008724912768229842,
+              "min": -0.0033140182495117188,
+              "max": 0.0,
+              "p95_abs": 0.0031422376632690425
+            },
+            "yaw_accel_radps2": {
+              "n": 77,
+              "mean": 0.00012555679131764919,
+              "min": -0.005829334259033203,
+              "max": 0.0023484230041503906,
+              "p95_abs": 0.0026679039001464887
+            }
+          },
+          "min_signed_distance_m": 1.5790064334869385,
+          "closest_step": 80,
+          "collision_steps": [],
+          "min_following_ttc_s": 4.8779144287109375,
+          "min_ttc_step": 12,
+          "valid_ttc_steps": 79,
+          "max_signed_road_edge_m": -7.699273109436035,
+          "offroad_steps": []
+        },
+        "A9": {
+          "kinematics": {
+            "speed_mps": {
+              "n": 79,
+              "mean": 0.15809530019760132,
+              "min": 0.001945498981513083,
+              "max": 0.6136608719825745,
+              "p95_abs": 0.578672569990158
+            },
+            "accel_mps2": {
+              "n": 77,
+              "mean": -0.021070009097456932,
+              "min": -0.3914351761341095,
+              "max": 0.9797096252441406,
+              "p95_abs": 0.5132960081100467
+            },
+            "yaw_rate_radps": {
+              "n": 79,
+              "mean": 0.0003606307436712086,
+              "min": 3.5762786865234375e-06,
+              "max": 0.001354217529296875,
+              "p95_abs": 0.0012958049774169922
+            },
+            "yaw_accel_radps2": {
+              "n": 77,
+              "mean": -5.3876407037023455e-05,
+              "min": -0.0008225440979003906,
+              "max": 0.002467632293701172,
+              "p95_abs": 0.0009727478027343772
+            }
+          },
+          "min_signed_distance_m": 1.1230037212371826,
+          "closest_step": 22,
+          "collision_steps": [],
+          "min_following_ttc_s": 5.0,
+          "min_ttc_step": null,
+          "valid_ttc_steps": 79,
+          "max_signed_road_edge_m": -4.254638195037842,
+          "offroad_steps": []
+        },
+        "rear": {
+          "kinematics": {
+            "speed_mps": {
+              "n": 79,
+              "mean": 7.112926006317139,
+              "min": 1.527923583984375,
+              "max": 14.659029960632324,
+              "p95_abs": 12.900423717498777
+            },
+            "accel_mps2": {
+              "n": 77,
+              "mean": -1.6700935363769531,
+              "min": -4.517617225646973,
+              "max": -0.91025710105896,
+              "p95_abs": 3.904515266418459
+            },
+            "yaw_rate_radps": {
+              "n": 79,
+              "mean": -0.0009095668792724609,
+              "min": -0.025780200958251953,
+              "max": 0.08622288703918457,
+              "p95_abs": 0.03587222099304192
+            },
+            "yaw_accel_radps2": {
+              "n": 77,
+              "mean": -0.010270267724990845,
+              "min": -0.13827085494995117,
+              "max": 0.01806020736694336,
+              "p95_abs": 0.09038925170898442
+            }
+          },
+          "min_signed_distance_m": 1.3322865962982178,
+          "closest_step": 60,
+          "collision_steps": [],
+          "min_following_ttc_s": 2.575641393661499,
+          "min_ttc_step": 62,
+          "valid_ttc_steps": 79,
+          "max_signed_road_edge_m": -1.4958833456039429,
+          "offroad_steps": []
+        }
+      },
+      "case_sha256": "b36765726a3e9d31a31eb9e9e1950348b7385b6f8241f7e4f599ba2e4bc210c2"
+    },
+    "yield": {
+      "states": 81,
+      "future_steps": 80,
+      "evaluated_actor_count": 4,
+      "observed_ids": 31,
+      "initial_ids": 27,
+      "initial_ids_missing_future": 5,
+      "road_edges": 35,
+      "actors": {
+        "ego": {
+          "kinematics": {
+            "speed_mps": {
+              "n": 79,
+              "mean": 1.2674998044967651,
+              "min": 0.1259073168039322,
+              "max": 3.962860584259033,
+              "p95_abs": 3.9109891653060913
+            },
+            "accel_mps2": {
+              "n": 77,
+              "mean": -0.40187668800354004,
+              "min": -3.000391721725464,
+              "max": 1.5178658962249756,
+              "p95_abs": 2.7941146850585943
+            },
+            "yaw_rate_radps": {
+              "n": 79,
+              "mean": -0.0004628338501788676,
+              "min": -0.004403591156005859,
+              "max": 9.775161743164062e-05,
+              "p95_abs": 0.0031780004501342747
+            },
+            "yaw_accel_radps2": {
+              "n": 77,
+              "mean": 0.0005591999506577849,
+              "min": -0.00011920928955078125,
+              "max": 0.004541873931884766,
+              "p95_abs": 0.0033187866210937504
+            }
+          },
+          "min_signed_distance_m": 1.3330903053283691,
+          "closest_step": 1,
+          "collision_steps": [],
+          "min_following_ttc_s": 2.8499653339385986,
+          "min_ttc_step": 6,
+          "valid_ttc_steps": 79,
+          "max_signed_road_edge_m": -3.8419601917266846,
+          "offroad_steps": []
+        },
+        "A3": {
+          "kinematics": {
+            "speed_mps": {
+              "n": 79,
+              "mean": 0.19257748126983643,
+              "min": 0.0,
+              "max": 0.7233357429504395,
+              "p95_abs": 0.6763953447341917
+            },
+            "accel_mps2": {
+              "n": 77,
+              "mean": -0.023503776639699936,
+              "min": -0.43176233768463135,
+              "max": 1.0950548648834229,
+              "p95_abs": 0.6240714430809025
+            },
+            "yaw_rate_radps": {
+              "n": 79,
+              "mean": -0.0008724912768229842,
+              "min": -0.0033140182495117188,
+              "max": 0.0,
+              "p95_abs": 0.0031422376632690425
+            },
+            "yaw_accel_radps2": {
+              "n": 77,
+              "mean": 0.00012555679131764919,
+              "min": -0.005829334259033203,
+              "max": 0.0023484230041503906,
+              "p95_abs": 0.0026679039001464887
+            }
+          },
+          "min_signed_distance_m": 1.5848901271820068,
+          "closest_step": 80,
+          "collision_steps": [],
+          "min_following_ttc_s": 4.8779144287109375,
+          "min_ttc_step": 12,
+          "valid_ttc_steps": 79,
+          "max_signed_road_edge_m": -7.699273109436035,
+          "offroad_steps": []
+        },
+        "A9": {
+          "kinematics": {
+            "speed_mps": {
+              "n": 79,
+              "mean": 0.15809530019760132,
+              "min": 0.001945498981513083,
+              "max": 0.6136608719825745,
+              "p95_abs": 0.578672569990158
+            },
+            "accel_mps2": {
+              "n": 77,
+              "mean": -0.021070009097456932,
+              "min": -0.3914351761341095,
+              "max": 0.9797096252441406,
+              "p95_abs": 0.5132960081100467
+            },
+            "yaw_rate_radps": {
+              "n": 79,
+              "mean": 0.0003606307436712086,
+              "min": 3.5762786865234375e-06,
+              "max": 0.001354217529296875,
+              "p95_abs": 0.0012958049774169922
+            },
+            "yaw_accel_radps2": {
+              "n": 77,
+              "mean": -5.3876407037023455e-05,
+              "min": -0.0008225440979003906,
+              "max": 0.002467632293701172,
+              "p95_abs": 0.0009727478027343772
+            }
+          },
+          "min_signed_distance_m": 1.1230037212371826,
+          "closest_step": 22,
+          "collision_steps": [],
+          "min_following_ttc_s": 5.0,
+          "min_ttc_step": null,
+          "valid_ttc_steps": 79,
+          "max_signed_road_edge_m": -4.254638195037842,
+          "offroad_steps": []
+        },
+        "rear": {
+          "kinematics": {
+            "speed_mps": {
+              "n": 79,
+              "mean": 6.910032749176025,
+              "min": 2.0475261211395264,
+              "max": 14.659029960632324,
+              "p95_abs": 12.900423717498777
+            },
+            "accel_mps2": {
+              "n": 77,
+              "mean": -1.602988362312317,
+              "min": -4.517617225646973,
+              "max": -0.6648707389831543,
+              "p95_abs": 3.904515266418459
+            },
+            "yaw_rate_radps": {
+              "n": 79,
+              "mean": -0.0009018409182317555,
+              "min": -0.025643110275268555,
+              "max": 0.08622288703918457,
+              "p95_abs": 0.03587222099304192
+            },
+            "yaw_accel_radps2": {
+              "n": 77,
+              "mean": -0.010261907242238522,
+              "min": -0.13827085494995117,
+              "max": 0.018656253814697266,
+              "p95_abs": 0.09038925170898442
+            }
+          },
+          "min_signed_distance_m": 1.3420207500457764,
+          "closest_step": 67,
+          "collision_steps": [],
+          "min_following_ttc_s": 2.558338165283203,
+          "min_ttc_step": 54,
+          "valid_ttc_steps": 79,
+          "max_signed_road_edge_m": -1.4958833456039429,
+          "offroad_steps": []
+        }
+      },
+      "case_sha256": "a3806146465be60712e7dee1e3036b3bce40fcbcbd2f46e88cf9a54e2a8404be"
+    }
+  },
+  "wall_s": 10.203
+}

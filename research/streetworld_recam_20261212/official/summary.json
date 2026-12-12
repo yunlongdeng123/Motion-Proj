@@ -1,0 +1,397 @@
+{
+  "upstream": "https://github.com/zju3dv/StreetWorld",
+  "project": "https://zju3dv.github.io/StreetWorld/",
+  "heads": {
+    "StreetWorld": "73846ed44eadf3767f59d4fd08a7e6ef86f91d0b",
+    "trajdata": "5ce3b86e1442ca216584b2c89e244d210a407edb",
+    "st-renderer": "457559622c7451c11e5e16ea73195da56481013b"
+  },
+  "dataset": "https://huggingface.co/datasets/lvchangfu/streetworld-benchmark",
+  "dataset_rev": "830f6f5066dae7b57a1ff89f32b3fbbd1821a76f",
+  "upstream_clean": true,
+  "upstream_sha256": {
+    "examples/drive_expert_ilqr.py": "39930bbfde6540f84d538c44ea202438ce8ea7292586a1f463731747a6ad523d",
+    "engine/physics_world.py": "04b53e29aade3eb5cc27a3cac504b4736d22d4a00a2cfa1070b7c5464e62f171",
+    "engine/collision_callback.py": "92153c3e88e99c78b3289a1426e5f4282ee82ddca8fb0850a35163fddc2855f0",
+    "envs/scenario_env.py": "1668ed68660b52e6f7ef80a5bd5f198ec66accf978f1fae152e588c22c08184e",
+    "envs/base_env.py": "2b0c0f5f67d1da28e96f89c9afdd707572c72c68b7e057a3631478f79f801e6d",
+    "manager/agent_manager.py": "f21b2e987efa98d9b71573c8a39a1c4a73a8642b31444724b8fd9aa09b29c0c4",
+    "manager/scenario_data_manager.py": "5a5d1663fdd1a31bbef23faf8133eb6b240daa31334352d1092e895de87f278b",
+    "objects/vehicle/base_vehicle.py": "d1738970803285c2bcf90dbb6a1a3fa1f90abd0d0044d1742ae3fb05c273bed2",
+    "objects/vehicle/vehicle_type.py": "dc4a1e6b67fa7b057433bd781d6f6cb544065e06f3d97f454dcdce013707b3ba",
+    "obs/assembly_obs.py": "095c429ddfd373fd2a7599fcbccfb7128a6b2b363d7ec4ccc3a4da2f87ab94e0",
+    "obs/surrounding_obs.py": "13721132f890280a5e03b6f8db3b58e8fbddb8bcec579c69296e83dee478ad3f",
+    "policy/trajectory_idm_policy.py": "966c942b7fb49aac9fccd7af82f27a69e53a7c670d6bfe5ffbaf6cea5f0479cb",
+    "policy/idm_policy.py": "f3477d1166e0abffbcc9455b5bfb15d9d761d0806e183f89f51ce97e2f407421",
+    "policy/replay_policy.py": "ff9377573452fe236c468e2ddcc288c14eea10083bda6215c715fafa36199c79",
+    "policy/expert_ilqr_policy.py": "095469c73ade90693c35dc533935a613c6ab5acd73ed1d63a0e083eff92b13cf",
+    "misc/metric_calculator.py": "4045394fc3b0589c3b5c119e1f7b2253f3855effaff110bc7a595c37ec4721c8",
+    "misc/reward_calculator.py": "9813ccd68988da624e2169eda233a7aae3c1539b0d02378c7f98ce209a67f435"
+  },
+  "cpu_python": "3.10.8",
+  "runtime": {
+    "Panda3D": "1.10.16",
+    "torch": "2.1.2+cu118",
+    "torchvision": "0.16.2+cu118",
+    "gymnasium": "0.29.1",
+    "numpy": "1.26.4",
+    "scipy": "1.15.3",
+    "shapely": "2.1.2",
+    "opencv-python-headless": "4.10.0.84",
+    "scikit-learn": "1.5.2",
+    "pandas": "2.2.3",
+    "protobuf": "4.25.3",
+    "matplotlib": "3.9.0"
+  },
+  "scripts": {
+    "bridge.py": "261567e7db0217ec4505decdfd49f78d052653ed2b0bafaae28d83e09bf59270",
+    "fetch_metadata.py": "3f73316a041cec7028847dc3d1291fbf02484fed7e117eacca63e6ed82d0c3b2",
+    "run_native.py": "5437468eb58b16d42c8c0486beedf1f957bfafcb3a4e22cc068f63f435e22fe3",
+    "native_pair.py": "dcdae9a487cd4c0fcffde29fed30acbd5588836d7bfee61405c75dd56fb527af",
+    "score_cases.py": "c3e2158497ea498f76d02dfca19772190d8901e696437db11269407249b9e28d",
+    "run_recam_bullet.py": "f2e351756051f278c8cb92db402288d567e004877de268631c840f5981a25272",
+    "audit.py": "a5c3db761ae4b5afb8749e6a908f38ff96926b6b92bd906adcdaa1cbc90150c8"
+  },
+  "native": {
+    "runs": {
+      "replay": {
+        "scene": "0001",
+        "dataset": "nuScenes",
+        "map_id": "nusc_trainval:singapore-onenorth",
+        "seed": 0,
+        "engine": "BulletWorld",
+        "env": "ScenarioEnv",
+        "actor": "ExpertILQRPolicy",
+        "requested": "replay",
+        "configured_participants": 17,
+        "initial_policies": {
+          "ReplayPolicy": 17
+        },
+        "active_nonstatic_agent_decisions": {
+          "ReplayPolicy": 245
+        },
+        "distinct_nonstatic_used": {
+          "ReplayPolicy": 3
+        },
+        "final_participant_states": {
+          "alive": 7,
+          "arrive_dest": 3,
+          "out_of_road": 7
+        },
+        "decisions": 196,
+        "physics_steps": 980,
+        "step_us": 20000,
+        "decision_repeat": 5,
+        "scene_updates": 197,
+        "max_active": 8,
+        "rgb_requests": 0,
+        "camera_calibrations": 6,
+        "pose_sha256": "ee8d2c4adbe372a4f925af5b883589fd3485dfc91e66934202f4ffaa48265f13",
+        "elapsed_sim_s": 19.599999999999998,
+        "reason": "arrive_dest",
+        "terminal": true,
+        "truncated": false,
+        "metrics": {
+          "NC": 1.0,
+          "DAC": 0.7704081632653061,
+          "TTC": 0.14285714285714285,
+          "COM": 1.0,
+          "RC": 0.9957601023312657,
+          "RE": 0.2397197186946869
+        },
+        "route_length_m": 104.85583997844512,
+        "displacement_m": 102.45524750479608,
+        "actor_max_kmh": 80.0,
+        "reset_seconds": 5.8818361312150955,
+        "wall_s": 19.794201316311955,
+        "frames_sha256": "3582a52ef8784f5a6dfdf2c1b21a3d25eaed6f9d5e25caf6e35a90054d32d046",
+        "runner_sha256": "5437468eb58b16d42c8c0486beedf1f957bfafcb3a4e22cc068f63f435e22fe3"
+      },
+      "trajectory": {
+        "scene": "0001",
+        "dataset": "nuScenes",
+        "map_id": "nusc_trainval:singapore-onenorth",
+        "seed": 0,
+        "engine": "BulletWorld",
+        "env": "ScenarioEnv",
+        "actor": "ExpertILQRPolicy",
+        "requested": "trajectory",
+        "configured_participants": 17,
+        "initial_policies": {
+          "TrajectoryIDMPolicy": 9,
+          "ReplayPolicy": 8
+        },
+        "active_nonstatic_agent_decisions": {
+          "TrajectoryIDMPolicy": 144,
+          "ReplayPolicy": 131
+        },
+        "distinct_nonstatic_used": {
+          "TrajectoryIDMPolicy": 2,
+          "ReplayPolicy": 1
+        },
+        "final_participant_states": {
+          "alive": 7,
+          "arrive_dest": 3,
+          "out_of_road": 7
+        },
+        "decisions": 196,
+        "physics_steps": 980,
+        "step_us": 20000,
+        "decision_repeat": 5,
+        "scene_updates": 197,
+        "max_active": 8,
+        "rgb_requests": 0,
+        "camera_calibrations": 6,
+        "pose_sha256": "3f799264044228e1737a8779b15a2b37501f8cd7c40dfc0ce01c22a34e2541f7",
+        "elapsed_sim_s": 19.599999999999998,
+        "reason": "arrive_dest",
+        "terminal": true,
+        "truncated": false,
+        "metrics": {
+          "NC": 1.0,
+          "DAC": 0.7704081632653061,
+          "TTC": 0.09693877551020408,
+          "COM": 1.0,
+          "RC": 0.9957601023312657,
+          "RE": 0.2397197186946869
+        },
+        "route_length_m": 104.85583997844512,
+        "displacement_m": 102.45524750479608,
+        "actor_max_kmh": 80.0,
+        "reset_seconds": 6.047156756743789,
+        "wall_s": 20.55350931547582,
+        "frames_sha256": "9be4c97baeddf3efc98ac8a6664e68ca871c63259d7eda18042db0f94e85e0c4",
+        "runner_sha256": "5437468eb58b16d42c8c0486beedf1f957bfafcb3a4e22cc068f63f435e22fe3"
+      },
+      "idm": {
+        "scene": "0001",
+        "dataset": "nuScenes",
+        "map_id": "nusc_trainval:singapore-onenorth",
+        "seed": 0,
+        "engine": "BulletWorld",
+        "env": "ScenarioEnv",
+        "actor": "ExpertILQRPolicy",
+        "requested": "idm",
+        "configured_participants": 17,
+        "initial_policies": {
+          "IDMPolicy": 7,
+          "ReplayPolicy": 10
+        },
+        "active_nonstatic_agent_decisions": {
+          "IDMPolicy": 121,
+          "ReplayPolicy": 131
+        },
+        "distinct_nonstatic_used": {
+          "IDMPolicy": 2,
+          "ReplayPolicy": 1
+        },
+        "final_participant_states": {
+          "alive": 7,
+          "out_of_road": 8,
+          "arrive_dest": 2
+        },
+        "decisions": 196,
+        "physics_steps": 980,
+        "step_us": 20000,
+        "decision_repeat": 5,
+        "scene_updates": 197,
+        "max_active": 8,
+        "rgb_requests": 0,
+        "camera_calibrations": 6,
+        "pose_sha256": "286d2255b7c7571a98cc1c883f5745974c7abd0d7612c7eb6e15e76865688473",
+        "elapsed_sim_s": 19.599999999999998,
+        "reason": "arrive_dest",
+        "terminal": true,
+        "truncated": false,
+        "metrics": {
+          "NC": 1.0,
+          "DAC": 0.7704081632653061,
+          "TTC": 0.1326530612244898,
+          "COM": 1.0,
+          "RC": 0.9957601023312657,
+          "RE": 0.2397197186946869
+        },
+        "route_length_m": 104.85583997844512,
+        "displacement_m": 102.45524750479608,
+        "actor_max_kmh": 80.0,
+        "reset_seconds": 9.14075680449605,
+        "wall_s": 23.598917093127966,
+        "frames_sha256": "408aded92b50b5bd99c314450a7ba6bb530a0d3e82081921d2091e05f999e370",
+        "runner_sha256": "5437468eb58b16d42c8c0486beedf1f957bfafcb3a4e22cc068f63f435e22fe3"
+      }
+    },
+    "paired_to_replay": {
+      "trajectory": {
+        "shared_object_samples": 1375,
+        "max_object_delta_m": 10.929934310035113,
+        "max_actor_delta_m": 0.0,
+        "changed_object_samples": 1026
+      },
+      "idm": {
+        "shared_object_samples": 1374,
+        "max_object_delta_m": 16.18383685352267,
+        "max_actor_delta_m": 0.0,
+        "changed_object_samples": 767
+      }
+    },
+    "decisions": 588,
+    "physics_steps": 2940,
+    "terminal_policy": "Upstream retains the previous actor observation on disposal",
+    "control": "ExpertILQRPolicy, 30 target points, trajectory/control dt 100 ms",
+    "environment": "Unmodified ScenarioEnv + Bullet. No RGB requests. Read-only traffic metadata adapter."
+  },
+  "bullet": {
+    "runs": {
+      "recam": {
+        "decisions": 80,
+        "physics_steps": 400,
+        "sensor_calls": 81,
+        "camera_images": 243,
+        "scene_updates": 81,
+        "reason": "out_of_step",
+        "elapsed_s": 33.06894394569099,
+        "policies": {
+          "EnvInputPolicy": 1,
+          "ReplayPolicy": 27,
+          "TrajectoryIDMPolicy": 3
+        },
+        "input_sha256": "9ed2a04007bcf58b53330abcad4c470404c67ae164f3e1288364851c2dbbf8ba",
+        "npc_body_checks": 1963,
+        "min_npc": 23,
+        "max_npc": 26,
+        "A9_matched_steps": 80,
+        "A9_supplied_steps": 80,
+        "final_crash_ids": [],
+        "mean_fill_fraction": 0.04217439569978632,
+        "min_control_input_center_distance_A9_m": 6.98689749965394
+      },
+      "brake": {
+        "decisions": 80,
+        "physics_steps": 400,
+        "sensor_calls": 81,
+        "camera_images": 243,
+        "scene_updates": 81,
+        "reason": "out_of_step",
+        "elapsed_s": 30.08235840499401,
+        "policies": {
+          "EnvInputPolicy": 1,
+          "ReplayPolicy": 27,
+          "TrajectoryIDMPolicy": 3
+        },
+        "input_sha256": "5ae8713114e7949af293fe8b905029a443772fa791615e953fe2f91b5a6fc75c",
+        "npc_body_checks": 1963,
+        "min_npc": 23,
+        "max_npc": 26,
+        "A9_matched_steps": 80,
+        "A9_supplied_steps": 80,
+        "final_crash_ids": [],
+        "mean_fill_fraction": 0.05954756777510683,
+        "min_control_input_center_distance_A9_m": 7.183584625238307
+      },
+      "blind": {
+        "decisions": 21,
+        "physics_steps": 105,
+        "sensor_calls": 21,
+        "camera_images": 63,
+        "scene_updates": 22,
+        "reason": "crash_vehicle",
+        "elapsed_s": 14.770392876118422,
+        "policies": {
+          "EnvInputPolicy": 1,
+          "ReplayPolicy": 27,
+          "TrajectoryIDMPolicy": 3
+        },
+        "input_sha256": "3412898b1c513aa5603ad9159572bc3cb316f0bc4c4dfbc2bd309ebbd55ee683",
+        "npc_body_checks": 533,
+        "min_npc": 24,
+        "max_npc": 26,
+        "A9_matched_steps": 21,
+        "A9_supplied_steps": 0,
+        "final_crash_ids": [
+          "A9",
+          "actor"
+        ],
+        "mean_fill_fraction": 0.06496457824582823,
+        "min_control_input_center_distance_A9_m": 5.244245761533765
+      }
+    },
+    "paired_to_recam": {
+      "blind": {
+        "shared_steps": 21,
+        "identical_rosters": 21,
+        "identical_rgb_steps": 1,
+        "first_distinct_rgb_s": 0.1,
+        "first_actor_delta_s": 0.1,
+        "first_rear_delta_s": 0.3,
+        "max_rear_displacement_delta_m": 1.564243275221446,
+        "max_actor_displacement_delta_m": 5.7969610592585115
+      },
+      "brake": {
+        "shared_steps": 80,
+        "identical_rosters": 80,
+        "identical_rgb_steps": 16,
+        "first_distinct_rgb_s": 1.6,
+        "first_actor_delta_s": 1.6,
+        "first_rear_delta_s": 1.7,
+        "max_rear_displacement_delta_m": 1.4583741251478686,
+        "max_actor_displacement_delta_m": 3.2244021353526593
+      }
+    },
+    "cold_repeat_identical": true,
+    "repeat_receipt_sha256": "33c40ddbc9c63e4b109c431db22a75c62d271a87fbd2d78c90224605b9c256bd",
+    "repeat_extra_decisions": 80,
+    "body_verification": "Before every control action, each logged ID has an attached Bullet body",
+    "models": "Three reactive cars plus a visually gated actor. Other traffic follows ReplayPolicy.",
+    "scene": "No mesh. Single plane plus Waymo XY lane queries. Preserve kinematic elevations.",
+    "controller": "Three ReCam RGB-D warps, SSDlite and box association. Actor uses matched world geometry.",
+    "static_replay_lifetime": [
+      "T24"
+    ],
+    "scoring": "Control route extends beyond the logged segment. RC and RE are not comparable to R1.",
+    "decisions": 181,
+    "physics_steps": 905,
+    "npc_body_checks": 4459,
+    "camera_images": 549,
+    "sensor_calls": 183
+  },
+  "synthetic": {
+    "replay": {
+      "before_intervention_max_m": 0.0,
+      "max_delta_m": 0.0,
+      "first_ego_movement_delta_s": 1.6,
+      "first_npc_pos_delta_s": null,
+      "first_npc_control_delta_s": null,
+      "first_npc_speed_delta_s": null,
+      "max_delta_m_s": 0.0,
+      "max_control_delta": 0.0,
+      "min_center_separation_m": 12.572395324707031
+    },
+    "trajectory": {
+      "before_intervention_max_m": 0.0,
+      "max_delta_m": 6.120521545410156,
+      "first_ego_movement_delta_s": 1.6,
+      "first_npc_pos_delta_s": 1.7,
+      "first_npc_control_delta_s": 1.7,
+      "first_npc_speed_delta_s": 1.7,
+      "max_delta_m_s": 4.2014312744144435,
+      "max_control_delta": 0.33144595739517957,
+      "min_center_separation_m": 14.710994720458984
+    }
+  },
+  "synthetic_repeat_identical": true,
+  "r1_metrics_sha256": "d6a6f1798d43a4ff7447705dde431b2a6861e3c9c254666ace6ad9f325a4562b",
+  "r1_eval_steps": 423,
+  "r1_max_error": 4.440892098500626e-16,
+  "diagnostics": [
+    "Gymnasium 1.4.0 failed on Python 3.10.8. Used 0.29.1.",
+    "Three-step native smoke passed. Three initial receipts failed after terminal disposal. Read max speed at reset, re-ran.",
+    "Two-car 18 m spacing ended the replay branch before the horizon. Used 30 m to measure interaction before contact.",
+    "Four-step scene-065 smoke flattened two elevated playback actors. Kept measured replay elevations.",
+    "First 181 decisions left T24 active after its last sample. Enabled ReplayPolicy retirement and repeated all three.",
+    "Upstream Bullet teardown warnings retained. Body membership validated at decision times in the final three episodes.",
+    "Upstream NPC randomness is not completely seeded. Only explicit replay checks are labelled identical."
+  ],
+  "gpu_compute": false,
+  "power_actions": 0,
+  "training_updates": 0
+}

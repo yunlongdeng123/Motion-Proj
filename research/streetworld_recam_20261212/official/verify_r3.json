@@ -1,0 +1,317 @@
+{
+  "status": "PASS",
+  "run": "r3",
+  "script_sha256": "09f7ea31b0beb99e4262b8d4661a134637c546d2bb1c75b70d840ed51c9bc218",
+  "labels_sha256": "836347c3b3d8ae6848cda9040ba4def5fc7e54e5e6e98f7c7f88c924d4d96bf7",
+  "policy_sha256": "966c942b7fb49aac9fccd7af82f27a69e53a7c670d6bfe5ffbaf6cea5f0479cb",
+  "world_sha256": "deda642dba085351c1c065e2b315de62176804556dec8b93ecd7a280df37bba2",
+  "bridge_sha256": "261567e7db0217ec4505decdfd49f78d052653ed2b0bafaae28d83e09bf59270",
+  "static_source_positions_sha256": "dd431200fd50c0afde841d42d149dffed74dc5255623fa68fce0728182eda160",
+  "ground_cache_sha256": "fc8adc1e3db61f22267dddf6a7dbb819ac444a5f0070d17c7431ddcdf3c73c25",
+  "coverage": "All saved states including anchor and terminal. Controls exclude terminal states.",
+  "method": "Independent world-frame polygons, vertical intervals and ray/segment intersections. Shared recorded static obstacles.",
+  "controls": "Unmodified StreetWorld TrajectoryIDMPolicy on the same recorded inputs, including intervention overrides and actuator limits.",
+  "route": "R3 route starts 90 m behind actor. Sensitivity uses 140 m and historical 10 m. All use the same saved vehicle states.",
+  "overlaps": "Sampled oriented footprints with vertical overlap. Ego swept-contact flags are counted separately.",
+  "road_valid": "The serialized value is the composite feasible flag.",
+  "totals": {
+    "controlled_npc": 0,
+    "replay_only": 54,
+    "ego_endpoint": 1,
+    "states": 429,
+    "npc_boxes": 10545,
+    "cells": 5491200,
+    "rays": 308880,
+    "dynamic_rays": 115459,
+    "static_rays": 152785,
+    "unknown_rays": 40636,
+    "ego_flags": 1,
+    "decisions": 423,
+    "controllers_recomputed": 1692,
+    "max_range_error_m": 3.814266548829437e-06,
+    "max_dynamic_range_error_m": 3.7309263944962368e-06,
+    "min_rear_axle_start_m": 33.50986932625208,
+    "min_rear_center_end_m": 118.2940170199896,
+    "max_rear_lateral_m": 0.8760410804430785,
+    "max_idm_error": 0.0,
+    "max_action_error": 0.0,
+    "max_extra_50m_control_delta": 2.6705938966330167e-08
+  },
+  "cases": {
+    "blind": {
+      "sha256": "0da5d8faaac12de6cccec0f3fa15ae62fe0f3c769e568601fe7997810e8e5aa5",
+      "controlled_npc": 0,
+      "replay_only": 9,
+      "ego_endpoint": 1,
+      "states": 24,
+      "npc_boxes": 605,
+      "cells": 307200,
+      "rays": 17280,
+      "dynamic_rays": 5517,
+      "static_rays": 8975,
+      "unknown_rays": 2788,
+      "ego_flags": 1,
+      "controllers_recomputed": 92,
+      "max_idm_error": 0.0,
+      "max_action_error": 0.0,
+      "rear_axle_min_distance_from_route_start_m": 33.50986932625208,
+      "rear_center_min_distance_to_route_end_m": 147.0667871024196,
+      "max_lateral_m": 0.8760410804430785,
+      "extra_50m_max_normalized_steer_pedal_delta": [
+        1.8384050263012264e-09,
+        1.4849232954361469e-15
+      ],
+      "old_short_route_max_normalized_steer_pedal_delta": [
+        0.020551944168807738,
+        0.9605825231954516
+      ],
+      "max_range_error_m": 3.7451031289492676e-06,
+      "max_dynamic_range_error_m": 1.8978953661985543e-06,
+      "overlaps_raw": {
+        "replay_only": {
+          "T15/T22": [
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78
+          ]
+        },
+        "ego_endpoint": {
+          "A9/ego": [
+            93
+          ]
+        }
+      }
+    },
+    "brake": {
+      "sha256": "2f8a470dafbe273615b23ef976b3b3cfacd41b0fffae918ddd6b53ce68601da6",
+      "controlled_npc": 0,
+      "replay_only": 9,
+      "ego_endpoint": 0,
+      "states": 81,
+      "npc_boxes": 1988,
+      "cells": 1036800,
+      "rays": 58320,
+      "dynamic_rays": 21602,
+      "static_rays": 28954,
+      "unknown_rays": 7764,
+      "ego_flags": 0,
+      "controllers_recomputed": 320,
+      "max_idm_error": 0.0,
+      "max_action_error": 0.0,
+      "rear_axle_min_distance_from_route_start_m": 33.50986932625208,
+      "rear_center_min_distance_to_route_end_m": 118.7308197198211,
+      "max_lateral_m": 0.8760410804430785,
+      "extra_50m_max_normalized_steer_pedal_delta": [
+        2.0493115627747728e-08,
+        2.375877272697835e-14
+      ],
+      "old_short_route_max_normalized_steer_pedal_delta": [
+        0.020551944168807738,
+        0.7703698256035355
+      ],
+      "max_range_error_m": 3.808801167792808e-06,
+      "max_dynamic_range_error_m": 3.7309263944962368e-06,
+      "overlaps_raw": {
+        "replay_only": {
+          "T15/T22": [
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78
+          ]
+        }
+      }
+    },
+    "native": {
+      "sha256": "6adfb8fffd644533904ba8a5ed19996550aca30202d729a86165eb1c66a3879e",
+      "controlled_npc": 0,
+      "replay_only": 9,
+      "ego_endpoint": 0,
+      "states": 81,
+      "npc_boxes": 1988,
+      "cells": 1036800,
+      "rays": 58320,
+      "dynamic_rays": 22612,
+      "static_rays": 28315,
+      "unknown_rays": 7393,
+      "ego_flags": 0,
+      "controllers_recomputed": 320,
+      "max_idm_error": 0.0,
+      "max_action_error": 0.0,
+      "rear_axle_min_distance_from_route_start_m": 33.50986932625208,
+      "rear_center_min_distance_to_route_end_m": 118.3093006828663,
+      "max_lateral_m": 0.8760410804430785,
+      "extra_50m_max_normalized_steer_pedal_delta": [
+        2.4155090090291226e-08,
+        2.425837308805967e-14
+      ],
+      "old_short_route_max_normalized_steer_pedal_delta": [
+        0.020551944168807738,
+        0.7307275698009281
+      ],
+      "max_range_error_m": 3.8108895239474805e-06,
+      "max_dynamic_range_error_m": 3.314905967499726e-06,
+      "overlaps_raw": {
+        "replay_only": {
+          "T15/T22": [
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78
+          ]
+        }
+      }
+    },
+    "oracle": {
+      "sha256": "2d89d764cd42a38e06568b0fddcd5242741e01f1c4896d5c782ea7fc165febbb",
+      "controlled_npc": 0,
+      "replay_only": 9,
+      "ego_endpoint": 0,
+      "states": 81,
+      "npc_boxes": 1988,
+      "cells": 1036800,
+      "rays": 58320,
+      "dynamic_rays": 22243,
+      "static_rays": 28684,
+      "unknown_rays": 7393,
+      "ego_flags": 0,
+      "controllers_recomputed": 320,
+      "max_idm_error": 0.0,
+      "max_action_error": 0.0,
+      "rear_axle_min_distance_from_route_start_m": 33.50986932625208,
+      "rear_center_min_distance_to_route_end_m": 118.67478647656687,
+      "max_lateral_m": 0.8760410804430785,
+      "extra_50m_max_normalized_steer_pedal_delta": [
+        2.6705938966330167e-08,
+        2.1760371282653068e-14
+      ],
+      "old_short_route_max_normalized_steer_pedal_delta": [
+        0.020551944168807738,
+        0.7257955788301463
+      ],
+      "max_range_error_m": 3.814266548829437e-06,
+      "max_dynamic_range_error_m": 3.4751923863041156e-06,
+      "overlaps_raw": {
+        "replay_only": {
+          "T15/T22": [
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78
+          ]
+        }
+      }
+    },
+    "recam": {
+      "sha256": "2eafb4b3da622497f499c9a611b457685e5f946849c1756527bd45cd9c553baf",
+      "controlled_npc": 0,
+      "replay_only": 9,
+      "ego_endpoint": 0,
+      "states": 81,
+      "npc_boxes": 1988,
+      "cells": 1036800,
+      "rays": 58320,
+      "dynamic_rays": 22668,
+      "static_rays": 28289,
+      "unknown_rays": 7363,
+      "ego_flags": 0,
+      "controllers_recomputed": 320,
+      "max_idm_error": 0.0,
+      "max_action_error": 0.0,
+      "rear_axle_min_distance_from_route_start_m": 33.50986932625208,
+      "rear_center_min_distance_to_route_end_m": 118.2940170199896,
+      "max_lateral_m": 0.8760410804430785,
+      "extra_50m_max_normalized_steer_pedal_delta": [
+        2.6673283101718345e-08,
+        2.7228219678931964e-14
+      ],
+      "old_short_route_max_normalized_steer_pedal_delta": [
+        0.020551944168807738,
+        0.7454624890670595
+      ],
+      "max_range_error_m": 3.812832929384058e-06,
+      "max_dynamic_range_error_m": 3.7309263944962368e-06,
+      "overlaps_raw": {
+        "replay_only": {
+          "T15/T22": [
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78
+          ]
+        }
+      }
+    },
+    "yield": {
+      "sha256": "e36096913c9452b3dbf99a29281542cdcb10030444726ac52c34aec001bca73c",
+      "controlled_npc": 0,
+      "replay_only": 9,
+      "ego_endpoint": 0,
+      "states": 81,
+      "npc_boxes": 1988,
+      "cells": 1036800,
+      "rays": 58320,
+      "dynamic_rays": 20817,
+      "static_rays": 29568,
+      "unknown_rays": 7935,
+      "ego_flags": 0,
+      "controllers_recomputed": 320,
+      "max_idm_error": 0.0,
+      "max_action_error": 0.0,
+      "rear_axle_min_distance_from_route_start_m": 33.50986932625208,
+      "rear_center_min_distance_to_route_end_m": 119.84331049418138,
+      "max_lateral_m": 0.8760410804430785,
+      "extra_50m_max_normalized_steer_pedal_delta": [
+        2.339202907579701e-08,
+        1.532107773982716e-14
+      ],
+      "old_short_route_max_normalized_steer_pedal_delta": [
+        0.020551944168807738,
+        0.7454624890670595
+      ],
+      "max_range_error_m": 3.8081614945895126e-06,
+      "max_dynamic_range_error_m": 3.7309263944962368e-06,
+      "overlaps_raw": {
+        "replay_only": {
+          "T15/T22": [
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78
+          ]
+        }
+      }
+    }
+  }
+}

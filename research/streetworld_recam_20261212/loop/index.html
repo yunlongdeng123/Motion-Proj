@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>三目前视闭环 · Scene 065</title><link rel="stylesheet" href="theme.css"><script defer src="data.js"></script><script defer src="view.js"></script></head>
+<body><main>
+<header><div class="eyebrow">MOTION PROJ　/　SCENE 065　　2026.12.12</div><h1>自车制动后，后车如何响应？</h1>
+<p>Waymo 三目前视　·　raw070 – 150　·　10 Hz　<a href="https://yunlongdeng123.github.io/Motion-Proj/#feedback">项目页 ↗</a></p></header>
+<section class="stage"><div class="toolbar"><div id="versions"></div><label><input id="boxes" type="checkbox"> 检测框</label><a id="video">制动对照视频 ↗</a></div>
+<nav id="cases"></nav>
+<div class="trip"><span>左前</span><span>正前</span><span>右前</span></div>
+<canvas id="rgb" width="1248" height="240"></canvas>
+<div class="controls"><button id="play">播放</button><button id="prev" aria-label="后退一帧">‹</button><button id="next" aria-label="前进一帧">›</button><input id="seek" type="range" min="0" max="80" value="46" aria-label="时间"><output id="clock"></output></div>
+<div class="strip" id="tele"></div>
+<canvas id="bev" width="1248" height="246"></canvas>
+<div class="keys"><b>自车</b><em>后车</em><strong>前车 A9</strong><span>灰框为邻车，虚线框为日志自车。网格 5 米，向右行驶。</span></div>
+<p class="note" id="description"></p>
+</section>
+<section class="pair"><div><div class="eyebrow">01　/　配对干预</div><h2 id="peak"></h2><p id="timing"></p><p id="physical"></p></div><div><canvas id="curve" width="780" height="268"></canvas><div class="keys"><b>自车位移差</b><em>后车位移差</em><span>阴影为制动区间</span></div></div></section>
+<section><div class="eyebrow">02　/　实验结果</div><h2>同一初态，六个分支</h2><p id="summary"></p><div class="scroll"><table><thead><tr><th>分支</th><th>动作</th><th>碰撞时刻</th><th>末端净距</th><th>最小跟车 TTC</th><th>离日志均差</th><th>相邻帧相似度</th><th>舒适度</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p class="note">净距为自车前缘至 A9 后缘的纵向距离。TTC 为保持相对速度时预计的追尾时间。盲测在首次碰撞后停止。各分支时长和位姿不同，时序相似度单列。</p>
+<p id="interpretation"></p><details><summary>StreetWorld 六项指标与计算边界</summary><div class="scroll"><table><thead><tr><th>分支</th><th>无碰撞 NC</th><th>在道 DAC</th><th>TTC ≥ 5s</th><th>舒适 COM</th><th>完成 RC</th><th>效率 RE</th></tr></thead><tbody id="six"></tbody></table></div><p>采用官方 MetricCalculator。自车碰撞取自世界查询，车道中心距离阈值 2.25 米，效率参考上限 80 km/h。TTC 按相对径向速度计算，与上表的 WOSAC 跟车定义不同。参考线仅长 8.22 米，车辆越过投影终点后进度饱和。盲测撞停前也取得 99.46% 的完成率。</p></details></section>
+<p class="diagnostic">两种渲染下，正常组 80 步的最小径向 TTC 均小于 5 秒。40 步由后车决定，26 步由右侧 A3 决定，另外 14 步来自两名其他参与者。这个指标同时受相邻车道和后方交通影响。</p>
+<section id="matched" hidden><div class="eyebrow">03　/　同一世界状态</div><h2>换掉外观，右侧车辆还匹配得上吗？</h2><p id="matchText"></p><p>少匹配的 29 帧都有车辆候选框与 A3 投影框的交并比超过 0.18，但逐帧最高置信度只有 0.206–0.296，低于 0.30 的固定阈值。若门限降至 0.25，只有 11 帧具备候选资格。<a href="checks/gates.json">逐帧核对</a></p><div id="examples"></div><img id="witness" alt="同车同位姿，上排为原生渲染，下排为引入 ReCam 外观后"><p class="note">上排为原生 S1，下排为引入 ReCam 外观后。每排依次为正前与右前，显示匹配丢失的时刻。</p><p>优先检查跨摄像头对齐、遮挡边界和车辆外观的一致性。原生重渲染作为位姿和几何依据，先验只在深度与对象一致的区域使用。评估保留相同门限，同时跟踪误匹配和漏匹配。</p></section>
+<section><div class="eyebrow">04　/　架构</div><h2>物理事实只来自世界状态</h2>
+<div class="flow"><div>场景与事件<small>S1 35K · 地图 · 车辆</small></div><i>→</i><div>统一世界状态<small>身份 · 姿态 · 速度 · 占用</small></div><i>→</i><div class="stack"><b>交通行为 · 跟车与让行</b><b>运动学 · 碰撞与接地</b></div><i>→</i><div>状态更新<small>每 0.1 秒</small></div></div>
+<div class="flow"><div>更新后状态</div><i>→</i><div class="stack"><b>观测 · 三目 RGB 与测距</b><b>监督 · 框、占用、轨迹、奖励</b></div><i>→</i><div>驾驶策略 / 伪专家<small>检测关联 · 轨迹 IDM</small></div><i>↻</i><div>下一步控制</div></div>
+<p>三个周车控制器与自车同步决策，其余交通参与者沿日志运动。SSDLite 检测框与三维框匹配后，决定策略可见的候选车，并按检测宽度修正距离。世界模型负责车辆身份和生灭，渲染和检测均无权删车。</p>
+<p>自车按后轴自行车模型积分，轴距 2.8 米。世界查询覆盖实测地面、静态体素、车体有向框和道路可行域。由同一状态导出三维框、0.5 米占用栅格、轨迹、奖励和 720 个方向的水平测距近似。测距用于复核，控制器没有读取这一路。奖励按前进距离扣除碰撞与驶出道路的惩罚。</p><p id="render"></p></section>
+<section><div class="eyebrow">05　/　复现与评测</div><h2>原生环境与评测卡点</h2>
+<article><h3><a href="https://github.com/zju3dv/StreetWorld/tree/73846ed44eadf3767f59d4fd08a7e6ef86f91d0b">StreetWorld ↗</a></h3><p>官方 nuScenes 0001 加载交通元数据和高清地图，关闭高斯观测。Expert iLQR 在日志回放、轨迹 IDM、地图 IDM 下均完成 196 次决策、980 个 Bullet 物理步并到达终点。</p><p>另用 ScenarioEnv 和 Bullet 接入本场景的三目重投影。正常和制动组都跑满 8 秒，后车最大位置差 1.458 米。盲测 2.1 秒撞上 A9。4,459 个参与者在场记录逐项核对。该组采用平面地面和地图车道，未接静态占用网格。</p></article>
+<article><h3><a href="https://github.com/worldbench/WorldLens">WorldLens ↗</a></h3><p>原机位 199 帧 × 3 摄，35K 到 ReCam 的 CLIP 时序分数由 0.7705 升至 0.8274，抖动得分由 0.4590 降至 0.4453。前视 raw098→099 拼接处的特征变化排第 5 / 198。<a href="https://github.com/worldbench/WorldLens/blob/fa6c5ff177e99d0d5b126f238ca42a430982b19a/worldbench/videogen/generation/temporal_consistency/temporal_consistency.py#L81-L98">原实现</a>对两侧抖动复用了生成特征，独立采用实拍特征时分数为 0.6873 与 0.7931。动作分支缺少同位姿实拍及指定路线，综合分留空。</p></article>
+<article><h3><a href="https://github.com/waymo-research/waymo-open-dataset/blob/master/src/waymo_open_dataset/utils/sim_agents/submission_specs.py">WOSAC ↗</a></h3><p>调用 Waymo SDK 1.6.7 的车框间距、跟车时距、运动学与道路边缘函数。主例初始 27 个参与者中 5 个在后续缺帧。正式评测还需要 WOMD 场景、有效历史和同一策略的 32 条联合轨迹，六个干预分支不能合并计分。</p></article>
+<article><h3><a href="https://github.com/OpenDriveLab/SimScale/blob/main/docs/metrics.md">SimScale ↗</a></h3><p>执行官方六项舒适度检查，盲测在碰撞之前的动作同样可通过。训练收益仍需匹配 NAVSIM v2 场景、训练基线、同预算数据增强对照和完整 EPDMS。</p></article>
+<article><h3>复核与修正</h3><p>第一轮路径只覆盖起点后方 10 米，后车初始位置距自车约 55 米，距离投影被截断。当前两组已向后延伸 90 米并重跑。另有两个按日志回放的参与者在 raw070–078 出现框重叠，已与自车和受控周车的接触分开统计。</p><p>在 raw070 仅将前车 A9 从渲染器的车辆名单移除，正前视分配给 A9 的像素从 1,984 变为 0。恢复名单后回到 1,984，三目 RGB 摘要相同。此检查与保留实体的盲测独立。</p></article>
+<p id="links"></p></section>
+<footer><strong>免责声明</strong>　单一验证场景，ReCam 由离线双窗生成并使用同机位实拍参考。策略有三维框辅助，侧视遮挡和未建模交通仍会影响观测。以上结果用于定位工程瓶颈，不代表独立视觉驾驶能力、正式榜单成绩或训练收益。</footer>
+</main></body></html>

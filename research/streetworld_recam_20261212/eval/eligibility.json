@@ -1,0 +1,355 @@
+{
+  "verification": "PASS",
+  "device": "cpu",
+  "source_case_count": 6,
+  "future_steps": 423,
+  "views_checked": 1287,
+  "trajectory_windows_4s": 10,
+  "source_sha256": "950d9bfad1ae8de988e65eb021b4969cc063c9893fb4e96af09864bf9557fd36",
+  "cases": {
+    "blind": {
+      "case_sha256": "7f7e012b8f7ee75f6a8af22fe86d51c04cd88cdeccb13850a1415a3559bcd735",
+      "states": 24,
+      "future_steps": 23,
+      "termination": "collision",
+      "contact_time_s": 2.2913043478260873,
+      "views": 72,
+      "loop_clip": {
+        "acm": 0.9430958291758662,
+        "tji": 1.5788899660110474,
+        "tji_score": 0.4541581372419993
+      },
+      "comfort_limits_passed": 6,
+      "comfort_failures": [],
+      "reference_xy": {
+        "mean_error_m": 2.426772509844263,
+        "final_error_m": 6.611069107686517
+      },
+      "projected_fraction": 0.9945980018466782,
+      "swept_or_static_contact_steps": [
+        23
+      ],
+      "sampled_rect_overlap_steps": [
+        23
+      ],
+      "rectangular_gap_sdk_vs_geos_abs_m": 0.0,
+      "rounded_box_overlap_steps": [
+        23
+      ],
+      "offroad_steps": [],
+      "min_signed_rounded_gap_m": -0.06381493806838989,
+      "min_following_ttc_s": 0.0904667004942894,
+      "ttc_valid_steps": 22,
+      "closest_road_edge_signed_m": -3.842031955718994,
+      "initial_actors": 27,
+      "missing_future_actors": 2,
+      "newly_observed_actors": 0,
+      "complete_future_length": false,
+      "joint_rollouts_for_policy": 1,
+      "all_initial_actors_present_through_horizon": false
+    },
+    "brake": {
+      "case_sha256": "9ccacb694326fa95d8cb22524ebb908c3c72812eab4bbffed48430b982f8c0db",
+      "states": 81,
+      "future_steps": 80,
+      "termination": "horizon",
+      "contact_time_s": null,
+      "views": 243,
+      "loop_clip": {
+        "acm": 0.9543596057842175,
+        "tji": 1.5914356311162312,
+        "tji_score": 0.45126933852831524
+      },
+      "comfort_limits_passed": 6,
+      "comfort_failures": [],
+      "reference_xy": {
+        "mean_error_m": 1.1512352905686503,
+        "final_error_m": 2.8435702404681886
+      },
+      "projected_fraction": 0.9945980018466782,
+      "swept_or_static_contact_steps": [],
+      "sampled_rect_overlap_steps": [],
+      "rectangular_gap_sdk_vs_geos_abs_m": 1.7729891643725182e-07,
+      "rounded_box_overlap_steps": [],
+      "offroad_steps": [],
+      "min_signed_rounded_gap_m": 1.33309006690979,
+      "min_following_ttc_s": 2.8067774772644043,
+      "ttc_valid_steps": 79,
+      "closest_road_edge_signed_m": -3.8419601917266846,
+      "initial_actors": 27,
+      "missing_future_actors": 5,
+      "newly_observed_actors": 4,
+      "complete_future_length": true,
+      "joint_rollouts_for_policy": 1,
+      "all_initial_actors_present_through_horizon": false
+    },
+    "native": {
+      "case_sha256": "b00d74ddd8e0b56c75d0395b0782ac14fba292507afddfca736758ebdf3a1837",
+      "states": 81,
+      "future_steps": 80,
+      "termination": "horizon",
+      "contact_time_s": null,
+      "views": 243,
+      "loop_clip": {
+        "acm": 0.9441012110561132,
+        "tji": 1.6036739746729534,
+        "tji_score": 0.44853246212005615
+      },
+      "comfort_limits_passed": 6,
+      "comfort_failures": [],
+      "reference_xy": {
+        "mean_error_m": 1.912678457402557,
+        "final_error_m": 2.9646880078405298
+      },
+      "projected_fraction": 0.9945980018466782,
+      "swept_or_static_contact_steps": [],
+      "sampled_rect_overlap_steps": [],
+      "rectangular_gap_sdk_vs_geos_abs_m": 1.5701849709337523e-07,
+      "rounded_box_overlap_steps": [],
+      "offroad_steps": [],
+      "min_signed_rounded_gap_m": 1.3330886363983154,
+      "min_following_ttc_s": 2.799405336380005,
+      "ttc_valid_steps": 79,
+      "closest_road_edge_signed_m": -3.8419559001922607,
+      "initial_actors": 27,
+      "missing_future_actors": 5,
+      "newly_observed_actors": 4,
+      "complete_future_length": true,
+      "joint_rollouts_for_policy": 1,
+      "all_initial_actors_present_through_horizon": false
+    },
+    "oracle": {
+      "case_sha256": "63bb6748e222f9519e479b799b5733800206e2608c33c01e6f34d350f728b02d",
+      "states": 81,
+      "future_steps": 80,
+      "termination": "horizon",
+      "contact_time_s": null,
+      "views": 243,
+      "loop_clip": {
+        "acm": 0.9547715152303379,
+        "tji": 1.6015738646189372,
+        "tji_score": 0.4490102728207906
+      },
+      "comfort_limits_passed": 6,
+      "comfort_failures": [],
+      "reference_xy": {
+        "mean_error_m": 1.6443914375842503,
+        "final_error_m": 2.5460362659381626
+      },
+      "projected_fraction": 0.9945980018466782,
+      "swept_or_static_contact_steps": [],
+      "sampled_rect_overlap_steps": [],
+      "rectangular_gap_sdk_vs_geos_abs_m": 1.7287772102747567e-07,
+      "rounded_box_overlap_steps": [],
+      "offroad_steps": [],
+      "min_signed_rounded_gap_m": 1.333087682723999,
+      "min_following_ttc_s": 2.922982692718506,
+      "ttc_valid_steps": 79,
+      "closest_road_edge_signed_m": -3.8419530391693115,
+      "initial_actors": 27,
+      "missing_future_actors": 5,
+      "newly_observed_actors": 4,
+      "complete_future_length": true,
+      "joint_rollouts_for_policy": 1,
+      "all_initial_actors_present_through_horizon": false
+    },
+    "recam": {
+      "case_sha256": "29acb4ad6e967ff8ce4d05c13bd8294728914710f8e61fe09c7d9dfa0796bb0f",
+      "states": 81,
+      "future_steps": 80,
+      "termination": "horizon",
+      "contact_time_s": null,
+      "views": 243,
+      "loop_clip": {
+        "acm": 0.9514756275961797,
+        "tji": 1.6097935438156128,
+        "tji_score": 0.4471499522527059
+      },
+      "comfort_limits_passed": 6,
+      "comfort_failures": [],
+      "reference_xy": {
+        "mean_error_m": 1.953189306711161,
+        "final_error_m": 2.968135598286765
+      },
+      "projected_fraction": 0.9945980018466782,
+      "swept_or_static_contact_steps": [],
+      "sampled_rect_overlap_steps": [],
+      "rectangular_gap_sdk_vs_geos_abs_m": 1.7729891643725182e-07,
+      "rounded_box_overlap_steps": [],
+      "offroad_steps": [],
+      "min_signed_rounded_gap_m": 1.33309006690979,
+      "min_following_ttc_s": 2.7032482624053955,
+      "ttc_valid_steps": 79,
+      "closest_road_edge_signed_m": -3.8419601917266846,
+      "initial_actors": 27,
+      "missing_future_actors": 5,
+      "newly_observed_actors": 4,
+      "complete_future_length": true,
+      "joint_rollouts_for_policy": 1,
+      "all_initial_actors_present_through_horizon": false
+    },
+    "yield": {
+      "case_sha256": "7deb666d0bc576cc770ec0b67e58af7bffef73c445ec65e889a38e292b195560",
+      "states": 81,
+      "future_steps": 80,
+      "termination": "horizon",
+      "contact_time_s": null,
+      "views": 243,
+      "loop_clip": {
+        "acm": 0.9565698148061831,
+        "tji": 1.5800355672836304,
+        "tji_score": 0.4538458188374837
+      },
+      "comfort_limits_passed": 6,
+      "comfort_failures": [],
+      "reference_xy": {
+        "mean_error_m": 0.535816850740907,
+        "final_error_m": 2.121222423983553
+      },
+      "projected_fraction": 0.9945980018466782,
+      "swept_or_static_contact_steps": [],
+      "sampled_rect_overlap_steps": [],
+      "rectangular_gap_sdk_vs_geos_abs_m": 1.7729891643725182e-07,
+      "rounded_box_overlap_steps": [],
+      "offroad_steps": [],
+      "min_signed_rounded_gap_m": 1.33309006690979,
+      "min_following_ttc_s": 2.8048319816589355,
+      "ttc_valid_steps": 79,
+      "closest_road_edge_signed_m": -3.8419601917266846,
+      "initial_actors": 27,
+      "missing_future_actors": 5,
+      "newly_observed_actors": 4,
+      "complete_future_length": true,
+      "joint_rollouts_for_policy": 1,
+      "all_initial_actors_present_through_horizon": false
+    }
+  },
+  "sdk_2025_config": {
+    "weights": {
+      "linear_speed": 0.05,
+      "linear_acceleration": 0.05,
+      "angular_speed": 0.05,
+      "angular_acceleration": 0.05,
+      "distance_to_nearest_object": 0.1,
+      "collision_indication": 0.25,
+      "time_to_collision": 0.1,
+      "distance_to_road_edge": 0.05,
+      "offroad_indication": 0.25,
+      "traffic_light_violation": 0.05
+    },
+    "config_sha256": "dd58cd9321b865affaecd11dbba0ce3cbc2fa4521b651ba82bbdde4fe4aa8848",
+    "module_sha256": "f44584705cf4e035d59376cdd81224fa5c1f5d6c09bc3587cdaccd7cc93aefb1",
+    "evaluator_imported": true
+  },
+  "official_scores": {
+    "worldlens_ads": null,
+    "simscale_epdms": null,
+    "wosac_realism": null
+  },
+  "eligibility": {
+    "worldlens": {
+      "eligible": false,
+      "components": [
+        "CLIP temporal ACM",
+        "TJI"
+      ],
+      "missing": [
+        "DriveArena scenarios, planner and control protocol",
+        "Real RGB matched to the changed poses for paired temporal TS"
+      ],
+      "source": "https://arxiv.org/html/2512.10958v1#S9"
+    },
+    "wosac": {
+      "eligible": false,
+      "components": [
+        "kinematics",
+        "distance",
+        "overlap",
+        "following TTC",
+        "distance to road edge",
+        "offroad"
+      ],
+      "version": "1.6.7",
+      "missing": [
+        "WOMD Scenario, prediction targets, history and traffic light states",
+        "32 joint rollouts of 80 future samples under one policy"
+      ],
+      "source": "https://github.com/waymo-research/waymo-open-dataset/blob/master/src/waymo_open_dataset/utils/sim_agents/submission_specs.py"
+    },
+    "simscale": {
+      "eligible": false,
+      "components": [
+        "ego_is_comfortable: six limits"
+      ],
+      "missing": [
+        "NAVSIM v2 navtest/navhard scene and metric caches",
+        "Human reference filter, past states and paired plans for HC/EC",
+        "Linked second-stage scenes and aggregation for navhard"
+      ],
+      "source": "https://github.com/OpenDriveLab/SimScale/blob/main/docs/metrics.md"
+    }
+  },
+  "sha256": {
+    "summary.json": "c78c314ca7ebfea055698a0c87d3bf8c63f103a4fa6f045676afa07ac595ba6d",
+    "wosac_features.json": "e75f15c5da0794253b933113c36e7b531485afe1dcf171a3a6499f45ea785de1",
+    "wosac_2025_features.json": "715ba2e4e759553f53d36af98cdf3b9439c9f6fbc75f6411d9c17ed5151d338f",
+    "worldlens_loop.json": "b04493370826761ed361ecf80c809b460fdf97b7d308a7073529564cc69ef715"
+  },
+  "run": "r1",
+  "replay": {
+    "status": "PASS",
+    "official_leaderboard_scores": null,
+    "r1_replay": {
+      "summary.json": {
+        "non_timing_identical": true,
+        "wall_seconds": [
+          null,
+          null
+        ],
+        "first_sha256": "c78c314ca7ebfea055698a0c87d3bf8c63f103a4fa6f045676afa07ac595ba6d",
+        "replay_sha256": "c78c314ca7ebfea055698a0c87d3bf8c63f103a4fa6f045676afa07ac595ba6d"
+      },
+      "wosac_features.json": {
+        "non_timing_identical": true,
+        "wall_seconds": [
+          3.803,
+          3.951
+        ],
+        "first_sha256": "e75f15c5da0794253b933113c36e7b531485afe1dcf171a3a6499f45ea785de1",
+        "replay_sha256": "69d4fadca3030488bed8e54dd464ce3107e7858498d9484000c5ad214c09130b"
+      },
+      "wosac_2025_features.json": {
+        "non_timing_identical": true,
+        "wall_seconds": [
+          11.409,
+          10.922
+        ],
+        "first_sha256": "715ba2e4e759553f53d36af98cdf3b9439c9f6fbc75f6411d9c17ed5151d338f",
+        "replay_sha256": "bb0adf7f7058b7f52643dc0b638edd579712221371ce22f2d0ff8c23420e5782"
+      },
+      "worldlens_loop.json": {
+        "non_timing_identical": true,
+        "wall_seconds": [
+          64.142,
+          64.426
+        ],
+        "first_sha256": "b04493370826761ed361ecf80c809b460fdf97b7d308a7073529564cc69ef715",
+        "replay_sha256": "f1edc71c4c2a99d75a3285c7bd3d5ba916852ee3b2835d1e90e48315443b955a"
+      }
+    },
+    "replay_receipt_sha256": "2ea92a60729e98fcf967c9f7e100e9af68a337f34f9417f9f5576252829885c7",
+    "replay_total_s": 90.763,
+    "verify_script_sha256": "75a65246674b941aa650a55693012ea278c2cbf961651adfcadb1ff8b7f25894",
+    "same_camera": {
+      "streams": 9,
+      "frames": 1791,
+      "first_png_native_clip_checks": 9,
+      "max_abs_embedding_error": 1.7881393432617188e-07,
+      "sha256": "4c53b53ac7d5752b9c42c2aab10cc93eca73fa22505c24c361521e62cfc97372"
+    },
+    "logged_states": 429,
+    "future_steps": 423,
+    "loop_views": 1287,
+    "max_unsigned_rect_gap_abs_error_m": 1.7729891643725182e-07
+  }
+}

@@ -1,0 +1,318 @@
+{
+  "verification": "PASS",
+  "device": "cpu",
+  "source_case_count": 6,
+  "future_steps": 423,
+  "views_checked": 1287,
+  "trajectory_windows_4s": 10,
+  "source_sha256": "950d9bfad1ae8de988e65eb021b4969cc063c9893fb4e96af09864bf9557fd36",
+  "cases": {
+    "blind": {
+      "case_sha256": "f125a6d6d18173991249021925501ac340d8531680d43fec103778980a32be8d",
+      "states": 24,
+      "future_steps": 23,
+      "termination": "collision",
+      "contact_time_s": 2.291666666666667,
+      "views": 72,
+      "loop_clip": {
+        "acm": 0.9431054842644843,
+        "tji": 1.564453125,
+        "tji_score": 0.45739612976710003
+      },
+      "comfort_limits_passed": 6,
+      "comfort_failures": [],
+      "reference_xy": {
+        "mean_error_m": 2.426772509844263,
+        "final_error_m": 6.611069107686517
+      },
+      "projected_fraction": 0.9945980018466782,
+      "swept_or_static_contact_steps": [
+        23
+      ],
+      "sampled_rect_overlap_steps": [
+        23
+      ],
+      "rectangular_gap_sdk_vs_geos_abs_m": 0.0,
+      "rounded_box_overlap_steps": [
+        23
+      ],
+      "offroad_steps": [],
+      "min_signed_rounded_gap_m": -0.06381493806838989,
+      "min_following_ttc_s": 0.0904667004942894,
+      "ttc_valid_steps": 22,
+      "closest_road_edge_signed_m": -3.842031955718994,
+      "initial_actors": 27,
+      "missing_future_actors": 2,
+      "newly_observed_actors": 0,
+      "complete_future_length": false,
+      "joint_rollouts_for_policy": 1,
+      "all_initial_actors_present_through_horizon": false
+    },
+    "brake": {
+      "case_sha256": "a6156447d6dbd0de49d6ad38d0bfb18cef74dd5edba5cfffdff774fb937613ea",
+      "states": 81,
+      "future_steps": 80,
+      "termination": "horizon",
+      "contact_time_s": null,
+      "views": 243,
+      "loop_clip": {
+        "acm": 0.9538760957618555,
+        "tji": 1.5637400547663372,
+        "tji_score": 0.45756105581919354
+      },
+      "comfort_limits_passed": 6,
+      "comfort_failures": [],
+      "reference_xy": {
+        "mean_error_m": 1.1411995290077432,
+        "final_error_m": 2.8421949782944083
+      },
+      "projected_fraction": 0.9945980018466782,
+      "swept_or_static_contact_steps": [],
+      "sampled_rect_overlap_steps": [],
+      "rectangular_gap_sdk_vs_geos_abs_m": 2.0132014610929616e-07,
+      "rounded_box_overlap_steps": [],
+      "offroad_steps": [],
+      "min_signed_rounded_gap_m": 1.3330903053283691,
+      "min_following_ttc_s": 2.7787985801696777,
+      "ttc_valid_steps": 79,
+      "closest_road_edge_signed_m": -3.8419601917266846,
+      "initial_actors": 27,
+      "missing_future_actors": 5,
+      "newly_observed_actors": 4,
+      "complete_future_length": true,
+      "joint_rollouts_for_policy": 1,
+      "all_initial_actors_present_through_horizon": false
+    },
+    "native": {
+      "case_sha256": "7921ff1b87fdb6528d325e855f54d959b91341055f780b38320482e9a4531b66",
+      "states": 81,
+      "future_steps": 80,
+      "termination": "horizon",
+      "contact_time_s": null,
+      "views": 243,
+      "loop_clip": {
+        "acm": 0.9507194684197505,
+        "tji": 1.483903169631958,
+        "tji_score": 0.47623183329900104
+      },
+      "comfort_limits_passed": 6,
+      "comfort_failures": [],
+      "reference_xy": {
+        "mean_error_m": 1.9320573128835021,
+        "final_error_m": 2.9665599458229583
+      },
+      "projected_fraction": 0.9945980018466782,
+      "swept_or_static_contact_steps": [],
+      "sampled_rect_overlap_steps": [],
+      "rectangular_gap_sdk_vs_geos_abs_m": 1.1442517444670841e-07,
+      "rounded_box_overlap_steps": [],
+      "offroad_steps": [],
+      "min_signed_rounded_gap_m": 1.3330888748168945,
+      "min_following_ttc_s": 2.743629217147827,
+      "ttc_valid_steps": 79,
+      "closest_road_edge_signed_m": -3.841956377029419,
+      "initial_actors": 27,
+      "missing_future_actors": 5,
+      "newly_observed_actors": 4,
+      "complete_future_length": true,
+      "joint_rollouts_for_policy": 1,
+      "all_initial_actors_present_through_horizon": false
+    },
+    "oracle": {
+      "case_sha256": "79bd40c4199825a0c8761e31722531911f030403d1b117719e6a476785426f99",
+      "states": 81,
+      "future_steps": 80,
+      "termination": "horizon",
+      "contact_time_s": null,
+      "views": 243,
+      "loop_clip": {
+        "acm": 0.9488700393587352,
+        "tji": 1.5614039500554402,
+        "tji_score": 0.4581157962481181
+      },
+      "comfort_limits_passed": 6,
+      "comfort_failures": [],
+      "reference_xy": {
+        "mean_error_m": 1.6443914375842845,
+        "final_error_m": 2.5460362659386173
+      },
+      "projected_fraction": 0.9945980018466782,
+      "swept_or_static_contact_steps": [],
+      "sampled_rect_overlap_steps": [],
+      "rectangular_gap_sdk_vs_geos_abs_m": 1.7287772102747567e-07,
+      "rounded_box_overlap_steps": [],
+      "offroad_steps": [],
+      "min_signed_rounded_gap_m": 1.333087682723999,
+      "min_following_ttc_s": 2.922982692718506,
+      "ttc_valid_steps": 79,
+      "closest_road_edge_signed_m": -3.8419530391693115,
+      "initial_actors": 27,
+      "missing_future_actors": 5,
+      "newly_observed_actors": 4,
+      "complete_future_length": true,
+      "joint_rollouts_for_policy": 1,
+      "all_initial_actors_present_through_horizon": false
+    },
+    "recam": {
+      "case_sha256": "b36765726a3e9d31a31eb9e9e1950348b7385b6f8241f7e4f599ba2e4bc210c2",
+      "states": 81,
+      "future_steps": 80,
+      "termination": "horizon",
+      "contact_time_s": null,
+      "views": 243,
+      "loop_clip": {
+        "acm": 0.9429068538049856,
+        "tji": 1.584572196006775,
+        "tji_score": 0.4528106252352397
+      },
+      "comfort_limits_passed": 6,
+      "comfort_failures": [],
+      "reference_xy": {
+        "mean_error_m": 1.9446235745657092,
+        "final_error_m": 2.9681558025458656
+      },
+      "projected_fraction": 0.9945980018466782,
+      "swept_or_static_contact_steps": [],
+      "sampled_rect_overlap_steps": [],
+      "rectangular_gap_sdk_vs_geos_abs_m": 2.0132014610929616e-07,
+      "rounded_box_overlap_steps": [],
+      "offroad_steps": [],
+      "min_signed_rounded_gap_m": 1.3330903053283691,
+      "min_following_ttc_s": 2.7041242122650146,
+      "ttc_valid_steps": 79,
+      "closest_road_edge_signed_m": -3.8419601917266846,
+      "initial_actors": 27,
+      "missing_future_actors": 5,
+      "newly_observed_actors": 4,
+      "complete_future_length": true,
+      "joint_rollouts_for_policy": 1,
+      "all_initial_actors_present_through_horizon": false
+    },
+    "yield": {
+      "case_sha256": "a3806146465be60712e7dee1e3036b3bce40fcbcbd2f46e88cf9a54e2a8404be",
+      "states": 81,
+      "future_steps": 80,
+      "termination": "horizon",
+      "contact_time_s": null,
+      "views": 243,
+      "loop_clip": {
+        "acm": 0.9620390756676594,
+        "tji": 1.5647842089335124,
+        "tji_score": 0.45731117328008014
+      },
+      "comfort_limits_passed": 6,
+      "comfort_failures": [],
+      "reference_xy": {
+        "mean_error_m": 0.5348157163314035,
+        "final_error_m": 2.107932448716315
+      },
+      "projected_fraction": 0.9945980018466782,
+      "swept_or_static_contact_steps": [],
+      "sampled_rect_overlap_steps": [],
+      "rectangular_gap_sdk_vs_geos_abs_m": 2.0132014610929616e-07,
+      "rounded_box_overlap_steps": [],
+      "offroad_steps": [],
+      "min_signed_rounded_gap_m": 1.3330903053283691,
+      "min_following_ttc_s": 2.8499653339385986,
+      "ttc_valid_steps": 79,
+      "closest_road_edge_signed_m": -3.8419601917266846,
+      "initial_actors": 27,
+      "missing_future_actors": 5,
+      "newly_observed_actors": 4,
+      "complete_future_length": true,
+      "joint_rollouts_for_policy": 1,
+      "all_initial_actors_present_through_horizon": false
+    }
+  },
+  "sdk_2025_config": {
+    "weights": {
+      "linear_speed": 0.05,
+      "linear_acceleration": 0.05,
+      "angular_speed": 0.05,
+      "angular_acceleration": 0.05,
+      "distance_to_nearest_object": 0.1,
+      "collision_indication": 0.25,
+      "time_to_collision": 0.1,
+      "distance_to_road_edge": 0.05,
+      "offroad_indication": 0.25,
+      "traffic_light_violation": 0.05
+    },
+    "config_sha256": "dd58cd9321b865affaecd11dbba0ce3cbc2fa4521b651ba82bbdde4fe4aa8848",
+    "module_sha256": "f44584705cf4e035d59376cdd81224fa5c1f5d6c09bc3587cdaccd7cc93aefb1",
+    "evaluator_imported": true
+  },
+  "official_scores": {
+    "worldlens_ads": null,
+    "simscale_epdms": null,
+    "wosac_realism": null
+  },
+  "eligibility": {
+    "worldlens": {
+      "eligible": false,
+      "components": [
+        "CLIP temporal ACM",
+        "TJI"
+      ],
+      "missing": [
+        "DriveArena scenarios, planner and control protocol",
+        "Real RGB matched to the changed poses for paired temporal TS"
+      ],
+      "source": "https://arxiv.org/html/2512.10958v1#S9"
+    },
+    "wosac": {
+      "eligible": false,
+      "components": [
+        "kinematics",
+        "distance",
+        "overlap",
+        "following TTC",
+        "distance to road edge",
+        "offroad"
+      ],
+      "version": "1.6.7",
+      "missing": [
+        "WOMD Scenario, prediction targets, history and traffic light states",
+        "32 joint rollouts of 80 future samples under one policy"
+      ],
+      "source": "https://github.com/waymo-research/waymo-open-dataset/blob/master/src/waymo_open_dataset/utils/sim_agents/submission_specs.py"
+    },
+    "simscale": {
+      "eligible": false,
+      "components": [
+        "ego_is_comfortable: six limits"
+      ],
+      "missing": [
+        "NAVSIM v2 navtest/navhard scene and metric caches",
+        "Human reference filter, past states and paired plans for HC/EC",
+        "Linked second-stage scenes and aggregation for navhard"
+      ],
+      "source": "https://github.com/OpenDriveLab/SimScale/blob/main/docs/metrics.md"
+    }
+  },
+  "sha256": {
+    "summary.json": "dda440a712187dfaa7bbeb50c4630c3df5c1e09a85c1495d94b1b10a8d394841",
+    "wosac_features.json": "abe9f5066bc018c48445b9d9969e5170d256acfc5f229ba4ad05c518a87c79d0",
+    "wosac_2025_features.json": "cbee04da56c3b0974c150e81d693d50a5e889beba83d53965b76d27e6d7b7cf0",
+    "worldlens_loop.json": "0e6747c97fdddc2850fb5bcb1365e1f92df087d225f42658f301bbbffe6dce93"
+  },
+  "run": "r2",
+  "wall_s": 89.749,
+  "runs": {
+    "evaluate.py": {
+      "wall_s": 1.642,
+      "sha256": "0e63b3e8f1d357c0d5f4ee0298d133dd98c15dfc4c23b2f4440d56def95024ac"
+    },
+    "wosac.py": {
+      "wall_s": 4.905,
+      "sha256": "ba2d858619b4fe26b91446c3fc89f9de32a71c7b4570219ddac0bc30bb3f7f9d"
+    },
+    "wosac_2025.py": {
+      "wall_s": 12.75,
+      "sha256": "f3fe676e900c75df82ebcba2c42866393fceed3b1686731ed313201ff8363ff2"
+    },
+    "worldlens_loop.py": {
+      "wall_s": 67.353,
+      "sha256": "cd99660e3e0b1c4e539e23c228b94576ea54ca456753b52d88be271af7294ffa"
+    }
+  }
+}
