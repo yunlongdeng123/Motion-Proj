@@ -109,6 +109,13 @@ def main():
                       "editing": "https://github.com/yunlongdeng123/Motion-Proj/tree/23b1bbf2c7fa487756016a96168ceb687bd03f76",
                       "closed_loop": "https://github.com/yunlongdeng123/Motion-Proj/tree/c31e13c81a32597cdc1bc58e8e77212ccdc196a9",
                       "hugsim": "https://github.com/hyzhou404/HUGSIM"}}
+    # The asset refresh only regenerates the archived gallery and LTF playback.
+    path = site / "results.json"
+    if path.exists():
+        published = json.loads(path.read_text("utf-8"))
+        published.update(sources=sources)
+        published.setdefault("metrics", {}).update(provenance["metrics"])
+        provenance.update(published)
     (site / "results.json").write_text(json.dumps(provenance, ensure_ascii=False, indent=2) + "\n", "utf-8")
     print(f"Prepared {len(sources)} original image assets; 4 paired views, 3 edit examples, 3 recorded branches.")
 

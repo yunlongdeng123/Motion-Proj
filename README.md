@@ -5,14 +5,14 @@
 - 线上地址：https://yunlongdeng123.github.io/Motion-Proj/
 - 发布方式：GitHub Pages，`gh-pages` 分支根目录。
 - 静态 HTML / CSS / JavaScript，无构建依赖，无远端模型调用。
-- 内容：研究架构、HUGSIM 同状态原生渲染对照、固定参考图像域编辑、LTF 已归档真实闭环回放。
+- 展示三前视 ReCam 视频修复与拼接对照、研究架构、HUGSIM 同状态渲染、固定参考实例编辑、三前视制动反馈实验和 LTF 回放。
 - 展示图像直接取自已完成实验；版本、样本、指标与代码来源见 [results.json](results.json)。
 
-在已有完整本地研究工作区重建资产：
+以下命令更新早期图像对照和 LTF 回放，保留后续研究的统计结果。
 
 ```powershell
-python tools/prepare_assets.py --workspace C:/Users/dengyunlong/Desktop/worldsim_cursor
+python tools/prepare_assets.py --workspace "/path/to/workspace"
 python -m http.server 8765 --bind 127.0.0.1
 ```
 
-原最佳 S1 用于前视对照，三前视新增 5K 用于侧视对照；固定参考 C 用于图像域编辑。驾驶回放来自独立的已归档三摄外观与局部编辑版本，不将图像域结果作为闭环传感器输入。页面仅精选成果，不包含压力测试与失败样例画廊。
+前视对照沿用早期 S1，侧视对照使用三前视新增 5K 模型。LTF 回放来自独立的三摄外观与局部编辑实验。ReCam 视频实验使用训练 35,000 步的场景模型，三前视保留前车，正前视另有移除前车的版本。

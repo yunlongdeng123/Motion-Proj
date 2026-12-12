@@ -173,7 +173,87 @@
         });
       });
     }, { rootMargin: '-20% 0px -55% 0px' });
-    ['research', 'comparison', 'editing', 'closed-loop'].forEach((id) => navObserver.observe($(id)));
+    ['feedback', 'recam', 'research', 'comparison', 'editing', 'closed-loop'].forEach((id) => navObserver.observe($(id)));
   }
   updateComparison();updateEdit();updateLoop();
+
+  // Adjacent-frame RGB differences for frames 95–120. Each value belongs to the second frame.
+  const splice = {"tail":[[3.29515,3.80367,1.96327,48.83164,6.86939,3.43346,4.44352,10.1174,41.63642,3.07472,4.89111,4.42726,3.39005,1.92818,2.36237,2.68123,2.08682,1.98568,2.0045,3.93806,2.94236,2.11629,2.54346,3.26897,3.256],[3.29515,3.80367,1.96327,1.53204,1.43293,4.19841,6.5768,2.29268,2.015,2.28223,3.13298,4.96888,5.3088,11.35777,2.36237,2.68123,2.08682,1.98568,2.0045,3.93806,2.94236,2.11629,2.54346,3.26897,3.256]],"full":[[3.60191,5.3324,3.83691,7.86116,3.09657,3.56592,5.22634,4.45875,3.30001,2.61479,4.0938,4.34559,3.67431,2.47591,2.49362,2.81878,2.63842,2.57369,2.53435,3.00635,2.64608,2.59082,2.51492,2.95828,3.04924],[3.60191,5.3324,3.83691,4.0407,3.10829,4.06918,5.30191,3.14183,3.07544,4.22682,3.64446,4.56183,4.84854,6.33844,2.49362,2.81878,2.63842,2.57369,2.53435,3.00635,2.64608,2.59082,2.51492,2.95828,3.04924]]};
+  const svg = $('splice-lines');
+  const seek = $('splice-frame');
+  let area = 'tail';
+  function drawSplice() {
+    const scale = area === 'tail' ? 50 : 10;
+    const frame = Number(seek.value);
+    const index = frame - Number(seek.min);
+    const lines = splice[area];
+    document.querySelectorAll('.splice-chart .splice-grid span').forEach((el, i) => {
+      el.textContent = scale * (2 - i) / 2;
+    });
+    svg.replaceChildren();
+    for (const series of lines) {
+      const path = document.createElementNS(svg.namespaceURI, 'polyline');
+      path.setAttribute('points', series.map((v, i) => [10 * i, 100 - v * 100 / scale].join(',')).join(' '));
+      svg.append(path);
+    }
+    const cursor = document.createElementNS(svg.namespaceURI, 'line');
+    cursor.setAttribute('x1', index * 10);
+    cursor.setAttribute('x2', index * 10);
+    cursor.setAttribute('y2', 100);
+    svg.append(cursor);
+    $('splice-original').textContent = lines[0][index].toFixed(2);
+    $('splice-test').textContent = lines[1][index].toFixed(2);
+    const interval = (frame - 1) + ' → ' + frame;
+    $('splice-value').textContent = interval;
+    seek.setAttribute('aria-valuetext', [interval, '正式 ' + $('splice-original').textContent, '试拼 ' + $('splice-test').textContent].join('，'));
+  }
+  document.querySelectorAll('[data-area]').forEach((button) => button.addEventListener('click', () => {
+    setPressed('[data-area]', button);
+    area = button.dataset.area;
+    drawSplice();
+  }));
+  const selectSplice = (event) => {
+    const rect = svg.getBoundingClientRect();
+    const x = (event.clientX - rect.left) / rect.width;
+    seek.value = Math.round(Number(seek.min) + x * (seek.max - seek.min));
+    drawSplice();
+  };
+  svg.addEventListener('pointerdown', selectSplice);
+  svg.addEventListener('pointermove', (event) => {
+    if (event.pointerType === 'mouse' || event.buttons) selectSplice(event);
+  });
+  seek.addEventListener('input', drawSplice);
+  drawSplice();
+
+  const axis = $('response-plot');
+  const slider = $('response-tick');
+  const response = [0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.012023,0.047938,0.10331,0.172252,0.251904,0.338753,0.429502,0.522656,0.617562,0.713673,0.810341,0.907149,1.003769,1.099847,1.195003,1.288751,1.380671,1.470381,1.557509,1.641716,1.722705,1.800211,1.874012,1.943934,2.009849,2.071664,2.129612,2.184099,2.235238,2.282972,2.327313,2.368406,2.406536,2.441869,2.474499,2.504611,2.532366,2.557925,2.581437,2.603047,2.622891,2.641097,2.657786,2.672313,2.680646,2.677546,2.660076,2.626751,2.577242,2.514659,2.444485,2.370709,2.295539,2.220161,2.145185,2.070945,1.997615,1.9253,1.85407];
+  function drawResponse() {
+    const index = Number(slider.value);
+    const line = axis.querySelector('line');
+    const point = axis.querySelector('ellipse');
+    const x = index * 3;
+    line.setAttribute('x1', x);
+    line.setAttribute('x2', x);
+    point.setAttribute('cx', x);
+    point.setAttribute('cy', 100 - response[index] * 100 / 3);
+    point.setAttribute('rx', 4 * 240 / axis.getBoundingClientRect().width);
+    point.setAttribute('ry', 4 * 100 / axis.getBoundingClientRect().height);
+    const label = (index / 10).toFixed(1) + ' s · ' + response[index].toFixed(3) + ' m';
+    $('response-value').textContent = label;
+    slider.setAttribute('aria-valuetext', label);
+  }
+  function selectResponse(event) {
+    const rect = axis.getBoundingClientRect();
+    slider.value = Math.round((event.clientX - rect.left) * slider.max / rect.width);
+    drawResponse();
+  }
+  slider.addEventListener('input', drawResponse);
+  axis.addEventListener('pointerdown', selectResponse);
+  axis.addEventListener('pointermove', (event) => {
+    if (event.pointerType === 'mouse' || event.buttons) selectResponse(event);
+  });
+  window.addEventListener('resize', drawResponse);
+  drawResponse();
+
 })();
